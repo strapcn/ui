@@ -720,3 +720,12 @@
     height: 1.6rem;
   }
 }
+@media (max-width: 22rem) {
+  .td-toolbar > .td-actions {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+  .td-shuffle svg {
+    display: none;
+  }
+}

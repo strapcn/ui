@@ -358,24 +358,21 @@ html[data-embed='true'] .showcase-shell {
 /* Controls --------------------------------------------------------------- */
 
 .sc-controls {
+  container-type: inline-size;
   gap: 24px;
 }
 
 .sc-btn-row {
-  container-type: inline-size;
   align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.sc-controls .sc-btn {
-  padding: 0 12px;
-}
-
-@container (width < 280px) {
-  .sc-btn-row .sc-btn {
-    padding-inline: 11px;
+/* Leave room for wider system fonts when Geist is unavailable. */
+@container (width < 304px) {
+  .sc-controls .sc-btn {
+    padding-inline: 10px;
   }
 }
 
@@ -386,6 +383,12 @@ html[data-embed='true'] .showcase-shell {
 
   .sc-controls .sc-btn {
     padding: 0 9px;
+  }
+}
+
+@container (width < 280px) {
+  .sc-controls .sc-btn {
+    padding-inline: 8px;
   }
 }
 
@@ -557,7 +560,7 @@ html[data-embed='true'] .showcase-shell {
 }
 
 .showcase-page[data-columns='5'] .sc-controls-row .sc-badge {
-  padding-inline: 7px;
+  padding-inline: 6px;
 }
 
 .showcase-page[data-columns='5'] .sc-controls-row:first-child {
