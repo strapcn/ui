@@ -1,0 +1,55 @@
+{
+  "name": "chat",
+  "type": "component",
+  "title": "Chat",
+  "description": "The thread, with message scrolling that keeps your place.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/chat",
+    "order": 71
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "thread",
+      "title": "Thread",
+      "html": "examples/thread.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "empty-thread",
+      "title": "Empty thread",
+      "html": "examples/empty-thread.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "a-turn-with-a-tool-call",
+      "title": "A turn with a tool call",
+      "html": "examples/a-turn-with-a-tool-call.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "requires": ["components/bubble", "components/message", "components/marker"]
+  },
+  "overview": {
+    "summary": "the conversation thread and message scroller."
+  }
+}

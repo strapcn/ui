@@ -1,0 +1,33 @@
+<button class="btn-outline theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#menu-dialog-host">
+  Open dialog
+</button>
+<dialog
+  class="dialog"
+  id="menu-dialog-host"
+  aria-labelledby="menu-dialog-title"
+  aria-describedby="menu-dialog-description"
+>
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="menu-dialog-title">Menu example</h2>
+    <p class="dialog-description" id="menu-dialog-description">Open the menu from the button below.</p>
+    <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close menu dialog"></button>
+  </div>
+  <div class="dialog-body">
+    <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" data-strapcn-menu>Open menu</button>
+    <div class="menu" id="menu-in-dialog" style="min-width: 11rem">
+      <button class="menu-item" type="button">Copy</button>
+      <button class="menu-item" type="button">Cut</button>
+      <button class="menu-item" type="button">Paste</button>
+      <div class="menu-divider"></div>
+      <div class="submenu">
+        <button class="menu-item" type="button" aria-expanded="false">More options</button>
+        <div class="menu">
+          <button class="menu-item" type="button">Save page…</button>
+          <button class="menu-item" type="button">Create shortcut…</button>
+        </div>
+      </div>
+      <div class="menu-divider"></div>
+      <button class="menu-item danger" type="button">Delete</button>
+    </div>
+  </div>
+</dialog>

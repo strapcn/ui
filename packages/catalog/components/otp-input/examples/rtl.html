@@ -1,0 +1,24 @@
+<div id="otp-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="otp-rtl-language">Preview language</label>
+    <select class="form-control" id="otp-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div class="d-grid gap-3" data-otp-rtl dir="rtl" lang="ar">
+    <div class="otp otp-connected" data-bs-otp data-bs-length="6" data-bs-groups="[3,3]">
+      <input
+        type="text"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        minlength="6"
+        maxlength="6"
+        aria-label="رمز التحقق"
+        data-otp-input
+      />
+    </div>
+    <p class="form-text mb-0" data-otp-status role="status">أدخل رمز التحقق.</p>
+  </div>
+</div>

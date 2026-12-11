@@ -1,0 +1,56 @@
+{
+  "name": "file-tree",
+  "type": "component",
+  "title": "File Tree",
+  "description": "Show the files an agent changed as a folder tree.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/file-tree",
+    "order": 75
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "nested-folders",
+      "title": "Nested folders",
+      "html": "examples/nested-folders.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "selected-file",
+      "title": "Selected file",
+      "html": "examples/selected-file.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "requires": ["components/trace"]
+  },
+  "overview": {
+    "summary": "repository structure with a selected file.",
+    "title": "File tree"
+  }
+}

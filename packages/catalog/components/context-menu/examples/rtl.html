@@ -1,0 +1,28 @@
+<div id="context-menu-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="context-menu-rtl-language">Preview language</label>
+    <select class="form-control" id="context-menu-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div
+    class="p-4 text-center"
+    id="ctx-rtl-area"
+    role="button"
+    data-bs-toggle="context-menu"
+    data-bs-target="#ctx-rtl"
+    tabindex="0"
+    style="border: 1px dashed var(--bs-border-color); border-radius: 8px"
+  >
+    <strong data-rtl-text="area">مسار الميناء</strong>
+    <div class="small fg-3" data-rtl-text="hint">انقر بزر الفأرة الأيمن هنا، أو اضغط Shift+F10.</div>
+  </div>
+  <div class="menu" id="ctx-rtl" dir="rtl" lang="ar" style="min-width: 12rem">
+    <button class="menu-item" type="button" data-rtl-text="open">فتح المسار</button>
+    <button class="menu-item" type="button" data-rtl-text="duplicate">تكرار</button>
+    <div class="menu-divider"></div>
+    <button class="menu-item" type="button" data-rtl-text="archive">أرشفة</button>
+  </div>
+</div>

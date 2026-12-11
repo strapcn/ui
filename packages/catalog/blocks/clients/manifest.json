@@ -1,0 +1,56 @@
+{
+  "name": "clients",
+  "type": "block",
+  "title": "Clients",
+  "description": "Show a quiet logo row and a short proof statement.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "logo-row-with-a-proof-statement",
+      "title": "Logo row with a proof statement",
+      "html": "examples/logo-row-with-a-proof-statement.html",
+      "preview": {
+        "height": 420,
+        "align": "start"
+      }
+    },
+    {
+      "id": "split-proof-with-customer-stories",
+      "title": "Split proof with customer stories",
+      "html": "examples/split-proof-with-customer-stories.html",
+      "preview": {
+        "height": 420,
+        "align": "start"
+      }
+    },
+    {
+      "id": "quiet-wordmark-band",
+      "title": "Quiet wordmark band",
+      "html": "examples/quiet-wordmark-band.html",
+      "preview": {
+        "height": 420,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/clients",
+    "order": 43
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "logo rows and proof bands.",
+    "order": 30
+  }
+}

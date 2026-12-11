@@ -1,0 +1,47 @@
+---
+title: 'FAQ'
+description: 'Answer common questions with an accordion.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A FAQ block earns its space when the questions match what people actually ask before they sign up. Keep the rows short, write the answers in plain sentences, and let the browser open one row at a time instead of adding a script.
+
+The questions below use Acme, an AI workspace for product teams, as the sample subject. Replace them with the real questions your support team answers most often, and delete the ones that only exist to fill the layout.
+
+## Examples
+
+### Split layout with a short introduction
+
+The introduction holds the context and the questions sit in a bordered accordion beside it. On narrow screens the two columns stack, and the accordion keeps its own border so the rows stay readable.
+
+<Example name="faq" id="split-layout-with-a-short-introduction" />
+
+### Questions beside a support card
+
+Use this layout when the questions cover billing or account issues and people may need a person. The action stays visible next to the accordion instead of hiding at the bottom of a long list.
+
+<Example name="faq" id="questions-beside-a-support-card" />
+
+### Grouped questions in two columns
+
+When a FAQ grows past six questions, split it into topics. Each group keeps its own shared `name` attribute, so opening a row in one column does not close a row in the other. On a phone the two columns stack into one list.
+
+<Example name="faq" id="grouped-questions-in-two-columns" />
+
+## Composition
+
+Keep the accordion as a native `.accordion` of `<details class="accordion-item">` rows and give every row in a group the same `name` value so only one answer stays open. Put the question in `<summary class="accordion-header">` and the answer in `.accordion-body`. Add `.accordion-bordered` when the accordion needs a card edge; the default treatment is a list of hairlines.
+
+Use one shared container for the heading, the supporting copy and the accordion so they stay aligned at every breakpoint. Keep each group under about five rows, and move anything longer to a help center page.
+
+## Accessibility
+
+- Keep the native `details` and `summary` elements. They provide keyboard operation, focus handling and open state without extra JavaScript.
+- Do not put links or buttons inside a summary; the row itself is the control.
+- Write questions as questions in sentence case, so a screen reader announces something meaningful before the answer.
+- Keep the heading order intact: one `h2` for the block, `h3` for each topic group.
+- Use visible focus styles from the accordion component and never remove the outline.
+- Add `name` to each row only when exclusive groups are wanted; omit it when readers may compare several answers at once.

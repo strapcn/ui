@@ -1,0 +1,102 @@
+{
+  "name": "calendar",
+  "type": "component",
+  "title": "Calendar",
+  "description": "Select a date from an inline native Datepicker calendar.",
+  "categories": ["data-display"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/calendar",
+    "order": 40
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "js": "examples/basic.js",
+      "preview": {
+        "height": 540,
+        "align": "center"
+      }
+    },
+    {
+      "id": "range-calendar",
+      "title": "Range Calendar",
+      "html": "examples/range-calendar.html",
+      "js": "examples/range-calendar.js",
+      "preview": {
+        "height": 540,
+        "align": "center"
+      }
+    },
+    {
+      "id": "month-and-year-selector",
+      "title": "Month and Year Selector",
+      "html": "examples/month-and-year-selector.html",
+      "js": "examples/month-and-year-selector.js",
+      "preview": {
+        "height": 540,
+        "align": "center"
+      }
+    },
+    {
+      "id": "booked-dates",
+      "title": "Booked dates",
+      "html": "examples/booked-dates.html",
+      "js": "examples/booked-dates.js",
+      "preview": {
+        "height": 540,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 540,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/datepicker"],
+    "shadcn": "calendar",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "states",
+            "order": 260
+          },
+          {
+            "phase": "states",
+            "order": 280,
+            "mixins": ["responsive"]
+          }
+        ]
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "CalendarPresentation",
+        "selector": "[data-strapcn-calendar]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "inline date grids and range selection."
+  }
+}

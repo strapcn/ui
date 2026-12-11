@@ -1,0 +1,58 @@
+{
+  "name": "call-to-action",
+  "type": "block",
+  "title": "CTA",
+  "description": "Ask for one clear next step with a bordered card or a short newsletter form.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "split-call-to-action-card",
+      "title": "Split call-to-action card",
+      "html": "examples/split-call-to-action-card.html",
+      "preview": {
+        "height": 480,
+        "align": "start"
+      }
+    },
+    {
+      "id": "newsletter-card",
+      "title": "Newsletter card",
+      "html": "examples/newsletter-card.html",
+      "preview": {
+        "height": 480,
+        "align": "start",
+        "demo": "marketing-forms"
+      }
+    },
+    {
+      "id": "call-to-action-with-a-short-checklist",
+      "title": "Call-to-action with a short checklist",
+      "html": "examples/call-to-action-with-a-short-checklist.html",
+      "preview": {
+        "height": 480,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/call-to-action",
+    "order": 42
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "requires": ["components/input", "components/button"],
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "focused next steps and newsletter forms.",
+    "order": 29
+  }
+}

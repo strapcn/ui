@@ -1,0 +1,50 @@
+---
+title: 'Sidebar'
+description: 'Compose an application sidebar from nav, details and a Drawer.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+An application sidebar keeps primary destinations visible beside the page. strapcn has no sidebar provider; build one from an `<aside>`, `.nav` or `.list-group` links, native `<details>` for collapsible groups and a Drawer for the compact layout.
+
+A sidebar should answer "where can I go?" not "what can I do here?". Keep page actions in the page toolbar, and keep the list short enough to scan.
+
+## Brand, groups and a compact drawer
+
+The desktop sidebar shows two collapsible groups. The main content has a trigger that opens the same destinations in a start-edge drawer on narrow screens. Active state is a real `aria-current="page"`, not a decorative class.
+
+<Example name="sidebar" id="brand-groups-and-a-compact-drawer" />
+
+## Badges
+
+Counts can sit at the end of a destination. Keep the count in text; the badge color is supplementary.
+
+<Example name="sidebar" id="badges" />
+
+## Anatomy and states
+
+A brand link returns home. Groups use a summary plus a labelled `.nav` with `.nav-link` rows. The footer can hold account context and a secondary link. On compact screens, the drawer repeats the primary destinations and keeps the brand title in its header.
+
+An open group is governed by `details[open]`. An active destination is the current page, not a hovered or recently clicked row. Do not use `.active` on more than one destination at a time.
+
+## RTL
+
+Brand, groups and links follow the writing direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="sidebar" id="rtl" />
+
+## Accessibility
+
+- Label each navigation group so repeated `.nav` elements are distinguishable.
+- Use one `aria-current="page"` for the current destination.
+- Keep the summary text in the native `<summary>` and do not nest controls inside it.
+- Let the Drawer manage Escape, focus containment and focus return.
+- Verify that the compact trigger is reachable after the desktop sidebar is hidden.
+
+## Related
+
+- [Nav](/components/nav)
+- [List group](/components/list-group)
+- [Drawer](/components/drawer)
+- [Navigation menu](/components/navigation-menu)

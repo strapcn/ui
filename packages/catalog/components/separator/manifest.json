@@ -1,0 +1,85 @@
+{
+  "name": "separator",
+  "type": "component",
+  "title": "Separator",
+  "description": "Divide content with native rules, .vr and explicit roles.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/separator",
+    "order": 57
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "horizontal",
+      "title": "Horizontal",
+      "html": "examples/horizontal.html",
+      "preview": {
+        "height": 400,
+        "align": "start"
+      }
+    },
+    {
+      "id": "vertical",
+      "title": "Vertical",
+      "html": "examples/vertical.html",
+      "preview": {
+        "height": 400,
+        "align": "start"
+      }
+    },
+    {
+      "id": "menu",
+      "title": "Menu",
+      "html": "examples/menu.html",
+      "preview": {
+        "height": 400,
+        "align": "start"
+      }
+    },
+    {
+      "id": "list",
+      "title": "List",
+      "html": "examples/list.html",
+      "preview": {
+        "height": 400,
+        "align": "start"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 400,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "separator",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "foundation",
+            "order": 0
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "native rules and dividers."
+  }
+}

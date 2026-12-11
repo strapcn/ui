@@ -1,0 +1,389 @@
+---
+import TrailLandscape from '../../../components/theme-designer/TrailLandscape.astro';
+import catalog from '../../../data/catalog.json';
+import { pageTitle } from '../../../site.mjs';
+
+const bundle = `/cdn/${catalog.version}/${catalog.editions.lite.stem}.min`;
+const trips = [
+  { scene: 'forest', name: 'Hoh Rain Forest', duration: '1 day', miles: 6, price: 85,
+    details: 'Follow the Hoh River beneath old-growth spruce. Stop for a picnic among the ferns and look for elk on the walk back.' },
+  { scene: 'lake', name: 'Diablo Lake', duration: '2 days', miles: 8, price: 245,
+    details: 'Paddle to a lakeside campsite, share a fireside dinner and take a morning hike to a North Cascades overlook.' },
+  { scene: 'coast', name: 'Olympic Coast', duration: '1 day', miles: 4, price: 110,
+    details: 'Walk Rialto Beach at low tide, explore the tide pools at Hole-in-the-Wall and return along the shore before sunset.' }
+] as const;
+const questions = [
+  ['What’s included in the price?', 'Your guide, lunch and trail permits are included. We also bring tents, boats and all meals for overnight trips.'],
+  ['Can I come on my own?', 'Yes. Most guests join solo. Groups are limited to eight hikers, and we introduce everyone at the trailhead.'],
+  ['Do I need hiking experience?', 'Our day trips are beginner friendly. For Diablo Lake, you should be comfortable walking four miles with a day pack.']
+];
+---
+
+<!doctype html>
+<html lang="en" data-framework="lite" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{pageTitle('Website preview')}</title>
+    <link id="framework-css" rel="stylesheet" href={bundle + '.css'} />
+    <link rel="stylesheet" href="/theme-designer/remixicon.css" />
+  </head>
+  <body data-pagefind-ignore="all">
+    <header id="top">
+      <nav class="wrap" aria-label="Ridgeline">
+        <a class="brand" href="#top">
+          <svg viewBox="0 0 40 32" width="36" height="30" fill="currentColor" aria-hidden="true">
+            <circle cx="29" cy="7" r="5" />
+            <path d="M0 29 16 2l5 9-11 18Zm14 0L25 11l12 18H27l-3-5-3 5Z" />
+          </svg>
+          Ridgeline
+        </a>
+        <a class="section-link" href="#trips">Trips</a>
+        <a class="section-link" href="#faq">FAQ</a>
+        <button class="btn-outline" type="button" data-bs-toggle="dialog" data-bs-target="#packing">
+          <i class="ri-briefcase-2-line" aria-hidden="true"></i> Packing list
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="wrap hero" aria-labelledby="headline">
+        <div>
+          <p class="eyebrow"><i class="ri-compass-3-line" aria-hidden="true"></i> Pacific Northwest</p>
+          <h1 id="headline">Weekends <span>in the wild.</span></h1>
+          <p class="intro">Guided hikes and overnight trips for small groups. You bring your boots. We’ll plan the rest.</p>
+          <div class="actions">
+            <a href="#trips" class="btn-solid theme-primary btn-lg">Explore trips <i class="ri-arrow-down-line" aria-hidden="true"></i></a>
+            <a href="#faq" class="btn-solid theme-secondary btn-lg">How it works</a>
+          </div>
+          <div class="reviews">
+            <span aria-hidden="true">{Array.from({ length: 5 }, () => <i class="ri-star-fill"></i>)}</span>
+            <span><strong>4.9</strong> from 328 hikers</span>
+          </div>
+        </div>
+        <figure>
+          <TrailLandscape scene="summit" />
+          <figcaption><i class="ri-map-pin-2-line" aria-hidden="true"></i> North Cascades, WA</figcaption>
+        </figure>
+      </section>
+      <section id="trips" aria-labelledby="trips-title">
+        <div class="wrap">
+          <div class="trips-head">
+            <h2 id="trips-title">Choose your trip</h2>
+            <fieldset>
+              <legend class="visually-hidden">Filter trips by duration</legend>
+              {['All trips', 'Day trips', 'Overnight'].map((label, i) => (
+                <label>
+                  <input class="visually-hidden" type="radio" name="duration" value={['all', 'day', 'overnight'][i]} checked={i === 0} />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </fieldset>
+          </div>
+          <div class="trips">
+            {trips.map(trip => (
+              <article class="card" data-duration={trip.duration === '1 day' ? 'day' : 'overnight'}>
+                <div class="art"><TrailLandscape scene={trip.scene} /></div>
+                <div class="card-body">
+                  <h3>{trip.name}</h3>
+                  <p><i class="ri-time-line" aria-hidden="true"></i> {trip.duration} <span>·</span> {trip.miles} miles</p>
+                  <div class="trip-bottom">
+                    <span><strong>${trip.price}</strong> / person</span>
+                    <button type="button" class="btn-outline btn-icon" aria-label={'View ' + trip.name}
+                      data-bs-toggle="dialog" data-bs-target={'#trip-' + trip.scene}>
+                      <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section id="faq" class="wrap" aria-labelledby="faq-title">
+        <h2 id="faq-title">Before you go</h2>
+        <div class="accordion">
+          {questions.map(([question, answer]) => (
+            <details class="accordion-item" name="questions">
+              <summary class="accordion-header">{question}</summary>
+              <div class="accordion-body">{answer}</div>
+            </details>
+          ))}
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap"><strong>Ridgeline</strong><a href="#top">Back to top <i class="ri-arrow-up-line" aria-hidden="true"></i></a></div>
+    </footer>
+    <dialog class="dialog" id="packing" aria-labelledby="packing-heading">
+      <div class="dialog-header">
+        <h2 class="dialog-title" id="packing-heading">Packing list</h2>
+        <p class="dialog-description">Check off your trail essentials.</p>
+        <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close packing list"></button>
+      </div>
+      <div class="dialog-body">
+        {['Hiking boots', 'Water bottle', 'Rain jacket', 'Sun protection', 'Trail snacks'].map((item, i) => (
+          <div class="form-field">
+            <input type="checkbox" id={'pack-' + i} class="check" />
+            <label for={'pack-' + i}>{item}</label>
+          </div>
+        ))}
+      </div>
+      <div class="dialog-footer"><button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Done</button></div>
+    </dialog>
+    {trips.map(trip => (
+      <dialog class="dialog" id={'trip-' + trip.scene} aria-labelledby={'title-' + trip.scene}>
+        <div class="dialog-header">
+          <h2 class="dialog-title" id={'title-' + trip.scene}>{trip.name}</h2>
+          <p class="dialog-description">{trip.duration} · {trip.miles} miles · ${trip.price} per person</p>
+          <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close trip"></button>
+        </div>
+        <div class="dialog-body">{trip.details}</div>
+        <div class="dialog-footer"><button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">Back to trips</button></div>
+      </dialog>
+    ))}
+    <script is:inline defer src={bundle + '.js'}></script>
+  </body>
+</html>
+
+<style>
+  body {
+    --gutter: clamp(1rem, 5vw, 5rem);
+    --section: clamp(2rem, 5.5vw, 5rem);
+    font-family: var(--bs-body-font-family, var(--body-font-family));
+    background: var(--bs-bg-body);
+    color: var(--bs-fg-body);
+  }
+  .wrap {
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  nav, .brand, .actions, .reviews, .trips-head, .trip-bottom, footer .wrap, fieldset {
+    display: flex;
+    align-items: center;
+  }
+  nav {
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding-block: var(--bs-spacer, 1rem);
+    font-size: 0.9rem;
+    font-weight: 550;
+  }
+  header {
+    border-bottom: 1px solid var(--bs-border-color);
+  }
+  nav a, footer a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .brand {
+    margin-inline-end: auto;
+    gap: 0.4rem;
+    font-size: 1.3rem;
+    letter-spacing: -0.045em;
+    font-weight: 740;
+  }
+  .brand svg, .section-link:hover, .eyebrow, h1 span, .reviews i, footer a:hover {
+    color: var(--bs-primary-base);
+  }
+  button, .accordion-header, label {
+    cursor: pointer;
+  }
+  .hero, #faq {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr);
+    align-items: center;
+    padding-block: var(--section);
+    gap: var(--gutter);
+  }
+  .hero :is(p, h1), .trips-head h2, #faq h2, .card-body :is(p, h3), figure {
+    margin: 0;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.42rem;
+    font: 650 0.72rem/1.35 var(--bs-body-font-family, var(--body-font-family));
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .eyebrow i {
+    font-size: 1.15rem;
+  }
+  h1, h2, h3 {
+    font-family: var(--bs-heading-font-family, inherit);
+    font-weight: var(--bs-heading-font-weight, 680);
+    color: var(--bs-fg-body);
+    letter-spacing: -0.045em;
+  }
+  .hero h1 {
+    margin-block: var(--bs-spacer, 1rem) 1.2rem;
+    font-size: clamp(2.6rem, 6.25vw, 5.3rem);
+    letter-spacing: -0.065em;
+    line-height: 1.01;
+  }
+  h1 span {
+    display: block;
+  }
+  .intro {
+    max-width: 36ch;
+    color: var(--bs-fg-2);
+    line-height: var(--bs-body-line-height, 1.55);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    text-wrap: pretty;
+  }
+  .actions, .reviews {
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-block-start: calc(1.6 * var(--bs-spacer, 1rem));
+  }
+  .actions a {
+    text-decoration: none;
+  }
+  .reviews {
+    color: var(--bs-fg-2);
+    font-size: 0.8rem;
+  }
+  .reviews i {
+    font-size: 0.93rem;
+    letter-spacing: 0.08em;
+  }
+  .reviews strong, .trip-bottom strong {
+    color: var(--bs-fg-body);
+  }
+  figure {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1.24;
+    border-radius: var(--bs-radius-7);
+    background: var(--bs-secondary-base);
+  }
+  figcaption {
+    position: absolute;
+    inset: auto auto 1rem 1rem;
+    font-size: 0.73rem;
+    font-weight: 550;
+    color: white;
+    text-shadow: 0 1px 3px #0009;
+  }
+  #trips {
+    padding-block: var(--section);
+    background-color: var(--bs-bg-1);
+  }
+  .trips-head, .trip-bottom, footer .wrap {
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .trips-head {
+    margin-bottom: calc(1.5 * var(--bs-spacer, 1rem));
+  }
+  .trips-head h2, #faq h2 {
+    font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  }
+  fieldset {
+    padding: 0;
+    margin: 0;
+    border: 0;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+  }
+  fieldset span {
+    display: block;
+    padding: 0.48rem 0.8rem;
+    border-radius: var(--bs-nav-pills-link-border-radius, var(--bs-radius-5));
+    color: var(--bs-fg-2);
+    font-size: 0.82rem;
+    font-weight: 550;
+  }
+  fieldset span:hover {
+    background: var(--bs-secondary-base);
+    color: var(--bs-secondary-contrast);
+  }
+  fieldset input:focus-visible + span {
+    outline: 2px solid var(--bs-focus-ring-color);
+    outline-offset: 2px;
+  }
+  fieldset input:checked + span {
+    background: var(--bs-primary-base);
+    color: var(--bs-primary-contrast);
+  }
+  .trips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.85rem);
+  }
+  #trips:has([value="overnight"]:checked) [data-duration="day"],
+  #trips:has([value="day"]:checked) [data-duration="overnight"] {
+    display: none;
+  }
+  .trips .card {
+    padding-block-start: 0;
+  }
+  .art {
+    aspect-ratio: 1.85;
+  }
+  .card-body h3 {
+    font-size: var(--bs-font-size-xl, 1.3rem);
+  }
+  .card-body p, .trip-bottom {
+    color: var(--bs-fg-2);
+    font-size: 0.85rem;
+  }
+  .card-body p {
+    margin-block: 0.45rem 1rem;
+  }
+  .trip-bottom {
+    margin-top: auto;
+  }
+  .trip-bottom strong {
+    font-size: 1rem;
+  }
+  #faq {
+    align-items: start;
+  }
+  .form-field {
+    padding-block: 0.4rem;
+  }
+  footer {
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--bs-border-color);
+    font-size: 0.88rem;
+  }
+  @media (max-width: 46rem) {
+    .hero, #faq {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.35rem, 10vw, 4.4rem);
+    }
+    .intro {
+      max-width: 46ch;
+    }
+    figure {
+      max-height: 24rem;
+      width: 100%;
+    }
+  }
+  @media (max-width: 43rem) {
+    .trips {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    }
+  }
+  @media (max-width: 33rem) {
+    .section-link {
+      display: none;
+    }
+    .brand {
+      font-size: 1.08rem;
+    }
+    .brand svg {
+      width: 1.65rem;
+    }
+    .actions .btn-lg {
+      padding-inline: 0.7rem;
+      font-size: 0.875rem;
+    }
+  }
+</style>

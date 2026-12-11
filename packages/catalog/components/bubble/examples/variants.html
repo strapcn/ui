@@ -1,0 +1,48 @@
+<div
+  class="chat-bubble-group"
+  style="
+    width: 24rem;
+    max-width: 100%;
+    gap: 3rem;
+    padding-block: 3rem;
+    --bs-chat-bubble-primary-bg: light-dark(#1447e6, #193cb8);
+    --bs-chat-bubble-primary-fg: #eff6ff;
+    --bs-chat-bubble-secondary-bg: light-dark(#f4f4f5, #27272a);
+    --bs-chat-bubble-secondary-fg: light-dark(#18181b, #fafafa);
+  "
+>
+  <div class="chat-bubble"><div class="chat-bubble-content">This is the default primary bubble.</div></div>
+  <div class="chat-bubble" data-variant="secondary" data-align="end">
+    <div class="chat-bubble-content">This is the secondary variant.</div>
+  </div>
+  <div class="chat-bubble" data-variant="muted">
+    <div class="chat-bubble-content">This one is muted. It uses a lower emphasis color for the chat bubble.</div>
+    <div class="chat-bubble-reactions" role="img" aria-label="Reaction: thumbs up">👍</div>
+  </div>
+  <div class="chat-bubble" data-variant="tinted" data-align="end">
+    <div class="chat-bubble-content">
+      This one is tinted. The tint is a softer color derived from the primary color.
+    </div>
+  </div>
+  <div class="chat-bubble" data-variant="outline">
+    <div class="chat-bubble-content">We can also use an outlined variant.</div>
+  </div>
+  <div class="chat-bubble" data-variant="destructive" data-align="end">
+    <div class="chat-bubble-content">Or a destructive variant with a reaction.</div>
+    <div class="chat-bubble-reactions" role="img" aria-label="Reaction: fire">🔥</div>
+  </div>
+  <div class="chat-bubble" data-variant="ghost">
+    <div class="chat-bubble-content">
+      <div class="bubble-ghost-copy">
+        <p>
+          Ghost bubbles work for assistant text, <strong>markdown</strong>, and other content that should not be framed.
+        </p>
+        <p>
+          This is perfect for assistant messages that should not have a frame and can take the full width of the
+          container. You can also render <code>code</code> in it.
+        </p>
+        <p>Ghost bubbles are full width and can take the full width of the container.</p>
+      </div>
+    </div>
+  </div>
+</div>

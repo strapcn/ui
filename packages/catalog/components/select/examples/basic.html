@@ -1,0 +1,19 @@
+<form id="form-select-example">
+  <div class="form-field" style="width: 12rem; max-width: 100%">
+    <label for="select-fruit">Favorite fruit</label>
+    <div class="strapcn-select" data-strapcn-select>
+      <select class="form-control" id="select-fruit" name="fruit" required aria-describedby="select-fruit-help">
+        <option value="" selected hidden disabled>Select a fruit</option>
+        <optgroup label="Fruits">
+          <option value="apple">Apple</option>
+          <option value="banana">Banana</option>
+          <option value="blueberry">Blueberry</option>
+          <option value="grapes">Grapes</option>
+          <option value="pear" disabled>Pear (unavailable)</option>
+          <option value="pineapple">Pineapple</option>
+        </optgroup>
+      </select>
+    </div>
+    <p class="form-text" id="select-fruit-help">Choose one available fruit.</p>
+  </div>
+</form>

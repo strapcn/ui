@@ -1,0 +1,40 @@
+<div id="empty-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="empty-rtl-language">Preview language</label>
+    <select class="form-control" id="empty-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <section
+    class="strapcn-empty strapcn-empty-bordered"
+    id="empty-rtl"
+    dir="rtl"
+    lang="ar"
+    aria-labelledby="empty-rtl-title"
+  >
+    <div class="strapcn-empty-header">
+      <div class="strapcn-empty-icon" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        </svg>
+      </div>
+      <h2 class="strapcn-empty-title" id="empty-rtl-title" data-rtl-text="title">لا توجد مشاريع بعد</h2>
+      <p class="strapcn-empty-description" data-rtl-text="description">
+        لم تنشئ مشروعًا بعد. ابدأ بمشروع جديد أو استورد نسخة.
+      </p>
+    </div>
+    <div class="strapcn-empty-content">
+      <button class="btn-solid theme-primary" type="button" data-rtl-text="primary">إنشاء مشروع</button>
+      <button class="btn-outline theme-secondary" type="button" data-rtl-text="secondary">استيراد مشروع</button>
+    </div>
+  </section>
+</div>

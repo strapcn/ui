@@ -1,0 +1,3 @@
+name = "strapcn"
+pages_build_output_dir = "apps/docs/dist"
+compatibility_date = "2026-12-08"

@@ -1,0 +1,55 @@
+{
+  "name": "reasoning",
+  "type": "component",
+  "title": "Reasoning",
+  "description": "Show the agent’s thinking as a line that opens while it streams.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/reasoning",
+    "order": 82
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "usage",
+      "title": "Usage",
+      "html": "examples/usage.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "duration",
+      "title": "Duration",
+      "html": "examples/duration.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "states",
+      "title": "States",
+      "html": "examples/states.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "requires": ["components/trace"]
+  },
+  "overview": {
+    "summary": "a timed reasoning trace."
+  }
+}

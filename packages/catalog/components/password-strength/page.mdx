@@ -1,0 +1,15 @@
+---
+title: 'Password strength'
+description: 'Show a native strength estimate without displaying the phrase.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+The `.strength` meter points to a password input through `data-bs-input`. It updates segment state and nearby `.strength-text` as the input changes. `getStrength()` reads the current estimate; call `evaluate()` after programmatic changes.
+
+Use a made-up phrase. The phrase is not included in any output; only its length and estimate are shown. The default scorer is a heuristic, not breach detection or a guarantee of security. Real password policy and acceptance belong to the application.
+
+Alpha.2 colors `.strength-text` by level with emphasis tokens. Style label text through `.strength-text[data-bs-strength]` rather than overriding the old `--strength-color`; the meter keeps its own `--strength-*-color` tokens.
+
+<Example name="password-strength" id="basic" />

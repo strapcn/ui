@@ -1,0 +1,61 @@
+{
+  "name": "toggle-group",
+  "type": "component",
+  "title": "Toggle group",
+  "description": "Join pressed-state buttons with native radios or checkboxes.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/toggle-group",
+    "order": 60
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "single-selection",
+      "title": "Single selection",
+      "html": "examples/single-selection.html",
+      "js": "examples/single-selection.js",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "an-independent-pressed-button",
+      "title": "An independent pressed button",
+      "html": "examples/an-independent-pressed-button.html",
+      "css": "examples/an-independent-pressed-button.css",
+      "js": "examples/an-independent-pressed-button.js",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/toggle"],
+    "shadcn": "toggle-group",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "overlays",
+            "order": 350
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "radio and checkbox button groups."
+  }
+}

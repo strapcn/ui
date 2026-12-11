@@ -1,0 +1,11 @@
+---
+import DefaultPageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import PageMeta from './PageMeta.astro';
+
+const path = Astro.url.pathname;
+const isHome = path === '/';
+const isNotFound = path === '/404' || path === '/404/';
+---
+
+<DefaultPageTitle />
+{!isHome && !isNotFound && <PageMeta />}

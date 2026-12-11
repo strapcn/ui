@@ -1,0 +1,89 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ---------------------------------------------------------------------
+       Input group and adornments
+       --------------------------------------------------------------------- */
+    .input-group {
+      position: relative;
+      align-items: stretch;
+      height: 2rem;
+      background-color: transparent;
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.625rem;
+      box-shadow: none;
+      transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+    }
+
+    .input-group:has(:focus-visible:not(.input-group-action)) {
+      border-color: var(--shadcn-ring);
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    .input-group > :is(.form-control, .form-select, .form-floating) {
+      height: 100%;
+      min-height: 0;
+      padding: 0.25rem 0.625rem;
+      background-color: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .input-group > :is(.form-control, .form-select):focus {
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .input-group.flex-column {
+      height: auto;
+    }
+
+    .input-group > textarea.form-control {
+      flex: 1 1 auto;
+      width: 100%;
+      height: auto;
+      min-height: 4rem;
+      resize: vertical;
+    }
+
+    .input-group > .input-group-action {
+      flex: none;
+      align-self: center;
+      block-size: 1.5rem;
+      min-block-size: 1.5rem;
+      max-block-size: 1.5rem;
+      padding: 0 0.5rem;
+      margin: 0.25rem;
+      background-color: var(--bs-bg-1);
+      border-color: transparent;
+      border-radius: 0.4375rem;
+    }
+
+    .input-group > .input-group-action:hover {
+      background-color: light-dark(#e5e5e5, #2a2a2a);
+    }
+
+    .input-group.flex-column > .input-group-text {
+      padding: 0.75rem 0.625rem;
+      border-block-start: 1px solid var(--bs-border-color);
+    }
+
+    .input-group-text {
+      display: flex;
+      align-items: center;
+      padding: 0 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.25rem;
+      color: var(--bs-fg-2);
+      background-color: transparent;
+      border: 0;
+      border-radius: 0;
+      unicode-bidi: plaintext;
+    }
+  }
+}

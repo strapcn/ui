@@ -1,0 +1,244 @@
+{
+  "name": "code-block",
+  "type": "component",
+  "title": "Code Block",
+  "description": "Display code, terminal output and diffs with a header, line numbers, copy and wrap actions.",
+  "categories": ["data-display"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/code-block",
+    "order": 50
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "header",
+      "title": "Header",
+      "html": "examples/header.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "actions",
+      "title": "Actions",
+      "html": "examples/actions.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "floating-actions",
+      "title": "Floating Actions",
+      "html": "examples/floating-actions.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "line-numbers",
+      "title": "Line Numbers",
+      "html": "examples/line-numbers.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "start-line",
+      "title": "Start Line",
+      "html": "examples/start-line.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "wrap",
+      "title": "Wrap",
+      "html": "examples/wrap.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "highlighted-lines",
+      "title": "Highlighted Lines",
+      "html": "examples/highlighted-lines.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "diff",
+      "title": "Diff",
+      "html": "examples/diff.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "height",
+      "title": "Height",
+      "html": "examples/height.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "show-more",
+      "title": "Show More",
+      "html": "examples/show-more.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "show-more-2",
+      "title": "Show More",
+      "html": "examples/show-more-2.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "size",
+      "title": "Size",
+      "html": "examples/size.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "destructive",
+      "title": "Destructive",
+      "html": "examples/destructive.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "trace",
+      "title": "Trace",
+      "html": "examples/trace.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "tabs",
+      "title": "Tabs",
+      "html": "examples/tabs.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "message",
+      "title": "Message",
+      "html": "examples/message.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "typeset",
+      "title": "Typeset",
+      "html": "examples/typeset.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "syntax-highlighting",
+      "title": "Syntax Highlighting",
+      "html": "examples/syntax-highlighting.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "syntax-highlighting-2",
+      "title": "Syntax Highlighting",
+      "html": "examples/syntax-highlighting-2.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "syntax-highlighting-3",
+      "title": "Syntax Highlighting",
+      "html": "examples/syntax-highlighting-3.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "details",
+            "order": 740
+          }
+        ]
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "CodeBlock",
+        "selector": "[data-strapcn-code-block]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "code, terminal output and diffs.",
+    "title": "Code block"
+  }
+}

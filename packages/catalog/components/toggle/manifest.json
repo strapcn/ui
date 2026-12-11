@@ -1,0 +1,58 @@
+{
+  "name": "toggle",
+  "type": "component",
+  "title": "Toggle",
+  "description": "Use a button's native pressed state for an on/off action.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS", "strapcn base JavaScript"],
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 240,
+        "align": "center"
+      }
+    },
+    {
+      "id": "icon",
+      "title": "Icon",
+      "html": "examples/icon.html",
+      "preview": {
+        "height": 240,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/components/toggle",
+    "order": 59
+  },
+  "page": "page.mdx",
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/button"],
+    "shadcn": "toggle",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "controls",
+            "order": 60
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "native pressed-state buttons."
+  }
+}

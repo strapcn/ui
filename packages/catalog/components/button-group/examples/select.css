@@ -1,0 +1,34 @@
+.button-group-payment {
+  flex-wrap: nowrap;
+  width: 18.9625rem;
+  max-width: 100%;
+}
+.button-group-payment > .btn-group:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.button-group-payment .strapcn-select {
+  width: 3.15rem;
+}
+.button-group-payment .strapcn-select-trigger {
+  font-family: 'Geist Mono', var(--bs-font-mono);
+}
+.button-group-payment .strapcn-select-option {
+  color: var(--bs-fg-2);
+  white-space: nowrap;
+}
+.button-group-payment .strapcn-select-option::first-letter {
+  margin-inline-end: 0.28125rem;
+  color: var(--bs-fg-body);
+}
+.button-group-payment .strapcn-select-option:focus {
+  color: var(--bs-secondary-contrast);
+}
+.button-group-payment .strapcn-select-option:focus::first-letter {
+  color: inherit;
+}
+@media (max-width: 10rem) {
+  .button-group-payment .strapcn-select-option {
+    white-space: normal;
+  }
+}

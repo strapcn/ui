@@ -1,0 +1,184 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  // Chat primitives use Bootstrap's semantic variables and can be composed with
+  // existing buttons, avatars and form controls. Alignment is logical for RTL.
+  @layer custom {
+    .chat-bubble-group,
+    .chat-message-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 0;
+    }
+
+    .chat-bubble {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      width: fit-content;
+      min-width: 0;
+      max-width: 80%;
+    }
+
+    .chat-bubble[data-align='end'],
+    .chat-message[data-align='end'] .chat-bubble {
+      align-self: flex-end;
+    }
+
+    .chat-bubble-content {
+      --strapcn-bubble-primary-bg: var(
+        --chat-bubble-primary-bg,
+        var(--bs-chat-bubble-primary-bg, var(--bs-primary-base))
+      );
+      --strapcn-bubble-secondary-bg: var(
+        --chat-bubble-secondary-bg,
+        var(--bs-chat-bubble-secondary-bg, var(--bs-secondary-bg))
+      );
+
+      width: fit-content;
+      min-width: 0;
+      max-width: 100%;
+      padding: 0.625rem 0.75rem;
+      overflow: hidden;
+      font-size: 0.875rem;
+      line-height: 1.625;
+      color: var(--chat-bubble-primary-fg, var(--bs-chat-bubble-primary-fg, var(--bs-primary-contrast)));
+      overflow-wrap: anywhere;
+      background-color: var(--strapcn-bubble-primary-bg);
+      border: 1px solid transparent;
+      border-radius: 1.375rem;
+    }
+
+    .chat-bubble[data-variant='secondary'] .chat-bubble-content {
+      color: var(--chat-bubble-secondary-fg, var(--bs-chat-bubble-secondary-fg, var(--bs-secondary-contrast)));
+      background-color: var(--strapcn-bubble-secondary-bg);
+    }
+
+    .chat-bubble[data-variant='muted'] .chat-bubble-content {
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-1);
+    }
+
+    .chat-bubble[data-variant='tinted'] .chat-bubble-content {
+      color: var(--chat-bubble-tinted-fg, var(--bs-chat-bubble-tinted-fg, light-dark(#0a0a0a, var(--bs-fg-body))));
+      background-color: light-dark(
+        oklch(from var(--strapcn-bubble-primary-bg) 93% calc(c * 0.4) h),
+        oklch(from var(--strapcn-bubble-primary-bg) 30% calc(c * 0.4) h)
+      );
+    }
+
+    .chat-bubble[data-variant='outline'] .chat-bubble-content {
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-body);
+      border-color: var(--bs-border-color);
+    }
+
+    .chat-bubble[data-variant='destructive'] .chat-bubble-content {
+      color: var(--chat-bubble-danger, light-dark(oklch(57.7% 0.245 27.325deg), oklch(70.4% 0.191 22.216deg)));
+      background-color: light-dark(
+        color-mix(in oklab, var(--chat-bubble-danger, oklch(57.7% 0.245 27.325deg)) 10%, transparent),
+        color-mix(in oklab, var(--chat-bubble-danger, oklch(70.4% 0.191 22.216deg)) 20%, transparent)
+      );
+    }
+
+    .chat-bubble[data-variant='ghost'] {
+      width: 100%;
+      max-width: 100%;
+    }
+
+    .chat-bubble[data-variant='ghost'] .chat-bubble-content {
+      width: 100%;
+      padding: 0;
+      color: var(--bs-fg-body);
+      background: transparent;
+      border-radius: 0;
+    }
+
+    .chat-bubble-content:is(a, button) {
+      text-align: start;
+      cursor: default;
+      outline: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .chat-bubble-content:is(a, button):focus-visible {
+      border-color: var(--shadcn-ring);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--shadcn-ring) 30%, transparent);
+    }
+
+    @media (forced-colors: active) {
+      .chat-bubble-content:is(a, button):focus-visible {
+        outline: 2px solid CanvasText;
+        outline-offset: 2px;
+      }
+    }
+
+    .chat-bubble:not([data-variant]) > .chat-bubble-content:is(a, button):hover,
+    .chat-bubble[data-variant='default'] > .chat-bubble-content:is(a, button):hover {
+      background-color: color-mix(in oklab, var(--strapcn-bubble-primary-bg) 80%, transparent);
+    }
+
+    .chat-bubble[data-variant='secondary'] > .chat-bubble-content:is(a, button):hover {
+      background-color: color-mix(in oklch, var(--strapcn-bubble-secondary-bg), var(--bs-fg-body) 5%);
+    }
+
+    .chat-bubble[data-variant='muted'] > .chat-bubble-content:is(a, button):hover {
+      background-color: color-mix(in oklch, var(--bs-bg-1), var(--bs-fg-body) 5%);
+    }
+
+    .chat-bubble[data-variant='tinted'] > .chat-bubble-content:is(a, button):hover {
+      background-color: light-dark(
+        oklch(from var(--strapcn-bubble-primary-bg) 88% calc(c * 0.5) h),
+        oklch(from var(--strapcn-bubble-primary-bg) 35% calc(c * 0.5) h)
+      );
+    }
+
+    .chat-bubble[data-variant='outline'] > .chat-bubble-content:is(a, button):hover,
+    .chat-bubble[data-variant='ghost'] > .chat-bubble-content:is(a, button):hover {
+      background-color: light-dark(var(--bs-bg-1), color-mix(in oklab, var(--bs-bg-1) 50%, transparent));
+    }
+
+    .chat-bubble[data-variant='destructive'] > .chat-bubble-content:is(a, button):hover {
+      background-color: light-dark(
+        color-mix(in oklab, var(--chat-bubble-danger, oklch(57.7% 0.245 27.325deg)) 20%, transparent),
+        color-mix(in oklab, var(--chat-bubble-danger, oklch(70.4% 0.191 22.216deg)) 30%, transparent)
+      );
+    }
+  }
+}
+
+@mixin reactions {
+  @layer custom {
+    .chat-bubble-reactions {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-end: 0.75rem;
+      z-index: 1;
+      display: flex;
+      gap: 0.25rem;
+      align-items: center;
+      padding: 0.125rem 0.375rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      background-color: var(--bs-bg-1);
+      border-radius: 9999px;
+      box-shadow: 0 0 0 3px var(--overlay-surface, var(--bs-bg-body));
+      transform: translateY(75%);
+    }
+
+    .chat-bubble-reactions[data-align='start'] {
+      inset-inline: 0.75rem auto;
+    }
+
+    .chat-bubble-reactions[data-side='top'] {
+      inset-block: 0 auto;
+      transform: translateY(-75%);
+    }
+
+    .chat-bubble-reactions:has(> button) {
+      padding: 0;
+    }
+  }
+}

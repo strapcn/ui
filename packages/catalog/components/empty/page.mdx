@@ -1,0 +1,55 @@
+---
+title: 'Empty'
+description: 'Explain an empty result and offer a useful next step.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+An empty state describes why a region has no content and tells the reader what they can do next. Use the `.strapcn-empty` family to compose the message from ordinary headings, text and links or buttons. Add `.strapcn-empty-bordered` for a dashed container.
+
+## Basic
+
+Name the region with a heading, explain why it is empty, and offer one primary action plus at most one secondary path.
+
+<Example name="empty" id="basic" />
+
+## Outline
+
+Add `.strapcn-empty-bordered` for a dashed container that separates the empty result from the rest of the page.
+
+<Example name="empty" id="outline" />
+
+## Background
+
+A muted background works inside a larger surface. Keep the text and actions unchanged; the background is only a visual grouping.
+
+<Example name="empty" id="background" />
+
+## InputGroup
+
+For a search-driven empty result, keep the search control in the empty state and name the next step. The keyboard hint is supplementary.
+
+<Example name="empty" id="inputgroup" />
+
+## RTL
+
+The heading, description and action order follow the writing direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="empty" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## In card
+
+Place an empty state inside a card when the empty region is one panel among others. Keep the card heading and the empty-state heading distinct.
+
+<Example name="empty" id="in-card" />
+
+## Guidance
+
+- Keep the reason and next action specific to the current context.
+- Use a heading appropriate to the surrounding page and hide decorative artwork from assistive technology.
+- A loading or error state needs its own message; it should not be represented as an empty result.
+
+Related: [Skeleton](/components/skeleton), [Alert](/components/alert).

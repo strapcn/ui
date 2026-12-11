@@ -1,0 +1,52 @@
+<div class="login-block login-block--01">
+  <div class="login-shell">
+    <section class="card login-card">
+      <header class="login-card-header">
+        <h1 id="login-heading" class="login-card-title">Login to your account</h1>
+        <p>Enter your email below to login to your account</p>
+      </header>
+      <div class="login-card-content">
+        <form class="login-form" data-login-preview-form aria-labelledby="login-heading" method="post">
+          <div class="login-field-group">
+            <div class="login-field">
+              <label for="login-email">Email</label>
+              <input
+                name="email"
+                class="form-control login-input"
+                id="login-email"
+                type="email"
+                placeholder="m@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="login-field">
+              <div class="login-label-row">
+                <label for="login-password">Password</label>
+                <a href="/blocks/">Forgot your password?</a>
+              </div>
+              <input
+                name="password"
+                class="form-control login-input"
+                id="login-password"
+                type="password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+            <div class="login-field">
+              <button class="btn-solid theme-primary login-button" type="submit">Login</button>
+              <button class="btn-outline login-button" type="button" data-login-provider="Google">
+                Login with Google
+              </button>
+              <p class="login-description">
+                Don't have an account? <a href="/previews/blocks/signup-01.html">Sign up</a>
+              </p>
+            </div>
+          </div>
+          <p class="login-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>

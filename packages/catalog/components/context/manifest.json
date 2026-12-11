@@ -1,0 +1,55 @@
+{
+  "name": "context",
+  "type": "component",
+  "title": "Context",
+  "description": "Show how much of the context window a conversation has used.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/context",
+    "order": 74
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "breakdown",
+      "title": "Breakdown",
+      "html": "examples/breakdown.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "near-the-limit",
+      "title": "Near the limit",
+      "html": "examples/near-the-limit.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "requires": ["components/popover"]
+  },
+  "overview": {
+    "summary": "show the context budget and its parts."
+  }
+}

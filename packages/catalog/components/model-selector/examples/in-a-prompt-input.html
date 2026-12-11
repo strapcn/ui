@@ -1,0 +1,50 @@
+<form class="mx-auto" style="width: min(100%, 32rem)" aria-label="Message the agent with a model choice">
+  <div class="form-field">
+    <label class="visually-hidden" for="model-selector-prompt">Message</label>
+    <div class="input-group flex-column align-items-stretch">
+      <textarea
+        class="form-control"
+        id="model-selector-prompt"
+        name="message"
+        rows="3"
+        placeholder="Ask the agent to change your code..."
+      ></textarea>
+      <div class="input-group-text flex-wrap gap-2">
+        <div class="strapcn-select" data-strapcn-select style="width: 8rem; flex: none">
+          <select class="form-control" name="model" aria-label="Model">
+            <option value="gpt-5" selected>GPT-5</option>
+            <option value="gpt-5-mini">GPT-5 mini</option>
+            <option value="claude-sonnet-4-5">Claude Sonnet 4.5</option>
+            <option value="claude-haiku-4-5">Claude Haiku 4.5</option>
+          </select>
+        </div>
+        <div class="strapcn-select" data-strapcn-select style="width: 6.5rem; flex: none">
+          <select class="form-control" name="effort" aria-label="Reasoning effort">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <button class="btn-solid theme-primary btn-icon btn-sm ms-auto" type="submit" aria-label="Send message">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m5 12 7-7 7 7"></path>
+            <path d="M12 19V5"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <p class="form-text">
+      The toolbar keeps both triggers visible and wraps them below the textarea when space is tight.
+    </p>
+  </div>
+</form>

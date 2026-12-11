@@ -1,0 +1,110 @@
+{
+  "name": "context-menu",
+  "type": "component",
+  "title": "Context menu",
+  "description": "Open a native menu at the pointer or from the keyboard.",
+  "categories": ["overlays"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/context-menu",
+    "order": 39
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "a-route-area-with-a-context-menu",
+      "title": "A route area with a context menu",
+      "html": "examples/a-route-area-with-a-context-menu.html",
+      "css": "examples/a-route-area-with-a-context-menu.css",
+      "preview": {
+        "height": 460,
+        "align": "center"
+      }
+    },
+    {
+      "id": "submenu",
+      "title": "Submenu",
+      "html": "examples/submenu.html",
+      "preview": {
+        "height": 460,
+        "align": "center"
+      }
+    },
+    {
+      "id": "groups",
+      "title": "Groups",
+      "html": "examples/groups.html",
+      "preview": {
+        "height": 460,
+        "align": "center"
+      }
+    },
+    {
+      "id": "icons",
+      "title": "Icons",
+      "html": "examples/icons.html",
+      "preview": {
+        "height": 460,
+        "align": "center"
+      }
+    },
+    {
+      "id": "checkboxes",
+      "title": "Checkboxes",
+      "html": "examples/checkboxes.html",
+      "preview": {
+        "height": 460,
+        "align": "center"
+      }
+    },
+    {
+      "id": "radio",
+      "title": "Radio",
+      "html": "examples/radio.html",
+      "preview": {
+        "height": 460,
+        "align": "center"
+      }
+    },
+    {
+      "id": "destructive",
+      "title": "Destructive",
+      "html": "examples/destructive.html",
+      "preview": {
+        "height": 460,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 460,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/menu"],
+    "shadcn": "context-menu",
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "ContextMenu",
+        "selector": "[data-bs-toggle=\"context-menu\"]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "pointer and keyboard menus."
+  }
+}

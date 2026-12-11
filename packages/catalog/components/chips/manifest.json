@@ -1,0 +1,79 @@
+{
+  "name": "chips",
+  "type": "component",
+  "title": "Chips",
+  "description": "Represent people, places, tags and values with chips, or collect them with the chips input.",
+  "categories": ["forms"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/chips",
+    "order": 23
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "standalone-chips",
+      "title": "Standalone chips",
+      "html": "examples/standalone-chips.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "active-and-interactive",
+      "title": "Active and interactive",
+      "html": "examples/active-and-interactive.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "multiple-value-input",
+      "title": "Multiple-value input",
+      "html": "examples/multiple-value-input.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "controls",
+            "order": 210,
+            "mixins": ["input", "base"]
+          }
+        ]
+      }
+    ],
+    "plugins": [
+      {
+        "name": "Chips",
+        "selector": "[data-bs-chips]"
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "export": "initializeChipsEnhancements"
+      }
+    ],
+    "focus": [".chip-dismiss"]
+  },
+  "overview": {
+    "summary": "compact values and the multi-value editor."
+  }
+}

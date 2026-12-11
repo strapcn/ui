@@ -1,0 +1,201 @@
+@forward 'bootstrap/scss/banner';
+@forward 'bootstrap/scss/config' with (
+  $breakpoints: (
+    xs: 0,
+    sm: 576px,
+    md: 768px,
+    lg: 992px,
+    xl: 1200px,
+    2xl: 1400px
+  ),
+  $container-max-widths: (
+    sm: 540px,
+    md: 720px,
+    lg: 960px,
+    xl: 1140px,
+    2xl: 1320px
+  ),
+  // Preserve Bootstrap's defaults while accepting Strapcn's documented overrides.
+  $aspect-ratios: (
+    'auto': var(--bs-ratio, auto),
+    '1x1': var(--bs-ratio, #{'1 / 1'}),
+    '4x3': var(--bs-ratio, #{'4 / 3'}),
+    '16x9': var(--bs-ratio, #{'16 / 9'}),
+    '21x9': var(--bs-ratio, #{'21 / 9'})
+  ),
+  $font-sizes: (
+    'hero-xxl': (
+      'font-size': clamp(1.625rem, 1.625rem + 4.5vw, 5rem),
+      'line-height': 1.2
+    ),
+    'hero-xl': (
+      'font-size': clamp(1.575rem, 1.575rem + 3.9vw, 4.5rem),
+      'line-height': 1.2
+    ),
+    'hero-lg': (
+      'font-size': clamp(1.525rem, 1.525rem + 3.3vw, 4rem),
+      'line-height': 1.2
+    ),
+    'hero-md': (
+      'font-size': clamp(1.475rem, 1.475rem + 2.7vw, 3.5rem),
+      'line-height': 1.2
+    ),
+    'hero-sm': (
+      'font-size': clamp(1.425rem, 1.425rem + 2.1vw, 3rem),
+      'line-height': 1.2
+    ),
+    'hero-xs': (
+      'font-size': clamp(1.375rem, 1.375rem + 1.5vw, 2.5rem),
+      'line-height': 1.2
+    ),
+    'lg': (
+      'font-size': 1.25rem,
+      'line-height': 1.5
+    ),
+    'xl': (
+      'font-size': clamp(1.275rem, 1.275rem + 0.3vw, 1.5rem),
+      'line-height': 1.2
+    ),
+    '2xl': (
+      'font-size': clamp(1.3125rem, 1.3125rem + 0.75vw, 1.875rem),
+      'line-height': 1.2
+    ),
+    '3xl': (
+      'font-size': clamp(1.35rem, 1.35rem + 1.2vw, 2.25rem),
+      'line-height': 1.2
+    ),
+    '4xl': (
+      'font-size': 2.5rem,
+      'line-height': 1.2
+    )
+  )
+);
+@forward 'bootstrap/scss/colors';
+@forward 'bootstrap/scss/theme' with (
+  $util-opacity: (
+    0: 0,
+    5: 0.05,
+    25: 0.25,
+    75: 0.75
+  ),
+  $theme-bgs: (
+    'body': light-dark(#fff, #0a0a0a),
+    '1': light-dark(#f5f5f5, #262626),
+    '2': var(--bg-1),
+    'blue': #3f78e0,
+    'pink': #d16b86,
+    'red': #e2626b,
+    'orange': #f78b77,
+    'yellow': #fab758,
+    'green': #45c4a0,
+    'gray-800': #343a40,
+    'gray-900': #212529,
+    'ink': #171717
+  ),
+  $theme-fgs: (
+    'body': light-dark(#000, #fafafa),
+    '1': var(--fg-body),
+    '2': light-dark(#737373, #a1a1a1),
+    '3': var(--fg-2),
+    'blue': #3f78e0,
+    'pink': #d16b86,
+    'red': #e2626b,
+    'orange': #f78b77,
+    'yellow': #fab758,
+    'green': #45c4a0,
+    'gray-800': #343a40,
+    'gray-900': #212529,
+    'ink': #171717
+  ),
+  $theme-borders: (
+    'blue': #3f78e0,
+    'pink': #d16b86,
+    'red': #e2626b,
+    'orange': #f78b77,
+    'yellow': #fab758,
+    'green': #45c4a0,
+    'gray-800': #343a40,
+    'gray-900': #212529,
+    'ink': #171717
+  ),
+  $theme-colors: (
+    'surface': (
+      'base': var(--white),
+      'fg': var(--white),
+      'fg-emphasis': var(--white),
+      'bg': var(--white),
+      'bg-subtle': color-mix(in srgb, var(--white) 10%, var(--bg-body)),
+      'bg-muted': color-mix(in srgb, var(--white) 20%, var(--bg-body)),
+      'border': var(--white),
+      'focus-ring': color-mix(in srgb, var(--white) 50%, transparent),
+      'contrast': var(--black)
+    ),
+    'ink': (
+      'base': #171717,
+      'fg': #171717,
+      'fg-emphasis': #171717,
+      'bg': #171717,
+      'bg-subtle': color-mix(in srgb, #171717 10%, var(--bg-body)),
+      'bg-muted': color-mix(in srgb, #171717 20%, var(--bg-body)),
+      'border': #171717,
+      'focus-ring': color-mix(in srgb, #171717 50%, transparent),
+      'contrast': var(--white)
+    ),
+    'accent': (
+      'base': var(--secondary-base),
+      'fg': var(--secondary-base),
+      'fg-emphasis': var(--secondary-base),
+      'bg': var(--secondary-base),
+      'bg-subtle': color-mix(in srgb, var(--secondary-base) 10%, var(--bg-body)),
+      'bg-muted': color-mix(in srgb, var(--secondary-base) 20%, var(--bg-body)),
+      'border': var(--secondary-base),
+      'focus-ring': color-mix(in srgb, var(--secondary-base) 50%, transparent),
+      'contrast': var(--secondary-contrast)
+    ),
+    'primary': (
+      'base': light-dark(#000, #e5e5e5),
+      'fg': var(--primary-base),
+      'fg-emphasis': color-mix(in oklab, var(--primary-base) 75%, currentcolor),
+      'bg': var(--primary-base),
+      'bg-subtle': color-mix(in oklab, var(--primary-base) 10%, var(--bg-body)),
+      'bg-muted': color-mix(in oklab, var(--primary-base) 20%, var(--bg-body)),
+      'border': color-mix(in oklab, var(--primary-base) 30%, var(--bg-body)),
+      'focus-ring': color-mix(in oklab, var(--primary-base) 50%, var(--bg-body)),
+      'contrast': light-dark(#fafafa, #171717)
+    ),
+    'secondary': (
+      'base': light-dark(#f5f5f5, #262626),
+      'fg': var(--secondary-contrast),
+      'fg-emphasis': var(--secondary-contrast),
+      'bg': var(--secondary-base),
+      'bg-subtle': color-mix(in oklab, var(--secondary-base) 15%, var(--bg-body)),
+      'bg-muted': color-mix(in oklab, var(--secondary-base) 25%, var(--bg-body)),
+      'border': var(--border-color),
+      'focus-ring': color-mix(in oklab, var(--secondary-contrast) 35%, var(--bg-body)),
+      'contrast': light-dark(#171717, #fafafa)
+    )
+  )
+);
+@forward 'bootstrap/scss/root' with (
+  $root-tokens: (
+    --body-font-family: "'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif",
+    --body-font-size: 0.9375rem,
+    --body-line-height: 1.75,
+    --border-color: light-dark(#e5e5e5, rgb(255 255 255 / 10%)),
+    --link-decoration: none
+  )
+);
+
+$badge-tokens: (
+  --badge-bg: var(--bs-badge-bg, var(--bg-2)),
+  --badge-color: var(--bs-badge-color, inherit)
+);
+$carousel-tokens: (
+  --carousel-items: var(--bs-carousel-items, 1),
+  --carousel-items-gap: var(--bs-carousel-items-gap, 0px),
+  --carousel-items-peek: var(--bs-carousel-items-peek, 0px)
+);
+$drawer-tokens: (
+  --drawer-width: var(--bs-drawer-width, 400px),
+  --drawer-height: var(--bs-drawer-height, 30vh)
+);

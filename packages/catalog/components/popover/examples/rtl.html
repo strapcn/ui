@@ -1,0 +1,32 @@
+<div id="popover-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="popover-rtl-language">Preview language</label>
+    <select class="form-control" id="popover-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <button
+    class="btn-outline theme-secondary"
+    type="button"
+    data-bs-toggle="interactive-popover"
+    data-bs-target="#popover-rtl"
+    data-bs-placement="bottom-start"
+    data-rtl-text="trigger"
+  >
+    فتح الأبعاد
+  </button>
+  <div
+    class="popover popover-interactive"
+    id="popover-rtl"
+    popover="manual"
+    role="dialog"
+    dir="rtl"
+    lang="ar"
+    aria-labelledby="popover-rtl-title"
+  >
+    <h3 class="popover-header" id="popover-rtl-title" data-rtl-text="title">الأبعاد</h3>
+    <div class="popover-body" data-rtl-text="body">حدّد أبعاد الطبقة.</div>
+  </div>
+</div>

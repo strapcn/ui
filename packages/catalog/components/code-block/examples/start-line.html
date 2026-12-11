@@ -1,0 +1,27 @@
+<section class="strapcn-code-block" style="max-width: 32rem" data-strapcn-code-block>
+  <div class="strapcn-code-block-header">
+    <span class="strapcn-code-block-title">app/dashboard/page.tsx</span>
+    <div class="strapcn-code-block-actions">
+      <button class="btn-text btn-icon btn-xs" type="button" data-strapcn-copy-code aria-label="Copy">
+        <i class="ri-file-copy-line icon-copy" aria-hidden="true"></i
+        ><i class="ri-check-line icon-check" aria-hidden="true"></i
+        ><span class="visually-hidden" data-strapcn-copy-label>Copy</span>
+      </button>
+    </div>
+  </div>
+  <pre
+    class="strapcn-code-block-content"
+    data-line-numbers
+    data-start-line="40"
+    tabindex="0"
+    aria-label="Dashboard page"
+  ><code>if (!session) {
+  redirect("/login");
+}
+
+const projects = await db.project.findMany({
+  where: { ownerId: session.user.id },
+  orderBy: { updatedAt: "desc" },
+});</code></pre>
+  <span class="visually-hidden" role="status" data-strapcn-copy-status></span>
+</section>

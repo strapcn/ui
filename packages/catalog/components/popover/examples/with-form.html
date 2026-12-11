@@ -1,0 +1,42 @@
+<button
+  class="btn-outline theme-secondary"
+  type="button"
+  data-bs-toggle="interactive-popover"
+  data-bs-target="#panel-dimensions"
+  data-bs-placement="bottom"
+>
+  Configure panel
+</button>
+<div
+  class="popover popover-interactive"
+  id="panel-dimensions"
+  popover="manual"
+  role="dialog"
+  aria-labelledby="panel-dimensions-title"
+  aria-describedby="panel-dimensions-description"
+>
+  <div class="panel-dimensions">
+    <div class="panel-dimensions-header">
+      <h3 id="panel-dimensions-title">Panel dimensions</h3>
+      <p id="panel-dimensions-description">Choose the starting size for this panel.</p>
+    </div>
+    <div class="panel-dimensions-fields">
+      <div class="panel-dimensions-row">
+        <label class="form-label" for="panel-width">Width</label>
+        <input class="form-control" id="panel-width" value="100%" />
+      </div>
+      <div class="panel-dimensions-row">
+        <label class="form-label" for="panel-max-width">Max. width</label>
+        <input class="form-control" id="panel-max-width" value="300px" />
+      </div>
+      <div class="panel-dimensions-row">
+        <label class="form-label" for="panel-height">Height</label>
+        <input class="form-control" id="panel-height" value="25px" />
+      </div>
+      <div class="panel-dimensions-row">
+        <label class="form-label" for="panel-max-height">Max. height</label>
+        <input class="form-control" id="panel-max-height" value="none" />
+      </div>
+    </div>
+  </div>
+</div>

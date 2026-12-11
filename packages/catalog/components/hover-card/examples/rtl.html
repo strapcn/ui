@@ -1,0 +1,24 @@
+<div id="hover-card-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="hover-card-rtl-language">Preview language</label>
+    <select class="form-control" id="hover-card-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <button
+    class="btn btn-link p-0 align-baseline"
+    type="button"
+    data-bs-toggle="hover-card"
+    data-bs-target="#hover-card-rtl"
+    data-bs-placement="bottom"
+    data-rtl-text="trigger"
+  >
+    مسار الميناء
+  </button>
+  <div class="hover-card" id="hover-card-rtl" dir="rtl" lang="ar">
+    <h3 data-rtl-text="title">مسار الميناء</h3>
+    <p class="mb-0" data-rtl-text="body">مسار ساحلي بطول ٦ كم مع نقطتي استراحة وخزانة طرود.</p>
+  </div>
+</div>

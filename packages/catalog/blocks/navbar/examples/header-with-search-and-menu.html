@@ -1,0 +1,83 @@
+<div class="contains-inline">
+  <nav class="navbar md:navbar-expand border-bottom bg-body" aria-label="Acme main navigation">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2 me-7" href="/">
+        <img src="/assets/images/logo.svg" alt="" width="28" height="28" aria-hidden="true" />
+        <span class="fw-semibold">Acme</span>
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="drawer"
+        data-bs-target="#docs-section-nav-7-navbarSearch"
+        aria-controls="docs-section-nav-7-navbarSearch"
+        aria-label="Open navigation and search"
+      >
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog
+        class="drawer drawer-end"
+        id="docs-section-nav-7-navbarSearch"
+        aria-labelledby="docs-section-nav-7-navbarSearchTitle"
+      >
+        <div class="drawer-header">
+          <h2 class="drawer-title" id="docs-section-nav-7-navbarSearchTitle">Acme navigation</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close navigation"></button>
+        </div>
+        <div class="drawer-body mt-5 md:mt-0">
+          <ul class="navbar-nav me-auto nav">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="/">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="/blocks/about-us">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="/blocks/features">Services</a></li>
+            <li class="nav-item">
+              <button
+                class="nav-link"
+                type="button"
+                data-bs-toggle="menu"
+                id="docs-section-nav-7-navbarDropdownSearch"
+                aria-expanded="false"
+              >
+                Resources<span class="nav-caret" aria-hidden="true"></span>
+              </button>
+              <div class="menu" aria-labelledby="docs-section-nav-7-navbarDropdownSearch">
+                <a class="menu-item" href="/blocks/blog">Blog</a>
+                <a class="menu-item" href="/blocks/portfolio">Customer stories</a>
+                <a class="menu-item" href="/blocks/pricing">Pricing</a>
+              </div>
+            </li>
+          </ul>
+          <div class="ms-auto w-100" style="max-width: 20rem">
+            <form class="d-flex flex-column gap-2" role="search" data-marketing-demo-form="search" method="get">
+              <div class="form-field">
+                <label class="form-label" for="docs-section-nav-7-navbarSearchInput">Search</label>
+                <div class="d-flex flex-column sm:flex-row gap-2">
+                  <input
+                    name="q"
+                    class="form-control"
+                    type="search"
+                    id="docs-section-nav-7-navbarSearchInput"
+                    placeholder="Search navigation"
+                    required
+                  />
+                  <button class="btn-outline theme-secondary rounded-pill px-3" type="submit">Search</button>
+                </div>
+              </div>
+            </form>
+            <p class="small fg-2 mt-3 mb-0" data-marketing-demo-status role="status" hidden></p>
+          </div>
+          <div class="d-flex flex-column gap-2 mt-4 md:mt-0 md:d-none">
+            <a class="btn-solid theme-primary rounded-pill px-4" href="/blocks/?source=navbar&amp;topic=general"
+              >Start free</a
+            >
+          </div>
+        </div>
+      </dialog>
+      <div class="d-none md:d-flex align-items-center gap-3 ms-3">
+        <a class="btn-text rounded-pill px-3" href="/blocks/?source=navbar&amp;topic=profile">Sign in</a>
+        <a class="btn-solid theme-primary rounded-pill px-4" href="/blocks/?source=navbar&amp;topic=general"
+          >Start free</a
+        >
+      </div>
+    </div>
+  </nav>
+</div>

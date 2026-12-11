@@ -1,0 +1,55 @@
+{
+  "name": "suggestion",
+  "type": "component",
+  "title": "Suggestion",
+  "description": "A short prompt you can send to the agent in one click.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/suggestion",
+    "order": 86
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "scrolling",
+      "title": "Scrolling",
+      "html": "examples/scrolling.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "with-prompt-input",
+      "title": "With prompt input",
+      "html": "examples/with-prompt-input.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "requires": ["components/button"]
+  },
+  "overview": {
+    "summary": "starter prompts as buttons."
+  }
+}

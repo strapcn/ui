@@ -1,0 +1,63 @@
+---
+title: 'Inline Citation'
+description: 'Put a source beside the sentence it supports.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+An inline citation keeps a source beside the claim it supports. The visible marker is a superscript button; activating it opens a [Popover](/components/popover) with the source title, a short description and a real link. For a list of sources after the reply, use [Sources](/components/sources).
+
+## Basic
+
+Keep the superscript number short and put the accessible name on the button. The popover carries the readable source details.
+
+<Example name="inline-citation" id="basic" />
+
+## Multiple citations
+
+Number the markers in reading order and give each one its own surface. A sentence can cite more than one source without leaving the paragraph.
+
+<Example name="inline-citation" id="multiple-citations" />
+
+## Dialog for long details
+
+A popover suits a title and one short paragraph. When the source has more detail, open a native dialog instead so the text has room and focus is managed.
+
+<Example name="inline-citation" id="dialog-for-long-details" />
+
+## Accessibility
+
+- The superscript is a real button, so it can be focused and activated with a keyboard. The number is visible; the accessible name says “Show source 1: …”.
+- `aria-haspopup="dialog"` matches the interactive popover or dialog that opens.
+- A popover closes with Escape and returns focus to the citation button. A dialog keeps focus inside until it closes.
+- The source link is a real anchor. Add a visually hidden “(opens in a new tab)” note when it uses `target="_blank"`.
+- Number citations in reading order and keep the same number when the same source is cited again in that passage.
+- Do not use a text-only tooltip for a source that contains a link; use the interactive popover or a dialog.
+
+## Composition
+
+```text
+Paragraph
+├── Text
+└── sup
+    └── button (citation marker)
+
+Citation surface (sibling of the paragraph)
+└── popover or dialog
+    ├── source title
+    ├── short description
+    └── source link
+```
+
+| Part                           | Contract                                                                                     |
+| ------------------------------ | -------------------------------------------------------------------------------------------- |
+| `sup`                          | Places the marker in the sentence. Keep one number per citation.                             |
+| `button.btn-text`              | The keyboard-operable marker. Use `p-0`, `align-baseline` and `border-0` to sit in the text. |
+| `.popover.popover-interactive` | The source surface. It needs `popover="manual"`, `role="dialog"` and an accessible name.     |
+| `.popover-header`              | The source title.                                                                            |
+| `.popover-body`                | The description and the real source link.                                                    |
+| `dialog.dialog`                | Use for longer source details. Keep `.dialog-header`, `.dialog-body` and `.dialog-footer`.   |
+| `.visually-hidden`             | Adds “(opens in a new tab)” to links that open a new tab.                                    |
+
+A `source-url` part from an AI SDK response is the citation data. The application renders one marker for each part and keeps duplicate URLs from repeating in the same paragraph.

@@ -1,0 +1,39 @@
+{
+  "name": "sonner",
+  "type": "component",
+  "title": "Sonner",
+  "description": "Stack native toast messages with success, error and action variants.",
+  "categories": ["feedback"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/sonner",
+    "order": 2
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "success-error-and-action",
+      "title": "Success, error and action",
+      "html": "examples/success-error-and-action.html",
+      "preview": {
+        "height": 460,
+        "align": "center"
+      },
+      "js": "examples/success-error-and-action.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/toasts"],
+    "shadcn": "sonner"
+  },
+  "overview": {
+    "summary": "stacked toast messages with actions."
+  }
+}

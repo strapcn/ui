@@ -1,0 +1,68 @@
+---
+title: 'Badge'
+description: 'Display a compact label for a status, category, or action.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Badges put a short label beside related content. Use a `.badge` with a theme or variant; use a link only when the label leads to a destination.
+
+<Example name="badge" id="reference" />
+
+## Variants
+
+Choose the emphasis that fits the surrounding content. Theme classes and Bootstrap's additional contextual colors remain available.
+
+<Example name="badge" id="variants" />
+
+## With Icon
+
+Use `data-icon="inline-start"` or `data-icon="inline-end"` to adjust the corresponding padding. Decorative icons are hidden from assistive technology.
+
+<Example name="badge" id="with-icon" />
+
+## With Spinner
+
+Pair the indicator with text that describes the work. Applications should update that text when the work finishes.
+
+<Example name="badge" id="with-spinner" />
+
+## Link
+
+Apply the badge classes to a real anchor when it navigates.
+
+<Example name="badge" id="link" />
+
+## Custom Colors
+
+Override the component tokens when a contextual color is needed. Set foreground and background together to preserve contrast.
+
+<Example name="badge" id="custom-colors" />
+
+## RTL
+
+Icon spacing follows the reading direction. Switch languages to inspect the same examples in both directions.
+
+<Example name="badge" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Bootstrap features
+
+Use any supported theme with badges, including links that retain the native anchor behavior.
+
+<Example name="badge" id="bootstrap-features" />
+
+## Reference
+
+| Class or attribute                              | Purpose                                                    |
+| ----------------------------------------------- | ---------------------------------------------------------- |
+| `.badge` and a `.theme-*` class                 | Apply the base badge and a Bootstrap theme.                |
+| `.badge-outline`, `.badge-ghost`, `.badge-link` | Use outlined, quiet, or link-style presentation.           |
+| `data-icon="inline-start"` or `inline-end`      | Reduce padding beside an icon in either reading direction. |
+| `--bs-badge-bg`, `--bs-badge-color`             | Override the surface and text colors together.             |
+
+## Accessibility
+
+Keep a meaningful text label alongside color. A decorative badge is not a live announcement; use an appropriate status region when a changing count must be announced.

@@ -1,0 +1,68 @@
+<div style="width: 14.825rem; max-width: 100%">
+  <div
+    class="combobox-control strapcn-combobox"
+    data-strapcn-combobox-empty
+    data-bs-offset="0,6"
+    data-bs-name="timezone"
+  >
+    <input
+      class="combobox-input"
+      id="combo-timezone"
+      type="text"
+      placeholder="Select a timezone"
+      aria-label="Timezone"
+    />
+    <button
+      type="button"
+      class="combobox-trigger"
+      data-combobox-trigger
+      aria-label="Toggle timezone choices"
+      aria-haspopup="listbox"
+      aria-expanded="false"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+  </div>
+  <div class="menu" role="listbox" aria-label="Timezone">
+    <div role="group" aria-label="Americas" data-combobox-group>
+      <div class="menu-header">Americas</div>
+      <button type="button" class="menu-item" data-bs-value="new-york">(GMT-5) New York</button>
+      <button type="button" class="menu-item" data-bs-value="los-angeles">(GMT-8) Los Angeles</button>
+      <button type="button" class="menu-item" data-bs-value="chicago">(GMT-6) Chicago</button>
+      <button type="button" class="menu-item" data-bs-value="toronto">(GMT-5) Toronto</button>
+      <button type="button" class="menu-item" data-bs-value="vancouver">(GMT-8) Vancouver</button>
+      <button type="button" class="menu-item" data-bs-value="sao-paulo">(GMT-3) Sao Paulo</button>
+    </div>
+    <div class="menu-separator" role="separator"></div>
+    <div role="group" aria-label="Europe" data-combobox-group>
+      <div class="menu-header">Europe</div>
+      <button type="button" class="menu-item" data-bs-value="london">(GMT+0) London</button>
+      <button type="button" class="menu-item" data-bs-value="paris">(GMT+1) Paris</button>
+      <button type="button" class="menu-item" data-bs-value="berlin">(GMT+1) Berlin</button>
+      <button type="button" class="menu-item" data-bs-value="rome">(GMT+1) Rome</button>
+      <button type="button" class="menu-item" data-bs-value="madrid">(GMT+1) Madrid</button>
+      <button type="button" class="menu-item" data-bs-value="amsterdam">(GMT+1) Amsterdam</button>
+    </div>
+    <div class="menu-separator" role="separator"></div>
+    <div role="group" aria-label="Asia/Pacific" data-combobox-group>
+      <div class="menu-header">Asia/Pacific</div>
+      <button type="button" class="menu-item" data-bs-value="tokyo">(GMT+9) Tokyo</button>
+      <button type="button" class="menu-item" data-bs-value="shanghai">(GMT+8) Shanghai</button>
+      <button type="button" class="menu-item" data-bs-value="singapore">(GMT+8) Singapore</button>
+      <button type="button" class="menu-item" data-bs-value="dubai">(GMT+4) Dubai</button>
+      <button type="button" class="menu-item" data-bs-value="sydney">(GMT+11) Sydney</button>
+      <button type="button" class="menu-item" data-bs-value="seoul">(GMT+9) Seoul</button>
+    </div>
+    <div class="combobox-no-results d-none" role="status">No timezones found.</div>
+  </div>
+</div>

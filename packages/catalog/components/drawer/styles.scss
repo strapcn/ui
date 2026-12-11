@@ -1,0 +1,143 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin surface {
+  /* ==========================================================================
+     Drawer / Sheet
+     ========================================================================== */
+
+  .drawer:where(:not([id='docs-sidebar'])) {
+    --drawer-inset: var(--bs-drawer-inset, 0px);
+    --bs-drawer-width: 75vw;
+    --bs-drawer-height: max(50vh, 16rem);
+    --drawer-width: var(--bs-drawer-width);
+    --drawer-height: var(--bs-drawer-height);
+    --drawer-color: var(--bs-drawer-color);
+    --drawer-bg: var(--bs-drawer-bg);
+    --drawer-border-width: var(--bs-drawer-border-width);
+    --drawer-border-color: var(--bs-drawer-border-color);
+    --drawer-box-shadow: var(--bs-drawer-box-shadow);
+    --drawer-backdrop-bg: var(--bs-drawer-backdrop-bg);
+    --drawer-backdrop-opacity: var(--bs-drawer-backdrop-opacity);
+    --drawer-backdrop-blur: var(--bs-drawer-backdrop-blur);
+    --drawer-transition-duration: var(--bs-drawer-transition-duration);
+    --bs-drawer-padding-x: 1rem;
+    --bs-drawer-padding-y: 1rem;
+    --bs-drawer-color: var(--bs-fg-body);
+    --bs-drawer-bg: var(--overlay-surface);
+    --bs-drawer-border-width: 1px;
+    --bs-drawer-border-color: var(--bs-border-color);
+    --drawer-border-radius: var(--bs-drawer-border-radius, 0px);
+    --bs-drawer-box-shadow: var(--overlay-shadow-lg);
+    --bs-drawer-backdrop-bg: #000;
+    --bs-drawer-backdrop-opacity: 10%;
+    --bs-drawer-backdrop-blur: 4px;
+    --bs-drawer-transition-duration: 0.5s;
+
+    gap: 1rem;
+    padding: var(--bs-drawer-padding-y) var(--bs-drawer-padding-x);
+    overflow-y: auto;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    text-align: start;
+  }
+
+  @media (min-width: 640px) {
+    .drawer:where(:not([id='docs-sidebar'])) {
+      --bs-drawer-width: 24rem;
+    }
+  }
+
+  .drawer:where(:not([id='docs-sidebar'])) .drawer-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    align-items: flex-start;
+    padding: 0;
+    padding-inline-end: 1.75rem;
+    text-align: start;
+    border: 0;
+    border-radius: 0;
+  }
+
+  // Only the edge adjoining the page has a divider.
+  .drawer:where(:not([id='docs-sidebar'])) {
+    &.drawer-start {
+      border-width: 0;
+      border-inline-end-width: var(--drawer-border-width);
+    }
+
+    &.drawer-end {
+      border-width: 0;
+      border-inline-start-width: var(--drawer-border-width);
+    }
+
+    &.drawer-top {
+      border-width: 0;
+      border-block-end-width: var(--drawer-border-width);
+    }
+
+    &.drawer-bottom {
+      border-width: 0;
+      border-block-start-width: var(--drawer-border-width);
+    }
+  }
+
+  .drawer:has(.drawer-header .drawer-handle) {
+    translate: var(--strapcn-drawer-translate, none);
+  }
+
+  .drawer .drawer-header:has(.drawer-handle) {
+    touch-action: none;
+  }
+
+  .drawer-handle {
+    flex: none;
+    width: 2.5rem;
+    height: 0.25rem;
+    margin-inline: auto;
+    background: var(--bs-border-color);
+    border-radius: 999px;
+  }
+
+  .drawer:where(:not([id='docs-sidebar'])) .drawer-title {
+    padding: 0;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: inherit;
+    letter-spacing: normal;
+    border: 0;
+  }
+
+  .drawer:where(:not([id='docs-sidebar'])) .drawer-description {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--bs-fg-2);
+    text-align: start;
+  }
+
+  .drawer:where(:not([id='docs-sidebar'])) .drawer-body {
+    gap: 1rem;
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    text-align: start;
+  }
+
+  .drawer:where(:not([id='docs-sidebar'])) .drawer-body p {
+    margin: 0;
+  }
+
+  .drawer:where(:not([id='docs-sidebar'])) .drawer-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: stretch;
+    justify-content: normal;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+}

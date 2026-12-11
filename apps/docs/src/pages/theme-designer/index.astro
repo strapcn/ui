@@ -1,0 +1,43 @@
+---
+import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
+import ThemeDesigner from '../../components/theme-designer/ThemeDesigner.astro';
+import { pageTitle, site } from '../../site.mjs';
+import '../../styles/docs-tokens.css';
+
+const name = 'Theme generator';
+const title = pageTitle(name);
+const description = 'Shuffle a Bootstrap 6 theme, edit its global and component CSS variables, and export it for Bootstrap or strapcn.';
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
+const image = new URL(site.ogImage, canonical);
+const isPreview = process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH !== 'main';
+---
+
+<!doctype html>
+<html lang={site.locale} class="theme-generator">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.author} />
+    {isPreview && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content={site.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <ThemeProvider />
+  </head>
+  <body>
+    <main aria-label={name} data-pagefind-body data-pagefind-index-attrs="aria-label" data-pagefind-meta="title[aria-label]">
+      <ThemeDesigner />
+    </main>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "name": "facts",
+  "type": "block",
+  "title": "Facts",
+  "description": "Summarize key numbers and achievements.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "four-metrics-with-a-short-context-line",
+      "title": "Four metrics with a short context line",
+      "html": "examples/four-metrics-with-a-short-context-line.html",
+      "preview": {
+        "height": 480,
+        "align": "start"
+      }
+    },
+    {
+      "id": "numbers-beside-the-story-behind-them",
+      "title": "Numbers beside the story behind them",
+      "html": "examples/numbers-beside-the-story-behind-them.html",
+      "preview": {
+        "height": 480,
+        "align": "start"
+      }
+    },
+    {
+      "id": "a-quiet-strip-of-numbers",
+      "title": "A quiet strip of numbers",
+      "html": "examples/a-quiet-strip-of-numbers.html",
+      "preview": {
+        "height": 480,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/facts",
+    "order": 53
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "metrics and number bands.",
+    "order": 40
+  }
+}

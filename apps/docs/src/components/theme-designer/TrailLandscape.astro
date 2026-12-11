@@ -1,0 +1,134 @@
+---
+interface Props {
+  scene: 'summit' | 'coast' | 'forest' | 'lake';
+}
+const { scene } = Astro.props;
+const hero = scene === 'summit';
+const sea = scene === 'coast';
+const pine = '#' + scene + '-pine';
+const sunX = hero ? 186 : sea ? 426 : 350;
+const sunY = hero ? 154 : sea ? 218 : 181;
+// Each print has its own horizon and uses the current theme as its ink.
+const ridges = {
+  summit: 'M0 201 83 231 139 211 203 240 317 270 380 239 447 216 525 203 585 159 640 145',
+  coast: 'M0 176 103 213 154 262 214 276 262 311 385 319 523 312 566 280 640 253',
+  forest: 'M0 130 89 149 168 212 250 228 348 275 400 262 541 182 640 154',
+  lake: 'M0 197 57 155 128 184 192 205 297 269 383 270 447 250 566 194 640 173'
+};
+const nearest = {
+  summit: 'M0 217 91 264 159 284 203 307 259 320 237 327 0 344Z',
+  coast: 'M0 140 80 182 112 222 173 242 203 298 244 315 165 325 0 333Z',
+  forest: 'M0 168 54 200 127 246 218 261 309 307 408 320 323 332 0 351Z',
+  lake: 'M0 238 95 275 198 294 234 312 286 319 210 330 0 364Z'
+};
+const trees = (count: number, x: number, y: number, step: number, slope: number, height: number) =>
+  Array.from({ length: count }, (_, i) => {
+    const scale = height * (0.55 + Math.cos(i * 7.9) * 0.22 + Math.sin(i * 3.3) * 0.18);
+    return `translate(${x + i * step} ${Math.round(y + i * slope + Math.sin(i) * 4)}) scale(${scale.toFixed(2)})`;
+  });
+---
+<svg class="landscape" data-scene={scene} aria-hidden="true" viewBox={hero ? '0 0 640 506' : '0 75 640 340'} preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id={scene + '-sky'} x2="0" y2="1">
+      <stop stop-color="var(--sky)" />
+      <stop offset="1" stop-color="var(--horizon)" />
+    </linearGradient>
+    <linearGradient id={scene + '-water'} x2="0.15" y2="1">
+      <stop stop-color="var(--mist)" />
+      <stop offset="1" stop-color="var(--mid)" />
+    </linearGradient>
+    <filter id={scene + '-paper'} x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <path id={scene + '-pine'} d="M-2 3v-21l-19 3 8-8-5 1 8-12-7 2 10-16-6 2 8-13-5 2 6-13-3 1L0-100l6 30-2-1 6 15-5-2 8 14-5-1 9 15-6-2 9 12-6-1 8 7-20-4V3Z" />
+  </defs>
+  <path fill={`url(#${scene}-sky)`} d="M0 0h640v324H0z" />
+  <g fill="var(--sun)">
+    <circle cx={sunX} cy={sunY} r="99" opacity=".09" />
+    <circle cx={sunX} cy={sunY} r="79" opacity=".14" />
+    <circle cx={sunX} cy={sunY} r="61" />
+  </g>
+  <g fill="var(--horizon)" opacity=".84">
+    <path d="M-30 117h88l12-7h30l20 8h20l29 7H-30ZM90 134h115l17 4H69ZM475 87h40l19-11h38l19 7h71v8H448Z"/>
+    <path d="M435 158h63l25-9h28l27 10h72v6H408ZM-6 167h62l29 8h59l20 5H-6Z" />
+  </g>
+  <g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" transform={hero ? '' : 'translate(-42 43)'}>
+    <path d="M257 104q10-2 17 5 4-9 13-11m7-17q7 0 11 5 3-6 9-8m-80 46q7-1 12 3 2-5 8-7"/>
+  </g>
+  <path fill="var(--mist)" d={ridges[scene] + ' V323H0Z'} />
+  {!sea && (
+    <g transform={hero ? '' : scene === 'lake' ? 'translate(610 107) scale(-.94 .68)' : 'translate(105 142) scale(.86 .5)'}>
+      <path fill="var(--rock)" d="M20 293 146 222 190 211 247 167 267 170 304 124 320 128 378 59 406 101 426 109 473 169 492 161 573 234 620 261V320H20Z" />
+      <path fill="var(--snow)" d="m163 235 84-68 20 3 37-46 16 4 58-69-17 58-17 11 4 16-26 30-9-3-45 63 14-44-29 22 9-28-37 36 11-22Z" />
+      <path fill="var(--snow)" d="m378 59 28 42 20 8 47 60-29-18-13-19-12-3-28-32 11 43-20-31-4 23-13 23 8-51-14 14Zm114 102 38 34-30-17-4 11-12-9-20 16Z"/>
+      <path fill="var(--shade)" d="m378 104 23 39 5-22 41 55-5-21 58 65 38 36-89-27-25-30-41-21 20 4-28-34-16 11Zm-41 68-36 70-46 19 47-47ZM463 204l26-19 14 17 17 1 57 51-62-7Z" />
+      <path fill="var(--mist)" d="m232 258 53-65-17 42 15-11-7 14 60-61-41 64Zm106-42 17-66 17-18-8 38-13 14Z" />
+    </g>
+  )}
+  {sea && <path fill="var(--rock)" d="M256 317l19-34 42-13 20 10 10 18 22 8 18 11Zm215-5 33-18 13-48 25-17 11 12 4 29 28 30 29 17Z" />}
+  <path fill="var(--mid)" d="M0 216q77 9 135 38l62-10 32 8 78 23 42 17 78-38 109-36 39-19 65-6v130H0Z" opacity={sea ? 0 : 1}/>
+  <path fill={`url(#${scene}-water)`} d="M0 315h640v191H0z" />
+  <path fill="var(--shade)" d={nearest[scene]} />
+  <path fill="var(--shade)" d="m640 222-83 29-72 41-86 24-46 12 147 7 140 31Z" />
+  <g fill="var(--shade)">
+    {!sea && trees(22, 0, 240, 9, 3.6, .36).map(transform => <use href={pine} transform={transform} />)}
+    {trees(23, 655, 226, -11, 4.8, sea ? .24 : .48).map(transform => <use href={pine} transform={transform} />)}
+  </g>
+  <path fill="var(--shade)" opacity=".38" d="M0 341 211 326 155 342 181 344 98 356 169 357 0 387ZM640 343 402 329 476 341 426 345 530 353 483 365 640 392Z"/>
+  <g stroke="var(--snow)" stroke-linecap="round" opacity=".75">
+    {Array.from({ length: 23 }, (_, i) => (
+      <path stroke-width={i % 3 + 1} d={`M${133 + (i * 113) % 345} ${328 + (i * 23) % 102}h${12 + (i * 47) % 68}`} />
+    ))}
+  </g>
+  <g fill="var(--ink)">
+    <path d="M0 322q104 17 139 39l74 8 36 21-106 1 18 6H0ZM640 362l-86 4-47 15-12 14-61 7-22 9h228Z"/>
+    {trees(17, 0, 352, 12, 2.2, scene === 'forest' ? 2.4 : .92).map(transform => <use href={pine} transform={transform} />)}
+    {trees(11, 636, 370, -12, 2.8, .9).map(transform => <use href={pine} transform={transform} />)}
+  </g>
+  {(hero || scene === 'lake') && <g transform={hero ? 'translate(309 374)' : 'translate(331 356) scale(.75)'}>
+    <ellipse cx="38" cy="12" rx="40" ry="2" fill="var(--ink)" opacity=".45"/>
+    <path fill="#f57948" d="M0-5q32 6 78 0L67 6H11Z"/>
+    <path fill="var(--ink)" d="M22-2l2-10 5-3 3 2 4 11Zm23 0 4-11 5-3 5 3 1 11Z"/>
+    <circle cx="28" cy="-18" r="4" fill="var(--ink)"/><circle cx="54" cy="-19" r="4" fill="var(--ink)"/>
+    <path stroke="var(--ink)" stroke-width="2" d="M38-12 20 10m44-25L43 9"/>
+  </g>}
+  <g fill="var(--front)">
+    <path d="M0 359q87 33 122 78l84 18 89 51H0ZM640 360l-32 12-39 57-81 17-37 28-54 9-19 23h262Z"/>
+    <use href={pine} transform="translate(30 431) scale(2.95)" />
+    <use href={pine} transform="translate(92 452) scale(1.82)" />
+    <use href={pine} transform="translate(147 471) scale(1.04)" />
+    <use href={pine} transform="translate(618 437) scale(3.27)" />
+    <use href={pine} transform="translate(555 462) scale(2.08)" />
+    <use href={pine} transform="translate(511 472) scale(1.38)" />
+  </g>
+  <path d="M0 0h640v506H0z" filter={`url(#${scene}-paper)`} opacity=".16" style="mix-blend-mode:soft-light" />
+</svg>
+
+<style>
+  .landscape {
+    display: block;
+    width: 100%;
+    height: 100%;
+    --tone: var(--bs-primary-base);
+    --paper: var(--bs-secondary-base);
+    --sky: color-mix(in oklab, var(--tone) 24%, var(--paper));
+    --horizon: color-mix(in oklab, var(--paper) 30%, light-dark(#fff1d1, #696080));
+    --sun: light-dark(#ffcf70, #ffefca);
+    --snow: light-dark(#fff9ea, #e1deff);
+    --mist: color-mix(in oklab, var(--tone) 34%, light-dark(#f4efea, #646782));
+    --rock: color-mix(in oklab, var(--tone) 54%, light-dark(#dfdced, #313350));
+    --mid: color-mix(in oklab, var(--tone) 70%, light-dark(#b1bbda, #151932));
+    --shade: color-mix(in oklab, var(--tone) 72%, #111732);
+    --ink: color-mix(in oklab, var(--tone) 38%, #0f1831);
+    --front: color-mix(in oklab, var(--tone) 20%, #090f20);
+  }
+  .landscape[data-scene='forest'] {
+    --tone: color-mix(in oklab, var(--bs-primary-base) 24%, #23796c);
+    --paper: color-mix(in oklab, var(--bs-secondary-base) 45%, #bdd3a2);
+  }
+  .landscape[data-scene='coast'] {
+    --tone: color-mix(in oklab, var(--bs-primary-base) 24%, #c85f37);
+    --paper: color-mix(in oklab, var(--bs-secondary-base) 30%, #ffd396);
+  }
+</style>

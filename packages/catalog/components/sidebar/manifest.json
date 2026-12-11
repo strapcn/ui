@@ -1,0 +1,78 @@
+{
+  "name": "sidebar",
+  "type": "component",
+  "title": "Sidebar",
+  "description": "Compose an application sidebar from nav, details and a Drawer.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/sidebar",
+    "order": 58
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "brand-groups-and-a-compact-drawer",
+      "title": "Brand, groups and a compact drawer",
+      "html": "examples/brand-groups-and-a-compact-drawer.html",
+      "css": "examples/brand-groups-and-a-compact-drawer.css",
+      "preview": {
+        "height": 640,
+        "align": "start"
+      }
+    },
+    {
+      "id": "badges",
+      "title": "Badges",
+      "html": "examples/badges.html",
+      "css": "examples/badges.css",
+      "preview": {
+        "height": 640,
+        "align": "start"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "css": "examples/rtl.css",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 640,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/drawer", "components/collapsible", "components/menu"],
+    "shadcn": "sidebar",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 420
+          }
+        ]
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "export": "initializeSidebarRail",
+        "selector": "[data-strapcn-sidebar-rail]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "application sidebars from nav and details."
+  }
+}

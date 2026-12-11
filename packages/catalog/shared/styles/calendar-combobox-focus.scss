@@ -1,0 +1,14 @@
+@mixin apply {
+  @layer custom {
+    @media (forced-colors: active) {
+      .strapcn-combobox:focus-within {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+      }
+
+      .strapcn-calendar-dropdown:has(select:focus-visible) {
+        outline-color: Highlight;
+      }
+    }
+  }
+}

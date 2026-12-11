@@ -1,0 +1,33 @@
+---
+title: 'Datepicker'
+description: 'Select dates with the calendar included in strapcn.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use `data-bs-toggle="datepicker"` on a text input. strapcn includes the native plugin, calendar JavaScript and calendar styling in its builds. No separate calendar CDN is needed.
+
+`getSelectedDates()` returns selected ISO date strings. The displayed input can use a locale format, so serialize the selected date explicitly when you need a stable value. `setSelectedDates([...])` updates selection; an empty array clears it.
+
+The alpha.2 calendar opens in the browser top layer, so a popup near the edge is no longer clipped by a scrolling ancestor. Set `data-bs-placement="auto"` to let it flip above a field near the bottom of the viewport. Use `toggleElement` for a separate calendar button, or `showOnFocus: false` when typing should not open the popup.
+
+Manual entry accepts ISO dates and the picker's locale format. A named input submits an ISO date while its visible text stays localized; invalid or unavailable input clears the selection and blocks submission. Text entry alone is not proof that a calendar date was selected. Validate format and selection on the server.
+
+## Basic
+
+For a calendar-only choice, attach the picker to a button and place the changing date in a `data-bs-datepicker-display` element. Read its value with `getSelectedDates()` when submitting your form. `data-strapcn-calendar` shortens weekday labels without changing their accessible names; `data-strapcn-calendar-caption="static"` shows the current month and year as a live caption. Omit the caption attribute to keep the month and year picker buttons.
+
+<Example name="datepicker" id="basic" />
+
+## Range Picker
+
+A range picker keeps two completed dates in native form fields. Choose the first day and then the last; Escape cancels an unfinished choice and restores the previous range. The example shows two months side by side on wide screens and stacks them on narrow screens.
+
+<Example name="datepicker" id="range-picker" />
+
+Use `data-strapcn-date-range` around a Datepicker and its `data-strapcn-range-start` and `data-strapcn-range-end` inputs. Give each input a distinct `name`; their values are ISO dates. The adapter updates both fields after a completed range and restores the initial range on form reset. Set `data-strapcn-range-stack` to keep two months visible in a vertical layout on smaller screens, and `data-strapcn-range-stay-open` to keep the calendar open after a completed selection. Localize the selected-day announcement with `data-strapcn-range-selected-label`. After changing the Datepicker programmatically with `setSelectedDates()`, call `StrapCN.DateRange.getOrCreateInstance(wrapper).update()` to synchronize the fields. Validate allowed dates and required ranges on the server.
+
+## Input
+
+<Example name="datepicker" id="input" />

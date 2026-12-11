@@ -1,0 +1,37 @@
+<div class="d-flex flex-wrap gap-3">
+  <button class="btn-outline theme-success" type="button" id="toast-success-trigger" data-show-toast="#toast-saved">
+    Show saved toast
+  </button>
+  <button class="btn-outline theme-danger" type="button" id="toast-error-trigger" data-show-toast="#toast-error">
+    Show error toast
+  </button>
+</div>
+<div class="d-flex flex-column gap-3 mt-5" aria-live="polite" aria-atomic="false">
+  <div class="toast" data-bs-autohide="false" id="toast-saved">
+    <div class="toast-header">
+      <i class="ri-checkbox-circle-fill toast-icon fg-success" aria-hidden="true"></i>
+      <strong class="me-auto">Saved</strong>
+      <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Dismiss saved message"></button>
+    </div>
+    <div class="toast-body d-flex flex-wrap align-items-center gap-3">
+      <span>Manifest saved to this preview.</span>
+      <button class="btn-text theme-primary" type="button" data-bs-dismiss="toast" data-toast-action="Undo">
+        Undo
+      </button>
+    </div>
+  </div>
+  <div class="toast" data-bs-autohide="false" id="toast-error">
+    <div class="toast-header">
+      <i class="ri-error-warning-fill toast-icon fg-danger" aria-hidden="true"></i>
+      <strong class="me-auto">Could not save</strong>
+      <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Dismiss error message"></button>
+    </div>
+    <div class="toast-body d-flex flex-wrap align-items-center gap-3">
+      <span>The connection closed before the manifest was stored.</span>
+      <button class="btn-text theme-danger" type="button" data-bs-dismiss="toast" data-toast-action="Retry">
+        Retry
+      </button>
+    </div>
+  </div>
+</div>
+<p role="status" data-toast-action-status></p>

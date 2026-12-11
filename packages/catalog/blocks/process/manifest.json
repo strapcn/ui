@@ -1,0 +1,56 @@
+{
+  "name": "process",
+  "type": "block",
+  "title": "Process",
+  "description": "Explain how the product works in ordered steps.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "vertical-steps-with-a-connector",
+      "title": "Vertical steps with a connector",
+      "html": "examples/vertical-steps-with-a-connector.html",
+      "preview": {
+        "height": 520,
+        "align": "start"
+      }
+    },
+    {
+      "id": "three-steps-in-cards",
+      "title": "Three steps in cards",
+      "html": "examples/three-steps-in-cards.html",
+      "preview": {
+        "height": 520,
+        "align": "start"
+      }
+    },
+    {
+      "id": "a-weekly-rhythm-in-a-bordered-panel",
+      "title": "A weekly rhythm in a bordered panel",
+      "html": "examples/a-weekly-rhythm-in-a-bordered-panel.html",
+      "preview": {
+        "height": 520,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/process",
+    "order": 52
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "vertical steps and weekly rhythm.",
+    "order": 39
+  }
+}

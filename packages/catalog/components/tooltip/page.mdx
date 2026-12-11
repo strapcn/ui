@@ -1,0 +1,73 @@
+---
+title: 'Tooltip'
+description: 'Add optional context that is available on focus as well as hover.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use a named, focusable trigger; a tooltip supplements its label and must not carry essential instructions. Native Tooltip supports focus/hover and Escape dismissal.
+
+The button below inserts a new trigger and calls `StrapCN.init(trigger)` on that root. Repeated initialization reuses the instance. Use `dispose()` before removing an instantiated trigger, and avoid placing interactive controls inside tooltip content.
+
+## Basic
+
+Give the trigger a visible label and put the optional hint in `data-bs-title`. The hint appears on hover and keyboard focus.
+
+<Example name="tooltip" id="basic" />
+
+## Side
+
+`data-bs-placement` accepts `left`, `top`, `bottom` and `right`. The tooltip flips and shifts to stay in the viewport.
+
+<Example name="tooltip" id="side" />
+
+## With Keyboard Shortcut
+
+Render the shortcut with a `code` element and `data-bs-html="true"`. The sanitizer allows `code`; style it as a keycap with a custom tooltip class.
+
+<Example name="tooltip" id="with-keyboard-shortcut" />
+
+## Disabled Button
+
+A disabled button does not receive focus or pointer events. Wrap it in a focusable span and put the tooltip on the wrapper.
+
+<Example name="tooltip" id="disabled-button" />
+
+## RTL
+
+Set the tooltip direction from the trigger when it opens. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="tooltip" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## With icon
+
+An icon-only trigger still needs an accessible name. Keep the visible SVG hidden from assistive technology and add visually hidden text or `aria-label`.
+
+<Example name="tooltip" id="with-icon" />
+
+## Long content
+
+Keep a tooltip short. If the message needs several sentences, prefer visible help text or a popover.
+
+<Example name="tooltip" id="long-content" />
+
+## On a link
+
+A link can own a tooltip. Do not repeat essential link text inside the hint; use the hint for extra context.
+
+<Example name="tooltip" id="on-a-link" />
+
+## Formatted content
+
+With `data-bs-html="true"` you can add emphasis and a second line. The sanitizer allows `strong`, `br` and `span`; keep classes minimal and style through a custom tooltip class.
+
+<Example name="tooltip" id="formatted-content" />
+
+## Dynamic initialization
+
+This example creates a trigger after the page loads, then initializes it twice to show that repeated initialization reuses the instance.
+
+<Example name="tooltip" id="dynamic-initialization" />

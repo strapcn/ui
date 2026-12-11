@@ -1,0 +1,66 @@
+---
+title: 'Sources'
+description: 'List the links an agent used for a reply.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Sources is a [Trace](/components/trace) row that lists the links behind a reply. It says how many there are, such as “Used 3 sources”, and opens into a link for each one. Put it after the answer, not inside the sentence; use [Inline Citation](/components/inline-citation) for a single claim.
+
+## Basic
+
+Put the sources row after the reply it supports. The summary names the count, and each source is a real link that opens in a new tab.
+
+<Example name="sources" id="basic" />
+
+## Closed state
+
+The row starts collapsed when the reply already has enough context. The count still tells the reader how many links are inside before they open it.
+
+<Example name="sources" id="closed-state" />
+
+## Titles and hostnames
+
+Use the page title as the link name and the hostname as secondary text. This keeps a list of similar titles readable.
+
+<Example name="sources" id="titles-and-hostnames" />
+
+## Accessibility
+
+- The summary is the trigger. Enter and Space open and close the list without JavaScript.
+- The title says how many links are inside, such as “Used 3 sources”, so the person knows what will open.
+- Each source is a plain link. The page title is its accessible name; the arrow icon is decorative.
+- Links open in a new tab; add a visually hidden “(opens in a new tab)” note to each one.
+- Keep duplicate URLs out of the list. If the agent cites the same page twice, show it once.
+- Do not hide the only source behind hover. The count and the disclosure remain usable by keyboard and touch.
+
+## Composition
+
+```text
+Sources
+└── Trace
+    └── details (TraceCollapsible)
+        ├── summary
+        │   └── TraceLine
+        │       ├── Globe icon
+        │       └── “Used 3 sources”
+        └── Trace content
+            └── Trace
+                └── a > TraceLine
+                    ├── File icon
+                    ├── Source title
+                    └── Arrow icon
+```
+
+| Part                         | Contract                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| `.strapcn-trace`             | The list wrapper. It supplies the row gap and line layout.               |
+| `.strapcn-trace-entry`       | The collapsible row. Add `open` to start expanded.                       |
+| `.strapcn-trace-trigger`     | The summary or a source link. It supplies focus and activation behavior. |
+| `.strapcn-trace-line`        | One line with an icon, a title and an optional description.              |
+| `.strapcn-trace-title`       | The count or the source name. It truncates on narrow screens.            |
+| `.strapcn-trace-description` | The hostname or another short qualifier.                                 |
+| `.visually-hidden`           | The “(opens in a new tab)” note for links with `target="_blank"`.        |
+
+A source list comes from the `source-url` parts of the reply. The application filters those parts, removes duplicates by URL, and passes the remaining links to the row.

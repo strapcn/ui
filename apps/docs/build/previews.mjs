@@ -1,0 +1,108 @@
+import { pageTitle } from '../src/site.mjs';
+
+export const previewCss = `html {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--bs-fg-body);
+  background-color: var(--bs-bg-body);
+}
+.preview-stage {
+  padding: 2rem;
+}
+.preview-stage--center {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 100%;
+}
+:where(.preview-stage--center > :not(dialog)) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.preview-stage--block {
+  padding: 0;
+}
+html.preview-fixed,
+html.preview-fixed body {
+  height: 100%;
+}
+`;
+
+const themeScript = `(() => {
+  let theme = 'light';
+  try {
+    const stored = localStorage.getItem('starlight-theme');
+    theme = stored === 'dark' || stored === 'light'
+      ? stored
+      : matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+  } catch {}
+  document.documentElement.dataset.bsTheme = theme;
+})();`;
+
+function indent(value, spaces) {
+  return value
+    .split('\n')
+    .map((line) => `${' '.repeat(spaces)}${line}`)
+    .join('\n');
+}
+
+export function previewHtml(item, example, { version, coverage, demoScripts }) {
+  const isBlock = item.type === 'block';
+  const fixed = Boolean(example.previewHeight ?? example.preview?.height);
+  const centered = !isBlock && (example.previewAlign === 'center' || example.preview?.align === 'center');
+  const stageClass = ['preview-stage', centered ? 'preview-stage--center' : '', isBlock ? 'preview-stage--block' : '']
+    .filter(Boolean)
+    .join(' ');
+  const { stem } = coverage.editions[example.edition];
+  const script = [example.js, demoScripts[example.demo]].filter(Boolean).join('\n');
+  const exampleCss = example.css ? `\n    <style>\n${indent(example.css, 6)}\n    </style>` : '';
+  const previewId = item.id + '/' + example.id;
+  const title = pageTitle(`${item.title} · ${example.title} preview`)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+  const autoHeight = fixed
+    ? ''
+    : `
+    <script>
+      (() => {
+        const id = ${JSON.stringify(previewId)};
+        const send = () => {
+          const height = Math.ceil(document.body.scrollHeight);
+          parent.postMessage({ type: 'strapcn:preview-height', id, height }, '*');
+        };
+        if ('ResizeObserver' in window) new ResizeObserver(send).observe(document.body);
+        addEventListener('load', send);
+        send();
+      })();
+    </script>`;
+
+  return `<!doctype html>
+<html${fixed ? ' class="preview-fixed"' : ''} lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>${title}</title>
+    <script>${themeScript}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/cdn/${version}/${stem}.min.css" />${exampleCss}
+    <link rel="stylesheet" href="/previews/preview.css" />
+  </head>
+  <body>
+    <main class="${stageClass}">
+${indent(example.html, 6)}
+    </main>
+    <script src="/cdn/${version}/${stem}.min.js"></script>
+    ${script ? `<script>\n${indent(script, 6)}\n    </script>` : ''}${autoHeight}
+  </body>
+</html>
+`;
+}

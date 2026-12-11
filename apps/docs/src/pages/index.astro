@@ -1,0 +1,249 @@
+﻿---
+import catalog from '../data/catalog.json';
+import ThemePreview from '../components/home/ThemePreview.astro';
+import { pageTitle, site as siteConfig } from '../site.mjs';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+const features = [
+  {
+    icon: 'ri-links-line',
+    title: 'CDN-first',
+    body: 'Two jsDelivr links. No npm install, no Node.js, no build step. Pin a version and copy the markup.',
+    href: '/guide/cdn/',
+    label: 'Read the CDN guide'
+  },
+  {
+    icon: 'ri-code-s-slash-line',
+    title: 'Bootstrap 6',
+    body: 'Native Bootstrap components, utilities and browser behavior. No Tailwind, no React.',
+    href: '/guide/introduction/',
+    label: 'Read the approach'
+  },
+  {
+    icon: 'ri-shield-check-line',
+    title: 'MIT licensed',
+    body: 'The whole project is MIT. Copy it, change it, ship it, keep the notice.',
+    href: '/resources/license/',
+    label: 'Read the license'
+  },
+  {
+    icon: 'ri-grid-line',
+    title: catalog.components.length + ' components',
+    body: 'Buttons, forms, overlays, charts and navigation built on native HTML with accessible defaults.',
+    href: '/components/',
+    label: 'Browse components'
+  },
+  {
+    icon: 'ri-layout-masonry-line',
+    title: catalog.blocks.length + ' blocks',
+    body: 'Authentication, sidebars, marketing sections and complete page layouts that fit together.',
+    href: '/blocks/',
+    label: 'Browse blocks'
+  },
+  {
+    icon: 'ri-palette-line',
+    title: 'Themeable tokens',
+    body: 'Light, dark and system modes with semantic CSS variables. Override a few tokens and the system follows.',
+    href: '/theme-designer/',
+    label: 'Open theme designer'
+  }
+];
+
+const categories = [
+  ['Components', catalog.components.length + ' components', '/components/', 'ri-grid-line'],
+  ['Blocks', catalog.blocks.length + ' layouts', '/blocks/', 'ri-layout-masonry-line'],
+  ['AI elements', catalog.components.filter(item => item.categories.includes('ai')).length + ' patterns', '/components/#ai-elements', 'ri-sparkling-2-line'],
+  ['CDN install', 'Two links', '/guide/cdn/', 'ri-links-line'],
+  ['Theming', 'Tokens and dark mode', '/guide/theming/', 'ri-palette-line'],
+  ['License', 'MIT', '/resources/license/', 'ri-shield-check-line']
+];
+
+const faqs = [
+  {
+    question: 'What is strapcn?',
+    answer:
+      'strapcn is a Bootstrap 6 component system with shadcn-inspired styling, documentation and templates. The components are native HTML, CSS and small vanilla scripts, so you can copy the markup into any project.'
+  },
+  {
+    question: 'Is this a React component library?',
+    answer:
+      'No. The examples are plain HTML, CSS and small native scripts. The guides show Astro and Bootstrap usage, while the component patterns apply to any server-rendered or static project.'
+  },
+  {
+    question: 'Do I need npm to use it?',
+    answer:
+      'No. Add the stylesheet and script from jsDelivr, then copy the component or block markup. The npm package is there if you prefer to self-host the assets.'
+  },
+  {
+    question: 'Does it work with Bootstrap 6?',
+    answer:
+      'Yes. The layout, utilities and forms use Bootstrap 6 as the foundation, with strapcn adding the visual language, accessible states and documented compositions.'
+  },
+  {
+    question: 'What license is strapcn under?',
+    answer:
+      'MIT. You can use it in commercial and personal projects, modify it, and redistribute it. Keep the copyright and license notice with substantial portions of the code.'
+  }
+];
+
+const hero = {
+  title: siteConfig.tagline,
+  tagline: 'Copy components and blocks into any HTML project. Add two CDN links and ship.',
+  image: {
+    html: '<a class="home-eyebrow" href="/guide/cdn/"><span class="home-eyebrow-dot" aria-hidden="true"></span>CDN-first<span class="home-eyebrow-sep" aria-hidden="true">&middot;</span>Bootstrap 6<span class="home-eyebrow-sep" aria-hidden="true">&middot;</span>MIT licensed<i class="ri-arrow-right-line" aria-hidden="true"></i></a>'
+  },
+  actions: [
+    {
+      text: 'Get started',
+      link: '/guide/installation/',
+      icon: 'right-arrow'
+    },
+    {
+      text: 'View components',
+      link: '/components/',
+      variant: 'secondary'
+    }
+  ]
+};
+---
+
+<StarlightPage
+  hasSidebar={false}
+  frontmatter={{
+    title: pageTitle(),
+    description: 'shadcn-inspired components and blocks for Bootstrap 6. CDN-first, MIT licensed, no npm required.',
+    template: 'splash',
+    hero
+  }}
+>
+  <div class="home-page">
+    <section class="home-showcase" aria-label="Component showcase">
+      <iframe
+        src="/showcase/?embed=1"
+        title="strapcn component showcase"
+        loading="lazy"
+        data-preview-id="home-showcase"
+        data-preview-iframe></iframe>
+    </section>
+
+    <section class="home-section home-section-muted" aria-labelledby="home-designer-title">
+      <div class="home-container home-install">
+        <div class="home-install-copy">
+          <span class="home-eyebrow">Theme designer</span>
+          <h2 id="home-designer-title">See your theme in light and dark</h2>
+          <p>
+            Shuffle a theme, then fine-tune colors, typography and spacing on live components.
+            Export the CSS for Bootstrap 6 or strapcn.
+          </p>
+          <a class="home-btn home-btn-solid home-btn-lg" href="/theme-designer/">
+            Open theme designer<i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </a>
+        </div>
+        <ThemePreview />
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="home-container">
+        <div class="home-section-head">
+          <span class="home-eyebrow">Why strapcn</span>
+          <h2>Everything you need to ship</h2>
+          <p>Start with a component or compose a block. Everything uses the same tokens and the same CDN build.</p>
+        </div>
+        <div class="home-grid home-grid-3">
+          {features.map((feature) => (
+            <a class="home-feature" href={feature.href}>
+              <span class="home-icon"><i class={feature.icon} aria-hidden="true"></i></span>
+              <h3>{feature.title}</h3>
+              <p>{feature.body}</p>
+              <span class="home-feature-link">
+                {feature.label}
+                <i class="ri-arrow-right-line" aria-hidden="true"></i>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-section-muted">
+      <div class="home-container">
+        <div class="home-section-head">
+          <span class="home-eyebrow">Start here</span>
+          <h2>Browse by category</h2>
+          <p>Jump straight to the part of the system you need.</p>
+        </div>
+        <div class="home-grid home-grid-3">
+          {categories.map(([title, count, href, icon]) => (
+            <a class="home-category" href={href}>
+              <span class="home-icon"><i class={icon} aria-hidden="true"></i></span>
+              <span>
+                <strong>{title}</strong>
+                <small>{count}</small>
+              </span>
+              <i class="ri-arrow-right-line" aria-hidden="true"></i>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="home-container">
+        <div class="home-cta">
+          <div>
+            <span class="home-eyebrow">Ready to build</span>
+            <h2>Start with native HTML. Keep the behavior.</h2>
+            <p>Read the guide, copy a component, then ship. No package manager required.</p>
+          </div>
+          <div class="home-actions">
+            <a class="home-btn home-btn-solid home-btn-lg" href="/guide/installation/">Get started</a>
+            <a class="home-btn home-btn-lg" href="/guide/introduction/">Read the guide</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-section-muted">
+      <div class="home-container home-install">
+        <div class="home-install-copy">
+          <span class="home-eyebrow">CDN-first</span>
+          <h2>Two links. No build step.</h2>
+          <p>
+            Pin an exact version, add the stylesheet and script, then copy the markup. The docs publish the SRI hashes.
+            npm is optional.
+          </p>
+          <a class="home-feature-link" href="/guide/cdn/">Read the CDN guide<i class="ri-arrow-right-line" aria-hidden="true"></i></a>
+        </div>
+        <div class="home-code-card">
+          <div class="home-code-head">
+            <span>HTML</span>
+            <span>jsDelivr &middot; v{catalog.version}</span>
+          </div>
+          <pre><code><span class="home-code-tag">&lt;link</span> <span class="home-code-attr">rel</span>=<span class="home-code-string">"stylesheet"</span>
+      <span class="home-code-attr">href</span>=<span class="home-code-string">"{catalog.baseUrl}/strapcn.min.css"</span><span class="home-code-tag">&gt;</span>
+<span class="home-code-tag">&lt;script</span> <span class="home-code-attr">src</span>=<span class="home-code-string">"{catalog.baseUrl}/strapcn.min.js"</span> <span class="home-code-attr">defer</span><span class="home-code-tag">&gt;&lt;/script&gt;</span></code></pre>
+          <p class="home-code-note">Pin the version. Copy the HTML. Own the result.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section" id="faq">
+      <div class="home-container home-faq-layout">
+        <div class="home-section-head">
+          <span class="home-eyebrow">FAQ</span>
+          <h2>Common questions</h2>
+          <p>Short answers about the project, the components and the templates.</p>
+        </div>
+        <div class="home-faq">
+          {faqs.map((faq, index) => (
+            <details class="home-faq-item" name="home-faq" open={index === 0}>
+              <summary>{faq.question}</summary>
+              <div class="home-faq-body">{faq.answer}</div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </div>
+</StarlightPage>

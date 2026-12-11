@@ -1,0 +1,67 @@
+---
+title: 'Input group'
+description: 'Attach a unit, icon or action while keeping a separate control label.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+`.input-group` joins related controls and `.input-group-text` adornments. The unit supplements the label; it is not a replacement for it.
+
+Use `aria-describedby` when the unit changes how a value is interpreted. Buttons inside the group need `type="button"` unless they intentionally submit the form. The allowance shown here is a local example, not a payment.
+
+## Align
+
+Add text at the inline start or end. The input remains one labelled control.
+
+<Example name="input-group" id="align" />
+
+## Icon
+
+An icon addon can clarify the field without replacing the label.
+
+<Example name="input-group" id="icon" />
+
+## Text
+
+Use `.input-group-text` for a fixed prefix or suffix such as a protocol or domain.
+
+<Example name="input-group" id="text" />
+
+## Button
+
+A button addon can perform a local action. Keep `type="button"` so it does not submit the surrounding form. The 24px addon button uses the example's CSS tab; include that CSS when copying the HTML.
+
+<Example name="input-group" id="button" />
+
+## Kbd
+
+Pair a shortcut with the field using a keyboard hint in the addon.
+
+<Example name="input-group" id="kbd" />
+
+## Spinner
+
+Show progress in the addon while the input is busy. Disable the input until the work finishes.
+
+<Example name="input-group" id="spinner" />
+
+## Textarea
+
+Use a column input group when the addon belongs below the textarea. The count and submit action stay outside the text value.
+
+<Example name="input-group" id="textarea" />
+
+## RTL
+
+Input group order follows the document direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="input-group" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Form submission
+
+The native controls submit their values and reset with the form.
+
+<Example name="input-group" id="form-submission" />

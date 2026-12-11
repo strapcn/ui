@@ -1,0 +1,39 @@
+---
+title: 'Message scroller'
+description: 'Keep a conversation readable while messages are added and streamed.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Message scroller holds the transcript and follows new content only while the reader is at the live edge. Scrolling away, selecting text, or interacting with the transcript pauses following; the jump control returns to the latest message. The demo adds local text only.
+
+<Example name="message-scroller" id="reference" />
+
+## Setup and behavior
+
+Give the root `data-bs-message-scroller`; provide a labeled, focusable viewport, a content element, and a button marked `data-message-scroller-latest`. `data-bs-auto-follow="true"` opts into following while the viewport is at the end. `data-bs-initial="start"`, `"end"`, or `"last-anchor"` selects the opening position; omit it to preserve the browser's initial position. With `last-anchor`, the last marked turn opens near the top when it has enough following content, otherwise the scroller opens at the end. The viewport is a region, and the content can use `role="log"` with additions announced politely. Avoid announcing every streamed character: use `aria-busy` and a separate concise status when a response completes.
+
+For programmatic navigation, use `StrapCN.MessageScroller.getOrCreateInstance(root)`. `scrollToEnd()` returns to the latest message and resumes following; `pause()` stops following; `scrollToMessage(id)` moves to a mounted row with a matching `data-message-id`. Wrap a **synchronous** prepend operation in `preservePosition(() => ...)` to keep the same content under the reader. Call `dispose()` before removing the component permanently.
+
+## Turn anchors and saved views
+
+Mark a direct content row with `data-scroll-anchor="true"` and a stable `data-message-id`. When an anchor is appended at the live edge, it settles near the top while leaving the amount specified by `data-bs-previous-item-peek` visible above it. A reply can grow beneath that turn before follow mode takes over. When a user deliberately starts a turn from elsewhere in the transcript, call `anchorTurn(id)` or `anchorTurn(row)` after inserting it. Automatic anchoring can be disabled with `data-bs-auto-anchor="false"`.
+
+`getPosition()` returns a visible message ID, its offset, and a fallback scroll offset. Store that object with the conversation if needed, then call `restorePosition(position)` after the relevant rows have mounted. Persistence remains the application's responsibility. `preservePosition` is useful for explicit history insertion, and the browser's scroll anchoring also helps with ordinary prepends.
+
+## Performance and virtualization
+
+Apply `.message-scroller-item` to row wrappers to let the browser skip off-screen rendering while retaining their content in the document for selection and search. For larger datasets, an external virtualizer may use `getViewport()` as its scroll element and own the rows. Disable automatic anchoring while a virtualizer mounts and unmounts rows; mount the intended row before calling `anchorTurn`, `scrollToMessage`, or `restorePosition`. The scroller does not provide its own virtualizer or persistence layer.
+
+Keep the content height stable while streaming so the viewport does not jump. Prefer appending one row at a time over replacing the whole transcript, and avoid measuring every row on each streamed character.
+
+## Accessibility
+
+- Give the viewport `role="region"` and an accessible name; keep it focusable so keyboard users can scroll it.
+- Use `role="log"` with `aria-live="polite"` and `aria-relevant="additions"` on the content.
+- Set `aria-busy="true"` while a response streams and clear it when the response completes.
+- Announce completion in a separate concise status region instead of announcing every streamed character.
+- Label the jump-to-latest control and keep it reachable by keyboard.
+- Honor reduced motion when scrolling; do not pull the viewport back while the reader is selecting text or has scrolled away.
+- Test focus, selection, the latest-message control and the anchored turns with a keyboard.

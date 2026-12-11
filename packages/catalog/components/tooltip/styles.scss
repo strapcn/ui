@@ -1,0 +1,54 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin surface {
+  /* ==========================================================================
+     Tooltip
+     ========================================================================== */
+
+  .tooltip,
+  body > .tooltip {
+    --tooltip-max-width: 20rem;
+    --tooltip-padding-x: 0.75rem;
+    --tooltip-padding-y: 0.375rem;
+    --tooltip-font-size: 0.75rem;
+    --tooltip-color: var(--bs-bg-body);
+    --tooltip-bg: var(--bs-fg-body);
+    --tooltip-border-radius: 0.5rem;
+    --tooltip-opacity: 1;
+    --tooltip-arrow-width: 0.625rem;
+    --tooltip-arrow-height: 0.3125rem;
+
+    line-height: 1rem;
+  }
+
+  .tooltip.tooltip-kbd .tooltip-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-inline-end: 0.375rem;
+  }
+
+  .tooltip.tooltip-kbd .tooltip-inner code,
+  body > .tooltip.tooltip-kbd .tooltip-inner code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    min-height: 1.25rem;
+    padding-inline: 0.25rem;
+    font: inherit;
+    font-weight: 500;
+    color: inherit;
+    background: light-dark(
+      color-mix(in srgb, var(--tooltip-bg) 80%, var(--tooltip-color)),
+      color-mix(in srgb, var(--tooltip-bg) 90%, var(--tooltip-color))
+    );
+    border-radius: 0.375rem;
+  }
+
+  .tooltip.tooltip-formatted .tooltip-inner span,
+  body > .tooltip.tooltip-formatted .tooltip-inner span {
+    font-size: 0.75rem;
+    opacity: 0.8;
+  }
+}

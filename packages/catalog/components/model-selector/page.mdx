@@ -1,0 +1,61 @@
+---
+title: 'Model Selector'
+description: 'Pick the model and how hard it should think.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Model selector is a pair of controls: one chooses the model the agent runs, the other chooses the reasoning effort. Both are native `select` elements, so they submit ordinary form values and work without JavaScript. The `.strapcn-select` wrapper adds the styled list when the bundle is available.
+
+## In a prompt input
+
+Place the two selects in the composer toolbar, next to the send button. Keep a stable width for each trigger and let the toolbar wrap at narrow widths so neither value is cut down to an unreadable fragment.
+
+<Example name="model-selector" id="in-a-prompt-input" />
+
+## Model and effort
+
+Outside a composer, give each control a visible label and a short description. Group models by provider with native `optgroup`; the labels stay available in the list and the selected value is still one submitted string. Effort is a short ordered choice, so a normal select is enough.
+
+<Example name="model-selector" id="model-and-effort" />
+
+## Submitted values
+
+In the composer form, both controls keep their `name` attributes, so a normal form submission sends `model=gpt-5` and `effort=medium`. In a scripted client, read the same values and send them with the message:
+
+- The server maps the model value to a provider and model.
+- The effort value maps to that provider's reasoning option; providers that do not support it ignore it.
+- Treat unknown values as the application's default rather than trusting the client.
+- Keep the selected values when a send fails, so the person does not have to choose again.
+
+The application decides which combinations are available. Do not render a model that the current account or provider cannot use.
+
+## Accessibility
+
+- Give each select a visible `<label>` when there is room. In a compact composer, `aria-label` provides the name while the selected value stays visible in the trigger.
+- Keep the native `select` as the submitted control. The `.strapcn-select` trigger is an enhancement, not a replacement for the form value.
+- Make sure the selected value is readable at narrow widths. A truncated trigger is acceptable only when the full value is available in the list.
+- Do not change the model silently. If the application falls back to another model, state the change in text.
+- The toolbar is a group of independent controls; do not make it a single tab stop. Each select and the send button keep their own focus.
+- Disabled controls need a text explanation, not only reduced opacity.
+
+## Composition
+
+```text
+Model selector
+├─ Model select (name="model")
+├─ Provider optgroups
+├─ Effort select (name="effort")
+└─ Description (optional)
+```
+
+| Part            | Markup                                 | Purpose                                                     |
+| --------------- | -------------------------------------- | ----------------------------------------------------------- |
+| Wrapper         | `.strapcn-select[data-strapcn-select]` | Provides the styled list over a native select.              |
+| Model select    | `select[name="model"]`                 | Submits the chosen model.                                   |
+| Provider groups | `optgroup`                             | Labels model families without changing the submitted value. |
+| Effort select   | `select[name="effort"]`                | Submits the reasoning effort.                               |
+| Description     | `.form-text`                           | Explains what the choice changes, outside the option label. |
+
+The selects are complete form controls on their own. The styled list, the composer toolbar and the link to the agent request are composition; the request itself belongs to the application.

@@ -1,0 +1,48 @@
+services:
+  strapcn:
+    build: .
+    restart: unless-stopped
+    # Dokploy routes to this port over its internal network.
+    expose:
+      - '8080'
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  bunny-cache-purge:
+    image: curlimages/curl:8.21.0
+    profiles: [bunny]
+    depends_on:
+      strapcn:
+        condition: service_healthy
+    restart: 'no'
+    entrypoint: ['/bin/sh', '/usr/local/bin/purge-bunny-cache']
+    environment:
+      BUNNY_PULL_ZONE_ID: ${BUNNY_PULL_ZONE_ID:-}
+    configs:
+      - source: bunny_purge_script
+        target: /usr/local/bin/purge-bunny-cache
+    secrets:
+      - bunny_purge_api_key
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+configs:
+  bunny_purge_script:
+    file: ./docker/purge-bunny-cache.sh
+
+secrets:
+  bunny_purge_api_key:
+    environment: BUNNY_PURGE_API_KEY

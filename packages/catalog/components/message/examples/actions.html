@@ -1,0 +1,36 @@
+<div class="chat-message-group mx-auto" style="width: min(100%, 30rem)">
+  <div class="chat-message" data-align="end">
+    <div class="chat-message-avatar" aria-hidden="true">AM</div>
+    <div class="chat-message-content">
+      <div class="chat-message-header">You</div>
+      <div class="chat-bubble" data-variant="muted">
+        <div class="chat-bubble-content">
+          The deployment failed during dependency installation. Can you check the log?
+        </div>
+      </div>
+      <div class="chat-message-footer">
+        <button class="btn-text btn-xs" type="button">Edit</button>
+      </div>
+    </div>
+  </div>
+  <div class="chat-message">
+    <div class="chat-message-avatar" aria-hidden="true">S</div>
+    <div class="chat-message-content">
+      <div class="chat-message-header">Strap</div>
+      <div class="chat-bubble" data-variant="ghost">
+        <div class="chat-bubble-content">
+          <p class="mb-0">
+            The install stopped because <code>bun.lock</code> is older than <code>package.json</code>. Run
+            <code>bun install</code> locally and commit the updated lockfile.
+          </p>
+        </div>
+      </div>
+      <div class="chat-message-footer flex-wrap">
+        <button class="btn-text btn-xs" type="button">Copy</button>
+        <button class="btn-text btn-xs" type="button" aria-pressed="false">Good response</button>
+        <button class="btn-text btn-xs" type="button" aria-pressed="false">Bad response</button>
+        <button class="btn-text btn-xs" type="button">Retry</button>
+      </div>
+    </div>
+  </div>
+</div>

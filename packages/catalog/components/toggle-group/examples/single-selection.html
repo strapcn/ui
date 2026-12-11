@@ -1,0 +1,41 @@
+<form id="toggle-group-form">
+  <div class="mb-5">
+    <p class="form-label" id="density-label">Row density</p>
+    <div class="btn-group toggle-group flex-wrap" role="group" aria-labelledby="density-label">
+      <label class="btn-check btn-outline theme-secondary">
+        <input type="radio" name="density" value="compact" checked />
+        Compact
+      </label>
+      <label class="btn-check btn-outline theme-secondary">
+        <input type="radio" name="density" value="comfortable" />
+        Comfortable
+      </label>
+      <label class="btn-check btn-outline theme-secondary">
+        <input type="radio" name="density" value="roomy" />
+        Roomy
+      </label>
+    </div>
+  </div>
+  <div>
+    <p class="form-label" id="statuses-label">Include statuses</p>
+    <div class="btn-group toggle-group flex-wrap" role="group" aria-labelledby="statuses-label">
+      <label class="btn-check btn-outline theme-secondary">
+        <input type="checkbox" name="status" value="ready" checked />
+        Ready
+      </label>
+      <label class="btn-check btn-outline theme-secondary">
+        <input type="checkbox" name="status" value="sealed" />
+        Sealed
+      </label>
+      <label class="btn-check btn-outline theme-secondary">
+        <input type="checkbox" name="status" value="collected" />
+        Collected
+      </label>
+      <label class="btn-check btn-outline theme-secondary">
+        <input type="checkbox" name="status" value="archived" disabled />
+        Archive
+      </label>
+    </div>
+  </div>
+  <p class="mt-3 mb-0" id="toggle-status" role="status"></p>
+</form>

@@ -1,0 +1,63 @@
+.goal-drawer {
+  --bs-drawer-height: auto;
+  border-block-start: 1px solid var(--bs-border-color);
+  border-start-start-radius: 0.875rem;
+  border-start-end-radius: 0.875rem;
+}
+
+.goal-drawer > * {
+  width: min(100%, 22rem);
+  margin-inline: auto;
+}
+
+.drawer.goal-drawer .drawer-header {
+  gap: 6px;
+  align-items: center;
+  padding: 0;
+}
+
+.goal-drawer .drawer-handle {
+  width: 6.25rem;
+  margin-bottom: 8px;
+}
+
+.goal-drawer .drawer-title {
+  line-height: 1.5rem;
+}
+
+.goal-drawer .drawer-description {
+  text-align: center;
+}
+
+.drawer.goal-drawer .drawer-body {
+  display: grid;
+  gap: 16px;
+  padding-block: 16px 4px;
+}
+
+.goal-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--bs-fg-2);
+}
+
+.goal-controls output {
+  display: block;
+  font-size: clamp(2.5rem, 15vw, 4.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--bs-fg-body);
+  letter-spacing: -0.06em;
+}
+
+.goal-drawer svg {
+  display: block;
+  width: 96%;
+  margin-inline: auto;
+  color: light-dark(#8ec5ff, #2b7fff);
+}

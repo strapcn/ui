@@ -1,0 +1,54 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ---------------------------------------------------------------------
+       Validation feedback
+       --------------------------------------------------------------------- */
+    :is(.invalid-feedback, .valid-feedback) {
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    :is(.form-control, .form-select):is(.is-invalid, [aria-invalid='true']) {
+      border-color: light-dark(var(--bs-danger-fg), color-mix(in oklab, var(--bs-danger-fg) 50%, transparent));
+      box-shadow: 0 0 0 3px
+        light-dark(
+          color-mix(in oklab, var(--bs-danger-fg) 20%, transparent),
+          color-mix(in oklab, var(--bs-danger-fg) 40%, transparent)
+        );
+    }
+
+    :is(.form-control, .form-select):is(.is-invalid, [aria-invalid='true']):focus {
+      border-color: light-dark(var(--bs-danger-fg), color-mix(in oklab, var(--bs-danger-fg) 50%, transparent));
+      outline: 0;
+      box-shadow: 0 0 0 3px
+        light-dark(
+          color-mix(in oklab, var(--bs-danger-fg) 20%, transparent),
+          color-mix(in oklab, var(--bs-danger-fg) 40%, transparent)
+        );
+    }
+
+    .form-field:has(> :is(.form-control, .form-select)[aria-invalid='true']) > :is(label, .form-label) {
+      color: var(--bs-danger-fg);
+    }
+
+    .form-control:disabled,
+    .form-select:disabled {
+      pointer-events: none;
+      cursor: not-allowed;
+      background-color: color-mix(in oklab, var(--bs-bg-1) 50%, transparent);
+    }
+
+    .form-control[type='file']::file-selector-button {
+      height: 1.5rem;
+      min-height: 1.5rem;
+      padding: 0 0.5rem;
+      margin: 0 0.25rem 0 0;
+      color: inherit;
+      background-color: transparent;
+      border: 0;
+    }
+  }
+}

@@ -1,0 +1,47 @@
+---
+title: 'Data table'
+description: 'Filter and sort a real table with accessible header controls.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Components and Full initialize local filtering and column sorting on `[data-strapcn-data-table]`. Keep the sort controls in real table headers. The adapter also supports repeated and dynamically inserted tables through `StrapCN.init(root)`.
+
+Use this pattern for a few dozen local rows. For large or remote datasets, sort and filter on the server, add pagination and keep the same header and status announcements.
+
+## Filter and sort
+
+The filter is a labelled search input. Each sortable heading contains a button, and `aria-sort` describes the current order. The status line announces how many rows remain. Sorting and filtering only rearrange the preview rows.
+
+<Example name="data-table" id="filter-and-sort" />
+
+## Anatomy and states
+
+The table needs a caption, column headers with `scope="col"`, and a row header where the first cell identifies the record. Sorting belongs to a button inside the header, not to the `<th>` itself, so keyboard users can activate it.
+
+The filter has a visible label and a live row count. "No rows" is a real result of the filter; say so in the status region rather than leaving an unexplained empty table.
+
+## Row selection and pagination
+
+For row selection, add a dedicated checkbox cell at the start of each row and a select-all checkbox in a dedicated header cell. Keep the checkbox labelled with the row's identifier, expose the selected count in a status region, and leave the row's own link as the primary action. The [Checkbox](/components/checkbox) guide covers the mixed and indeterminate states.
+
+For more rows than fit one screen, paginate with the [Pagination](/components/pagination) component. Keep the caption, the current sort and the row count visible on each page, and announce the new range in the status region. Filtering and paging belong together: apply the filter before counting pages.
+
+## RTL
+
+Keep the caption, headers and cells in the document direction. The table's scroll container and the sort markers follow the writing direction; verify the first column and the row header stay aligned when the table scrolls horizontally.
+
+## Accessibility
+
+- Put `aria-sort="ascending"` or `"descending"` on the current column and `"none"` on the others.
+- Announce sort changes and the filtered row count through a polite status region.
+- Keep the caption and header relationships even when the table scrolls horizontally.
+- Do not replace header buttons with click handlers on `<th>`.
+- Test with a screen reader, then test keyboard-only use and a narrow viewport.
+
+## Related
+
+- [Table](/components/table/)
+- [Pagination](/components/pagination)
+- [List group](/components/list-group)

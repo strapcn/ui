@@ -1,0 +1,16 @@
+---
+interface Props {
+  mobile?: boolean;
+}
+
+const { mobile = false } = Astro.props;
+const path = Astro.url.pathname;
+---
+
+<nav class={mobile ? "docs-mobile-links" : "docs-topbar-links"} aria-label="Main navigation">
+  <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
+  <a href="/guide/introduction/" aria-current={path.startsWith('/guide') ? 'page' : undefined}>Docs</a>
+  <a href="/components/" aria-current={path.startsWith('/components') ? 'page' : undefined}>Components</a>
+  <a href="/blocks/" aria-current={path.startsWith('/blocks') ? 'page' : undefined}>Blocks</a>
+  <a href="/theme-designer/">Designer</a>
+</nav>

@@ -1,0 +1,211 @@
+---
+title: 'Code Block'
+description: 'Display code, terminal output and diffs with a header, line numbers, copy and wrap actions.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A code block groups a title, actions and a scrollable `pre` containing `code`. Use `.strapcn-code-block` with `data-strapcn-code-block`; the bundled script copies the code text and can toggle wrapping, line numbers and expanded output.
+
+The content is always left-to-right. A header follows the page direction, so the block also works in an RTL layout. Line numbers, diff markers and wrapping are presentation only and never change the copied code.
+
+## Features
+
+- Streams cheaply: a string child is one text node, and a highlighter can tokenize only new lines.
+- Copies cleanly: line numbers, diff markers and wrapping are omitted from the copied text, and blank lines survive.
+- Reads left to right inside an RTL page; the header follows the page direction.
+- Supports a title, actions, floating actions, line numbers, a start line, wrapping, highlighted lines, diffs, a height cap, Show More, small size and a destructive tone.
+- Scrolls by keyboard; floating actions show on focus as well as hover.
+- Fits in a message, a trace, tabs, a dialog or a prose container.
+
+## Composition
+
+```text
+CodeBlock
+├── CodeBlockHeader
+│   ├── CodeBlockTitle
+│   └── CodeBlockActions
+│       └── CodeBlockCopyButton
+├── CodeBlockActions (floating, when there is no header)
+├── CodeBlockContent
+│   └── CodeBlockLine
+└── CodeBlockFooter
+```
+
+## Usage
+
+Place `.strapcn-code-block` around a header and a `pre` with a `code` child, then add `data-strapcn-code-block`. The bundled script supplies copy, wrap, line-number, Show More and floating-action behavior.
+
+## Basic
+
+Pass terminal output or code as the `code` text. The copy action copies the code, not the title or button labels.
+
+<Example name="code-block" id="basic" />
+
+## Header
+
+The header holds a title and any number of actions. A long title truncates. Wrap the title in an anchor when it represents a file that can be opened.
+
+<Example name="code-block" id="header" />
+
+## Actions
+
+Put copy, download and wrap actions in `.strapcn-code-block-actions`. The wrap action is a toggle with `aria-pressed`; download saves the plain code as a text file.
+
+<Example name="code-block" id="actions" />
+
+## Floating Actions
+
+Without a header, place `.strapcn-code-block-actions` directly inside the block. The actions float at the top end, stay hidden until hover or focus, and remain visible on touch screens.
+
+<Example name="code-block" id="floating-actions" />
+
+## Line Numbers
+
+Add `data-line-numbers` to the content. A string is split into lines by the script, and the numbers are left out of a copied selection. Empty lines survive the copy.
+
+<Example name="code-block" id="line-numbers" />
+
+## Start Line
+
+Set `data-start-line` to number a snippet from the middle of a file. The gutter grows to fit the widest number.
+
+<Example name="code-block" id="start-line" />
+
+## Wrap
+
+Long lines scroll by default. Add `data-wrap="true"` or the actions toggle to wrap them. Wrapping suits errors and tool output.
+
+<Example name="code-block" id="wrap" />
+
+## Highlighted Lines
+
+Render each line as `.strapcn-code-block-line` and set `data-variant="highlighted"` on the lines to call out.
+
+<Example name="code-block" id="highlighted-lines" />
+
+## Diff
+
+Set `data-variant="added"` or `data-variant="removed"` on a line. Each line gets a `+` or `−` marker as well as a tint.
+
+<Example name="code-block" id="diff" />
+
+## Height
+
+Cap the content with a `max-height` style. The content scrolls inside the block, and `data-scroll-fade` fades the top and bottom edges.
+
+<Example name="code-block" id="height" />
+
+## Show More
+
+Use `.strapcn-code-block-footer` for a Show More action. Cap the content while collapsed and let the button update `aria-expanded` and `aria-controls`.
+
+<Example name="code-block" id="show-more" />
+
+### Max Height
+
+To keep a long block from taking over the page, raise the collapsed or expanded cap instead of removing it. The content scrolls and the edges fade as it scrolls. Set `--strapcn-code-block-collapsed-height` or `--strapcn-code-block-expanded-height` on the content.
+
+<Example name="code-block" id="show-more-2" />
+
+## Size
+
+Use `data-size="sm"` for tool and trace output. It has tighter padding and smaller code text.
+
+<Example name="code-block" id="size" />
+
+## Destructive
+
+Use `data-variant="destructive"` for errors and failed output. Keep the error text explicit.
+
+<Example name="code-block" id="destructive" />
+
+## Trace
+
+A code block fits inside a trace detail. Use `data-size="sm"` and let the trace row own the title and expanded state.
+
+<Example name="code-block" id="trace" />
+
+## Tabs
+
+Use Bootstrap tabs when several files share one block. Give each tab a named code block; the code stays selectable and copyable.
+
+<Example name="code-block" id="tabs" />
+
+## Message
+
+A code block can sit between paragraphs inside a chat message. Keep the surrounding prose as real text and the code as real code.
+
+<Example name="code-block" id="message" />
+
+## Typeset
+
+strapcn does not ship a separate typeset runtime. Place the block inside your prose container and keep the block's own padding, colors and typography. The surrounding prose keeps the space above the block; the code content stays visually distinct from paragraphs.
+
+<Example name="code-block" id="typeset" />
+
+## RTL
+
+Code always reads left to right. The header follows the page direction.
+
+<Example name="code-block" id="rtl" />
+
+## Syntax Highlighting
+
+Add trusted `.strapcn-code-token` spans with `--strapcn-code-token-light` and `--strapcn-code-token-dark` colors. The component does not run a highlighter or execute code.
+
+<Example name="code-block" id="syntax-highlighting" />
+
+For application-level highlighting, render the token markup from a trusted highlighter. Server rendering, streaming updates and Markdown fences belong to the application; the native block only displays the resulting text and markup. Keep the copy source in sync with the rendered lines when a highlighter replaces text nodes.
+
+### Languages
+
+A highlighter can emit different token styles per language. The block itself only needs the resulting spans. An unknown language can stay plain text.
+
+<Example name="code-block" id="syntax-highlighting-2" />
+
+### Terminal Output
+
+Terminal colors are also just token spans. Without a trusted ANSI renderer, escape codes stay visible as text; keep the copy source readable.
+
+<Example name="code-block" id="syntax-highlighting-3" />
+
+### Server Rendering
+
+Render highlighted token spans on the server when possible. The browser receives the same markup and the copy source stays the original text.
+
+### Streaming
+
+When new output streams in, append lines or text nodes and keep the copy source in sync. Avoid replacing the whole content on every update; it moves the reader's scroll position.
+
+### Markdown
+
+A Markdown renderer can route fenced code to this block. Keep inline code inline and render the fence as a real `pre` with a `code` child.
+
+## Accessibility
+
+- The content is a focusable `pre` with `dir="ltr"` and a `code` child, so keyboard users can scroll it.
+- The copy button is labelled and the status region announces success or failure.
+- Line numbers, diff markers and wrap controls are visual aids; the copied text omits them.
+- Diff lines carry a `+` or `−` marker as well as color.
+- Give a wrap toggle `aria-pressed` and a Show More button `aria-expanded` plus `aria-controls`.
+- Keep code content left-to-right in RTL layouts; only the header follows the page direction.
+
+## API Reference
+
+| Part                          | Contract                                                                                                                                           |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.strapcn-code-block`         | Root surface. `data-size="sm"` and `data-variant="destructive"` change the tone.                                                                   |
+| `.strapcn-code-block-header`  | Holds the title and actions.                                                                                                                       |
+| `.strapcn-code-block-title`   | Truncating filename or label; may wrap an anchor.                                                                                                  |
+| `.strapcn-code-block-actions` | Action row in a header, or a floating row directly inside the root.                                                                                |
+| `.strapcn-code-block-content` | Focusable `pre`. Supports `data-line-numbers`, `data-start-line`, `data-wrap`, `data-scroll-fade`, `is-wrapped`, `is-collapsed` and `is-expanded`. |
+| `.strapcn-code-block-line`    | One line. `data-variant` is `added`, `removed` or `highlighted`; `data-line` sets the gutter number.                                               |
+| `.strapcn-code-block-footer`  | Footer slot for Show More or another action.                                                                                                       |
+| `data-strapcn-copy-code`      | Copy action. The copied text omits gutters and markers.                                                                                            |
+| `data-strapcn-download-code`  | Download action. Saves the plain code as a `.txt` file named after the title.                                                                      |
+| `data-strapcn-wrap-code`      | Toggle with `aria-pressed`.                                                                                                                        |
+| `data-strapcn-show-more`      | Toggle with `aria-expanded` and `aria-controls`.                                                                                                   |
+
+`StrapCN.CodeBlock.getOrCreateInstance(element)`, `getText()`, `download()`, `copy()` and `dispose()` are available.

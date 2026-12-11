@@ -1,0 +1,77 @@
+---
+title: 'Combobox'
+description: 'Autocomplete input with a list of suggestions.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+An editable Combobox lets people type to narrow a set of known choices. Use `data-strapcn-combobox-empty` on the input wrapper with a `data-combobox-trigger` button for the chevron, followed by a `.menu`. The bundled JavaScript opens the list from either the input or the chevron. With chips or a standalone popup trigger, use `data-bs-toggle="combobox"` as shown below.
+
+`data-bs-name` creates a hidden input for the chosen value. `data-bs-offset="0,6"` places the list 6px from the control. Use the arrow keys to highlight an option, Enter to select it and Escape to close the list.
+
+## Basic
+
+A simple combobox with a list of frameworks.
+
+<Example name="combobox" id="basic" />
+
+## Multiple
+
+A combobox with multiple selection using `data-bs-multiple` and chips.
+
+<Example name="combobox" id="multiple" />
+
+## Clear Button
+
+The clear button replaces the chevron while a value is selected. Clearing the selection returns focus to the input.
+
+<Example name="combobox" id="clear-button" />
+
+## Groups
+
+Use group labels and separators to organize related choices.
+
+<Example name="combobox" id="groups" />
+
+## Custom Items
+
+Render custom content inside each option while the editor keeps the item label.
+
+<Example name="combobox" id="custom-items" />
+
+## Invalid
+
+Use `aria-invalid="true"` to make the combobox invalid.
+
+<Example name="combobox" id="invalid" />
+
+## Disabled
+
+Use the `disabled` attribute to disable the combobox.
+
+<Example name="combobox" id="disabled" />
+
+## Auto Highlight
+
+Add `data-strapcn-combobox-auto-highlight` to automatically highlight the first item while filtering.
+
+<Example name="combobox" id="auto-highlight" />
+
+## Popup
+
+Trigger the combobox from a button and move the search input inside the menu.
+
+<Example name="combobox" id="popup" />
+
+## Input Group
+
+Add an icon to the combobox with a leading addon inside the control.
+
+<Example name="combobox" id="input-group" />
+
+## RTL
+
+Combobox placement, addons and chips use logical space. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="combobox" id="rtl" />

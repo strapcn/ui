@@ -1,0 +1,56 @@
+{
+  "name": "data-table",
+  "type": "component",
+  "title": "Data table",
+  "description": "Filter and sort a real table with accessible header controls.",
+  "categories": ["data-display"],
+  "requirements": ["Components or Full CSS and JavaScript"],
+  "meta": {
+    "docs": "/components/data-table",
+    "order": 42
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "filter-and-sort",
+      "title": "Filter and sort",
+      "html": "examples/filter-and-sort.html",
+      "preview": {
+        "height": 760,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/table", "components/input", "components/button"],
+    "shadcn": "data-table",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 650
+          }
+        ]
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "DataTable",
+        "selector": "[data-strapcn-data-table]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "filterable and sortable semantic tables."
+  }
+}

@@ -1,0 +1,84 @@
+<div
+  id="route-carousel"
+  class="carousel"
+  aria-roledescription="carousel"
+  data-bs-ends="stop"
+  role="region"
+  aria-label="Collection stops"
+>
+  <div class="carousel-inner">
+    <section
+      class="carousel-item active bg-1 p-6"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="1 of 3"
+      style="min-height: 10rem"
+    >
+      <h2 class="fs-lg">Reception shelf</h2>
+      <p class="mb-0 fg-2">First stop: collect labelled parcels.</p>
+    </section>
+    <section
+      class="carousel-item bg-2 p-6"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="2 of 3"
+      style="min-height: 10rem"
+    >
+      <h2 class="fs-lg">Workshop desk</h2>
+      <p class="mb-0 fg-2">Second stop: confirm protective packaging.</p>
+    </section>
+    <section
+      class="carousel-item bg-1 p-6"
+      role="group"
+      aria-roledescription="slide"
+      aria-label="3 of 3"
+      style="min-height: 10rem"
+    >
+      <h2 class="fs-lg">Library locker</h2>
+      <p class="mb-0 fg-2">Final stop: leave a collection receipt.</p>
+    </section>
+  </div>
+  <div class="d-flex gap-2 mt-3">
+    <button
+      class="btn-outline theme-secondary btn-icon btn-sm rounded-pill"
+      type="button"
+      data-bs-target="#route-carousel"
+      data-bs-slide="prev"
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M20 12H4m7-7-7 7 7 7"></path>
+      </svg>
+      <span class="visually-hidden">Previous stop</span></button
+    ><button
+      class="btn-outline theme-secondary btn-icon btn-sm rounded-pill"
+      type="button"
+      data-bs-target="#route-carousel"
+      data-bs-slide="next"
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 12h16m-7-7 7 7-7 7"></path>
+      </svg>
+      <span class="visually-hidden">Next stop</span>
+    </button>
+  </div>
+</div>

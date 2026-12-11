@@ -1,0 +1,19 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ==========================================================================
+       Spinner
+       ========================================================================== */
+
+    .spinner-border {
+      --spinner-width: 1em;
+      --spinner-height: 1em;
+      --spinner-border-width: max(2px, 0.125em);
+
+      width: 1em;
+      height: 1em;
+      border-width: max(2px, 0.125em);
+    }
+  }
+}

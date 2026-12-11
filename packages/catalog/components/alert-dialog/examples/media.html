@@ -1,0 +1,38 @@
+<button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#alert-dialog-media">
+  Share Project
+</button>
+<dialog
+  class="dialog"
+  id="alert-dialog-media"
+  data-bs-backdrop="static"
+  role="alertdialog"
+  aria-labelledby="alert-dialog-media-title"
+  aria-describedby="alert-dialog-media-description"
+>
+  <div class="dialog-header">
+    <div class="alert-dialog-media" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M12 2a10 10 0 0 1 7.38 16.75"></path>
+        <path d="M12 8v8M16 12H8"></path>
+        <path
+          d="M2.5 8.875a10 10 0 0 0-.5 3M2.83 16a10 10 0 0 0 2.43 3.4M4.636 5.235a10 10 0 0 1 .891-.857M8.644 21.42a10 10 0 0 0 7.631-.38"
+        ></path>
+      </svg>
+    </div>
+    <h2 class="dialog-title" id="alert-dialog-media-title">Share this project?</h2>
+    <p class="dialog-description" id="alert-dialog-media-description">
+      Anyone with the link will be able to view and edit this project.
+    </p>
+  </div>
+  <div class="dialog-footer">
+    <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="dialog" autofocus>Cancel</button>
+    <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Share</button>
+  </div>
+</dialog>

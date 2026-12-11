@@ -1,0 +1,204 @@
+<div
+  class="d-grid"
+  id="attachment-states"
+  tabindex="-1"
+  style="gap: 0.5rem; width: min(100%, 24rem); margin: 3rem auto"
+>
+  <div class="chat-attachment" data-state="idle">
+    <div class="chat-attachment-media" aria-hidden="true">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="M12 6v6l4 2"></path>
+      </svg>
+    </div>
+    <div class="chat-attachment-content">
+      <span class="chat-attachment-title">selected-file.pdf</span
+      ><span class="chat-attachment-description">Ready to upload</span>
+    </div>
+    <button
+      class="chat-attachment-action"
+      type="button"
+      aria-label="Remove selected-file.pdf from preview"
+      data-remove-attachment
+    >
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="chat-attachment" data-state="uploading">
+    <div class="chat-attachment-media" aria-hidden="true">
+      <svg
+        class="chat-attachment-spinner"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      >
+        <path d="M21 12a9 9 0 1 1-6.219-8.56"></path>
+      </svg>
+    </div>
+    <div class="chat-attachment-content">
+      <span class="chat-attachment-title">design-system.zip</span
+      ><span class="chat-attachment-description">Uploading · 64%</span
+      ><progress class="visually-hidden" value="64" max="100" aria-label="Uploading design-system.zip">64%</progress>
+    </div>
+    <button
+      class="chat-attachment-action"
+      type="button"
+      aria-label="Remove design-system.zip from preview"
+      data-remove-attachment
+    >
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="chat-attachment" data-state="processing">
+    <div class="chat-attachment-media" aria-hidden="true">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+        <path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"></path>
+      </svg>
+    </div>
+    <div class="chat-attachment-content">
+      <span class="chat-attachment-title">market-research.pdf</span
+      ><span class="chat-attachment-description">Processing document</span>
+    </div>
+    <button
+      class="chat-attachment-action"
+      type="button"
+      aria-label="Remove market-research.pdf from preview"
+      data-remove-attachment
+    >
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="chat-attachment" data-state="error">
+    <div class="chat-attachment-media" aria-hidden="true">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
+        <path d="M12 9v4M12 17h.01"></path>
+      </svg>
+    </div>
+    <div class="chat-attachment-content">
+      <span class="chat-attachment-title">financial-model.xlsx</span
+      ><span class="chat-attachment-description">Upload failed. Try again.</span>
+    </div>
+    <button
+      class="chat-attachment-action"
+      type="button"
+      aria-label="Remove financial-model.xlsx from preview"
+      data-remove-attachment
+    >
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+  <div class="chat-attachment" data-state="done">
+    <div class="chat-attachment-media" aria-hidden="true">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M20 6 9 17l-5-5"></path>
+      </svg>
+    </div>
+    <div class="chat-attachment-content">
+      <span class="chat-attachment-title">uploaded-report.pdf</span
+      ><span class="chat-attachment-description">Uploaded · 1.8 MB</span>
+    </div>
+    <button
+      class="chat-attachment-action"
+      type="button"
+      aria-label="Remove uploaded-report.pdf from preview"
+      data-remove-attachment
+    >
+      <svg
+        width="12"
+        height="12"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+  </div>
+</div>

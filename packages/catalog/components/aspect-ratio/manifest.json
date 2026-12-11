@@ -1,0 +1,70 @@
+{
+  "name": "aspect-ratio",
+  "type": "component",
+  "title": "Aspect ratio",
+  "description": "Constrain media to a chosen width-to-height ratio.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "bootstrap": true,
+    "docs": "/components/aspect-ratio",
+    "order": 49
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "css": "examples/reference.css",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "square",
+      "title": "Square",
+      "html": "examples/square.html",
+      "css": "examples/square.css",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "portrait",
+      "title": "Portrait",
+      "html": "examples/portrait.html",
+      "css": "examples/portrait.css",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "css": "examples/rtl.css",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "aspect-ratio"
+  },
+  "overview": {
+    "summary": "reserved media proportions."
+  }
+}

@@ -1,0 +1,55 @@
+<div class="btn-group" role="group" aria-label="Copilot actions">
+  <button class="btn-outline theme-secondary" type="button">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 8V4H8"></path>
+      <rect x="4" y="8" width="16" height="12" rx="2"></rect>
+      <path d="M2 14h2"></path>
+      <path d="M20 14h2"></path>
+      <path d="M9 13v2"></path>
+      <path d="M15 13v2"></path>
+    </svg>
+    Copilot
+  </button>
+  <button
+    class="btn-outline theme-secondary btn-icon"
+    type="button"
+    aria-label="Open Popover"
+    data-bs-toggle="interactive-popover"
+    data-bs-target="#button-group-popover"
+    data-bs-placement="bottom-end"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6"></path>
+    </svg>
+  </button>
+  <div
+    class="popover popover-interactive"
+    id="button-group-popover"
+    popover="manual"
+    role="dialog"
+    aria-labelledby="button-group-popover-title"
+    aria-describedby="button-group-popover-description"
+  >
+    <h3 id="button-group-popover-title">Start a new task with Copilot</h3>
+    <p id="button-group-popover-description">Describe your task in natural language.</p>
+    <label class="visually-hidden" for="button-group-task">Task Description</label>
+    <textarea class="form-control" id="button-group-task" placeholder="I need to..."></textarea>
+    <p>Copilot will open a pull request for review.</p>
+  </div>
+</div>

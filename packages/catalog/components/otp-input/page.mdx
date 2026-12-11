@@ -1,0 +1,67 @@
+---
+title: 'OTP input'
+description: 'Use one real input behind the native OTP slots.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+The `.otp` wrapper contains one named input holding the complete code. The runtime creates visual slots; do not split the submitted value across six unrelated inputs.
+
+Pasting, editing and keyboard movement operate on that input. `getValue()`, `setValue()` and `clear()` are public APIs. The wrapper emits `input.bs.otpInput` and `complete.bs.otpInput` with `event.value`.
+
+This six-digit example validates only format. A real verification flow needs a server, expiry and attempt handling; no authentication occurs here.
+
+## Pattern
+
+Use `data-bs-type="numeric"` for digits, or omit it for the default numeric pattern. The input keeps the value; slots only render it.
+
+<Example name="otp-input" id="pattern" />
+
+## Separator
+
+Use `data-bs-groups` to insert separators between slot groups. The submitted value has no separator.
+
+<Example name="otp-input" id="separator" />
+
+## Disabled
+
+A disabled input cannot be edited or submitted. Use `.otp-spaced` to leave a small gap between groups. The slots remain visible at reduced opacity.
+
+<Example name="otp-input" id="disabled" />
+
+## Controlled
+
+Use the public API to set or clear the value. The wrapper emits its current value on `input.bs.otpInput`.
+
+<Example name="otp-input" id="controlled" />
+
+## Invalid
+
+Set `aria-invalid="true"` on the input. The slots get a destructive border and each connected group shares a ring.
+
+<Example name="otp-input" id="invalid" />
+
+## Four Digits
+
+Set `data-bs-length` and `maxlength` to four for PIN-style codes.
+
+<Example name="otp-input" id="four-digits" />
+
+## Alphanumeric
+
+Use `data-bs-type="alphanumeric"` to accept letters and digits. The submitted value keeps its original case.
+
+<Example name="otp-input" id="alphanumeric" />
+
+## Form
+
+The verification card validates all six digits as one field. Connect the submit and resend actions to your application. The help buttons open local tips that you can replace with your recovery and support links. The preview enables Verify only after it installs a local submit handler, so the code stays in the browser.
+
+<Example name="otp-input" id="form" />
+
+## RTL
+
+Slot order and separators use logical placement. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="otp-input" id="rtl" />

@@ -1,0 +1,93 @@
+{
+  "name": "alert-dialog",
+  "type": "component",
+  "title": "Alert dialog",
+  "description": "Confirm a consequential action with a named native dialog.",
+  "categories": ["overlays"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/alert-dialog",
+    "order": 35
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    },
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    },
+    {
+      "id": "small",
+      "title": "Small",
+      "html": "examples/small.html",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    },
+    {
+      "id": "media",
+      "title": "Media",
+      "html": "examples/media.html",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    },
+    {
+      "id": "small-with-media",
+      "title": "Small with Media",
+      "html": "examples/small-with-media.html",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    },
+    {
+      "id": "destructive",
+      "title": "Destructive",
+      "html": "examples/destructive.html",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/dialog"],
+    "shadcn": "alert-dialog"
+  },
+  "overview": {
+    "summary": "native confirmation dialogs."
+  }
+}

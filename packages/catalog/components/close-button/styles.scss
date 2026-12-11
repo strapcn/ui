@@ -1,0 +1,85 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin close {
+  /* Close controls */
+
+  .dialog:where(:not([id='searchModal'])) .btn-close,
+  .drawer:where(:not([id='docs-sidebar'])) .btn-close {
+    --btn-close-size: var(--bs-btn-close-size, 1rem);
+    --btn-close-opacity: var(--bs-btn-close-opacity, 1);
+    --btn-close-hover-opacity: var(--bs-btn-close-hover-opacity, 1);
+    --btn-close-focus-opacity: var(--bs-btn-close-focus-opacity, 1);
+
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.5rem;
+    display: block;
+    box-sizing: border-box;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    margin: 0;
+    background-color: transparent;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: var(--btn-close-size);
+    mask-image: none;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+  }
+
+  .drawer:where(:not([id='docs-sidebar'])) .btn-close {
+    inset-block-start: 0.75rem;
+    inset-inline-end: 0.75rem;
+  }
+
+  .drawer.drawer-end:dir(rtl):where(:not([id='docs-sidebar'])) .btn-close {
+    inset-inline-end: calc(0.75rem + var(--drawer-border-width));
+  }
+
+  :is(.dialog, .drawer) .btn-close:hover {
+    background-color: light-dark(var(--bs-bg-1), color-mix(in oklab, var(--bs-bg-1) 50%, transparent));
+  }
+
+  :is(.dialog, .drawer) .btn-close:focus-visible {
+    border-color: var(--shadcn-ring);
+    outline: 0;
+    box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+  }
+
+  [data-bs-theme='dark'] .dialog .btn-close,
+  [data-bs-theme='dark'] .drawer .btn-close {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fafafa' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+  }
+
+  @media (forced-colors: active) {
+    .dialog:where(:not([id='searchModal'])) .btn-close,
+    .drawer:where(:not([id='docs-sidebar'])) .btn-close {
+      color: CanvasText;
+      background: transparent;
+    }
+
+    [data-bs-theme='dark'] .dialog .btn-close,
+    [data-bs-theme='dark'] .drawer .btn-close {
+      background-image: none;
+    }
+
+    :is(.dialog, .drawer) .btn-close:focus-visible {
+      border-color: Highlight;
+      box-shadow: none;
+    }
+
+    .dialog:where(:not([id='searchModal'])) .btn-close::before,
+    .drawer:where(:not([id='docs-sidebar'])) .btn-close::before {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      font-size: 1.25rem;
+      line-height: 1;
+      color: CanvasText;
+      content: '×';
+      place-items: center;
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "chart",
+  "type": "component",
+  "title": "Chart",
+  "description": "Summarize data with accessible CSS and SVG charts.",
+  "categories": ["data-display"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/chart",
+    "order": 49
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "a-chart-card-with-a-summary-table",
+      "title": "A chart card with a summary table",
+      "html": "examples/a-chart-card-with-a-summary-table.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/card", "components/table"],
+    "shadcn": "chart",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 660
+          }
+        ]
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "export": "initializeChart",
+        "selector": "[data-parcel-chart]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "chart cards with accessible summaries."
+  }
+}

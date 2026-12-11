@@ -1,0 +1,13 @@
+.resizable-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.resizable-grip {
+  display: block;
+  width: 0.25rem;
+  height: 1.5rem;
+  background: var(--bs-border-color);
+  border-radius: 999px;
+}

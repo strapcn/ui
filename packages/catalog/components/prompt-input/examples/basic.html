@@ -1,0 +1,39 @@
+<form class="mx-auto" style="width: min(100%, 32rem)" aria-label="Message the agent">
+  <div class="form-field">
+    <label class="visually-hidden" for="prompt-basic">Message</label>
+    <div class="input-group flex-column align-items-stretch">
+      <textarea
+        class="form-control"
+        id="prompt-basic"
+        name="message"
+        rows="3"
+        placeholder="Ask the agent to change your code..."
+        aria-describedby="prompt-basic-help"
+        required
+      ></textarea>
+      <div class="input-group-text justify-content-between gap-2">
+        <span class="small fg-3">Shift+Enter for a new line</span>
+        <button class="btn-solid theme-primary btn-icon btn-sm" type="submit" aria-label="Send message">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m5 12 7-7 7 7"></path>
+            <path d="M12 19V5"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <p class="form-text" id="prompt-basic-help">
+      The markup keeps Enter and Shift+Enter as newline keys. The Keyboard section shows how to add an Enter-to-send
+      shortcut.
+    </p>
+  </div>
+</form>

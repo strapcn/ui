@@ -1,0 +1,53 @@
+---
+import DefaultHero from '@astrojs/starlight/components/Hero.astro';
+import { LinkButton } from '@astrojs/starlight/components';
+import BrandMerge from '../home/BrandMerge.astro';
+
+const { data } = Astro.locals.starlightRoute.entry;
+const hero = Astro.url.pathname === '/' ? data.hero : undefined;
+const eyebrow = hero?.image && 'html' in hero.image ? hero.image.html : undefined;
+const actions = hero?.actions ?? [];
+---
+
+{
+  hero && !data.draft && (!hero.image || eyebrow) ? (
+    <div class="hero home-hero">
+      {eyebrow && <div class="hero-html sl-flex" set:html={eyebrow} />}
+      <div class="sl-flex stack">
+        <div class="sl-flex copy">
+          <h1 id="_top" data-page-title set:html={hero.title ?? data.title} />
+          <BrandMerge />
+          {hero.tagline && <div class="tagline" set:html={hero.tagline} />}
+        </div>
+        {actions.length > 0 && (
+          <div class="sl-flex actions">
+            {actions.map(({ attrs: { class: className, ...attrs } = {}, icon, link, text, variant }) => (
+              <LinkButton href={link} {variant} icon={icon?.name} class:list={[className]} {...attrs}>
+                {text}
+                {icon?.html && <Fragment set:html={icon.html} />}
+              </LinkButton>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  ) : (
+    <DefaultHero />
+  )
+}
+
+<style>
+  .home-hero {
+    display: grid;
+    align-items: center;
+  }
+
+  .stack,
+  .copy {
+    flex-direction: column;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+</style>

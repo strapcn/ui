@@ -1,0 +1,87 @@
+---
+title: 'Bubble'
+description: 'Frame conversational content with alignment, variants and reactions.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A bubble provides the message surface for a conversation. Use a [Message](/components/message) when the row also needs an avatar, sender, timestamp, or message-level controls.
+
+<Example name="bubble" id="reference" />
+
+## Variants
+
+Use a variant for the level of emphasis the message needs. The default surface uses the primary theme; the ghost variant is unframed and can fill the row.
+
+<Example name="bubble" id="variants" />
+
+## Alignment
+
+`data-align="end"` moves an individual bubble to the inline end, including in RTL.
+
+<Example name="bubble" id="alignment" />
+
+## Bubble Group
+
+Group consecutive messages to keep their spacing consistent. Put alignment on each bubble.
+
+<Example name="bubble" id="bubble-group" />
+
+## Links and Buttons
+
+Use an anchor for navigation or a button for an action. Supply the actual action in your application.
+
+<Example name="bubble" id="links-and-buttons" />
+
+## Reactions
+
+Use `data-align="start"` to place a reaction at the inline start, and `data-side="top"` to anchor it above the bubble. Leave enough vertical space for the overlap.
+
+<Example name="bubble" id="reactions" />
+
+## Show More / Collapsible
+
+A native disclosure keeps long content accessible without additional JavaScript.
+
+<Example name="bubble" id="show-more-collapsible" />
+
+## Tooltip
+
+An icon-only reaction can expose supporting text in a tooltip. Give the control its own accessible name.
+
+<Example name="bubble" id="read-on-jan-5-2026-at-4-32-pm" />
+
+## Popover
+
+Use a popover for details that are helpful but not essential to the message.
+
+<Example name="bubble" id="popover" />
+
+## RTL
+
+Bubble alignment and reaction placement use logical directions. Change the language to compare the reading orders.
+
+<Example name="bubble" id="rtl" />
+
+## Accessibility
+
+Give a group of decorative reaction icons an accessible description, and label icon-only reaction buttons by their action. Interactive bubbles must be keyboard-operable with visible focus. Identify senders and message states in text as well as by alignment or color.
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Customization
+
+Set `--bs-chat-bubble-primary-bg` and `--bs-chat-bubble-primary-fg` together when changing the primary surface. Use `--bs-chat-bubble-tinted-fg` to customize tinted text. Use real buttons for interactive reactions and provide an accessible name for icon-only controls.
+
+## Reference
+
+| Class or attribute                        | Purpose                                                                                                       |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `.chat-bubble-group`                      | Stack consecutive bubbles with consistent spacing.                                                            |
+| `.chat-bubble` and `.chat-bubble-content` | Provide the aligned container and visible message surface.                                                    |
+| `data-variant`                            | Choose `secondary`, `muted`, `tinted`, `outline`, `destructive`, or `ghost`; omit it for the primary surface. |
+| `data-align="end"`                        | Move a bubble to the inline end.                                                                              |
+| `.chat-bubble-reactions`                  | Attach reactions; use `data-side="top"` or `data-align="start"` when needed.                                  |
+
+Static bubbles and native disclosure need no script. The tooltip uses Bootstrap's Tooltip, and the popover uses strapcn's interactive popover from the JavaScript bundle.

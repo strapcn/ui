@@ -1,0 +1,57 @@
+{
+  "name": "features",
+  "type": "block",
+  "title": "Features",
+  "description": "Explain what Acme does with a restrained feature grid or list.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "three-column-feature-grid",
+      "title": "Three-column feature grid",
+      "html": "examples/three-column-feature-grid.html",
+      "preview": {
+        "height": 560,
+        "align": "start"
+      }
+    },
+    {
+      "id": "split-feature-list-with-one-action",
+      "title": "Split feature list with one action",
+      "html": "examples/split-feature-list-with-one-action.html",
+      "preview": {
+        "height": 560,
+        "align": "start"
+      }
+    },
+    {
+      "id": "connected-features-in-one-card",
+      "title": "Connected features in one card",
+      "html": "examples/connected-features-in-one-card.html",
+      "preview": {
+        "height": 560,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/features",
+    "order": 41
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "requires": ["components/badge", "components/card"],
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "feature grids, lists and connected cards.",
+    "order": 28
+  }
+}

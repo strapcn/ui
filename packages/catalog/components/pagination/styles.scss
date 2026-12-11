@@ -1,0 +1,110 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ==========================================================================
+       Pagination
+       ========================================================================== */
+
+    .pagination {
+      --pagination-min-height: 2rem;
+      --pagination-color: var(--bs-fg-body);
+      --pagination-bg: transparent;
+      --pagination-border-width: 0;
+      --pagination-border-color: transparent;
+      --pagination-border-radius: 0.625rem;
+      --pagination-hover-color: var(--bs-fg-body);
+      --pagination-hover-bg: var(--bs-bg-1);
+      --pagination-hover-border-color: transparent;
+      --pagination-active-color: var(--bs-fg-body);
+      --pagination-active-bg: var(--bs-bg-body);
+      --pagination-active-border-color: var(--bs-border-color);
+
+      gap: 0.125rem;
+      padding: 0;
+      margin: 0;
+    }
+
+    .page-item {
+      display: flex;
+      margin: 0;
+    }
+
+    .page-item:not(:first-child) .page-link {
+      margin-inline-start: 0;
+    }
+
+    .page-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      min-width: 2rem;
+      height: 2rem;
+      min-height: 2rem;
+      padding: 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.25rem;
+      color: var(--bs-fg-body);
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-radius: 0.625rem;
+      box-shadow: none;
+    }
+
+    @media (min-width: 36rem) {
+      .page-link:has(> svg:first-child + span) {
+        padding-inline: 0.375rem 0.625rem;
+      }
+
+      .page-link:has(> span + svg:last-child) {
+        padding-inline: 0.625rem 0.375rem;
+      }
+    }
+
+    .page-link:dir(rtl) > svg[data-directional] {
+      scale: -1 1;
+    }
+
+    .page-link:hover {
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-1);
+      border-color: transparent;
+    }
+
+    :is(
+      .page-link.active,
+      .page-link[aria-current='page'],
+      .active > .page-link,
+      .page-item[aria-current='page'] > .page-link
+    ) {
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-body);
+      border-color: var(--bs-border-color);
+      box-shadow: var(--shadcn-display-shadow-xs);
+    }
+
+    .pagination .page-link:focus-visible {
+      z-index: 2;
+      outline: 0;
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    :is(.page-link.disabled, .disabled > .page-link, .page-link:disabled) {
+      color: var(--bs-fg-3);
+      pointer-events: none;
+      background-color: transparent;
+      border-color: transparent;
+      opacity: 0.5;
+    }
+
+    .page-item:first-child .page-link,
+    .page-item:last-child .page-link {
+      border-start-start-radius: 0.625rem;
+      border-start-end-radius: 0.625rem;
+      border-end-start-radius: 0.625rem;
+      border-end-end-radius: 0.625rem;
+    }
+  }
+}

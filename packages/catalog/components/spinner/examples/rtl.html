@@ -1,0 +1,14 @@
+<div id="spinner-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="spinner-rtl-language">Preview language</label>
+    <select class="form-control" id="spinner-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div id="spinner-rtl" dir="rtl" lang="ar" role="status" class="d-flex align-items-center gap-3">
+    <span class="spinner-border" aria-hidden="true"></span>
+    <span data-rtl-text="message">جارٍ تجهيز معاينة المجموعة…</span>
+  </div>
+</div>

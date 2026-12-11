@@ -1,0 +1,75 @@
+<div id="drawer-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="drawer-rtl-language">Preview language</label>
+    <select class="form-control" id="drawer-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <button
+    class="btn-outline theme-secondary"
+    type="button"
+    data-bs-toggle="drawer"
+    data-bs-target="#rtl-drawer"
+    data-goal-text="trigger"
+  >
+    Open drawer
+  </button>
+  <dialog
+    dir="rtl"
+    lang="ar"
+    class="drawer drawer-bottom goal-drawer"
+    id="rtl-drawer"
+    aria-labelledby="rtl-goal-title"
+    aria-describedby="rtl-goal-description"
+  >
+    <div class="drawer-header">
+      <span class="drawer-handle" aria-hidden="true"></span>
+      <h2 class="drawer-title" id="rtl-goal-title" data-goal-text="title">Move Goal</h2>
+      <p class="drawer-description" id="rtl-goal-description" data-goal-text="description">
+        Choose your daily activity target.
+      </p>
+    </div>
+    <div class="drawer-body">
+      <div class="goal-controls">
+        <button
+          class="btn-outline theme-secondary btn-icon rounded-pill"
+          data-step="-10"
+          type="button"
+          aria-label="Decrease goal"
+        >
+          −
+        </button>
+        <div>
+          <output aria-labelledby="rtl-goal-unit">350</output
+          ><span id="rtl-goal-unit" data-goal-text="unit">Calories/day</span>
+        </div>
+        <button
+          class="btn-outline theme-secondary btn-icon rounded-pill"
+          data-step="10"
+          type="button"
+          aria-label="Increase goal"
+        >
+          +
+        </button>
+      </div>
+      <svg viewBox="0 0 338 110" role="img" aria-label="Daily activity over the last thirteen days">
+        <path
+          fill="none"
+          stroke="currentColor"
+          stroke-width="21"
+          d="M11 110V0m26 110V28m26 82V55m26 55V28m26 82V55m26 55V34m26 76V58m26 52V44m26 66V28m26 82V55m26 55V34m26 76V58m26 52V14"
+        ></path>
+      </svg>
+    </div>
+    <div class="drawer-footer">
+      <button class="btn-solid theme-primary" type="button" data-bs-dismiss="drawer" data-goal-text="save">
+        Submit
+      </button>
+      <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="drawer" data-goal-text="cancel">
+        Cancel
+      </button>
+    </div>
+  </dialog>
+</div>

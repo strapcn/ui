@@ -1,0 +1,73 @@
+<div class="strapcn-trace" aria-label="Linked stack frames" style="max-width: 34rem">
+  <details class="strapcn-trace-entry" open>
+    <summary class="strapcn-trace-trigger">
+      <span class="strapcn-trace-line" data-status="error"
+        ><i class="ri-close-circle-line strapcn-trace-icon" aria-hidden="true"></i
+        ><span class="strapcn-trace-title"
+          >Failed: TypeError: Cannot read properties of undefined (reading 'total')</span
+        ></span
+      >
+      <i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
+    </summary>
+    <div class="strapcn-trace-content">
+      <section class="strapcn-code-block" data-strapcn-code-block data-size="sm" data-variant="destructive">
+        <pre
+          class="strapcn-code-block-content"
+          tabindex="0"
+          aria-label="Error message"
+        ><code>TypeError: Cannot read properties of undefined (reading 'total')</code></pre>
+      </section>
+      <div class="strapcn-trace mt-3">
+        <a class="strapcn-trace-trigger" href="#frame-links">
+          <span class="strapcn-trace-line fg-1"
+            ><i class="ri-file-code-line strapcn-trace-icon" aria-hidden="true"></i
+            ><span class="strapcn-trace-title"><code>formatInvoice</code></span
+            ><span class="strapcn-trace-description">app/lib/billing.ts:42</span
+            ><i class="ri-arrow-right-s-line strapcn-trace-icon" aria-hidden="true"></i
+          ></span>
+        </a>
+        <a class="strapcn-trace-trigger" href="#frame-links">
+          <span class="strapcn-trace-line fg-1"
+            ><i class="ri-file-code-line strapcn-trace-icon" aria-hidden="true"></i
+            ><span class="strapcn-trace-title"><code>InvoiceRow</code></span
+            ><span class="strapcn-trace-description">app/components/invoice-row.tsx:18</span
+            ><i class="ri-arrow-right-s-line strapcn-trace-icon" aria-hidden="true"></i
+          ></span>
+        </a>
+        <details class="strapcn-trace-entry">
+          <summary class="strapcn-trace-trigger">
+            <span class="strapcn-trace-line"
+              ><i class="ri-stack-line strapcn-trace-icon" aria-hidden="true"></i
+              ><span class="strapcn-trace-title">4 framework frames</span></span
+            >
+            <i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
+          </summary>
+          <div class="strapcn-trace-content">
+            <div class="strapcn-trace">
+              <div class="strapcn-trace-line fg-2">
+                <i class="ri-server-line strapcn-trace-icon" aria-hidden="true"></i
+                ><span class="strapcn-trace-title"><code>node:internal/process/task_queues</code></span
+                ><span class="strapcn-trace-description">95:5</span>
+              </div>
+              <div class="strapcn-trace-line fg-2">
+                <i class="ri-server-line strapcn-trace-icon" aria-hidden="true"></i
+                ><span class="strapcn-trace-title"><code>node:internal/async_hooks</code></span
+                ><span class="strapcn-trace-description">130:16</span>
+              </div>
+              <div class="strapcn-trace-line fg-2">
+                <i class="ri-server-line strapcn-trace-icon" aria-hidden="true"></i
+                ><span class="strapcn-trace-title"><code>node:internal/process/task_queues</code></span
+                ><span class="strapcn-trace-description">120:21</span>
+              </div>
+              <div class="strapcn-trace-line fg-2">
+                <i class="ri-server-line strapcn-trace-icon" aria-hidden="true"></i
+                ><span class="strapcn-trace-title"><code>node:internal/main/run_main_module</code></span
+                ><span class="strapcn-trace-description">36:47</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </details>
+</div>

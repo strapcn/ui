@@ -1,0 +1,22 @@
+#attachment-preview-dialog {
+  --dialog-width: 28rem;
+  --dialog-border-radius: 1.5rem;
+  --dialog-box-shadow:
+    0 0 0 1px light-dark(rgb(0 0 0 / 5%), rgb(255 255 255 / 10%)), 0 20px 25px -5px rgb(0 0 0 / 10%),
+    0 8px 10px -6px rgb(0 0 0 / 10%);
+  padding: 1.5rem;
+}
+#attachment-preview-dialog .dialog-header {
+  gap: 0.375rem;
+}
+#attachment-preview-dialog .btn-close {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  background-color: var(--bs-bg-1);
+  border-radius: 1.125rem;
+  opacity: 1;
+}

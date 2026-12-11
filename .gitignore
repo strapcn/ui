@@ -1,0 +1,44 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+.cache/
+
+# generated catalog output
+apps/docs/public/previews/
+apps/docs/public/theme-designer/
+apps/docs/public/downloads/
+apps/docs/public/cdn/
+apps/docs/src/data/
+apps/docs/src/content/docs/components/*.mdx
+!apps/docs/src/content/docs/components/index.mdx
+apps/docs/src/content/docs/blocks/*.mdx
+!apps/docs/src/content/docs/blocks/index.mdx
+
+# logs
+*.log
+
+# local environment and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+.npmrc
+
+# OS
+.DS_Store
+Thumbs.db
+
+# editor
+.idea/
+
+# local agent files
+/.codex/
+/.multica/
+/.opencode/
+/AGENTS.md
+
+# Cloudflare
+.wrangler/

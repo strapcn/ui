@@ -1,0 +1,27 @@
+<div class="strapcn-trace" aria-label="Failed command" style="max-width: 32rem">
+  <details class="strapcn-trace-entry" open>
+    <summary class="strapcn-trace-trigger">
+      <span class="strapcn-trace-line" data-status="error"
+        ><i class="ri-close-circle-line strapcn-trace-icon" aria-hidden="true"></i
+        ><span class="strapcn-trace-title">pnpm lint exited with code 1</span
+        ><span class="strapcn-trace-description">2 errors</span></span
+      >
+      <i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
+    </summary>
+    <div class="strapcn-trace-content">
+      <section class="strapcn-code-block" data-strapcn-code-block data-size="sm" data-variant="destructive">
+        <div class="strapcn-code-block-header"><span class="strapcn-code-block-title">Lint errors</span></div>
+        <pre class="strapcn-code-block-content" tabindex="0" aria-label="Lint errors"><code>&gt; acme-chat@0.1.0 lint
+&gt; eslint .
+
+app/api/chat/route.ts
+  14:7  error  'model' is assigned a value but never used  no-unused-vars
+
+components/chat.tsx
+  42:5  error  React Hook useEffect has a missing dependency: 'messages'
+
+✖ 2 problems (2 errors, 0 warnings)</code></pre>
+      </section>
+    </div>
+  </details>
+</div>

@@ -1,0 +1,95 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  // Shadcn parity — form controls (buttons aside; see _shadcn.scss).
+  // Reference: current shadcn/ui Base UI examples (32px controls, 14px/500 labels,
+  // 10px control radius, #a1a1a1 ring at 50%, muted #737373 descriptions).
+  @layer custom {
+    /* ---------------------------------------------------------------------
+       Field, label and description
+       --------------------------------------------------------------------- */
+    :is(.form-label, .col-form-label) {
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.375;
+      color: var(--bs-fg-body);
+    }
+
+    :is(.form-field, .form-group) > :is(label, .form-label) {
+      justify-self: start;
+      margin-bottom: 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.375;
+      color: var(--bs-fg-body);
+    }
+
+    :is(.form-field, .form-group) {
+      gap: 0.5rem;
+      text-align: start;
+    }
+
+    .form-field:not(:has(> .check, > .radio, > .switch)) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .form-field:has(> .check, > .radio, > .switch) {
+      column-gap: 0.75rem;
+    }
+
+    .form-field-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .form-field-content > label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.375;
+      color: var(--bs-fg-body);
+    }
+
+    .form-field-card {
+      padding: 0.625rem;
+      border-color: var(--bs-border-color);
+      border-radius: 0.625rem;
+    }
+
+    .form-field-card .form-field-content {
+      gap: 0.125rem;
+    }
+
+    .form-field-card .form-field-content > :is(label, .form-label) {
+      margin-bottom: 0;
+    }
+
+    .form-field-card:has(:checked) {
+      border-color: color-mix(in oklab, var(--bs-fg-body) 30%, transparent);
+    }
+
+    .form-text {
+      margin-block: 0;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--bs-fg-2);
+    }
+
+    fieldset > legend {
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    fieldset.form-field > legend.form-label {
+      margin-bottom: 0;
+      font-size: 0.875rem;
+      line-height: 1.375;
+    }
+
+    fieldset.form-field .form-field > :is(.check, .radio) {
+      --check-margin-block: 0;
+    }
+  }
+}

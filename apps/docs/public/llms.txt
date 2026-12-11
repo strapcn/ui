@@ -1,0 +1,165 @@
+# strapcn
+
+> shadcn-inspired components and blocks for Bootstrap 6. Plain HTML, CSS and vanilla JavaScript. No npm install or build step is required in the consuming project.
+
+Docs: https://strapcn.com
+Full bundle: https://strapcn.com/downloads/strapcn-0.1.0.zip
+Base CSS: https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.min.css
+Base JS: https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.min.js
+lite: https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.lite.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.lite.min.js
+components: https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.components.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.components.min.js
+full: https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.min.js
+License: MIT
+
+## Guides
+
+- Introduction — https://strapcn.com/guide/introduction/
+- Installation — https://strapcn.com/guide/installation/
+- CDN and self-hosting — https://strapcn.com/guide/cdn/
+- Theming — https://strapcn.com/guide/theming/
+- RTL — https://strapcn.com/guide/rtl/
+- Coming from shadcn/ui — https://strapcn.com/guide/coming-from-shadcn/
+
+## Components
+
+- Alert: Show a short status with a title, description and optional action or dismissal. — https://strapcn.com/components/alert/
+- Close button: Name a close control and connect it to a dismissible component. — https://strapcn.com/components/close-button/
+- Avatar: Represent a person or team with an image, initials fallback, status badge and group. — https://strapcn.com/components/avatar/
+- Sonner: Stack native toast messages with success, error and action variants. — https://strapcn.com/components/sonner/
+- Badge: Display a compact label for a status, category or action. — https://strapcn.com/components/badge/
+- Button: Use buttons for actions, with matching variants, sizes and interaction states. — https://strapcn.com/components/button/
+- Card: Compose a bounded surface with a header, body, footer and optional actions. — https://strapcn.com/components/card/
+- Dialog: Open a focused task in a native modal dialog with a header, body and footer. — https://strapcn.com/components/dialog/
+- Kbd: Present a keyboard key or shortcut with semantic markup. — https://strapcn.com/components/kbd/
+- Progress: Expose a measured value as a labeled progress bar. — https://strapcn.com/components/progress/
+- Spinner: Pair a native loading indicator with meaningful status text. — https://strapcn.com/components/spinner/
+- Checkbox: Represent an independent yes-or-no choice with a native checkbox. — https://strapcn.com/components/checkbox/
+- Field: Group a control, label and help using the native field layout. — https://strapcn.com/components/field/
+- Form control: Style text inputs, textareas and native selects without changing their native values. — https://strapcn.com/components/input/
+- Input group: Attach a unit, icon or action while keeping a separate control label. — https://strapcn.com/components/input-group/
+- Label: Name a form control with a real label, help and required text. — https://strapcn.com/components/label/
+- Radio: Choose one value from a named group. — https://strapcn.com/components/radio/
+- Switch: Present an on/off choice using the native switch treatment. — https://strapcn.com/components/switch/
+- Combobox: Autocomplete input with a list of suggestions. — https://strapcn.com/components/combobox/
+- Datepicker: Select dates with the calendar included in strapcn. — https://strapcn.com/components/datepicker/
+- OTP input: Use one real input behind the native OTP slots. — https://strapcn.com/components/otp-input/
+- Accordion: Group disclosures with native details and summary. — https://strapcn.com/components/accordion/
+- Password strength: Show a native strength estimate without displaying the phrase. — https://strapcn.com/components/password-strength/
+- Breadcrumb: Show the current page within a hierarchy of links. — https://strapcn.com/components/breadcrumb/
+- Range: Use the enhanced native range wrapper with single or multiple thumbs. — https://strapcn.com/components/range/
+- Collapse: Reveal a labelled region with native Collapse behavior. — https://strapcn.com/components/collapse/
+- Select: Choose one option with a styled list and a native form value. — https://strapcn.com/components/select/
+- Chips: Represent people, places, tags and values with chips, or collect them with the chips input. — https://strapcn.com/components/chips/
+- List group: Present related rows with clear link or action semantics. — https://strapcn.com/components/list-group/
+- Nav: Compose ordinary navigation without pretending it switches panels. — https://strapcn.com/components/nav/
+- Navbar: Combine native navbar layout with a responsive Drawer. — https://strapcn.com/components/navbar/
+- Pagination: Style page controls and implement the actual local page change. — https://strapcn.com/components/pagination/
+- Tab: Switch related panels with keyboard-accessible tabs. — https://strapcn.com/components/tab/
+- Drawer: Open a native side panel with keyboard and focus containment. — https://strapcn.com/components/drawer/
+- Menu: Use native Menu placement and keyboard navigation. — https://strapcn.com/components/menu/
+- Popover: Show contextual information or an interactive panel beside its trigger. — https://strapcn.com/components/popover/
+- Toasts: Announce a brief result without moving keyboard focus. — https://strapcn.com/components/toasts/
+- Tooltip: Add optional context that is available on focus as well as hover. — https://strapcn.com/components/tooltip/
+- Alert dialog: Confirm a consequential action with a named native dialog. — https://strapcn.com/components/alert-dialog/
+- Sheet: Open a side panel with the native Drawer and a complete footer. — https://strapcn.com/components/sheet/
+- Command: Search and run quick actions with a keyboard-friendly command menu. — https://strapcn.com/components/command/
+- Hover card: Reveal a richer preview without leaving the current page. — https://strapcn.com/components/hover-card/
+- Context menu: Open a native menu at the pointer or from the keyboard. — https://strapcn.com/components/context-menu/
+- Calendar: Select a date from an inline native Datepicker calendar. — https://strapcn.com/components/calendar/
+- Carousel: Move through related panels with the rebuilt native carousel. — https://strapcn.com/components/carousel/
+- Data table: Filter and sort a real table with accessible header controls. — https://strapcn.com/components/data-table/
+- Empty: Explain an empty result and offer a useful next step. — https://strapcn.com/components/empty/
+- Item: Compose a compact row with optional media and actions. — https://strapcn.com/components/item/
+- Resizable: Let people rebalance two panes with a drag or the keyboard. — https://strapcn.com/components/resizable/
+- Scroll area: Bound a region with native overflow, a focus target and quiet scrollbars. — https://strapcn.com/components/scroll-area/
+- Stepper: Show workflow position with the native CSS-only Stepper. — https://strapcn.com/components/stepper/
+- Table: Present related data with captions, headers and local overflow. — https://strapcn.com/components/table/
+- Aspect ratio: Constrain media to a chosen width-to-height ratio. — https://strapcn.com/components/aspect-ratio/
+- Chart: Summarize data with accessible CSS and SVG charts. — https://strapcn.com/components/chart/
+- Button group: Group related actions and controls with shared edges and consistent spacing. — https://strapcn.com/components/button-group/
+- Code Block: Display code, terminal output and diffs with a header, line numbers, copy and wrap actions. — https://strapcn.com/components/code-block/
+- Collapsible: Reveal secondary content with native details or Collapse. — https://strapcn.com/components/collapsible/
+- Skeleton: Reserve layout for loading content with Placeholder and a local shimmer. — https://strapcn.com/components/skeleton/
+- Menubar: Compose a horizontal row of native menus with real keyboard behavior. — https://strapcn.com/components/menubar/
+- Nav overflow: Move overflowing native navigation items into a More menu. — https://strapcn.com/components/nav-overflow/
+- Navigation menu: Build a responsive site navigation with menus and a mobile Drawer. — https://strapcn.com/components/navigation-menu/
+- Placeholder: Reserve space while representing loading as a real state. — https://strapcn.com/components/placeholder/
+- Scrollspy: Track sections in a scrollable region with native ScrollSpy. — https://strapcn.com/components/scrollspy/
+- Separator: Divide content with native rules, .vr and explicit roles. — https://strapcn.com/components/separator/
+- Sidebar: Compose an application sidebar from nav, details and a Drawer. — https://strapcn.com/components/sidebar/
+- Toggle: Use a button's native pressed state for an on/off action. — https://strapcn.com/components/toggle/
+- Toggle group: Join pressed-state buttons with native radios or checkboxes. — https://strapcn.com/components/toggle-group/
+- Toggler: Toggle one native attribute with an explicit application state adapter. — https://strapcn.com/components/toggler/
+- Chain of Thought: Show a summary line that expands into the steps an agent took. — https://strapcn.com/components/chain-of-thought/
+- Chat: The thread, with message scrolling that keeps your place. — https://strapcn.com/components/chat/
+- Checkpoint: Mark a turn you can return to and restore it. — https://strapcn.com/components/checkpoint/
+- Confirmation: Ask for approval before a tool call runs. — https://strapcn.com/components/confirmation/
+- Context: Show how much of the context window a conversation has used. — https://strapcn.com/components/context/
+- File Tree: Show the files an agent changed as a folder tree. — https://strapcn.com/components/file-tree/
+- Inline Citation: Put a source beside the sentence it supports. — https://strapcn.com/components/inline-citation/
+- Message: One turn: the person's message and the agent's reply with its actions. — https://strapcn.com/components/message/
+- Model Selector: Pick the model and how hard it should think. — https://strapcn.com/components/model-selector/
+- Plan: Show the steps an agent plans to take and how far it has got. — https://strapcn.com/components/plan/
+- Prompt Input: A message field with attachments and a send button. — https://strapcn.com/components/prompt-input/
+- Queue: Show the agent’s todo list, split into what is left and what is done. — https://strapcn.com/components/queue/
+- Reasoning: Show the agent’s thinking as a line that opens while it streams. — https://strapcn.com/components/reasoning/
+- Sources: List the links an agent used for a reply. — https://strapcn.com/components/sources/
+- Stack Trace: Show a failed tool call and its stack frames. — https://strapcn.com/components/stack-trace/
+- Subagent: Show a subagent run, with its tool calls and result. — https://strapcn.com/components/subagent/
+- Suggestion: A short prompt you can send to the agent in one click. — https://strapcn.com/components/suggestion/
+- Task: Show the steps an agent takes, as it takes them. — https://strapcn.com/components/task/
+- Terminal: Show a command the agent runs, with its output as it streams. — https://strapcn.com/components/terminal/
+- Test Results: Show a test run by the agent, with its suites and failures. — https://strapcn.com/components/test-results/
+- Tool: Show a tool call the agent makes, from input to output. — https://strapcn.com/components/tool/
+- Attachment: Show a file or image with its state and independent actions. — https://strapcn.com/components/attachment/
+- Bubble: Frame conversational content with alignment, variants and reactions. — https://strapcn.com/components/bubble/
+- Marker: Add a conversation status, system note or labeled divider. — https://strapcn.com/components/marker/
+- Message scroller: Keep a conversation readable while messages are added and streamed. — https://strapcn.com/components/message-scroller/
+- Questionnaire: Collect answers through an accessible sequence of questions. — https://strapcn.com/components/questionnaire/
+- Trace: Show an activity sequence with expandable detail, status and links. — https://strapcn.com/components/trace/
+
+## Blocks
+
+- App Sidebar: A responsive application shell with a navigation sidebar, top bar and content area. — https://strapcn.com/blocks/app-sidebar/
+- Login 01: A compact sign-in card with email, password, a Google option and a sign-up link. — https://strapcn.com/blocks/login-01/
+- Login 02: A standalone email and password form beside a cover image. — https://strapcn.com/blocks/login-02/
+- Login 03: A centered card on a muted background with Apple and Google choices before the email form. — https://strapcn.com/blocks/login-03/
+- Login 04: A split card pairing an email and password form with an image and three social sign-in options. — https://strapcn.com/blocks/login-04/
+- Login 05: An email-only sign-in form with Apple and Google alternatives. — https://strapcn.com/blocks/login-05/
+- Signup 01: A compact registration card with name, email, password and a Google option. — https://strapcn.com/blocks/signup-01/
+- Signup 02: A registration form and brand beside a cover image. — https://strapcn.com/blocks/signup-02/
+- Signup 03: A branded card on a muted surface with paired password fields. — https://strapcn.com/blocks/signup-03/
+- Signup 04: An image-backed registration card with three social options. — https://strapcn.com/blocks/signup-04/
+- Signup 05: A minimal email-only sign-up pattern with Apple and Google options. — https://strapcn.com/blocks/signup-05/
+- Sidebar 01: Grouped documentation sidebar. A searchable documentation sidebar with grouped links and version selection. — https://strapcn.com/blocks/sidebar-01/
+- Sidebar 02: Collapsible documentation sidebar. A searchable documentation sidebar with independently collapsible navigation groups. — https://strapcn.com/blocks/sidebar-02/
+- Sidebar 03: Inset navigation sidebar. A documentation sidebar with nested links and a visual guide for each group. — https://strapcn.com/blocks/sidebar-03/
+- Sidebar 04: Floating navigation sidebar. A floating documentation sidebar with nested links and an inset content area. — https://strapcn.com/blocks/sidebar-04/
+- Sidebar 05: Sidebar with collapsible submenus. A searchable documentation sidebar with independently expandable nested navigation. — https://strapcn.com/blocks/sidebar-05/
+- Sidebar 06: Sidebar with dropdown submenus. A documentation sidebar with dropdown navigation and a newsletter card. — https://strapcn.com/blocks/sidebar-06/
+- Sidebar 07: Icon-collapsible workspace sidebar. A workspace sidebar with a team switcher, expandable groups and an icon-only rail. — https://strapcn.com/blocks/sidebar-07/
+- Sidebar 08: Inset workspace sidebar. A workspace sidebar with nested and secondary navigation beside an inset content panel. — https://strapcn.com/blocks/sidebar-08/
+- Sidebar 09: Nested inbox sidebar. A two-pane mail sidebar with an icon rail, message search and unread filter. — https://strapcn.com/blocks/sidebar-09/
+- Sidebar 10: Workspace sidebar and popover. A workspace sidebar with favorites, expandable pages and an interactive page-actions popover. — https://strapcn.com/blocks/sidebar-10/
+- Sidebar 11: File tree sidebar. A file browser sidebar with changed files and expandable nested folders. — https://strapcn.com/blocks/sidebar-11/
+- Sidebar 12: Calendar sidebar. A calendar sidebar with date selection and collapsible calendar filters. — https://strapcn.com/blocks/sidebar-12/
+- Sidebar 13: Settings dialog sidebar. A settings dialog with section navigation and a scrollable content area. — https://strapcn.com/blocks/sidebar-13/
+- Sidebar 14: Right table-of-contents sidebar. A right-aligned documentation sidebar with nested page navigation. — https://strapcn.com/blocks/sidebar-14/
+- Sidebar 15: Two-sided workspace sidebar. A workspace layout with navigation on the left and calendar controls on the right. — https://strapcn.com/blocks/sidebar-15/
+- Sidebar 16: Sidebar with sticky site header. A workspace sidebar beneath a sticky header with navigation search. — https://strapcn.com/blocks/sidebar-16/
+- Hero: Introduce Acme with a focused headline, supporting copy and a primary action. — https://strapcn.com/blocks/hero/
+- Features: Explain what Acme does with a restrained feature grid or list. — https://strapcn.com/blocks/features/
+- CTA: Ask for one clear next step with a bordered card or a short newsletter form. — https://strapcn.com/blocks/call-to-action/
+- Clients: Show a quiet logo row and a short proof statement. — https://strapcn.com/blocks/clients/
+- Testimonials: Build trust with customer quotes and ratings. — https://strapcn.com/blocks/testimonials/
+- Pricing: Compare plans, features and prices. — https://strapcn.com/blocks/pricing/
+- FAQ: Answer common questions with an accordion. — https://strapcn.com/blocks/faq/
+- About Us: Introduce the team, story and mission behind the product. — https://strapcn.com/blocks/about-us/
+- Team: Introduce people with roles and social links. — https://strapcn.com/blocks/team/
+- Contact Us: Collect messages with a contact form and clear team details. — https://strapcn.com/blocks/contact/
+- Blog: Show a featured story, recent posts and a newsletter signup. — https://strapcn.com/blocks/blog/
+- Portfolio: Showcase work with a filterable project gallery. — https://strapcn.com/blocks/portfolio/
+- Process: Explain how the product works in ordered steps. — https://strapcn.com/blocks/process/
+- Facts: Summarize key numbers and achievements. — https://strapcn.com/blocks/facts/
+- Navbar: Give a marketing site a compact header with links and search. — https://strapcn.com/blocks/navbar/
+- Footer: Close the page with navigation, a newsletter and legal links. — https://strapcn.com/blocks/footer/

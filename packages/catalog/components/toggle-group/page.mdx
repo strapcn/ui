@@ -1,0 +1,44 @@
+---
+title: 'Toggle group'
+description: 'Join pressed-state buttons with native radios or checkboxes.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A toggle group is a row of adjacent buttons with one selection model. Single selection uses native radios; multiple selection uses native checkboxes. Style each option as a button with `.btn-group.toggle-group` and `.btn-check` so the pressed state is real, focusable and submitted.
+
+Do not imitate selection with an `.active` class alone. The native input keeps the state, the label is the visible target and the group shares one `name`.
+
+## Single selection
+
+Only one density can be chosen. Arrow keys move within the radio group, and the checked radio is the pressed option.
+
+<Example name="toggle-group" id="single-selection" />
+
+## States
+
+The selected option uses the pressed button treatment. Focus stays on the visible label even though the native input is visually hidden. A disabled option is skipped and cannot be selected; explain why next to the group rather than only graying it out.
+
+For a single independent toggle, use a button with an application-managed `aria-pressed` state. Toggler changes one configured attribute; it does not implement selection or validation on its own.
+
+## An independent pressed button
+
+Toggler writes `data-pinned` on the button. The small listener mirrors that attribute into `aria-pressed` and a status line; CSS consumes it for the pressed appearance. This is a local preview, not a saved preference.
+
+<Example name="toggle-group" id="an-independent-pressed-button" />
+
+## Accessibility
+
+- Use radios for exactly one choice and checkboxes for independent choices.
+- Share one `name` across a radio group; give checkboxes the same name when they belong to one question.
+- Keep the input focusable; do not replace it with a styled div.
+- Mark the group with a label or legend; avoid relying on the visual row alone.
+- Announce consequential changes in a status region if the effect is not visible nearby.
+
+## Related
+
+- [Button group](/components/button-group)
+- [Toggler](/components/toggler)
+- [Checkbox](/components/checkbox)
+- [Radio](/components/radio)

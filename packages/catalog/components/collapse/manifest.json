@@ -1,0 +1,44 @@
+{
+  "name": "collapse",
+  "type": "component",
+  "title": "Collapse",
+  "description": "Reveal a labelled region with native Collapse behavior.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/collapse",
+    "order": 22
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 450
+          }
+        ]
+      }
+    ],
+    "plugins": ["Collapse"]
+  },
+  "overview": {
+    "summary": "labelled disclosure regions."
+  }
+}

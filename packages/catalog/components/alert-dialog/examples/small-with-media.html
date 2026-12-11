@@ -1,0 +1,39 @@
+<button
+  class="btn-outline theme-secondary"
+  type="button"
+  data-bs-toggle="dialog"
+  data-bs-target="#alert-dialog-small-media"
+>
+  Show Dialog
+</button>
+<dialog
+  class="dialog alert-dialog-sm"
+  id="alert-dialog-small-media"
+  data-bs-backdrop="static"
+  role="alertdialog"
+  aria-labelledby="alert-dialog-small-media-title"
+  aria-describedby="alert-dialog-small-media-description"
+>
+  <div class="dialog-header">
+    <div class="alert-dialog-media" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="m7 7 10 10-5 5V2l5 5L7 17"></path>
+      </svg>
+    </div>
+    <h2 class="dialog-title" id="alert-dialog-small-media-title">Allow accessory to connect?</h2>
+    <p class="dialog-description" id="alert-dialog-small-media-description">
+      Do you want to allow the USB accessory to connect to this device?
+    </p>
+  </div>
+  <div class="dialog-footer">
+    <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="dialog" autofocus>Don't allow</button>
+    <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Allow</button>
+  </div>
+</dialog>

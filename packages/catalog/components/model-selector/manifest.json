@@ -1,0 +1,47 @@
+{
+  "name": "model-selector",
+  "type": "component",
+  "title": "Model Selector",
+  "description": "Pick the model and how hard it should think.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/model-selector",
+    "order": 78
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "in-a-prompt-input",
+      "title": "In a prompt input",
+      "html": "examples/in-a-prompt-input.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "model-and-effort",
+      "title": "Model and effort",
+      "html": "examples/model-and-effort.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "requires": ["components/command"]
+  },
+  "overview": {
+    "summary": "choose the model and effort.",
+    "title": "Model selector"
+  }
+}

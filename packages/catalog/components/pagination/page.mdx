@@ -1,0 +1,13 @@
+---
+title: 'Pagination'
+description: 'Style page controls and implement the actual local page change.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use `.pagination` for the list and `.page-link` for each control. This example pages through five parcels, shows three page numbers at a time and updates `aria-current` as you move.
+
+Use real destinations when a server supplies separate pages. Keep current-page state and unavailable previous/next controls explicit. No remote records are loaded here.
+
+<Example name="pagination" id="reference" />

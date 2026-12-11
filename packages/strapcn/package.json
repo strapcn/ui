@@ -1,0 +1,51 @@
+{
+  "name": "strapcn",
+  "version": "0.1.0",
+  "description": "shadcn-inspired components and blocks for Bootstrap 6.",
+  "license": "MIT",
+  "author": "Azad Shaikh",
+  "homepage": "https://strapcn.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/strapcn/ui.git",
+    "directory": "packages/strapcn"
+  },
+  "bugs": {
+    "url": "https://github.com/strapcn/ui/issues"
+  },
+  "keywords": [
+    "strapcn",
+    "bootstrap",
+    "bootstrap-6",
+    "components",
+    "blocks",
+    "ui",
+    "css",
+    "javascript"
+  ],
+  "files": [
+    "dist",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun build.mjs",
+    "pack": "node ../../scripts/package-release.mjs prepare",
+    "publish:next": "node ../../scripts/package-release.mjs publish",
+    "prepack": "bun run build && node ../../scripts/package-dist.mjs"
+  },
+  "devDependencies": {
+    "@floating-ui/dom": "^1.8.0",
+    "bootstrap": "6.0.0-alpha.2",
+    "esbuild": "^0.28.2",
+    "postcss": "8.5.34",
+    "postcss-prefix-custom-properties": "0.1.0",
+    "remixicon": "4.7.0",
+    "rtlcss": "^4.3.0",
+    "sass": "^1.107.1"
+  }
+}

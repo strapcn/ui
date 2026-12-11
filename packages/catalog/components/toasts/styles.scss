@@ -1,0 +1,72 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin surface {
+  /* ==========================================================================
+     Toasts / Sonner
+     ========================================================================== */
+
+  .toast {
+    --bs-toast-max-width: 384px;
+    --bs-toast-padding-x: 1rem;
+    --bs-toast-padding-y: 1rem;
+    --bs-toast-font-size: 0.875rem;
+    --bs-toast-bg: var(--bs-bg-body);
+    --bs-toast-border-width: 1px;
+    --bs-toast-border-color: var(--bs-border-color);
+    --bs-toast-border-radius: 1.125rem;
+    --bs-toast-box-shadow: var(--overlay-shadow-lg);
+    --bs-toast-header-color: var(--bs-fg-body);
+    --bs-toast-header-bg: transparent;
+    --bs-toast-header-border-color: transparent;
+
+    gap: 0.25rem;
+    width: 384px;
+    padding: 1rem;
+    line-height: 1.25rem;
+  }
+
+  .toast .toast-header {
+    gap: 0.25rem;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--bs-fg-body);
+    background-color: transparent;
+    border: 0;
+  }
+
+  .toast .toast-icon {
+    flex-shrink: 0;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .toast .toast-header strong {
+    font-weight: 500;
+  }
+
+  .toast .toast-header .btn-close {
+    --bs-btn-close-size: 1.75rem;
+    --bs-btn-close-opacity: 0.7;
+    --bs-btn-close-hover-opacity: 1;
+    --bs-btn-close-focus-opacity: 1;
+    --bs-btn-close-icon: var(--overlay-close-icon);
+
+    margin-inline-end: 0;
+  }
+
+  .toast .toast-body {
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--bs-fg-2);
+  }
+
+  .toast .toast-body .btn-text {
+    height: 1.5rem;
+    min-height: 1.5rem;
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
+  }
+}

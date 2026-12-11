@@ -1,0 +1,148 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* Surfaces */
+    .card {
+      --bs-card-border-radius: var(--bs-radius-7);
+      box-shadow: var(--bs-card-box-shadow);
+    }
+
+    .card-header {
+      font-weight: 600;
+    }
+  }
+}
+
+@mixin appearance {
+  @layer custom {
+    /* ==========================================================================
+       Card
+       ========================================================================== */
+
+    .card {
+      --card-spacing: var(--bs-card-spacing, 1rem);
+      --card-spacer-x: var(--card-spacing);
+      --card-body-gap: 0;
+      --card-border-radius: var(--bs-card-border-radius);
+      --bs-card-cap-padding-x: var(--card-spacing);
+      --bs-card-cap-padding-y: 0;
+
+      gap: var(--card-spacing);
+      padding-block: var(--card-spacing);
+      overflow: hidden;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      background-color: var(--bs-card-bg, light-dark(#fff, #171717));
+      border: 0;
+      border-radius: var(--card-border-radius);
+      box-shadow: 0 0 0 1px color-mix(in oklab, var(--bs-fg-body) 10%, transparent);
+    }
+
+    .card:has(> .card-footer) {
+      padding-block-end: 0;
+    }
+
+    .card-sm {
+      --card-spacing: var(--bs-card-spacing, 0.75rem);
+    }
+
+    :is(.card-header, .card-footer) {
+      padding: 0 var(--card-spacing);
+      background-color: transparent;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .card-header {
+      display: grid;
+      grid-auto-rows: min-content;
+      gap: 0.25rem;
+      align-items: start;
+      font-weight: 400;
+    }
+
+    .card-header:has(> .card-action) {
+      grid-template-columns: 1fr auto;
+    }
+
+    .card-action {
+      grid-area: 1 / 2 / span 2;
+      align-self: start;
+      justify-self: end;
+    }
+
+    .card-action .btn-link {
+      min-height: 2rem;
+      padding: 0 0.625rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.25rem;
+    }
+
+    .card .form-field .form-label {
+      line-height: 1;
+    }
+
+    .card .card-inline-link {
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 0.25rem;
+    }
+
+    .card .card-inline-link:hover {
+      text-decoration: underline;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      padding: var(--card-spacing);
+      background: color-mix(in oklab, var(--bs-bg-1) 50%, transparent);
+      border-block-start: 1px solid var(--bs-border-color);
+    }
+
+    .card-body {
+      display: block;
+      padding: 0 var(--card-spacing);
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.375;
+      color: var(--bs-fg-body);
+    }
+
+    .card-description {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.25rem;
+      color: var(--bs-fg-2);
+    }
+
+    .card-body > :last-child {
+      margin-block-end: 0;
+    }
+
+    .card-sm .card-title {
+      font-size: 0.875rem;
+    }
+
+    .card > .card-image {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin: calc(-1 * var(--card-spacing)) 0 0;
+      object-fit: cover;
+      background: light-dark(
+        linear-gradient(135deg, #dbeafe, #bfdbfe 45%, #93c5fd),
+        linear-gradient(135deg, #1e3a5f, #1e40af 45%, #1d4ed8)
+      );
+    }
+  }
+}

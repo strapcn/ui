@@ -1,0 +1,42 @@
+{
+  "name": "sidebar-01",
+  "type": "block",
+  "title": "Sidebar 01",
+  "description": "Grouped documentation sidebar. A searchable documentation sidebar with grouped links and version selection.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn Full CSS", "strapcn Full JavaScript"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/sidebar-01",
+    "preview": "/previews/blocks/sidebar-01.html",
+    "previewHeight": 640,
+    "order": 21
+  },
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "html": "examples/default.html",
+      "preview": {
+        "legacyPath": true,
+        "align": "center",
+        "height": 640,
+        "demo": "sidebar"
+      }
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "family": "documentation-sidebar",
+    "legacyAssets": true
+  },
+  "overview": {
+    "summary": "grouped documentation navigation.",
+    "order": 11
+  }
+}

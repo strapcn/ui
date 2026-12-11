@@ -1,0 +1,63 @@
+<div style="width: 100%; max-width: 40rem">
+  <div
+    class="nav nav-pills strapcn-tabs-list"
+    role="tablist"
+    aria-label="Project files"
+    data-strapcn-tab-activation="manual"
+  >
+    <button
+      class="nav-link active"
+      type="button"
+      id="code-route-trigger"
+      role="tab"
+      data-bs-toggle="tab"
+      data-bs-target="#code-route-panel"
+      aria-controls="code-route-panel"
+      aria-selected="true"
+    >
+      route.ts
+    </button>
+    <button
+      class="nav-link"
+      type="button"
+      id="code-env-trigger"
+      role="tab"
+      data-bs-toggle="tab"
+      data-bs-target="#code-env-panel"
+      aria-controls="code-env-panel"
+      aria-selected="false"
+      tabindex="-1"
+    >
+      .env.local
+    </button>
+  </div>
+  <div class="tab-content mt-3">
+    <section
+      class="tab-pane active show"
+      id="code-route-panel"
+      role="tabpanel"
+      aria-labelledby="code-route-trigger"
+      tabindex="0"
+    >
+      <section class="strapcn-code-block" style="max-width: 32rem" data-strapcn-code-block>
+        <pre
+          class="strapcn-code-block-content"
+          tabindex="0"
+          aria-label="Route handler"
+        ><code>export async function POST(request: Request) {
+  const { messages } = await request.json();
+  return streamText({ messages });
+}</code></pre>
+      </section>
+    </section>
+    <section class="tab-pane" id="code-env-panel" role="tabpanel" aria-labelledby="code-env-trigger" tabindex="0">
+      <section class="strapcn-code-block" style="max-width: 32rem" data-strapcn-code-block>
+        <pre
+          class="strapcn-code-block-content"
+          tabindex="0"
+          aria-label="Environment variables"
+        ><code>AI_GATEWAY_API_KEY=your-api-key</code></pre>
+      </section>
+    </section>
+  </div>
+</div>

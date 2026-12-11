@@ -1,0 +1,63 @@
+---
+title: 'Item'
+description: 'Compose a compact row with optional media and actions.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+An item brings related content and actions into a compact row. Use `.strapcn-item-content` to let text take the available space, `.strapcn-item-media` for an icon or image, and `.strapcn-item-actions` for trailing controls. The optional `.strapcn-item-outline`, `.strapcn-item-muted` and `.strapcn-item-xs` classes change the surface or density.
+
+## Basic
+
+<Example name="item" id="basic" />
+
+## Variant
+
+Use `.strapcn-item-outline` for a bordered row and `.strapcn-item-muted` for a soft surface. Both keep the same content and action layout.
+
+<Example name="item" id="variant" />
+
+## Size
+
+The default item uses regular padding. Add `.strapcn-item-xs` for a denser list without a description gap.
+
+<Example name="item" id="size" />
+
+## Group
+
+Group related rows under a heading. Use a real list role when the rows are peers, and keep each row's own action inside it.
+
+<Example name="item" id="group" />
+
+## Link
+
+Use a real link when the entire row navigates. Keep other interactive controls outside that link.
+
+<Example name="item" id="link" />
+
+## Dropdown
+
+For secondary actions, put a menu trigger in `.strapcn-item-actions`. The menu opens beside the trigger and the item keeps its own link or button.
+
+<Example name="item" id="dropdown" />
+
+## RTL
+
+Media, content and actions follow the writing direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="item" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Media
+
+Use `.strapcn-item-media` for an icon, avatar or image. Keep decorative media hidden and let the title carry the meaning.
+
+<Example name="item" id="media" />
+
+## Accessibility
+
+Choose a semantic container such as `article` or `li` for static content. Use an anchor for navigation and a button for an action; do not nest one interactive control inside another. Text should identify the item without relying on its icon.
+
+Related: [List group](/components/list-group), [Card](/components/card).

@@ -1,0 +1,57 @@
+{
+  "name": "hero",
+  "type": "block",
+  "title": "Hero",
+  "description": "Introduce Acme with a focused headline, supporting copy and a primary action.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "centered-hero-with-a-product-surface",
+      "title": "Centered hero with a product surface",
+      "html": "examples/centered-hero-with-a-product-surface.html",
+      "preview": {
+        "height": 640,
+        "align": "start"
+      }
+    },
+    {
+      "id": "split-hero-with-supporting-points",
+      "title": "Split hero with supporting points",
+      "html": "examples/split-hero-with-supporting-points.html",
+      "preview": {
+        "height": 640,
+        "align": "start"
+      }
+    },
+    {
+      "id": "compact-hero-on-a-muted-band",
+      "title": "Compact hero on a muted band",
+      "html": "examples/compact-hero-on-a-muted-band.html",
+      "preview": {
+        "height": 640,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/hero",
+    "order": 40
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "requires": ["components/button", "components/badge"],
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "centered, split and compact introductions.",
+    "order": 27
+  }
+}

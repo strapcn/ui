@@ -1,0 +1,73 @@
+---
+title: 'Command'
+description: 'Search and run quick actions with a keyboard-friendly command menu.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A command palette narrows a set of actions as the user types. strapcn supplies filtering, active-item state and ARIA wiring; the action itself stays yours. Use it for navigation shortcuts or quick actions that benefit from search, not as a replacement for a full application menu.
+
+Every `[data-command-item]` is matched against its visible label plus any optional `data-keywords`. All whitespace-separated words must match, so extra keywords make an item easier to find without changing its label.
+
+<Example name="command" id="inline" />
+
+## Basic
+
+Open the palette from a trigger. Put the dialog's name and description in a visually hidden header so the surface stays focused on search.
+
+<Example name="command" id="basic" />
+
+## Shortcuts
+
+A `.command-shortcut` keeps a keyboard hint at the inline end of its row. Shortcut text is part of the searchable label.
+
+<Example name="command" id="shortcuts" />
+
+## Groups
+
+Wrap related actions in `data-command-group` and label them with `.command-group-label`. A `.command-separator` divides groups and disappears when either side has no visible results.
+
+<Example name="command" id="groups" />
+
+## Scrollable
+
+The list stops at 18rem and scrolls without showing a scrollbar. Include enough actions for the dialog to reach that limit.
+
+<Example name="command" id="scrollable" />
+
+## RTL
+
+Icons, shortcuts, separators and the search affordance use logical placement. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="command" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Markup contract
+
+Keep the search field marked with `data-command-input` and the scrollable results region marked with `.command-list`. A `.command-input-wrapper` around a `.command-input-group` adds the search icon and the inset field group. A `.command-input` used directly inside `.command` keeps the framed background and border but does not paint an icon. Every action is a real button with `data-command-item`. An optional `data-command-empty` element displays the no-results message. Wrap related actions in `data-command-group`, label them with `.command-group-label`, and divide them with `.command-separator`. The instance assigns the listbox roles, option roles and unique IDs if the page has not provided them.
+
+Separators hide when either neighbouring side has no visible action, and an empty group hides with its label. Disabled choices remain visible but are skipped by the keyboard. The instance scrolls the active item into view when it moves by keyboard.
+
+Listen for `select.bs.command` on the `.command` root. The event exposes the chosen `button` as `event.item`:
+
+```js
+document.querySelector('#command-inline').addEventListener('select.bs.command', (event) => {
+  console.log(event.item.dataset.keywords);
+});
+```
+
+Call `StrapCN.init(wrapper)` after inserting a palette dynamically, or use `StrapCN.Command.getOrCreateInstance(element)` directly. Call `reset()` to clear the query and return to the first enabled action. In a dialog, the palette resets this way each time the dialog opens. `getInstance`, `dispose` and the other Bootstrap lifecycle helpers are available.
+
+## Accessibility
+
+Give the input an accessible name with a visible label or `aria-label`. Announce selection in a status region rather than relying on the active background alone. The component keeps focus on the input and points `aria-activedescendant` at the active option; do not move focus into the list.
+
+A command dialog needs a title and description for assistive technology even when they are visually hidden. The palette is not modal on its own. In a dialog, Escape closes the dialog; the Dialog handles focus return to the trigger.
+
+## Related
+
+- [Menu](/components/menu) for a compact set of actions without search
+- [Dialog](/components/dialog) for a modal task that needs confirmation
+- [Combobox](/components/combobox) for choosing one value in a form

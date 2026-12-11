@@ -1,0 +1,151 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    .badge {
+      --bs-badge-border-radius: 999px;
+      --bs-badge-font-size: 0.75rem;
+      --bs-badge-font-weight: 500;
+      --bs-badge-padding-x: 0.5rem;
+      --bs-badge-padding-y: 0.125rem;
+    }
+  }
+}
+
+@mixin appearance {
+  @layer custom {
+    /* ==========================================================================
+       Badge
+       ========================================================================== */
+
+    .badge {
+      gap: 0.25rem;
+      height: 1.25rem;
+      min-height: 1.25rem;
+      overflow: hidden;
+      line-height: 1rem;
+      border-radius: 1.625rem;
+      transition:
+        color 0.15s ease,
+        background-color 0.15s ease,
+        box-shadow 0.15s ease;
+    }
+
+    .badge.theme-success {
+      color: #fff;
+      background-color: oklch(52% 0.14 157deg);
+    }
+
+    .badge.theme-danger {
+      color: light-dark(oklch(52% 0.22 27.325deg), oklch(70.4% 0.191 22.216deg));
+      background-color: light-dark(
+        color-mix(in oklab, oklch(57.7% 0.245 27.325deg) 10%, transparent),
+        color-mix(in oklab, oklch(70.4% 0.191 22.216deg) 20%, transparent)
+      );
+    }
+
+    a.badge:hover {
+      background-color: color-mix(in oklab, var(--bs-secondary-bg) 80%, transparent);
+    }
+
+    a.badge.theme-danger:hover {
+      background-color: light-dark(
+        color-mix(in oklab, oklch(57.7% 0.245 27.325deg) 20%, transparent),
+        color-mix(in oklab, oklch(70.4% 0.191 22.216deg) 20%, transparent)
+      );
+    }
+
+    a.badge.theme-primary:hover {
+      background-color: color-mix(in oklab, var(--bs-primary-bg) 80%, transparent);
+    }
+
+    a.badge.badge-outline:hover {
+      color: var(--bs-fg-2);
+      background-color: var(--bs-bg-1);
+    }
+
+    .badge-subtle {
+      --badge-color: var(--bs-fg-body);
+      --badge-bg: var(--bs-bg-1);
+    }
+
+    .badge-outline {
+      --badge-color: var(--bs-fg-body);
+      --badge-border-color: var(--bs-border-color);
+    }
+
+    .badge-ghost,
+    .badge-link {
+      --badge-color: var(--bs-fg-body);
+      --badge-bg: transparent;
+      --badge-border-color: transparent;
+    }
+
+    .badge-link {
+      --badge-color: var(--bs-primary-bg);
+    }
+
+    .badge.badge-ghost:hover {
+      color: var(--bs-fg-2);
+      background-color: light-dark(var(--bs-bg-1), color-mix(in oklab, var(--bs-bg-1) 50%, transparent));
+    }
+
+    .badge.badge-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.25rem;
+      background-color: transparent;
+    }
+
+    :is(a.badge, button.badge):focus-visible {
+      border-color: var(--shadcn-ring);
+      outline: 1px auto var(--bs-focus-ring-color);
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    :is(a.badge, button.badge).theme-danger:focus-visible {
+      box-shadow: 0 0 0 3px
+        light-dark(
+          color-mix(in oklab, oklch(57.7% 0.245 27.325deg) 20%, transparent),
+          color-mix(in oklab, oklch(70.4% 0.191 22.216deg) 40%, transparent)
+        );
+    }
+
+    .badge[aria-invalid='true'] {
+      border-color: light-dark(oklch(57.7% 0.245 27.325deg), oklch(70.4% 0.191 22.216deg));
+    }
+
+    :is(a.badge, button.badge)[aria-invalid='true']:focus-visible {
+      border-color: light-dark(oklch(57.7% 0.245 27.325deg), oklch(70.4% 0.191 22.216deg));
+      box-shadow: 0 0 0 3px
+        light-dark(
+          color-mix(in oklab, oklch(57.7% 0.245 27.325deg) 20%, transparent),
+          color-mix(in oklab, oklch(70.4% 0.191 22.216deg) 40%, transparent)
+        );
+    }
+
+    .badge > svg {
+      flex: none;
+      width: 0.75rem;
+      height: 0.75rem;
+      pointer-events: none;
+    }
+
+    .badge [data-badge-spinner] {
+      animation: spinner-border 1s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .badge [data-badge-spinner] {
+        animation-duration: 1.5s;
+      }
+    }
+
+    .badge:has(> [data-icon='inline-start']) {
+      padding-inline-start: 0.375rem;
+    }
+
+    .badge:has(> [data-icon='inline-end']) {
+      padding-inline-end: 0.375rem;
+    }
+  }
+}

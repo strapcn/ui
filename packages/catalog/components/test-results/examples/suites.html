@@ -1,0 +1,121 @@
+<div class="strapcn-trace" aria-label="Test suites" style="max-width: 32rem">
+  <details class="strapcn-trace-entry" open>
+    <summary class="strapcn-trace-trigger">
+      <span class="strapcn-trace-line" data-status="error"
+        ><i class="ri-flask-line strapcn-trace-icon" aria-hidden="true"></i
+        ><span class="strapcn-trace-title">Ran 8 tests, 2 failed, 1 skipped</span></span
+      >
+      <i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
+    </summary>
+    <div class="strapcn-trace-content">
+      <div class="strapcn-trace">
+        <details class="strapcn-trace-entry">
+          <summary class="strapcn-trace-trigger">
+            <span class="strapcn-trace-line"
+              ><i class="ri-file-code-line strapcn-trace-icon" aria-hidden="true"></i
+              ><span class="strapcn-trace-title">auth.test.ts</span
+              ><span class="strapcn-trace-description">3 tests</span></span
+            >
+            <i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
+          </summary>
+          <div class="strapcn-trace-content">
+            <div class="strapcn-trace">
+              <div class="strapcn-trace-line">
+                <i class="ri-check-line strapcn-trace-icon" aria-hidden="true"></i
+                ><span class="strapcn-trace-title">creates a session</span>
+              </div>
+              <div class="strapcn-trace-line">
+                <i class="ri-check-line strapcn-trace-icon" aria-hidden="true"></i
+                ><span class="strapcn-trace-title">rejects an expired token</span>
+              </div>
+              <div class="strapcn-trace-line">
+                <i class="ri-check-line strapcn-trace-icon" aria-hidden="true"></i
+                ><span class="strapcn-trace-title">refreshes a session</span>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="strapcn-trace-entry" open>
+          <summary class="strapcn-trace-trigger">
+            <span class="strapcn-trace-line" data-status="error"
+              ><i class="ri-file-code-line strapcn-trace-icon" aria-hidden="true"></i
+              ><span class="strapcn-trace-title">user-api.test.ts</span
+              ><span class="strapcn-trace-description">3 tests</span></span
+            >
+            <i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
+          </summary>
+          <div class="strapcn-trace-content">
+            <div class="strapcn-trace">
+              <div class="strapcn-trace-line">
+                <i class="ri-check-line strapcn-trace-icon" aria-hidden="true"></i
+                ><span class="strapcn-trace-title">creates a user</span>
+              </div>
+              <details class="strapcn-trace-entry" open>
+                <summary class="strapcn-trace-trigger">
+                  <span class="strapcn-trace-line" data-status="error"
+                    ><i class="ri-close-line strapcn-trace-icon" aria-hidden="true"></i
+                    ><span class="strapcn-trace-title">updates a user profile</span></span
+                  >
+                  <i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
+                </summary>
+                <div class="strapcn-trace-content">
+                  <section class="strapcn-code-block" data-strapcn-code-block data-size="sm" data-variant="destructive">
+                    <pre
+                      class="strapcn-code-block-content"
+                      tabindex="0"
+                      aria-label="Profile update failure"
+                    ><code>Expected status 200, received 500
+
+    at src/user-api.test.ts:42:18</code></pre>
+                  </section>
+                </div>
+              </details>
+              <div class="strapcn-trace-line">
+                <i class="ri-skip-right-line strapcn-trace-icon" aria-hidden="true"></i
+                ><span class="strapcn-trace-title">Skipped deletes a user</span>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="strapcn-trace-entry" open>
+          <summary class="strapcn-trace-trigger">
+            <span class="strapcn-trace-line" data-status="error"
+              ><i class="ri-file-code-line strapcn-trace-icon" aria-hidden="true"></i
+              ><span class="strapcn-trace-title">db.test.ts</span
+              ><span class="strapcn-trace-description">2 tests</span></span
+            >
+            <i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
+          </summary>
+          <div class="strapcn-trace-content">
+            <div class="strapcn-trace">
+              <div class="strapcn-trace-line">
+                <i class="ri-check-line strapcn-trace-icon" aria-hidden="true"></i
+                ><span class="strapcn-trace-title">connects to the database</span>
+              </div>
+              <details class="strapcn-trace-entry" open>
+                <summary class="strapcn-trace-trigger">
+                  <span class="strapcn-trace-line" data-status="error"
+                    ><i class="ri-close-line strapcn-trace-icon" aria-hidden="true"></i
+                    ><span class="strapcn-trace-title">times out a slow query</span></span
+                  >
+                  <i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
+                </summary>
+                <div class="strapcn-trace-content">
+                  <section class="strapcn-code-block" data-strapcn-code-block data-size="sm" data-variant="destructive">
+                    <pre
+                      class="strapcn-code-block-content"
+                      tabindex="0"
+                      aria-label="Slow query failure"
+                    ><code>Timed out after 5000ms
+
+    at src/db.test.ts:31:9</code></pre>
+                  </section>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </details>
+</div>

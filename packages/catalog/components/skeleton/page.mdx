@@ -1,0 +1,75 @@
+---
+title: 'Skeleton'
+description: 'Reserve layout for loading content with Placeholder and a local shimmer.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A skeleton is a loading state that preserves the shape of incoming content. strapcn provides `.placeholder` for the muted blocks; the page adds a shimmer when motion helps and removes it when the reader prefers reduced motion.
+
+Use a skeleton only while a real request is in flight. It must become content, an error with retry, or an empty state. It is not a permanent illustration and not a progress percentage.
+
+## Avatar
+
+A circular placeholder and two short lines reserve the space for a person. Keep the placeholder decorative and keep the name in the final content.
+
+<Example name="skeleton" id="avatar" />
+
+## Card
+
+The region is marked `aria-busy`, the placeholders are hidden from assistive technology, and a status line describes the wait. The shimmer is local example CSS, not a component API.
+
+<Example name="skeleton" id="card" />
+
+## Text
+
+Text skeletons work best as a few lines with varied widths. Do not use a skeleton for text the reader is already reading.
+
+<Example name="skeleton" id="text" />
+
+## Form
+
+Reserve the label and control height together. The skeleton should not look like a disabled input that the reader can interact with.
+
+<Example name="skeleton" id="form" />
+
+## Table
+
+The caption announces what is loading. Placeholder bars sit inside the cells so the column structure stays stable when the rows arrive.
+
+<Example name="skeleton" id="table" />
+
+## RTL
+
+Placeholder widths and the status line follow the writing direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="skeleton" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Reduced-motion variant
+
+The same layout without the shimmer is the safe fallback. It still reserves space and still needs the status message.
+
+<Example name="skeleton" id="reduced-motion-variant" />
+
+## From skeleton to content
+
+Keep the skeleton's outer dimensions close to the final content so the page does not jump. Replace the placeholders in one commit of state: remove `aria-busy`, clear the loading status and render the real values. If loading fails, show an error and a retry button rather than leaving the skeleton forever.
+
+Do not animate a made-up percentage or a row of fake cards that never resolves. Avoid shimmer on very large regions or on text the reader is already trying to read.
+
+## Accessibility
+
+- Mark the loading region with `aria-busy="true"` and clear it when loading ends.
+- Give the region a useful name and a polite status message.
+- Hide decorative placeholder blocks with `aria-hidden="true"`.
+- Honor `prefers-reduced-motion`; keep a static variant available.
+- Announce the result, error or empty state, not every skeleton block.
+
+## Related
+
+- [Placeholder](/components/placeholder)
+- [Progress](/components/progress)
+- [Spinner](/components/spinner)

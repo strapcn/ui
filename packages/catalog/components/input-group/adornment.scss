@@ -1,0 +1,32 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    .form-adorn {
+      height: 2rem;
+      min-height: 2rem;
+      padding: 0 0.625rem;
+      border-color: var(--bs-border-color);
+      border-radius: 0.625rem;
+      box-shadow: none;
+    }
+
+    .form-adorn:has(:focus-visible) {
+      border-color: var(--shadcn-ring);
+      outline: 0;
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    .form-adorn > .form-ghost {
+      min-width: 0;
+      height: 1.25rem;
+      padding: 0;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    .form-adorn-text {
+      color: var(--bs-fg-2);
+    }
+  }
+}

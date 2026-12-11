@@ -1,0 +1,94 @@
+<div class="d-flex flex-wrap gap-2">
+  <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-success">Show success</button>
+  <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-error">Show error</button>
+  <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-info">Show info</button>
+  <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-warning">Show warning</button>
+</div>
+<div aria-live="polite" class="d-grid gap-2 mt-3">
+  <div class="toast" data-bs-autohide="false" id="toast-success">
+    <div class="toast-header">
+      <span class="toast-icon" style="color: var(--bs-success-fg)" aria-hidden="true"
+        ><svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M20 6 9 17l-5-5"></path></svg
+      ></span>
+      <strong class="me-auto">Saved</strong>
+      <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Dismiss success message"></button>
+    </div>
+    <div class="toast-body">Your changes are now live.</div>
+  </div>
+  <div class="toast" data-bs-autohide="false" id="toast-error">
+    <div class="toast-header">
+      <span class="toast-icon" style="color: var(--bs-danger-fg)" aria-hidden="true"
+        ><svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 8v4"></path>
+          <path d="M12 16h.01"></path></svg
+      ></span>
+      <strong class="me-auto">Could not save</strong>
+      <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Dismiss error message"></button>
+    </div>
+    <div class="toast-body">Check your connection and try again.</div>
+  </div>
+  <div class="toast" data-bs-autohide="false" id="toast-info">
+    <div class="toast-header">
+      <span class="toast-icon" style="color: var(--bs-info-fg)" aria-hidden="true"
+        ><svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4"></path>
+          <path d="M12 8h.01"></path></svg
+      ></span>
+      <strong class="me-auto">Heads up</strong>
+      <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Dismiss info message"></button>
+    </div>
+    <div class="toast-body">A new collection was shared with you.</div>
+  </div>
+  <div class="toast" data-bs-autohide="false" id="toast-warning">
+    <div class="toast-header">
+      <span class="toast-icon" style="color: var(--bs-warning-fg)" aria-hidden="true"
+        ><svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
+          <path d="M12 9v4"></path>
+          <path d="M12 17h.01"></path></svg
+      ></span>
+      <strong class="me-auto">Storage almost full</strong>
+      <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Dismiss warning message"></button>
+    </div>
+    <div class="toast-body">You have used 92% of your storage.</div>
+  </div>
+</div>

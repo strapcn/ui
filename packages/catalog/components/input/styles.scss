@@ -1,0 +1,79 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* Controls */
+    :is(.form-control, .form-select, .form-ghost, .combobox-toggle) {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    :is(.form-control, .form-select, .form-ghost, .combobox-toggle):not(.form-control-sm, .form-control-lg) {
+      --control-border-radius: var(--shadcn-control-radius);
+    }
+
+    :is(input.form-control, select.form-control, .form-select, .combobox-toggle) {
+      height: 2rem;
+      min-height: 2rem;
+      padding-block: 0.25rem;
+      padding-inline: 0.625rem;
+      background-color: light-dark(transparent, oklab(100% 0 0 / 0.045));
+      border-color: light-dark(#e5e5e5, rgb(255 255 255 / 15%));
+      box-shadow: none;
+    }
+
+    select.form-control {
+      padding-inline-end: 2rem;
+    }
+
+    [dir='rtl'] :is(select.form-control, .form-control-caret),
+    [dir='rtl'] :is(select.form-control, .form-control-caret),
+    :is(select.form-control, .form-control-caret)[dir='rtl'] {
+      --bs-control-select-bg-position: left 0.75rem center;
+    }
+
+    textarea.form-control {
+      min-height: 4rem;
+      padding: 0.5rem 0.625rem;
+      background-color: light-dark(transparent, oklab(100% 0 0 / 0.045));
+      border-color: light-dark(#e5e5e5, rgb(255 255 255 / 15%));
+      box-shadow: none;
+    }
+
+    :is(.form-control, .form-select)::placeholder {
+      color: var(--bs-fg-3);
+    }
+
+    :is(.form-control, .form-select):focus {
+      border-color: var(--shadcn-ring);
+      outline: 0;
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    @media (max-width: 767.98px) {
+      :is(input.form-control, textarea.form-control, .form-select) {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+
+@mixin states {
+  @layer custom {
+    /* ---------------------------------------------------------------------
+       Control foreground + disabled parity
+       --------------------------------------------------------------------- */
+    .form-control,
+    .form-select,
+    .combobox-toggle,
+    .form-adorn {
+      color: var(--bs-fg-body);
+    }
+
+    .form-control:disabled,
+    .form-select:disabled,
+    .combobox-toggle:disabled {
+      opacity: 0.5;
+    }
+  }
+}

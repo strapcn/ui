@@ -1,0 +1,33 @@
+<div id="bubble-rtl-example">
+  <div class="bubble-rtl-toolbar" dir="ltr">
+    <label class="visually-hidden" for="bubble-rtl-language">Preview language</label
+    ><select class="form-control bubble-rtl-language" id="bubble-rtl-language" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div class="bubble-rtl-stage">
+    <div
+      class="chat-bubble-group"
+      data-rtl-controls
+      dir="rtl"
+      lang="ar"
+      style="
+        width: 24rem;
+        max-width: 100%;
+        gap: 2rem;
+        --bs-chat-bubble-primary-bg: light-dark(#1447e6, #193cb8);
+        --bs-chat-bubble-primary-fg: #eff6ff;
+      "
+    >
+      <div class="chat-bubble" data-variant="muted">
+        <div class="chat-bubble-content" data-rtl-label="incoming">هل يمكنك مراجعة التغييرات؟</div>
+      </div>
+      <div class="chat-bubble" data-align="end">
+        <div class="chat-bubble-content" data-rtl-label="outgoing">نعم، سأراجعها الآن.</div>
+        <div class="chat-bubble-reactions" role="img" aria-label="إعجاب" data-rtl-reaction>👍</div>
+      </div>
+    </div>
+  </div>
+</div>

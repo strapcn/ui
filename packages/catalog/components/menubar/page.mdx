@@ -1,0 +1,72 @@
+---
+title: 'Menubar'
+description: 'Compose a horizontal row of native menus with real keyboard behavior.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use `data-strapcn-menubar` on the `.menubar` wrapper to group related menus in a 32px rail. Place each trigger and its `.menu` in a `.btn-group`. The bundled JavaScript adds the menubar roles and manages keyboard focus across the triggers.
+
+## Basic
+
+Each trigger is followed by its own menu. The command label names the action, and shortcut text is supplementary.
+
+<Example name="menubar" id="basic" />
+
+## Checkboxes and radio
+
+Use `.selected` and `aria-checked` for check and radio items. Set `data-bs-auto-close="outside"` on the trigger so selecting an item keeps the menu open.
+
+<Example name="menubar" id="checkboxes-and-radio" />
+
+## Submenu
+
+A submenu groups secondary commands. Use the same `.submenu` wrapper as a standalone menu; Arrow Right opens it and Arrow Left returns.
+
+<Example name="menubar" id="submenu" />
+
+## Icons
+
+Add `.menu-item-icon` before the label and keep the label as the accessible name. Use `.menu-item.danger` for a destructive file action.
+
+<Example name="menubar" id="icons" />
+
+## RTL
+
+Set `dir` and `lang` on the `.menubar` and each menu. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="menubar" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Anatomy and states
+
+Each top-level item is a button with `data-bs-toggle="menu"` and a neighbouring `.menu`. Items inside a menu use `.menu-item`; separate groups with `.menu-divider`. Disabled items keep their label and are skipped by the menu's movement.
+
+One menu is open at a time. A menu trigger exposes its open state through `aria-expanded`.
+
+## Keyboard
+
+- Tab enters or leaves the menubar.
+- Left and Right move between triggers. Home and End go to the first and last trigger.
+- Enter or Space opens the focused menu.
+- Up and Down move through menu items. Escape returns focus to the trigger.
+- Do not bind global letter shortcuts that conflict with typing in the page.
+
+The bundled Menu handles movement inside a popup, including submenus.
+
+## Accessibility
+
+- Name the group with `aria-label` when its purpose is not obvious.
+- Keep command labels specific: "Print" is clearer than "Go".
+- Put shortcut hints in a separate span, not in the accessible name.
+- Do not hide the only route to a command inside a menubar.
+- Test pointer, keyboard and screen-reader use, including a disabled item.
+
+## Related
+
+- [Menu](/components/menu)
+- [Button group](/components/button-group)
+- [Nav](/components/nav)
+- [Navigation menu](/components/navigation-menu)

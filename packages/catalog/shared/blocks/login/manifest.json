@@ -1,0 +1,6 @@
+{
+  "styles": ["auth/layout.css"],
+  "legacyScopes": {
+    "auth/layout.css": ".login-block:not(.signup-block)"
+  }
+}

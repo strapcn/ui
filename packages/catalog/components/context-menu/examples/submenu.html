@@ -1,0 +1,28 @@
+<div
+  class="p-4 text-center"
+  id="ctx-submenu-area"
+  role="button"
+  data-bs-toggle="context-menu"
+  data-bs-target="#ctx-submenu"
+  tabindex="0"
+  style="border: 1px dashed var(--bs-border-color); border-radius: 8px"
+>
+  <strong>Harbor loop</strong>
+  <div class="small fg-3">Right-click here, or press Shift+F10.</div>
+</div>
+<div class="menu" id="ctx-submenu" style="min-width: 13rem">
+  <button class="menu-item" type="button" data-ctx-action="Copy">
+    <span class="menu-item-content">Copy</span><span class="menu-shortcut">⌘C</span>
+  </button>
+  <button class="menu-item" type="button" data-ctx-action="Cut">
+    <span class="menu-item-content">Cut</span><span class="menu-shortcut">⌘X</span>
+  </button>
+  <div class="submenu">
+    <button class="menu-item" type="button" aria-expanded="false">More tools</button>
+    <div class="menu">
+      <button class="menu-item" type="button" data-ctx-action="Save page">Save page…</button>
+      <button class="menu-item" type="button" data-ctx-action="Create shortcut">Create shortcut…</button>
+      <button class="menu-item" type="button" data-ctx-action="Developer tools">Developer tools</button>
+    </div>
+  </div>
+</div>

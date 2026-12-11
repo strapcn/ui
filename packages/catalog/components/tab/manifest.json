@@ -1,0 +1,64 @@
+{
+  "name": "tab",
+  "type": "component",
+  "title": "Tab",
+  "description": "Switch related panels with keyboard-accessible tabs.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/tab",
+    "order": 27
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html"
+    },
+    {
+      "id": "vertical",
+      "title": "Vertical",
+      "html": "examples/vertical.html"
+    },
+    {
+      "id": "disabled",
+      "title": "Disabled",
+      "html": "examples/disabled.html"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "requires": ["components/nav"],
+    "shadcn": "tabs",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 520,
+            "mixins": ["base", "list"]
+          }
+        ]
+      }
+    ],
+    "plugins": ["Tab"],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "ManualTabs",
+        "selector": "[data-strapcn-tab-activation=\"manual\"]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "keyboard-accessible tab panels."
+  }
+}

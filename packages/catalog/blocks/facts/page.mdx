@@ -1,0 +1,46 @@
+---
+title: 'Facts'
+description: 'Summarize key numbers and achievements.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A facts block turns a claim into a number someone can check. Keep the set to three or four figures, give each one a plain label, and write the unit where it belongs so nobody has to guess whether a number counts people, projects or hours.
+
+The figures on this page describe Acme, an AI workspace for product teams, and they are sample values. Replace them with numbers you can substantiate, and add the date or sample behind each one.
+
+## Examples
+
+### Four metrics with a short context line
+
+Each metric sits in its own bordered card. The short line above the grid does the work that a paragraph would otherwise do, so the cards can stay almost empty.
+
+<Example name="facts" id="four-metrics-with-a-short-context-line" />
+
+### Numbers beside the story behind them
+
+This layout puts a short statement and one action on one side, and a hairline list of figures on the other. It reads well when each number needs a unit and a sentence, and it stacks without any change to the markup.
+
+<Example name="facts" id="numbers-beside-the-story-behind-them" />
+
+### A quiet strip of numbers
+
+When the numbers support a single statement, put them in one row under it. Every figure gets its own hairline above, so the row reads as one unit at wide widths and as four blocks on a phone.
+
+<Example name="facts" id="a-quiet-strip-of-numbers" />
+
+## Composition
+
+Use `.mk-section` for the wrapper and a `.mk-card` per metric when the numbers need their own edge. A split layout with hairline rows works better when each figure carries a sentence. Keep the label short, put the unit in the number itself, and place the date or sample in the line above the grid rather than under every figure.
+
+Three or four figures is enough. If a fifth number is important, it probably belongs in a features block or in the copy that supports the section.
+
+## Accessibility
+
+- Present the figures as a definition-style list when they are read as a set, or use an `h2` for the section and a short label for each value.
+- Keep the unit next to the value and write it out when an abbreviation could be read two ways; `12 min` is clear, `12` alone is not.
+- Do not encode meaning in color alone; a label and a value carry the whole message.
+- Keep the numbers in a sensible reading order in the DOM, and put the source or date before the grid so it is announced first.
+- Avoid animating counters. If you add motion, respect `prefers-reduced-motion`.

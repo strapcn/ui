@@ -1,0 +1,69 @@
+{
+  "name": "strapcn-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "strapcn — shadcn-inspired components and blocks for Bootstrap 6.",
+  "license": "MIT",
+  "author": "Azad Shaikh",
+  "homepage": "https://strapcn.com",
+  "strapcn": {
+    "site": {
+      "name": "strapcn",
+      "tagline": "bootstrap with shadcn vibes",
+      "url": "https://strapcn.com",
+      "description": "shadcn-inspired components and blocks for Bootstrap 6.",
+      "author": "Azad Shaikh",
+      "publisher": "Azad Shaikh",
+      "repository": "https://github.com/strapcn/ui",
+      "ogImage": "/og.png",
+      "ogImageAlt": "strapcn - shadcn-inspired components and blocks for Bootstrap 6",
+      "locale": "en"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/strapcn/ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/strapcn/ui/issues"
+  },
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "overrides": {
+    "pagefind": "1.5.2"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "bun run build:assets && bun run generate && bun run --cwd apps/docs build",
+    "build:assets": "bun run --cwd packages/strapcn build",
+    "generate": "bun apps/docs/build/generate.mjs",
+    "preview": "bun run --cwd apps/docs preview",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify:integrity": "node scripts/verify-integrity.mjs",
+    "verify:links": "node scripts/check-links.mjs",
+    "verify:showcase": "node scripts/check-showcase.mjs",
+    "verify:docs-meta": "node scripts/check-docs-meta.mjs",
+    "verify:mobile-header": "node scripts/check-mobile-header.mjs",
+    "verify:theme-designer": "node scripts/check-theme-designer.mjs",
+    "verify": "bun run format:check && bun run release:pack && bun run build && bun run verify:integrity && bun run verify:links && bun run verify:showcase && bun run verify:docs-meta && bun run verify:mobile-header && bun run verify:theme-designer && bun run verify:editions && bun run verify:catalog && bun run verify:history && bun run verify:edition-browser && bun run verify:parity-overlays && bun run verify:collapsible && bun run verify:launch-parity",
+    "deploy:docs": "bun run build && npx wrangler pages deploy apps/docs/dist --project-name strapcn",
+    "verify:editions": "bun scripts/check-editions.mjs",
+    "verify:edition-browser": "node scripts/check-edition-browser.mjs",
+    "verify:launch-parity": "node scripts/check-launch-parity.mjs",
+    "verify:parity-overlays": "node scripts/check-parity-overlays.mjs",
+    "verify:collapsible": "node scripts/check-collapsible.mjs",
+    "verify:catalog": "node scripts/check-catalog.mjs",
+    "verify:history": "node scripts/check-release-history.mjs",
+    "release:pack": "node scripts/package-release.mjs prepare",
+    "release:publish": "node scripts/package-release.mjs publish",
+    "release:record": "bun run build && node scripts/record-release.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2",
+    "prettier": "^3.6.2"
+  }
+}

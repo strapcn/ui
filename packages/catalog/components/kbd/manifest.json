@@ -1,0 +1,71 @@
+{
+  "name": "kbd",
+  "type": "component",
+  "title": "Kbd",
+  "description": "Present a keyboard key or shortcut with semantic markup.",
+  "categories": ["data-display"],
+  "requirements": ["strapcn base CSS"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/components/kbd",
+    "previewHeight": 360,
+    "order": 7
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html"
+    },
+    {
+      "id": "group",
+      "title": "Group",
+      "html": "examples/group.html"
+    },
+    {
+      "id": "button",
+      "title": "Button",
+      "html": "examples/button.html"
+    },
+    {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "html": "examples/tooltip.html"
+    },
+    {
+      "id": "input-group",
+      "title": "Input Group",
+      "html": "examples/input-group.html"
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "shadcn": "kbd",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 600
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "keyboard keys and shortcuts."
+  }
+}

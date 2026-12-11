@@ -1,0 +1,21 @@
+@mixin apply($normal, $forced) {
+  @layer custom {
+    /* ---------------------------------------------------------------------
+       Focus treatment: the docs surface adds a 2px outline to every
+       :focus-visible element. Shadcn components draw a 3px translucent ring
+       instead, so remove the docs outline on these controls.
+       --------------------------------------------------------------------- */
+    #{$normal} {
+      outline: 0 !important;
+    }
+
+    // Forced-colors mode suppresses box shadows, so restore a system-color
+    // outline for keyboard users instead of relying on the translucent ring.
+    @media (forced-colors: active) {
+      #{$forced} {
+        outline: 2px solid Highlight !important;
+        outline-offset: 2px;
+      }
+    }
+  }
+}

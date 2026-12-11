@@ -1,0 +1,55 @@
+{
+  "name": "confirmation",
+  "type": "component",
+  "title": "Confirmation",
+  "description": "Ask for approval before a tool call runs.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/confirmation",
+    "order": 73
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "approval-request",
+      "title": "Approval request",
+      "html": "examples/approval-request.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "approved-and-denied",
+      "title": "Approved and denied",
+      "html": "examples/approved-and-denied.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "multiple-requests",
+      "title": "Multiple requests",
+      "html": "examples/multiple-requests.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "requires": ["components/dialog"]
+  },
+  "overview": {
+    "summary": "approve or deny an agent request."
+  }
+}

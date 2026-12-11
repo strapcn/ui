@@ -1,0 +1,36 @@
+<div id="table-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="table-rtl-language">Preview language</label>
+    <select class="form-control" id="table-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div class="table-responsive">
+    <table class="table" id="table-rtl" dir="rtl" lang="ar">
+      <caption data-rtl-text="caption">
+        مجموعات الاستقبال اليوم
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" data-rtl-text="parcel">الطرد</th>
+          <th scope="col" data-rtl-text="destination">الوجهة</th>
+          <th scope="col" data-rtl-text="status">الحالة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">P-204</th>
+          <td data-rtl-text="library">مكتب المكتبة</td>
+          <td data-rtl-text="ready">الملصق جاهز</td>
+        </tr>
+        <tr>
+          <th scope="row">P-205</th>
+          <td data-rtl-text="workshop">الورشة</td>
+          <td data-rtl-text="seal">بانتظار الختم</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

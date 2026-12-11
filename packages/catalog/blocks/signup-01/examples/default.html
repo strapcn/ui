@@ -1,0 +1,84 @@
+<div class="login-block login-block--01 signup-block signup-block--01">
+  <div class="login-shell">
+    <section class="card login-card">
+      <header class="login-card-header">
+        <h1 id="signup-heading" class="login-card-title">Create an account</h1>
+        <p>Enter your information below to create your account</p>
+      </header>
+      <div class="login-card-content">
+        <form class="login-form" data-signup-preview-form aria-labelledby="signup-heading" method="post">
+          <div class="login-field-group">
+            <div class="login-field">
+              <label for="signup-name">Full Name</label>
+              <input
+                name="name"
+                class="form-control login-input"
+                id="signup-name"
+                type="text"
+                placeholder="John Doe"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div class="login-field">
+              <label for="signup-email">Email</label>
+              <input
+                name="email"
+                class="form-control login-input"
+                id="signup-email"
+                type="email"
+                placeholder="m@example.com"
+                autocomplete="email"
+                aria-describedby="signup-email-description"
+                required
+              />
+              <p class="signup-field-description" id="signup-email-description">
+                We'll use this to contact you. We will not share your email with anyone else.
+              </p>
+            </div>
+            <div class="login-field">
+              <label for="signup-password">Password</label>
+              <input
+                name="password"
+                class="form-control login-input"
+                id="signup-password"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                aria-describedby="signup-password-description"
+                required
+              />
+              <p class="signup-field-description" id="signup-password-description">
+                Must be at least 8 characters long.
+              </p>
+            </div>
+            <div class="login-field">
+              <label for="signup-confirm-password">Confirm Password</label>
+              <input
+                name="password_confirmation"
+                class="form-control login-input"
+                id="signup-confirm-password"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                aria-describedby="signup-confirm-description"
+                required
+              />
+              <p class="signup-field-description" id="signup-confirm-description">Please confirm your password.</p>
+            </div>
+            <div class="login-field">
+              <button class="btn-solid theme-primary login-button" type="submit">Create Account</button>
+              <button class="btn-outline login-button" type="button" data-signup-provider="Google">
+                Sign up with Google
+              </button>
+              <p class="login-description">
+                Already have an account? <a href="/previews/blocks/login-01.html">Sign in</a>
+              </p>
+            </div>
+          </div>
+          <p class="login-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>

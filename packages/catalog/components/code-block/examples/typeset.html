@@ -1,0 +1,16 @@
+<div style="width: 100%; max-width: 32rem">
+  <h2 class="fs-3 mb-3">Stream a response</h2>
+  <p class="fg-2">Create a route handler that returns the stream to the client.</p>
+  <section class="strapcn-code-block" style="max-width: 32rem" data-strapcn-code-block data-size="sm">
+    <div class="strapcn-code-block-header"><span class="strapcn-code-block-title">app/api/chat/route.ts</span></div>
+    <pre
+      class="strapcn-code-block-content"
+      tabindex="0"
+      aria-label="Route handler"
+    ><code>export async function POST(request: Request) {
+  const { messages } = await request.json();
+  return streamText({ messages });
+}</code></pre>
+  </section>
+  <p class="fg-2 mt-3 mb-0">The client reads the stream and renders the answer while it is written.</p>
+</div>

@@ -1,0 +1,14 @@
+node_modules
+dist
+.astro
+.cache
+bun.lock
+apps/docs/public/previews
+apps/docs/public/theme-designer
+apps/docs/public/downloads
+apps/docs/public/cdn
+apps/docs/src/data
+apps/docs/src/content/docs/components/*.mdx
+!apps/docs/src/content/docs/components/index.mdx
+apps/docs/src/content/docs/blocks/*.mdx
+!apps/docs/src/content/docs/blocks/index.mdx

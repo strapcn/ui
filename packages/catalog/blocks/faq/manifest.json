@@ -1,0 +1,57 @@
+{
+  "name": "faq",
+  "type": "block",
+  "title": "FAQ",
+  "description": "Answer common questions with an accordion.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "split-layout-with-a-short-introduction",
+      "title": "Split layout with a short introduction",
+      "html": "examples/split-layout-with-a-short-introduction.html",
+      "preview": {
+        "height": 520,
+        "align": "start"
+      }
+    },
+    {
+      "id": "questions-beside-a-support-card",
+      "title": "Questions beside a support card",
+      "html": "examples/questions-beside-a-support-card.html",
+      "preview": {
+        "height": 520,
+        "align": "start"
+      }
+    },
+    {
+      "id": "grouped-questions-in-two-columns",
+      "title": "Grouped questions in two columns",
+      "html": "examples/grouped-questions-in-two-columns.html",
+      "preview": {
+        "height": 520,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/faq",
+    "order": 46
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "requires": ["components/accordion"],
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "split and grouped question layouts.",
+    "order": 33
+  }
+}

@@ -1,0 +1,47 @@
+---
+import catalog from '../../data/catalog.json';
+import { site as siteConfig } from '../../site.mjs';
+import logo from '../../assets/logo.svg';
+---
+
+<footer class="docs-footer">
+  <div class="docs-footer-inner">
+    <div class="docs-footer-about">
+      <a class="docs-footer-brand" href="/">
+        <img src={logo.src} alt="" width="32" height="32" />
+        <span>strapcn</span>
+      </a>
+      <p>Built by {siteConfig.author} with Bootstrap and a shadcn-inspired design system.</p>
+      <p><a href="/resources/license/">View license</a>.</p>
+      <p>Currently v{catalog.version} <span class="docs-footer-beta">Beta</span>.</p>
+    </div>
+    <div class="docs-footer-column">
+      <h2>Links</h2>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/guide/introduction/">Docs</a></li>
+        <li><a href="/blocks/">Blocks</a></li>
+        <li><a href="/showcase/">Showcase</a></li>
+        <li><a href="/components/">Components</a></li>
+        <li><a href="/theme-designer/">Theme designer</a></li>
+        <li><a href={`/downloads/strapcn-${catalog.version}.zip`}>Download bundle</a></li>
+      </ul>
+    </div>
+    <div class="docs-footer-column">
+      <h2>Projects</h2>
+      <ul>
+        <li><a href="https://getbootstrap.com/">Bootstrap</a></li>
+        <li><a href="https://ui.shadcn.com/">shadcn/ui</a></li>
+        <li><a href="https://remixicon.com/">Remix Icon</a></li>
+      </ul>
+    </div>
+    <div class="docs-footer-column">
+      <h2>Community</h2>
+      <ul>
+        <li><a href="https://github.com/twbs/bootstrap/discussions">Bootstrap discussions</a></li>
+        <li><a href="https://github.com/twbs/bootstrap/issues">Bootstrap issues</a></li>
+        <li><a href="https://github.com/Remix-Design/RemixIcon">Remix Icon repository</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

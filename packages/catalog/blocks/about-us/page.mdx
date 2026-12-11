@@ -1,0 +1,47 @@
+---
+title: 'About Us'
+description: 'Introduce the team, story and mission behind the product.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+## Overview
+
+An about section explains why the product exists, who builds it and what the team believes. Place it after the hero on a marketing page, or use it as the opening section of a standalone page that introduces Acme.
+
+The examples below pair a short story with values, numbers and a team strip. Replace the copy with your own history and keep the layout that fits how much you have to say. Destinations inside the examples open a labeled preview, so point them at your own pages before shipping.
+
+## Examples
+
+### Split story with values
+
+<Example name="about-us" id="split-story-with-values" />
+
+### Values on a muted band
+
+<Example name="about-us" id="values-on-a-muted-band" />
+
+### Story with numbers and team
+
+<Example name="about-us" id="story-with-numbers-and-team" />
+
+## Composition
+
+Each example is a full-width section built from three parts: a quiet label, a short story and one supporting surface. The story block carries the heading and the lead paragraph, the muted band repeats the same rhythm with cards, and the closing example adds numbers and a team strip.
+
+- Use `.mk-section` for the default surface and `.mk-section-alt` when a section needs to sit slightly apart from the page around it.
+- Keep one `.mk-title-sm` per section and let the values or numbers carry the supporting detail.
+- Reach for `.mk-lead` for the sentence a reader should remember, and `.mk-muted` for the context underneath it.
+- Swap the `540x540` placeholder for a real photograph of the team at work. Keep it square so the two-column layout holds at every breakpoint.
+- The facts card uses a description list so the numbers stay readable to screen readers when styles are unavailable.
+
+## Accessibility
+
+- Give the section a single heading and keep the values at the next level so the outline stays shallow.
+- Every icon is decorative; the adjacent heading already names the value, so the icons carry `aria-hidden="true"`.
+- Describe what each image shows in its `alt` text instead of repeating the heading above it.
+- The team strip uses `.avatar-group` with an `aria-label`, and each portrait keeps its own `alt` text.
+- Check muted text on `.mk-section-alt` in both color modes; the combination meets contrast without extra styling.
+- Keep each action unique. A section should have one clear destination, not three competing buttons.

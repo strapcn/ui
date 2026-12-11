@@ -1,0 +1,113 @@
+---
+// Starlight's native theme selector opens the browser's unstyled option list.
+// This replacement keeps Starlight's storage/theme contract but renders a
+// compact docs dropdown that matches the rest of the topbar.
+---
+
+<details class="docs-theme-picker" data-theme-picker data-theme-current="auto">
+  <summary class="docs-theme-toggle" aria-label="Color theme: Auto" aria-haspopup="menu">
+    <i class="ri-sun-line docs-theme-icon" data-theme-icon="light" aria-hidden="true"></i>
+    <i class="ri-moon-line docs-theme-icon" data-theme-icon="dark" aria-hidden="true"></i>
+    <i class="ri-computer-line docs-theme-icon" data-theme-icon="auto" aria-hidden="true"></i>
+  </summary>
+  <div class="docs-theme-menu" role="menu" aria-label="Color theme">
+    <span class="docs-menu-label">Color theme</span>
+    <button type="button" class="docs-theme-option" role="menuitemradio" data-theme-option="light" aria-checked="false">
+      <i class="ri-sun-line" aria-hidden="true"></i>
+      <span>Light</span>
+      <i class="ri-check-line docs-theme-check" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="docs-theme-option" role="menuitemradio" data-theme-option="dark" aria-checked="false">
+      <i class="ri-moon-line" aria-hidden="true"></i>
+      <span>Dark</span>
+      <i class="ri-check-line docs-theme-check" aria-hidden="true"></i>
+    </button>
+    <button type="button" class="docs-theme-option" role="menuitemradio" data-theme-option="auto" aria-checked="true">
+      <i class="ri-computer-line" aria-hidden="true"></i>
+      <span>Auto</span>
+      <i class="ri-check-line docs-theme-check" aria-hidden="true"></i>
+    </button>
+  </div>
+</details>
+
+<script>
+  const pickers = [
+    ...document.querySelectorAll<HTMLDetailsElement>('[data-theme-picker]')
+  ];
+
+  if (pickers.length) {
+    const root = document.documentElement;
+    const media = matchMedia('(prefers-color-scheme: light)');
+    const labels = { light: 'Light', dark: 'Dark', auto: 'Auto' };
+    const storageKey = 'starlight-theme';
+
+    const readTheme = () => {
+      const stored = localStorage.getItem(storageKey);
+      return stored === 'light' || stored === 'dark' ? stored : 'auto';
+    };
+
+    const resolveTheme = (theme: string) =>
+      theme === 'auto' ? (media.matches ? 'light' : 'dark') : theme;
+
+    const sync = (theme: string) => {
+      for (const picker of pickers) {
+        picker.dataset.themeCurrent = theme;
+        for (const option of picker.querySelectorAll<HTMLElement>('[data-theme-option]')) {
+          option.setAttribute(
+            'aria-checked',
+            String(option.dataset.themeOption === theme)
+          );
+        }
+        picker
+          .querySelector('summary')
+          ?.setAttribute(
+            'aria-label',
+            `Color theme: ${labels[theme as keyof typeof labels]}`
+          );
+      }
+    };
+
+    const apply = (theme: string, persist = true) => {
+      root.dataset.theme = resolveTheme(theme);
+      if (persist) localStorage.setItem(storageKey, theme === 'auto' ? '' : theme);
+      sync(theme);
+    };
+
+    apply(readTheme(), false);
+
+    for (const picker of pickers) {
+      picker.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const option = target.closest<HTMLElement>('[data-theme-option]');
+        if (!option) return;
+
+        apply(option.dataset.themeOption ?? 'auto');
+        picker.open = false;
+        picker.querySelector<HTMLElement>('summary')?.focus();
+      });
+    }
+
+    media.addEventListener('change', () => {
+      if (readTheme() === 'auto') apply('auto', false);
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      for (const picker of pickers) {
+        if (picker.open && target instanceof Node && !picker.contains(target)) {
+          picker.open = false;
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      for (const picker of pickers) {
+        if (!picker.open) continue;
+        picker.open = false;
+        picker.querySelector<HTMLElement>('summary')?.focus();
+      }
+    });
+  }
+</script>

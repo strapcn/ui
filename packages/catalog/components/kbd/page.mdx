@@ -1,0 +1,53 @@
+---
+title: 'Kbd'
+description: 'Present a keyboard key or shortcut using semantic markup.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use `kbd.strapcn-kbd` for an individual key and `.strapcn-kbd-group` to place keys together. The element describes input from the user; it does not register a shortcut.
+
+## Basic
+
+Show the keys that actually work on the user's platform. Symbols alone can be ambiguous, so supply an accessible name when needed.
+
+<Example name="kbd" id="basic" />
+
+## Group
+
+A group names a single shortcut. Keep the separators decorative and give the group one accessible label.
+
+<Example name="kbd" id="group" />
+
+## Button
+
+Place a shortcut inside a button to show the command that opens it. The button label still carries the action; the key is supplementary.
+
+<Example name="kbd" id="button" />
+
+## Tooltip
+
+A tooltip can name the shortcut for a compact icon button. Use `data-bs-html="true"` and a `code` element styled as a keycap, because the native sanitizer does not allow `kbd`.
+
+<Example name="kbd" id="tooltip" />
+
+## Input Group
+
+Put the key in the addon at the end of an input. Keep the input label and use the key as a hint, not as the only instruction.
+
+<Example name="kbd" id="input-group" />
+
+## RTL
+
+The surrounding sentence follows the writing direction; the key names keep their platform order. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="kbd" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Accessibility
+
+Show the shortcut that works on the user's platform, and provide a visible or discoverable control for the same action. Keep the group's `aria-label` short and do not make the keycaps focusable.
+
+Related: [Typography](/guide/introduction/), [Button](/components/button).

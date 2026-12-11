@@ -1,0 +1,44 @@
+{
+  "name": "toggler",
+  "type": "component",
+  "title": "Toggler",
+  "description": "Toggle one native attribute with an explicit application state adapter.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/toggler",
+    "order": 61
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "css": "examples/reference.css",
+      "js": "examples/reference.js",
+      "preview": {
+        "height": 300,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "plugins": [
+      {
+        "name": "Toggler",
+        "selector": "[data-bs-toggle=\"toggler\"]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "one attribute toggled by an explicit adapter."
+  }
+}

@@ -1,0 +1,41 @@
+---
+title: 'Toasts'
+description: 'Announce a brief result without moving keyboard focus.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A toast is a nonmodal message, not a dialog. Keep its live region present before showing it, give it a close control, and avoid hiding critical information on a short timer.
+
+This example disables autohide so the message remains available until dismissed. `show()` can be used again after hiding; it only demonstrates a local label preview, not a completed print job.
+
+## Basic
+
+<Example name="toasts" id="basic" />
+
+## Types
+
+Give each result an icon and a short title, not color alone. The live region is present before the toast is shown.
+
+<Example name="toasts" id="types" />
+
+## Action
+
+A short action can live in the toast body. Keep it optional; the message still makes sense without it. Use `.btn-text` so the action does not compete with the close control.
+
+<Example name="toasts" id="action" />
+
+## Promise
+
+Use a toast for a short background task: show a loading title, then replace it with the result. Announce the change in the same live region.
+
+<Example name="toasts" id="promise" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## RTL
+
+Toasts follow the document direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="toasts" id="rtl" />

@@ -1,0 +1,21 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ---------------------------------------------------------------------
+       Password strength (shadcn progress proportions)
+       --------------------------------------------------------------------- */
+    .strength {
+      --strength-height: 0.5rem;
+      --strength-gap: 0.25rem;
+      --strength-margin-top: 0.25rem;
+      --strength-bg: var(--bs-bg-1);
+    }
+
+    .strength-text {
+      font-size: 0.75rem;
+      line-height: 1.333;
+      color: var(--bs-fg-2);
+    }
+  }
+}

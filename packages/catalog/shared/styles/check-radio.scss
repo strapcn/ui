@@ -1,0 +1,84 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ---------------------------------------------------------------------
+       Checkbox, radio and switch
+       --------------------------------------------------------------------- */
+    .check,
+    .radio {
+      position: relative;
+      --check-size: 1rem;
+      --check-border-radius: 4px;
+      --check-margin-block: 0.125rem;
+      --check-bg: light-dark(transparent, oklab(100% 0 0 / 0.045));
+      --check-border-color: light-dark(var(--bs-border-color), rgb(255 255 255 / 15%));
+      --control-checked-bg: var(--bs-primary-base);
+      --control-checked-border-color: var(--bs-primary-base);
+      --check-icon-checked: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M3 8.5 6.5 12 13 4.5'/%3E%3C/svg%3E");
+      --check-icon-indeterminate: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M3 8h10'/%3E%3C/svg%3E");
+      --radio-size: 1rem;
+      --radio-margin-block: 0.125rem;
+      --radio-bg: light-dark(transparent, oklab(100% 0 0 / 0.045));
+      --radio-border-color: light-dark(var(--bs-border-color), rgb(255 255 255 / 15%));
+    }
+
+    :is(.check, .radio) {
+      box-shadow: none;
+    }
+
+    .check::before {
+      background-color: var(--bs-primary-contrast);
+    }
+
+    @media (forced-colors: active) {
+      .check::before {
+        background-color: CanvasText;
+        forced-color-adjust: none;
+      }
+
+      .check:checked,
+      .check:indeterminate {
+        background-color: Canvas;
+      }
+    }
+
+    :is(.check, .radio):focus-visible {
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    .radio::before {
+      inset: 3px;
+    }
+
+    :is(.check, .radio)::after {
+      position: absolute;
+      inset: -8px -12px;
+      content: '';
+    }
+
+    :is(.check, .radio)[aria-invalid='true'] {
+      border-color: light-dark(var(--bs-danger-fg), color-mix(in oklab, var(--bs-danger-fg) 50%, transparent));
+      box-shadow: 0 0 0 3px
+        light-dark(
+          color-mix(in oklab, var(--bs-danger-fg) 20%, transparent),
+          color-mix(in oklab, var(--bs-danger-fg) 40%, transparent)
+        );
+    }
+
+    :is(.check, .radio):checked[aria-invalid='true'] {
+      border-color: light-dark(
+        var(--control-checked-border-color),
+        color-mix(in oklab, var(--bs-danger-fg) 50%, transparent)
+      );
+    }
+
+    .form-field:has(> :is(.check, .radio)[aria-invalid='true']) :is(label, .form-label, .form-text) {
+      color: var(--bs-danger-fg);
+    }
+
+    .form-field:has(> :is(.check, .radio):disabled) :is(label, .form-label, .form-text) {
+      opacity: 0.5;
+    }
+  }
+}

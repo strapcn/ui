@@ -1,0 +1,48 @@
+<div id="scroll-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="scroll-rtl-language">Preview language</label>
+    <select class="form-control" id="scroll-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <section class="card" id="scroll-rtl-region" dir="rtl" lang="ar" style="max-width: 38rem">
+    <div class="card-body">
+      <h2 class="fs-lg" id="scroll-rtl-title" data-rtl-text="title">الأعمال المميزة</h2>
+      <p class="fg-2" data-rtl-text="hint">مرّر أفقيًا باستخدام العجلة أو لوحة اللمس أو مفاتيح الأسهم.</p>
+      <div
+        class="scroll-area-horizontal d-flex gap-3 pb-2"
+        tabindex="0"
+        role="region"
+        aria-labelledby="scroll-rtl-title"
+      >
+        <figure class="m-0 flex-shrink-0" style="width: 12rem">
+          <div
+            style="aspect-ratio: 3 / 4; border-radius: 0.5rem; background: linear-gradient(135deg, #dbeafe, #93c5fd)"
+            aria-hidden="true"
+          ></div>
+          <figcaption class="pt-2 fg-2" style="font-size: 0.75rem" data-rtl-text="caption1">
+            بقلم أورنيلا بيني
+          </figcaption>
+        </figure>
+        <figure class="m-0 flex-shrink-0" style="width: 12rem">
+          <div
+            style="aspect-ratio: 3 / 4; border-radius: 0.5rem; background: linear-gradient(135deg, #dcfce7, #86efac)"
+            aria-hidden="true"
+          ></div>
+          <figcaption class="pt-2 fg-2" style="font-size: 0.75rem" data-rtl-text="caption2">بقلم توم بايروم</figcaption>
+        </figure>
+        <figure class="m-0 flex-shrink-0" style="width: 12rem">
+          <div
+            style="aspect-ratio: 3 / 4; border-radius: 0.5rem; background: linear-gradient(135deg, #fef3c7, #fcd34d)"
+            aria-hidden="true"
+          ></div>
+          <figcaption class="pt-2 fg-2" style="font-size: 0.75rem" data-rtl-text="caption3">
+            بقلم فلاديمير مالياف
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,22 @@
+<div id="select-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="select-rtl-language">Preview language</label>
+    <select class="form-control" id="select-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div class="form-field" data-select-rtl dir="rtl" lang="ar" style="width: 8rem; max-width: 100%">
+    <label for="select-rtl" data-rtl-text="label">اختر فاكهة</label>
+    <div class="strapcn-select" data-strapcn-select>
+      <select class="form-control" id="select-rtl">
+        <option value="" data-rtl-text="placeholder" selected hidden disabled>اختر فاكهة</option>
+        <option value="apple" data-rtl-text="apple">تفاحة</option>
+        <option value="banana" data-rtl-text="banana">موز</option>
+        <option value="grapes" data-rtl-text="grapes">عنب</option>
+        <option value="pineapple" data-rtl-text="pineapple">أناناس</option>
+      </select>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,116 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    .menu {
+      padding: 0.25rem;
+      border-radius: 0.625rem;
+      box-shadow:
+        0 4px 6px -1px rgb(0 0 0 / 10%),
+        0 2px 4px -2px rgb(0 0 0 / 10%);
+    }
+
+    .menu-item {
+      padding: 0.25rem 0.375rem;
+      font-size: 0.875rem;
+      border-radius: 0.5rem;
+    }
+  }
+}
+
+@mixin form-options {
+  @layer custom {
+    .menu-item {
+      min-height: 1.75rem;
+      line-height: 1.25rem;
+    }
+
+    .menu-item.selected {
+      font-weight: inherit;
+    }
+
+    .menu-item.selected:not(:focus-visible) {
+      background-color: transparent;
+    }
+  }
+}
+
+@mixin surface {
+  /* ==========================================================================
+     Menu, context menu and submenu
+     ========================================================================== */
+
+  .menu {
+    --bs-menu-min-width: 8rem;
+    --bs-menu-gap: 0;
+    --bs-menu-font-size: 0.875rem;
+    --bs-menu-line-height: 1.25rem;
+    --bs-menu-color: var(--bs-fg-body);
+    --bs-menu-bg: var(--overlay-surface);
+    --bs-menu-border-color: var(--bs-border-color);
+    --bs-menu-border-width: 1px;
+    --bs-menu-border-radius: 0.625rem;
+    --bs-menu-box-shadow: var(--overlay-shadow-md);
+    --bs-menu-divider-bg: var(--bs-border-color);
+    --bs-menu-divider-margin-y: 0.25rem;
+    --bs-menu-divider-margin-x: -0.25rem;
+    --bs-menu-item-padding-x: 0.375rem;
+    --bs-menu-item-padding-y: 0.25rem;
+    --bs-menu-item-border-radius: 0.5rem;
+    --bs-menu-item-hover-bg: var(--bs-bg-1);
+    --bs-menu-item-hover-color: var(--bs-fg-body);
+    --bs-menu-item-focus-bg: var(--bs-bg-1);
+    --bs-menu-item-focus-color: var(--bs-fg-body);
+    // Bootstrap reads the component-local pair on keyboard focus.
+    --menu-item-focus-bg: var(--bs-menu-item-focus-bg);
+    --menu-item-focus-color: var(--bs-menu-item-focus-color);
+    --bs-menu-description-font-size: 0.75rem;
+    --bs-menu-icon-size: 1rem;
+
+    line-height: 1.25rem;
+  }
+
+  .menu .menu-item {
+    line-height: 1.25rem;
+  }
+
+  .menu .menu-header {
+    padding: 0.25rem 0.375rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    color: var(--bs-fg-2);
+  }
+
+  .menu .submenu > .menu {
+    --bs-menu-box-shadow: var(--overlay-shadow-lg);
+  }
+
+  .menu .submenu > .menu-item::after {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-width: 0 0.09375rem 0.09375rem 0;
+  }
+
+  .menu .menu-shortcut {
+    margin-inline-start: auto;
+    font-size: 0.75rem;
+    color: var(--bs-fg-2);
+    letter-spacing: 0.05em;
+  }
+
+  // Leave the platform Highlight/HighlightText pair intact in forced colors.
+  @media (forced-colors: none) {
+    .menu .menu-item.danger:not(.disabled, :disabled) {
+      color: var(--bs-danger-fg);
+    }
+
+    .menu .menu-item.danger:not(.disabled, :disabled):is(:hover, :focus-visible) {
+      color: color-mix(in oklab, var(--bs-danger-fg) 90%, var(--bs-fg-body));
+      background-color: light-dark(
+        color-mix(in oklab, var(--bs-danger-fg) 10%, transparent),
+        color-mix(in oklab, var(--bs-danger-fg) 20%, transparent)
+      );
+    }
+  }
+}

@@ -1,0 +1,36 @@
+<div id="combobox-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="combobox-rtl-language">Preview language</label>
+    <select class="form-control" id="combobox-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+  <div class="form-field" dir="rtl" lang="ar" style="max-width: 20rem">
+    <label class="form-label" for="combo-rtl" data-rtl-text="label">الفئات</label>
+    <div
+      class="combobox-control strapcn-combobox"
+      id="combo-rtl-control"
+      data-strapcn-combobox-empty
+      data-strapcn-combobox-chips
+      data-bs-toggle="combobox"
+      data-bs-offset="0,6"
+      data-bs-name="categories-rtl"
+      data-bs-multiple="true"
+    >
+      <input class="combobox-input" id="combo-rtl" type="text" placeholder="أضف فئات" aria-label="الفئات" />
+    </div>
+    <div class="menu" id="combobox-rtl-menu" role="listbox" aria-label="الفئات" aria-multiselectable="true">
+      <button type="button" class="menu-item selected" data-bs-value="technology" data-rtl-value="technology">
+        التكنولوجيا
+      </button>
+      <button type="button" class="menu-item" data-bs-value="design" data-rtl-value="design">التصميم</button>
+      <button type="button" class="menu-item" data-bs-value="business" data-rtl-value="business">الأعمال</button>
+      <button type="button" class="menu-item" data-bs-value="marketing" data-rtl-value="marketing">التسويق</button>
+      <button type="button" class="menu-item" data-bs-value="education" data-rtl-value="education">التعليم</button>
+      <button type="button" class="menu-item" data-bs-value="health" data-rtl-value="health">الصحة</button>
+      <div class="combobox-no-results d-none" role="status">لم يتم العثور على فئات.</div>
+    </div>
+  </div>
+</div>

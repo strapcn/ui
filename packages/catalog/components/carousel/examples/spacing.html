@@ -1,0 +1,94 @@
+<div
+  id="gap-carousel"
+  class="carousel carousel-center"
+  aria-roledescription="carousel"
+  data-bs-ends="stop"
+  style="
+    --bs-carousel-items: 2;
+    --bs-carousel-items-gap: 1rem;
+    --bs-carousel-items-peek: 1rem;
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  "
+  role="region"
+  aria-label="Collection highlights"
+>
+  <div class="carousel-inner">
+    <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="1 of 4">
+      <article class="card">
+        <div class="card-body">
+          <h2 class="card-title">Reception</h2>
+          <p class="card-description mb-0">Collect labelled parcels.</p>
+        </div>
+      </article>
+    </div>
+    <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="2 of 4">
+      <article class="card">
+        <div class="card-body">
+          <h2 class="card-title">Workshop</h2>
+          <p class="card-description mb-0">Confirm protective packaging.</p>
+        </div>
+      </article>
+    </div>
+    <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="3 of 4">
+      <article class="card">
+        <div class="card-body">
+          <h2 class="card-title">Library</h2>
+          <p class="card-description mb-0">Leave a collection receipt.</p>
+        </div>
+      </article>
+    </div>
+    <div class="carousel-item" role="group" aria-roledescription="slide" aria-label="4 of 4">
+      <article class="card">
+        <div class="card-body">
+          <h2 class="card-title">Dispatch</h2>
+          <p class="card-description mb-0">Hand the parcel to the courier.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="d-flex gap-2 mt-3">
+    <button
+      class="btn-outline theme-secondary btn-icon btn-sm rounded-pill"
+      type="button"
+      data-bs-target="#gap-carousel"
+      data-bs-slide="prev"
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M20 12H4m7-7-7 7 7 7"></path>
+      </svg>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button
+      class="btn-outline theme-secondary btn-icon btn-sm rounded-pill"
+      type="button"
+      data-bs-target="#gap-carousel"
+      data-bs-slide="next"
+    >
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 12h16m-7-7 7 7-7 7"></path>
+      </svg>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>

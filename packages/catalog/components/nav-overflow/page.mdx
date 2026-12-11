@@ -1,0 +1,13 @@
+---
+title: 'Nav overflow'
+description: 'Move overflowing native navigation items into a More menu.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Place the nav inside `.nav-overflow[data-bs-toggle="nav-overflow"]`. Native NavOverflow measures the available width and moves excess items into its menu; the real links remain reachable.
+
+Resize this example and use the More button with the keyboard. `update()` recalculates after application changes; `StrapCN.init(wrapper)` safely initializes a late-mounted wrapper. Keep meaningful link text and avoid a fixed viewport assumption.
+
+<Example name="nav-overflow" id="reference" />

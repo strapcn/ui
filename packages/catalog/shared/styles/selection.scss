@@ -1,0 +1,23 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin shared($controls) {
+  @layer custom {
+    :is(.check, .radio, .switch) {
+      --bs-focus-ring-offset: 0;
+    }
+
+    :is(#{$controls}) {
+      --bs-focus-ring: var(--bs-focus-ring-width) solid var(--bs-focus-ring-color);
+    }
+
+    :is(.check, .radio):disabled {
+      opacity: 0.5;
+    }
+
+    :is(.check, .radio):disabled ~ label,
+    .switch:has(input:disabled) ~ label,
+    .form-field:has(.form-control:disabled) > label {
+      opacity: 0.5;
+    }
+  }
+}

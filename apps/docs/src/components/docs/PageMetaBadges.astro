@@ -1,0 +1,109 @@
+---
+interface Props {
+  badges: { id: string; label: string; description: string; href?: string }[];
+}
+
+const { badges } = Astro.props;
+---
+
+<span class="docs-page-meta-badges" data-pagefind-ignore>
+  {
+    badges.map(({ id, label, description, href }) => {
+      const tooltipId = `page-meta-tooltip-${id}`;
+      const attrs = {
+        class: 'docs-page-meta-badge',
+        'data-meta-badge': id,
+        'aria-describedby': tooltipId
+      };
+      return (
+        <>
+          {href ? <a {...attrs} href={href}>{label}</a> : <button {...attrs} type="button">{label}</button>}
+          <span id={tooltipId} class="docs-page-meta-tooltip" role="tooltip" popover="manual">
+            {description}
+            {href && <span class="docs-page-meta-touch-hint" aria-hidden="true">Tap again for bundle setup.</span>}
+          </span>
+        </>
+      );
+    })
+  }
+</span>
+
+<script>
+  let active: { trigger: HTMLElement; tooltip: HTMLElement; touch: boolean } | undefined;
+  let hideTimer: number | undefined;
+
+  function hideTooltip() {
+    window.clearTimeout(hideTimer);
+    active?.tooltip.hidePopover();
+    active = undefined;
+  }
+
+  function showTooltip(trigger: HTMLElement, tooltip: HTMLElement, touch = false) {
+    hideTooltip();
+    active = { trigger, tooltip, touch };
+    tooltip.toggleAttribute('data-touch', touch);
+    tooltip.showPopover();
+
+    const anchor = trigger.getBoundingClientRect();
+    const { width, height } = tooltip.getBoundingClientRect();
+    const margin = 8;
+    const gap = 5;
+    const left = anchor.left + (anchor.width - width) / 2;
+    const below = anchor.bottom + gap;
+    const top = below + height + margin <= window.innerHeight ? below : anchor.top - gap - height;
+    tooltip.style.left = `${Math.max(margin, Math.min(left, document.documentElement.clientWidth - width - margin))}px`;
+    tooltip.style.top = `${Math.max(margin, top)}px`;
+  }
+
+  for (const trigger of document.querySelectorAll<HTMLElement>('[data-meta-badge]')) {
+    const tooltip = document.getElementById(trigger.getAttribute('aria-describedby') ?? '');
+    if (!tooltip) continue;
+    const link = trigger instanceof HTMLAnchorElement;
+
+    const scheduleHide = () => {
+      window.clearTimeout(hideTimer);
+      hideTimer = window.setTimeout(() => {
+        if (
+          active?.trigger === trigger &&
+          !active.touch &&
+          !trigger.matches(':hover, :focus-visible') &&
+          !tooltip.matches(':hover')
+        )
+          hideTooltip();
+      }, 140);
+    };
+
+    trigger.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'touch') showTooltip(trigger, tooltip);
+    });
+    trigger.addEventListener('pointerleave', scheduleHide);
+    trigger.addEventListener('focus', () => {
+      if (trigger.matches(':focus-visible')) showTooltip(trigger, tooltip);
+    });
+    trigger.addEventListener('blur', scheduleHide);
+    tooltip.addEventListener('pointerenter', () => window.clearTimeout(hideTimer));
+    tooltip.addEventListener('pointerleave', scheduleHide);
+
+    trigger.addEventListener('click', (event) => {
+      const touch = event instanceof PointerEvent && event.pointerType === 'touch';
+      if (link && (!touch || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)) return;
+      if (touch && active?.trigger === trigger && active.touch) {
+        hideTooltip();
+        return;
+      }
+
+      event.preventDefault();
+      showTooltip(trigger, tooltip, touch);
+    });
+  }
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!(event.target instanceof Node) || !active) return;
+    if (!active.trigger.contains(event.target) && !active.tooltip.contains(event.target)) hideTooltip();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') hideTooltip();
+  });
+  window.addEventListener('scroll', hideTooltip, { capture: true, passive: true });
+  window.addEventListener('resize', hideTooltip);
+</script>

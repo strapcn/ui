@@ -1,0 +1,24 @@
+---
+title: 'Tab'
+description: 'Switch related panels with keyboard-accessible tabs.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A tablist groups controls that switch between related panels on the same page. Give each tab a unique ID and `aria-controls`; its panel points back with `aria-labelledby`. Use ordinary links for destinations on other pages.
+
+Add `.strapcn-tabs-list` to `.nav.nav-pills` for the compact strapcn treatment. The optional `data-strapcn-tab-activation="manual"` adapter moves focus with the arrow keys without changing the panel; press Space or Enter to activate the focused tab. Home and End move to the first and last available tabs. Omitting the attribute retains Bootstrap's automatic activation behavior.
+
+<Example name="tab" id="reference" />
+
+## Vertical
+
+Set `aria-orientation="vertical"` on the compact tablist. Up and Down move focus in manual mode. For right-to-left layouts, horizontal arrow directions follow the reading direction. Keep the active panel reachable by keyboard when it has no focusable content.
+
+<Example name="tab" id="vertical" />
+## Disabled
+
+Use the native `disabled` attribute for an unavailable tab. Keyboard navigation skips it; provide another way to explain why the action is unavailable if that information matters.
+
+<Example name="tab" id="disabled" />

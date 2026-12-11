@@ -1,0 +1,15 @@
+---
+title: 'Close button'
+description: 'Name a close control and connect it to a dismissible component.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+`.btn-close` draws the native close mark. It still needs a button type and accessible name. Its dismissal attribute must match the component that owns the behavior.
+
+The icon is painted with `--btn-close-color`, which defaults to the body foreground. On a dark custom surface, add `data-bs-theme="dark"` to the button or an ancestor rather than expecting `currentcolor`; set the token explicitly only when a local component must inherit its text color.
+
+This control closes an Alert. Dialogs and drawers use their own dismiss values. If removing a focused region affects the workflow, choose a sensible focus destination rather than leaving the user without context.
+
+<Example name="close-button" id="reference" />

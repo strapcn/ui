@@ -1,0 +1,37 @@
+<div id="button-group-payment">
+  <div class="btn-toolbar button-group-payment" role="group" aria-label="Amount">
+    <div class="btn-group" role="group" aria-label="Currency and amount">
+      <div class="strapcn-select" data-strapcn-select data-strapcn-select-placement="edge">
+        <select class="form-control" name="currency" aria-label="Currency">
+          <option value="$" data-strapcn-select-trigger-label="$">$ US Dollar</option>
+          <option value="€" data-strapcn-select-trigger-label="€">€ Euro</option>
+          <option value="£" data-strapcn-select-trigger-label="£">£ British Pound</option>
+        </select>
+      </div>
+      <input
+        class="form-control"
+        name="amount"
+        type="text"
+        inputmode="decimal"
+        aria-label="Amount"
+        placeholder="10.00"
+      />
+    </div>
+    <div class="btn-group" role="group" aria-label="Amount action">
+      <button class="btn-outline theme-secondary btn-icon" type="button" aria-label="Send">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14"></path>
+          <path d="m12 5 7 7-7 7"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

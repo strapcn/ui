@@ -1,0 +1,43 @@
+---
+title: 'Chart'
+description: 'Summarize data with accessible CSS and SVG charts.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use CSS and inline SVG for small charts. Keep a summary table so that readers can reach the same values without color, motion or a pointer.
+
+## A chart card with a summary table
+
+Choose Standard or Fragile to change the bar series. Hover, tap or focus a bar for its day and count. The arrow keys move between days, and Escape dismisses the tooltip. The table includes both series and remains available with JavaScript disabled. The line and donut summarize the same data.
+
+<Example name="chart" id="a-chart-card-with-a-summary-table" />
+
+## Choosing a form
+
+Use bars for comparison across categories, a line for a sequence, and a donut sparingly for a part-to-whole story with very few slices. Label the chart with a sentence that names the series and values, or point to the data table with `aria-describedby`.
+
+Do not encode meaning in hue alone. Pair colors with labels, patterns or direct values. Keep the visual scale honest: start bars at zero, label units, and avoid three-dimensional effects.
+
+## Legend and tooltip
+
+The swatches beside the donut are the legend: pair each color with a written label and the same value. A pointer tooltip is optional; when you add one, make the same information reachable from the summary table and from keyboard focus. Do not make a tooltip the only place a value appears.
+
+## RTL
+
+Chart text follows the document direction. Keep numeric axes in a consistent reading order and mirror only labels that describe direction. Test Arabic and Hebrew labels with the summary table so the values stay readable when the visual marks are hidden.
+
+## Accessibility
+
+- Give each chart an accessible name and put the same values in a table or list.
+- Keep the summary table in the DOM; a chart image must not replace it.
+- Avoid animation unless it communicates a real change; honor reduced motion when it does.
+- Ensure text and chart marks meet contrast requirements in both color modes.
+- Do not make the chart the only way to reach a value or an action.
+
+## Related
+
+- [Tables](/components/table/)
+- [Progress](/components/progress)
+- [Placeholder](/components/placeholder)

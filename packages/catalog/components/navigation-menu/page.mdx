@@ -1,0 +1,50 @@
+---
+title: 'Navigation menu'
+description: 'Build a responsive site navigation with menus and a mobile Drawer.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A navigation menu is the site-level version of a menu bar: a small set of destinations, sometimes with one expandable group, that collapses into a drawer on narrow screens. Compose it from `.navbar`, `.nav`, `.nav-link`, native `.menu` and the responsive Drawer pattern.
+
+Keep it to a handful of destinations. A mega-menu or a deep tree belongs in a sidebar, not in the top bar.
+
+## Grouped links
+
+Add `data-strapcn-navigation-menu` to the navbar to open panels on pointer hover and move between top-level controls with Left and Right. Click, touch, Enter and Space also open a panel. The trigger is a button, and each destination is an anchor.
+
+<Example name="navigation-menu" id="grouped-links" />
+
+## Responsive site navigation
+
+`.sm:navbar-expand` turns the drawer into an inline row when its container is wide enough. In the compact state the button opens the same content as a modal drawer. The current page is the only link with `aria-current="page"`.
+
+<Example name="navigation-menu" id="responsive-site-navigation" />
+
+## RTL
+
+Set `dir` and `lang` on the navigation and each menu. Switch languages to check Arabic, Hebrew and English. The caret and menu alignment follow the direction.
+
+<Example name="navigation-menu" id="rtl" />
+
+## Anatomy and states
+
+The brand returns to the home page. Primary links are real destinations. An expandable group is a button followed by a menu; its items are links with destinations. The active page uses `aria-current="page"`, not a separate "selected" class alone.
+
+In the compact state the drawer owns the modal backdrop and focus. In the expanded state the same markup becomes a static row; the toggler is hidden by the navbar rule. Do not duplicate the links in two different menus.
+
+## Accessibility
+
+- Label the navigation region and keep one `aria-current` value.
+- Use a button for a menu trigger and anchors for destinations.
+- Let the Drawer handle Escape, focus containment and focus return.
+- Check the transition between compact and expanded states with a keyboard.
+- Keep the menu usable when it opens near the right edge of a narrow screen.
+
+## Related
+
+- [Navbar](/components/navbar)
+- [Nav](/components/nav)
+- [Menu](/components/menu)
+- [Drawer](/components/drawer)

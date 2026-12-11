@@ -1,0 +1,95 @@
+---
+import ShowcaseGrid from '../../components/showcase/ShowcaseGrid.astro';
+import catalog from '../../data/catalog.json';
+import { pageTitle } from '../../site.mjs';
+
+const title = pageTitle('Component showcase');
+---
+
+<!doctype html>
+<html class="showcase-page" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, follow" />
+    <title>{title}</title>
+    <meta
+      name="description"
+      content="A live showcase of strapcn components: controls, navigation, finance, AI and app surfaces built from the same tokens."
+    />
+    <link rel="canonical" href="https://strapcn.com/showcase/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="author" content="Azad Shaikh" />
+    <meta name="publisher" content="Azad Shaikh" />
+    <meta property="og:title" content={title} />
+    <meta
+      property="og:description"
+      content="Controls, navigation, finance, AI and app surfaces built from the same strapcn tokens."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://strapcn.com/showcase/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      (() => {
+        let theme = 'light';
+        try {
+          const stored = localStorage.getItem('starlight-theme');
+          theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+        } catch {}
+        document.documentElement.dataset.bsTheme = theme;
+      })();
+      // The homepage iframe excludes the parent scrollbar. Keep the same
+      // responsive columns on both sides of the frame boundary.
+      const viewport = window.frameElement?.dataset.previewId === 'home-showcase' ? window.parent : window;
+      const syncColumns = () => {
+        const width = viewport.innerWidth;
+        const columns = width >= 1900 ? 5 : width >= 1400 ? 4 : width >= 1024 ? 3 : width >= 768 ? 2 : 1;
+        document.documentElement.dataset.columns = String(columns);
+      };
+      syncColumns();
+      window.addEventListener('resize', syncColumns);
+      if (new URLSearchParams(location.search).has('embed')) {
+        document.documentElement.dataset.embed = 'true';
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href={`/cdn/${catalog.version}/${catalog.editions.full.stem}.min.css`} />
+    <link rel="stylesheet" href="/previews/preview.css" />
+    <link rel="stylesheet" href="/showcase/showcase.css" />
+  </head>
+  <body>
+    <div class="showcase-shell">
+      <header class="showcase-header">
+        <div>
+          <span class="showcase-eyebrow">Component showcase</span>
+          <h1>One system, many surfaces.</h1>
+          <p>
+            Buttons, forms, data, AI and application chrome built from the same tokens. Every card below is composed
+            from strapcn primitives.
+          </p>
+        </div>
+        <div class="showcase-header-actions">
+          <a class="sc-btn sc-btn-outline" href="/components/">Browse components</a>
+          <a class="sc-btn sc-btn-outline" href="/blocks/">Browse blocks</a>
+        </div>
+      </header>
+
+      <section class="showcase-stage" aria-label="Component examples">
+        <ShowcaseGrid />
+        <div class="showcase-fade" aria-hidden="true"></div>
+      </section>
+    </div>
+
+    <script is:inline defer src={`/cdn/${catalog.version}/${catalog.editions.full.stem}.min.js`}></script>
+    <script is:inline src="/showcase/showcase.js"></script>
+  </body>
+</html>

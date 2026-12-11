@@ -1,0 +1,93 @@
+---
+title: 'Avatar'
+description: 'Represent a person or team without making initials the only name.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use an avatar to represent a person or team. Pair initials with an accessible name; a status indicator also needs a text alternative.
+
+<Example name="avatar" id="reference" />
+
+## Basic
+
+Add `data-strapcn-avatar` to an avatar containing a native `.avatar-img` and `.avatar-fallback`. The adapter shows the image after it loads and keeps the initials visible when it fails. If JavaScript is unavailable or blocked, the initials remain visible instead of the image. Name the outer avatar and keep the decorative image and fallback hidden from assistive technology.
+
+<Example name="avatar" id="basic" />
+
+## Badge
+
+Add `.avatar-badge` for a compact presence marker. Include the status in the avatar's accessible name.
+
+<Example name="avatar" id="badge" />
+
+## Badge with Icon
+
+The badge can contain an icon. Small avatars hide that icon to keep the marker legible.
+
+<Example name="avatar" id="badge-with-icon" />
+
+## Avatar Group
+
+Use `.avatar-group` to overlap related avatars. Each member can retain an accessible name.
+
+<Example name="avatar" id="avatar-group" />
+
+## Avatar Group Count
+
+Add `.avatar-group-count` to show how many members are not displayed.
+
+<Example name="avatar" id="avatar-group-count" />
+
+## Avatar Group with Icon
+
+The group count can contain an icon instead of a number.
+
+<Example name="avatar" id="avatar-group-with-icon" />
+
+## Sizes
+
+Use `.avatar-sm`, the default `.avatar`, or `.avatar-lg`. Bootstrap's extra `.avatar-xs` and `.avatar-xl` sizes remain available.
+
+<Example name="avatar" id="sizes" />
+
+## Dropdown
+
+An avatar can label a menu trigger. Use a button so keyboard users can open and dismiss the menu.
+
+<Example name="avatar" id="dropdown" />
+
+## RTL
+
+Groups and badges use logical placement. Switch languages to check both directions.
+
+<Example name="avatar" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Bootstrap features
+
+Bootstrap also provides `.avatar-status`, contextual theme classes, and `.avatar-stack`. Their native markup and behavior remain available.
+
+<Example name="avatar" id="bootstrap-features" />
+
+## Dynamic images
+
+Call `StrapCN.init(root)` after inserting an avatar or replacing its native image. Existing avatars also observe direct image replacements and changes to `src`, `srcset`, and `sizes`. If the image cannot load, or JavaScript is unavailable, the initials remain visible.
+
+<Example name="avatar" id="dynamic-images" />
+
+## Markup reference
+
+| Class                                                  | Purpose                                                                                         |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `.avatar` and `.avatar-img`                            | The avatar container and its full-size image.                                                   |
+| `.avatar-fallback`                                     | Initials shown while the image is unavailable.                                                  |
+| `data-strapcn-avatar`                                  | Enhance a native image and fallback; call `StrapCN.init(root)` for dynamically inserted markup. |
+| `.avatar-sm`, `.avatar-lg`, `.avatar-xs`, `.avatar-xl` | Choose a size; the default is 32 pixels.                                                        |
+| `.avatar-badge`                                        | Place a small indicator at the logical end of the avatar.                                       |
+| `.avatar-group` and `.avatar-group-count`              | Overlap related avatars and optionally show a remaining count.                                  |
+| `.avatar-status` and `.avatar-stack`                   | Keep Bootstrap's status and stack variants.                                                     |
+
+Use a real button around an avatar that opens a menu. Include a name for the button and keep status information available to assistive technology.

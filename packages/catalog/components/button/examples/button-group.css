@@ -1,0 +1,59 @@
+.button-group-back {
+  display: none;
+}
+@media (min-width: 40rem) {
+  .button-group-back {
+    display: inline-flex;
+  }
+}
+#button-group-example .menu {
+  width: 10rem;
+  max-width: calc(100vw - 2rem);
+  border: 0;
+  border-radius: 0.625rem;
+  box-shadow:
+    0 0 0 1px light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 10%)),
+    0 4px 6px -1px rgb(0 0 0 / 10%),
+    0 2px 4px -2px rgb(0 0 0 / 10%);
+}
+#button-group-example .submenu > .menu {
+  width: max-content;
+  min-width: 6rem;
+}
+#button-group-example .menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 1.75rem;
+  padding: 0.25rem 0.375rem;
+  line-height: 1.25rem;
+  border-radius: 0.5rem;
+}
+#button-group-example .menu-item > svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+}
+#button-group-example .menu-item[role='menuitemradio'] {
+  position: relative;
+  padding-inline-end: 2rem;
+}
+#button-group-example .menu-item[role='menuitemradio'] > svg {
+  position: absolute;
+  inset-inline-end: 0.5rem;
+}
+#button-group-example .menu-item[role='menuitemradio'][aria-checked='false'] > svg {
+  visibility: hidden;
+}
+#button-group-example .menu-item:is(:hover, :focus) {
+  background: light-dark(#f5f5f5, #404040);
+}
+#button-group-example .menu-item[data-variant='destructive'] {
+  color: light-dark(oklch(57.7% 0.245 27.325), oklch(70.4% 0.191 22.216));
+}
+#button-group-example .menu-item[data-variant='destructive']:is(:hover, :focus) {
+  background: light-dark(
+    color-mix(in oklab, oklch(57.7% 0.245 27.325) 10%, transparent),
+    color-mix(in oklab, oklch(70.4% 0.191 22.216) 20%, transparent)
+  );
+}

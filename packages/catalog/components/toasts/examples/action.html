@@ -1,0 +1,16 @@
+<button class="btn-outline theme-primary" type="button" id="action-toast-trigger" data-show-toast="#action-toast">
+  Archive message
+</button>
+<div aria-live="polite" class="mt-3">
+  <div class="toast" data-bs-autohide="false" id="action-toast">
+    <div class="toast-header">
+      <strong class="me-auto">Message archived</strong>
+      <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Dismiss archive message"></button>
+    </div>
+    <div class="toast-body d-flex align-items-center justify-content-between gap-3">
+      <span>The message was moved to the archive.</span>
+      <button class="btn-text" type="button" id="action-toast-undo" data-bs-dismiss="toast">Undo</button>
+    </div>
+  </div>
+</div>
+<p class="mt-3 mb-0" id="action-toast-status" role="status"></p>

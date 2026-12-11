@@ -1,0 +1,45 @@
+<div class="row row-cols-1 md:row-cols-2 g-4" style="max-width: 40rem">
+  <div class="col">
+    <div class="form-field">
+      <label for="control-message">Message</label>
+      <textarea class="form-control" id="control-message" rows="4" placeholder="Type your message here."></textarea>
+    </div>
+  </div>
+  <div class="col">
+    <div class="form-field">
+      <label for="control-message-help">Message with help</label>
+      <textarea
+        class="form-control"
+        id="control-message-help"
+        rows="4"
+        placeholder="Type your message here."
+        aria-describedby="control-message-help-text"
+      ></textarea>
+      <p class="form-text" id="control-message-help-text">Type your message and press enter to send.</p>
+    </div>
+  </div>
+  <div class="col">
+    <div class="form-field">
+      <label for="control-message-invalid">Invalid message</label>
+      <textarea
+        class="form-control"
+        id="control-message-invalid"
+        rows="4"
+        placeholder="Type your message here."
+        aria-invalid="true"
+      ></textarea>
+    </div>
+  </div>
+  <div class="col">
+    <div class="form-field">
+      <label for="control-message-disabled">Disabled message</label>
+      <textarea
+        class="form-control"
+        id="control-message-disabled"
+        rows="4"
+        placeholder="Type your message here."
+        disabled
+      ></textarea>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+---
+title: 'Button group'
+description: 'Group related actions and controls with shared edges and consistent spacing.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use `.btn-group` to join related buttons, and `.btn-toolbar` to space separate groups. These examples use the same actions as the [shadcn/ui Button Group](https://ui.shadcn.com/components/base/button-group) for comparison. Connect the example actions to your application as needed.
+
+<Example name="button-group" id="reference" />
+
+Group actions with `role="group"` and an accessible name. Tab moves between ordinary buttons; use [Toggle group](/components/toggle-group) for a selection that stays pressed.
+
+## Orientation
+
+Use `.btn-group-vertical` to stack related actions. Name icon-only buttons so their actions are clear.
+
+<Example name="button-group" id="orientation" />
+
+## Size
+
+Apply the same size to each member so the edges line up. Bootstrap's extra-small size remains available as `btn-xs`.
+
+<Example name="button-group" id="size" />
+
+## Nested
+
+Use a toolbar to separate groups while keeping each group's edges joined. The input remains independently labelled.
+
+<Example name="button-group" id="voice-mode" />
+
+## Separator
+
+Outline buttons already have a shared border. Add `.btn-group-separator` when adjacent filled buttons need a visible division.
+
+<Example name="button-group" id="separator" />
+
+## Split
+
+Place a labelled icon action beside a related button. The separator does not create an additional keyboard stop.
+
+<Example name="button-group" id="split" />
+
+## Input
+
+Join an input and an action without losing the input's accessible name.
+
+<Example name="button-group" id="input" />
+
+## Input Group
+
+Combine a separate button group with an input group. The voice control toggles the local preview without recording anything.
+
+<Example name="button-group" id="voice-mode-2" />
+
+## Dropdown Menu
+
+Follow an action with a menu trigger. The menu uses Bootstrap's native Menu behavior.
+
+<Example name="button-group" id="dropdown-menu" />
+
+## Select
+
+Keep the currency as a real select value and pair it with an unrestricted amount input.
+
+<Example name="button-group" id="select" />
+
+## Popover
+
+An interactive popover can sit beside a related action. Escape closes the panel and returns focus to its trigger.
+
+<Example name="button-group" id="popover" />
+
+## RTL
+
+Groups follow the surrounding text direction, including their outer corners and shared borders. Switch the preview language to compare both directions; see the [RTL guide](/guide/rtl/) for the document and stylesheet setup.
+
+<Example name="button-group" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Group text
+
+Use `.btn-group-text` for a non-interactive label joined to a control. Associate the label with its input so the group remains accessible.
+
+<Example name="button-group" id="group-text" />
+
+## Bootstrap features
+
+Bootstrap also supports groups of links, extra-small buttons and native radio or checkbox choices. These remain available alongside the examples above.
+
+<Example name="button-group" id="bootstrap-features" />
+## Accessibility
+
+- Give every group an accessible name and label icon-only buttons.
+- Keep native buttons, inputs and links so keyboard users can reach and operate each control.
+- Use radio buttons for a single selection and checkboxes for multiple selections; see [Toggle group](/components/toggle-group).

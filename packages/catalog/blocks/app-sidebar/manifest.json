@@ -1,0 +1,44 @@
+{
+  "name": "app-sidebar",
+  "type": "block",
+  "title": "App Sidebar",
+  "description": "A responsive application shell with a navigation sidebar, top bar and content area.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn Full CSS", "strapcn Full JavaScript"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/app-sidebar",
+    "preview": "/previews/blocks/app-sidebar.html",
+    "previewHeight": 640,
+    "order": 1
+  },
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "html": "examples/default.html",
+      "preview": {
+        "legacyPath": true,
+        "align": "center",
+        "height": 640
+      }
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "family": {
+      "styles": ["styles.css"],
+      "behavior": "behavior.js"
+    },
+    "legacyAssets": true
+  },
+  "overview": {
+    "summary": "a responsive application shell with a navigation sidebar, top bar and content area.",
+    "order": 0
+  }
+}

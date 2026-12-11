@@ -1,0 +1,22 @@
+<button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#alert-dialog-demo">
+  Show Dialog
+</button>
+<dialog
+  class="dialog"
+  id="alert-dialog-demo"
+  data-bs-backdrop="static"
+  role="alertdialog"
+  aria-labelledby="alert-dialog-demo-title"
+  aria-describedby="alert-dialog-demo-description"
+>
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="alert-dialog-demo-title">Are you absolutely sure?</h2>
+    <p class="dialog-description" id="alert-dialog-demo-description">
+      This action cannot be undone. This will permanently delete your account from our servers.
+    </p>
+  </div>
+  <div class="dialog-footer">
+    <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="dialog" autofocus>Cancel</button>
+    <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Continue</button>
+  </div>
+</dialog>

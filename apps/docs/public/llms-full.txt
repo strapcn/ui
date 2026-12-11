@@ -1,0 +1,4159 @@
+# strapcn full reference
+
+# Alert
+
+Show a short status with a title, description and optional action or dismissal.
+
+URL: https://strapcn.com/components/alert/
+
+# Alert
+
+A short status with an optional icon, title, description and action.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<div class="alert" role="status">
+  <div>
+    <div class="alert-title">Payment successful</div>
+    <div class="alert-description">Your payment has been processed.</div>
+  </div>
+</div>
+```
+
+Use `.theme-danger` for an error. Put an optional action in `.alert-action`. A dismissible alert needs the base JavaScript and a close control with `data-bs-dismiss="alert"`.
+
+Communicate the meaning in text as well as color, and use `role="status"` or `role="alert"` to match the urgency.
+
+## Examples
+
+- `reference`
+- `basic`
+- `destructive`
+- `action`
+- `custom-colors`
+- `rtl`
+- `bootstrap-dismissal`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript for dismissal
+
+# Close button
+
+Name a close control and connect it to a dismissible component.
+
+URL: https://strapcn.com/components/close-button/
+
+# Close button
+
+Name a close control and connect it to a dismissible component.
+
+## Usage
+
+Use `.btn-close` with a button type, an accessible name and the dismiss attribute for its owner.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `reference`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+# Avatar
+
+Represent a person or team with an image, initials fallback, status badge and group.
+
+URL: https://strapcn.com/components/avatar/
+
+# Avatar
+
+An image or initials avatar with optional status badges, groups, sizing and a dropdown.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<span class="avatar" role="img" aria-label="Avery Morgan" data-strapcn-avatar>
+  <img class="avatar-img" src="/avatar.jpg" alt="" aria-hidden="true" />
+  <span class="avatar-fallback" aria-hidden="true">AM</span>
+</span>
+```
+
+The base JavaScript shows the image after it loads and keeps the initials visible when the image fails. Name the outer avatar with `role="img"` and `aria-label`; the image and fallback are decorative.
+
+Use `.avatar-sm` or `.avatar-lg` for size, `.avatar-badge` for a status marker, and `.avatar-group` with `.avatar-group-count` for overlapping members.
+
+## Examples
+
+- `reference`
+- `basic`
+- `badge`
+- `badge-with-icon`
+- `avatar-group`
+- `avatar-group-count`
+- `avatar-group-with-icon`
+- `sizes`
+- `dropdown`
+- `rtl`
+- `bootstrap-features`
+- `dynamic-images`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Sonner
+
+Stack native toast messages with success, error and action variants.
+
+URL: https://strapcn.com/components/sonner/
+
+# Sonner
+
+Stack native toast messages with success, error and action variants.
+
+## Usage
+
+Use the Toast runtime with `.toast`, `.toast-header` and `.toast-body`; keep the live region present before showing a message.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `success-error-and-action`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+# Badge
+
+Display a compact label for a status, category or action.
+
+URL: https://strapcn.com/components/badge/
+
+# Badge
+
+A compact label for a status, category or action.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<span class="badge theme-primary">Default</span>
+<span class="badge theme-secondary">Secondary</span>
+<span class="badge badge-outline">Outline</span>
+```
+
+Use `theme-primary`, `theme-secondary` or `theme-danger` for intent, and `badge-outline`, `badge-ghost` or `badge-subtle` for a quieter surface. Use a real link or button when the badge is interactive.
+
+## Examples
+
+- `reference`
+- `variants`
+- `with-icon`
+- `with-spinner`
+- `link`
+- `custom-colors`
+- `rtl`
+- `bootstrap-features`
+
+## Requirements
+
+- strapcn base CSS
+
+# Button
+
+Use buttons for actions, with matching variants, sizes and interaction states.
+
+URL: https://strapcn.com/components/button/
+
+# Button
+
+Solid, outline, text, icon, size, loading, RTL and button-group examples for actions.
+
+## Usage
+
+Copy an example from `examples/`.
+
+```html
+<button class="btn-solid theme-primary" type="button">Save changes</button>
+<button class="btn-outline theme-secondary" type="button">Outline</button>
+<button class="btn-text theme-secondary" type="button">Ghost</button>
+```
+
+Use `btn-solid`, `btn-outline` or `btn-text` for the visual style and `theme-primary`, `theme-secondary` or `theme-danger` for the intent. Add `btn-xs`, `btn-sm` or `btn-lg` for size, `btn-icon` for a square icon-only button and `disabled` for an unavailable action.
+
+Use a native `<button>` for an action and an `<a>` when the destination is another page. Include `type="button"` for buttons inside a form that should not submit it.
+
+## Examples
+
+- `reference`
+- `size`
+- `default`
+- `outline`
+- `secondary`
+- `ghost`
+- `destructive`
+- `link`
+- `icon`
+- `with-icon`
+- `rounded`
+- `spinner`
+- `button-group`
+- `rtl`
+- `as-a-link`
+- `toggle-state`
+
+## Requirements
+
+- strapcn base CSS
+
+# Card
+
+Compose a bounded surface with a header, body, footer and optional actions.
+
+URL: https://strapcn.com/components/card/
+
+# Card
+
+A bounded surface with a header, body and footer.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<article class="card">
+  <header class="card-header">
+    <h2 class="card-title">Workspace plan</h2>
+    <p class="card-description">You are on the Pro plan.</p>
+  </header>
+  <div class="card-body">...</div>
+  <footer class="card-footer">
+    <button class="btn-outline theme-secondary btn-sm" type="button">Manage plan</button>
+  </footer>
+</article>
+```
+
+Use `.card-sm` for a tighter card, `.card-action` for an action beside the header text, and `.card-inline-link` for a small link inside the card. Choose the heading level from the surrounding page.
+
+## Examples
+
+- `basic`
+- `composition`
+- `size`
+- `spacing`
+- `image`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+
+# Dialog
+
+Open a focused task in a native modal dialog with a header, body and footer.
+
+URL: https://strapcn.com/components/dialog/
+
+# Dialog
+
+A native `<dialog>` with a labelled title, description, body and footer.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<button class="btn-solid theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#profile-dialog">
+  Edit profile
+</button>
+
+<dialog class="dialog" id="profile-dialog" aria-labelledby="profile-dialog-title">
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="profile-dialog-title">Profile details</h2>
+  </div>
+  <div class="dialog-body">...</div>
+  <div class="dialog-footer">
+    <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="dialog">Cancel</button>
+    <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Save changes</button>
+  </div>
+  <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close dialog"></button>
+</dialog>
+```
+
+The trigger uses `data-bs-toggle="dialog"` and `data-bs-target`. Close controls use `data-bs-dismiss="dialog"`. Keep `aria-labelledby` and `aria-describedby` pointing at the title and description.
+
+The modal backdrop is frosted: `--bs-dialog-backdrop-bg` sets the tint and `--bs-dialog-backdrop-blur` sets the blur (4px by default). Both dialog and alert dialog surfaces share these tokens.
+
+## Examples
+
+- `basic`
+- `custom-close-button`
+- `no-close-button`
+- `sticky-footer`
+- `scrollable-content`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Kbd
+
+Present a keyboard key or shortcut with semantic markup.
+
+URL: https://strapcn.com/components/kbd/
+
+# Kbd
+
+A keyboard key or shortcut shown with semantic markup.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<kbd class="strapcn-kbd">Ctrl</kbd> <kbd class="strapcn-kbd">K</kbd>
+```
+
+Wrap related keys in `.strapcn-kbd-group`, keep the `+` separators decorative, and give the group one accessible label. The element describes input from the user; it does not register a shortcut.
+
+## Examples
+
+- `basic`
+- `group`
+- `button`
+- `tooltip`
+- `input-group`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+
+# Progress
+
+Expose a measured value as a labeled progress bar.
+
+URL: https://strapcn.com/components/progress/
+
+# Progress
+
+A measured value shown as a labeled progress bar.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<p id="upload-label">Uploading: 60%</p>
+<div
+  class="progress"
+  role="progressbar"
+  aria-labelledby="upload-label"
+  aria-valuenow="60"
+  aria-valuemin="0"
+  aria-valuemax="100"
+>
+  <div class="progress-bar" style="width: 60%"></div>
+</div>
+```
+
+Keep the visible label, `aria-valuenow` and the bar width in step. A zero value still needs the same range and label so assistive technology can report it.
+
+## Examples
+
+- `basic`
+- `values`
+- `label`
+- `controlled`
+- `rtl`
+- `file-upload-list`
+
+## Requirements
+
+- strapcn base CSS
+
+# Spinner
+
+Pair a native loading indicator with meaningful status text.
+
+URL: https://strapcn.com/components/spinner/
+
+# Spinner
+
+A native loading indicator with a separate status message.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<div role="status" class="d-flex align-items-center gap-3">
+  <span class="spinner-border" aria-hidden="true"></span>
+  <span>Preparing the preview.</span>
+</div>
+```
+
+The spinner is decorative; the surrounding status region carries the message. Scale it with `font-size`, because the native spinner is sized in `em`. A spinner does not start work or provide progress, so clear it when the task ends.
+
+## Examples
+
+- `basic`
+- `button`
+- `badge`
+- `input-group`
+- `empty`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+
+# Checkbox
+
+Represent an independent yes-or-no choice with a native checkbox.
+
+URL: https://strapcn.com/components/checkbox/
+
+# Checkbox
+
+An independent yes-or-no choice backed by a native checkbox.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<div class="form-field">
+  <input class="check" id="terms" type="checkbox" />
+  <label for="terms">Accept terms and conditions</label>
+</div>
+```
+
+Use a real checkbox input, give it a stable `name` and `value`, and pair it with a label. `aria-invalid="true"` plus `data-invalid` on the field shows the invalid state without replacing native semantics.
+
+## Examples
+
+- `checked-state`
+- `invalid-state`
+- `basic`
+- `description`
+- `disabled`
+- `group`
+- `table`
+- `rtl`
+- `form-submission`
+
+## Requirements
+
+- strapcn base CSS
+
+# Field
+
+Group a control, label and help using the native field layout.
+
+URL: https://strapcn.com/components/field/
+
+# Field
+
+A form-field layout with a label, control, description and validation state.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<div class="form-field">
+  <label class="form-label" for="email">Email</label>
+  <input class="form-control" id="email" type="email" />
+  <p class="form-text">We will only use this for account notices.</p>
+</div>
+```
+
+`.form-field` provides the label and control spacing. Use `.form-field-content` for a label plus description, `.form-field-card` for a bordered choice, and `data-invalid` with native validation attributes for errors.
+
+## Examples
+
+- `anatomy`
+- `input-and-textarea`
+- `select`
+- `fieldset`
+- `checkbox-radio-and-switch`
+- `choice-card`
+- `field-group`
+- `rtl`
+- `validation-and-errors`
+- `form-submission`
+
+## Requirements
+
+- strapcn base CSS
+
+# Form control
+
+Style text inputs, textareas and native selects without changing their native values.
+
+URL: https://strapcn.com/components/input/
+
+# Form control
+
+Style text inputs, textareas and native selects without changing their values.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<div class="form-field">
+  <label class="form-label" for="name">Name</label>
+  <input class="form-control" id="name" type="text" />
+</div>
+```
+
+Use a real input, textarea or native `<select>` and keep its label, name, value, disabled and required state. `aria-invalid="true"` and `.is-invalid` show validation without replacing native semantics.
+
+## Examples
+
+- `basic`
+- `text-input`
+- `field-description`
+- `invalid`
+- `disabled`
+- `file`
+- `textarea`
+- `native-select`
+- `select-groups`
+- `native-select-states`
+- `rtl`
+- `form-submission`
+
+## Requirements
+
+- strapcn base CSS
+
+# Input group
+
+Attach a unit, icon or action while keeping a separate control label.
+
+URL: https://strapcn.com/components/input-group/
+
+# Input group
+
+Join related controls and fixed prefixes or suffixes into one field.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<div class="input-group">
+  <span class="input-group-text">https://</span>
+  <input class="form-control" type="url" aria-label="Website" />
+</div>
+```
+
+Use `.input-group-text` for a fixed prefix or suffix and `.input-group-action` for an inline button. The group supplements the label; it does not replace it.
+
+## Examples
+
+- `align`
+- `icon`
+- `text`
+- `button`
+- `kbd`
+- `spinner`
+- `textarea`
+- `rtl`
+- `form-submission`
+
+## Requirements
+
+- strapcn base CSS
+
+# Label
+
+Name a form control with a real label, help and required text.
+
+URL: https://strapcn.com/components/label/
+
+# Label
+
+Name a form control with a real label, help text and required state.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<div class="form-field">
+  <label class="form-label" for="email">Email</label>
+  <input class="form-control" id="email" type="email" required />
+</div>
+```
+
+Use a native `<label for="...">` tied to the control. Put optional help in `.form-text` and mark required inputs with the native `required` attribute.
+
+## Examples
+
+- `label-in-field`
+- `rtl`
+- `label-help-and-state`
+
+## Requirements
+
+- strapcn base CSS
+
+# Radio
+
+Choose one value from a named group.
+
+URL: https://strapcn.com/components/radio/
+
+# Radio
+
+A single choice from a related set, backed by native radio inputs.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<fieldset class="form-field">
+  <legend class="form-label">Plan</legend>
+  <div class="form-field">
+    <input class="radio" id="plan-pro" type="radio" name="plan" value="pro" checked />
+    <label for="plan-pro">Pro</label>
+  </div>
+</fieldset>
+```
+
+Use real radio inputs with the same `name`, wrap related choices in a fieldset with a legend, and pair every input with a label.
+
+## Examples
+
+- `basic`
+- `description`
+- `choice-card`
+- `fieldset`
+- `disabled`
+- `invalid`
+- `rtl`
+- `grid-layout`
+- `form-submission`
+
+## Requirements
+
+- strapcn base CSS
+
+# Switch
+
+Present an on/off choice using the native switch treatment.
+
+URL: https://strapcn.com/components/switch/
+
+# Switch
+
+A native on/off control styled as a switch.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<label class="switch">
+  <input type="checkbox" role="switch" />
+  <span>Enable notifications</span>
+</label>
+```
+
+Use a real checkbox with `role="switch"`, keep the label, and use `.switch-sm` for a smaller control. The checked and disabled states remain native.
+
+## Examples
+
+- `basic`
+- `with-label`
+- `description`
+- `choice-card`
+- `disabled`
+- `invalid`
+- `size`
+- `rtl`
+- `form-submission`
+
+## Requirements
+
+- strapcn base CSS
+
+# Combobox
+
+Autocomplete input with a list of suggestions.
+
+URL: https://strapcn.com/components/combobox/
+
+# Combobox
+
+Autocomplete input with a list of suggestions.
+
+## Usage
+
+```html
+<div style="width: 14.825rem; max-width: 100%">
+  <div
+    class="combobox-control strapcn-combobox"
+    data-strapcn-combobox-empty
+    data-bs-offset="0,6"
+    data-bs-name="framework"
+  >
+    <input class="combobox-input" type="text" placeholder="Select a framework" aria-label="Framework" />
+    <button
+      type="button"
+      class="combobox-trigger"
+      data-combobox-trigger
+      aria-label="Toggle framework choices"
+      aria-haspopup="listbox"
+      aria-expanded="false"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+  </div>
+  <div class="menu" role="listbox" aria-label="Framework">
+    <button type="button" class="menu-item" data-bs-value="next">Next.js</button>
+    <button type="button" class="menu-item" data-bs-value="svelte">SvelteKit</button>
+    <div class="combobox-no-results d-none" role="status">No items found.</div>
+  </div>
+</div>
+```
+
+The wrapper with `data-strapcn-combobox-empty` is immediately followed by a `.menu`. `data-bs-name` creates a hidden input for the chosen value. For a chip control without a chevron, use `data-bs-toggle="combobox"` and `data-bs-multiple="true"` as shown in the multiple example.
+
+Search, arrow keys, Enter and Escape belong to the bundled Combobox.
+
+## Examples
+
+- `basic`
+- `multiple`
+- `clear-button`
+- `groups`
+- `custom-items`
+- `invalid`
+- `disabled`
+- `auto-highlight`
+- `popup`
+- `input-group`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Datepicker
+
+Select dates with the calendar included in strapcn.
+
+URL: https://strapcn.com/components/datepicker/
+
+# Datepicker
+
+Select dates with the calendar included in strapcn.
+
+## Usage
+
+Attach `data-bs-toggle="datepicker"` to a text input or a button:
+
+```html
+<button
+  class="btn-outline theme-secondary"
+  type="button"
+  data-bs-toggle="datepicker"
+  data-strapcn-calendar
+  data-strapcn-calendar-caption="static"
+>
+  <span data-bs-datepicker-display>Choose a date</span>
+</button>
+```
+
+The calendar JavaScript and styling ship in the strapcn bundle. `getSelectedDates()` returns ISO date strings; `setSelectedDates([...])` updates the selection.
+
+Add `data-strapcn-calendar` for compact weekday labels and `data-strapcn-calendar-caption="static"` for a static month caption. Containers with `data-strapcn-date-range` connect a ranged selection to hidden native form fields.
+
+## Examples
+
+- `basic`
+- `range-picker`
+- `input`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# OTP input
+
+Use one real input behind the native OTP slots.
+
+URL: https://strapcn.com/components/otp-input/
+
+# OTP input
+
+Use one real input behind the native OTP slots.
+
+## Usage
+
+```html
+<div class="otp otp-connected" data-bs-otp data-bs-length="6">
+  <input
+    type="text"
+    inputmode="numeric"
+    autocomplete="one-time-code"
+    minlength="6"
+    maxlength="6"
+    aria-label="Verification code"
+  />
+</div>
+```
+
+The wrapper contains one named input holding the complete code; the runtime creates the visual slots. Pasting, editing and keyboard movement operate on that input.
+
+Use `getValue()`, `setValue()` and `clear()` as needed. The wrapper emits `input.bs.otpInput` and `complete.bs.otpInput` with `event.value`.
+
+Add `data-bs-groups="[3,3]"` and `data-bs-separator="-"` for grouped slots, or `data-bs-type="alphanumeric"` for letters and digits.
+
+## Examples
+
+- `pattern`
+- `separator`
+- `disabled`
+- `controlled`
+- `invalid`
+- `four-digits`
+- `alphanumeric`
+- `form`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Accordion
+
+Group disclosures with native details and summary.
+
+URL: https://strapcn.com/components/accordion/
+
+# Accordion
+
+A group of native disclosure panels.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<div class="accordion" id="faq">
+  <div class="accordion-item">
+    <h2 class="accordion-header">
+      <button
+        class="accordion-button"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#faq-1"
+        aria-expanded="true"
+        aria-controls="faq-1"
+      >
+        What is strapcn?
+      </button>
+    </h2>
+    <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+      <div class="accordion-body">A Bootstrap 6 component system.</div>
+    </div>
+  </div>
+</div>
+```
+
+Use a unique `id` per panel and keep the trigger, panel and `aria-controls` relationships correct.
+
+## Examples
+
+- `reference`
+- `basic`
+- `multiple`
+- `disabled`
+- `borders`
+- `card`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Password strength
+
+Show a native strength estimate without displaying the phrase.
+
+URL: https://strapcn.com/components/password-strength/
+
+# Password strength
+
+Show a native strength estimate without displaying the phrase.
+
+## Usage
+
+```html
+<div class="form-field">
+  <label for="strength-phrase">Invented practice phrase</label>
+  <input
+    class="form-control"
+    id="strength-phrase"
+    type="password"
+    autocomplete="new-password"
+    aria-describedby="strength-help"
+  />
+  <div class="strength" data-bs-strength data-bs-input="#strength-phrase">
+    <span class="strength-segment"></span><span class="strength-segment"></span> <span class="strength-segment"></span
+    ><span class="strength-segment"></span>
+  </div>
+  <p class="strength-text" id="strength-help" role="status">Type a made-up phrase.</p>
+</div>
+```
+
+The meter points to a password input through `data-bs-input` and updates segments and nearby `.strength-text` as the input changes. `getStrength()` reads the current estimate; call `evaluate()` after programmatic changes.
+
+The default scorer is a heuristic, not breach detection or a guarantee of security.
+
+## Examples
+
+- `basic`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Breadcrumb
+
+Show the current page within a hierarchy of links.
+
+URL: https://strapcn.com/components/breadcrumb/
+
+# Breadcrumb
+
+Show the current page's position in a hierarchy.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<nav aria-label="Breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a href="/">Home</a></li>
+    <li class="breadcrumb-item"><a href="/components/">Components</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Breadcrumb</li>
+  </ol>
+</nav>
+```
+
+Use `<nav>` with a label and mark the current page with `aria-current="page"`.
+
+## Examples
+
+- `reference`
+- `basic`
+- `custom-separator`
+- `dropdown`
+- `collapsed`
+- `link-component`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+
+# Range
+
+Use the enhanced native range wrapper with single or multiple thumbs.
+
+URL: https://strapcn.com/components/range/
+
+# Range
+
+Use the enhanced native range wrapper with single or multiple thumbs.
+
+## Usage
+
+```html
+<div class="form-range" style="max-width: 20rem">
+  <input class="form-range-input" type="range" min="0" max="100" value="50" aria-label="Volume" />
+</div>
+```
+
+Add more `.form-range-input` elements for additional thumbs. The runtime keeps the fill in sync and clamps each value between its neighbours. Set `data-range-orientation="vertical"` on the wrapper for a vertical track.
+
+After changing an input programmatically, call `Range.update()` or dispatch `input`.
+
+## Examples
+
+- `basic`
+- `range`
+- `multiple-thumbs`
+- `vertical`
+- `controlled`
+- `disabled`
+- `rtl`
+- `form-submission`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Collapse
+
+Reveal a labelled region with native Collapse behavior.
+
+URL: https://strapcn.com/components/collapse/
+
+# Collapse
+
+Reveal a labelled region with native Collapse behavior.
+
+## Usage
+
+Copy `examples/reference.html`:
+
+```html
+<button
+  class="btn-outline theme-primary"
+  type="button"
+  data-bs-toggle="collapse"
+  data-bs-target="#details"
+  aria-expanded="false"
+  aria-controls="details"
+>
+  Show details
+</button>
+<div class="collapse mt-3" id="details">
+  <div class="border rounded-5 p-5">Hidden content.</div>
+</div>
+```
+
+Keep the trigger a button and the target a unique `.collapse` element.
+
+## Examples
+
+- `reference`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Select
+
+Choose one option with a styled list and a native form value.
+
+URL: https://strapcn.com/components/select/
+
+# Select
+
+Choose one option with a styled list and a native form value.
+
+## Usage
+
+Wrap a real single-select in `.strapcn-select` with `data-strapcn-select`:
+
+```html
+<div class="form-field" style="max-width: 12rem">
+  <label for="select-fruit">Favorite fruit</label>
+  <div class="strapcn-select" data-strapcn-select>
+    <select class="form-control" id="select-fruit" name="fruit" required>
+      <option value="">Select a fruit</option>
+      <option value="apple">Apple</option>
+      <option value="banana">Banana</option>
+    </select>
+  </div>
+</div>
+```
+
+The native select keeps its label, name, options, disabled state and validation. Without JavaScript it remains usable.
+
+Use `StrapCN.Select.getOrCreateInstance(wrapper)` for `show()`, `hide()`, `getValue()`, `setValue(value)` and `update()`.
+
+## Examples
+
+- `basic`
+- `align-item-with-trigger`
+- `groups`
+- `scrollable`
+- `disabled`
+- `invalid`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Chips
+
+Represent people, places, tags and values with chips, or collect them with the chips input.
+
+URL: https://strapcn.com/components/chips/
+
+# Chips
+
+Represent people, places, tags and values with chips, or collect them with the chips input.
+
+## Usage
+
+Use `.chip` for static values, `.chip-dismiss` for removal and `data-bs-chips` for the multi-value editor.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `standalone-chips`
+- `active-and-interactive`
+- `multiple-value-input`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+# List group
+
+Present related rows with clear link or action semantics.
+
+URL: https://strapcn.com/components/list-group/
+
+# List group
+
+Present related rows with clear link or action semantics.
+
+## Usage
+
+Copy `examples/reference.html`:
+
+```html
+<nav class="list-group" aria-label="Guide links">
+  <a class="list-group-item list-group-item-action" href="/components/">Build the request form</a>
+  <a class="list-group-item list-group-item-action active" href="/components/list-group/" aria-current="page"
+    >List group</a
+  >
+</nav>
+```
+
+Add `.list-group-item-action` only when the row is interactive, and use a real link or button.
+
+## Examples
+
+- `reference`
+
+## Requirements
+
+- strapcn base CSS
+
+# Nav
+
+Compose ordinary navigation without pretending it switches panels.
+
+URL: https://strapcn.com/components/nav/
+
+# Nav
+
+Compose ordinary navigation without pretending it switches panels.
+
+## Usage
+
+Copy `examples/reference.html`:
+
+```html
+<nav class="nav nav-pills" aria-label="Documentation paths">
+  <a class="nav-link" href="/components/">Start a page</a>
+  <a class="nav-link active" href="/components/nav/" aria-current="page">Navigation</a>
+</nav>
+```
+
+Use a navigation label and meaningful destinations. Set `aria-current` only for the actual current page.
+
+## Examples
+
+- `reference`
+
+## Requirements
+
+- strapcn base CSS
+
+# Navbar
+
+Combine native navbar layout with a responsive Drawer.
+
+URL: https://strapcn.com/components/navbar/
+
+# Navbar
+
+Combine native navbar layout with a responsive Drawer.
+
+## Usage
+
+Copy `examples/reference.html`. The example uses:
+
+- `.contains-inline` for the query context
+- `.sm:navbar-expand` for the responsive layout
+- `data-bs-toggle="drawer"` for the compact navigation panel
+- a native `<dialog class="drawer drawer-end">` panel
+
+Give every repeated navbar its own drawer and title IDs, and test resizing, close/focus return and translated links.
+
+## Examples
+
+- `reference`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Pagination
+
+Style page controls and implement the actual local page change.
+
+URL: https://strapcn.com/components/pagination/
+
+# Pagination
+
+Move through a sequence of pages or results.
+
+## Usage
+
+Copy `examples/reference.html`, or start with the basic markup:
+
+```html
+<nav aria-label="Pagination">
+  <ul class="pagination">
+    <li class="page-item"><a class="page-link" href="?page=2">Previous</a></li>
+    <li class="page-item"><a class="page-link" href="?page=1">1</a></li>
+    <li class="page-item active" aria-current="page"><span class="page-link">2</span></li>
+    <li class="page-item"><a class="page-link" href="?page=3">3</a></li>
+    <li class="page-item"><a class="page-link" href="?page=4">Next</a></li>
+  </ul>
+</nav>
+```
+
+Keep pagination in a labelled `<nav>` and mark the current page with `aria-current="page"`.
+
+## Examples
+
+- `reference`
+
+## Requirements
+
+- strapcn base CSS
+
+# Tab
+
+Switch related panels with keyboard-accessible tabs.
+
+URL: https://strapcn.com/components/tab/
+
+# Tab
+
+Switch related panels with keyboard-accessible tabs.
+
+## Usage
+
+Copy an example from `examples/`. The compact treatment uses `.nav.nav-pills.strapcn-tabs-list`:
+
+```html
+<div class="nav nav-pills strapcn-tabs-list" role="tablist" aria-label="Project information">
+  <button
+    class="nav-link active"
+    type="button"
+    id="overview-tab"
+    role="tab"
+    data-bs-toggle="tab"
+    data-bs-target="#overview-panel"
+    aria-controls="overview-panel"
+    aria-selected="true"
+  >
+    Overview
+  </button>
+  <button
+    class="nav-link"
+    type="button"
+    id="reports-tab"
+    role="tab"
+    data-bs-toggle="tab"
+    data-bs-target="#reports-panel"
+    aria-controls="reports-panel"
+    aria-selected="false"
+    tabindex="-1"
+  >
+    Reports
+  </button>
+</div>
+<div class="tab-content mt-3">
+  <section class="tab-pane active show" id="overview-panel" role="tabpanel" aria-labelledby="overview-tab" tabindex="0">
+    ...
+  </section>
+  <section class="tab-pane" id="reports-panel" role="tabpanel" aria-labelledby="reports-tab" tabindex="0">...</section>
+</div>
+```
+
+Add `data-strapcn-tab-activation="manual"` to move focus with arrow keys without changing the panel until Space or Enter is pressed.
+
+## Examples
+
+- `reference`
+- `vertical`
+- `disabled`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Drawer
+
+Open a native side panel with keyboard and focus containment.
+
+URL: https://strapcn.com/components/drawer/
+
+# Drawer
+
+A native modal panel anchored to an edge of the viewport.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<button class="btn-outline theme-secondary" type="button" data-bs-toggle="drawer" data-bs-target="#account-drawer">
+  Open drawer
+</button>
+
+<dialog class="drawer drawer-end" id="account-drawer" aria-labelledby="account-drawer-title">
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="account-drawer-title">Account</h2>
+    <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close drawer"></button>
+  </div>
+  <div class="drawer-body">...</div>
+</dialog>
+```
+
+Use `data-bs-toggle="drawer"` and `data-bs-target` on the trigger. Close controls use `data-bs-dismiss="drawer"`.
+
+## Examples
+
+- `basic`
+- `custom-sizes`
+- `styling`
+- `position`
+- `swipe-handle`
+- `non-modal`
+- `scrollable-content`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Menu
+
+Use native Menu placement and keyboard navigation.
+
+URL: https://strapcn.com/components/menu/
+
+# Menu
+
+A native menu surface opened from a button trigger.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" data-strapcn-menu>Open menu</button>
+<div class="menu">
+  <button class="menu-item" type="button">Profile</button>
+  <button class="menu-item" type="button">Settings</button>
+</div>
+```
+
+Place the `.menu` immediately after its trigger. The bundled JavaScript adds action-menu roles and keyboard behavior when the trigger has `data-strapcn-menu`. Direct `.menu-item` controls form the choices, and a `.submenu` can contain a nested menu.
+
+## Examples
+
+- `basic`
+- `submenu`
+- `shortcuts`
+- `icons`
+- `checkboxes`
+- `radio-group`
+- `destructive`
+- `avatar`
+- `rtl`
+- `sides`
+- `in-dialog`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Popover
+
+Show contextual information or an interactive panel beside its trigger.
+
+URL: https://strapcn.com/components/popover/
+
+# Popover
+
+Show contextual information or an interactive panel beside its trigger.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<button
+  class="btn-outline theme-secondary"
+  type="button"
+  data-bs-toggle="interactive-popover"
+  data-bs-target="#popover-basic"
+  data-bs-placement="bottom-start"
+>
+  Open popover
+</button>
+<div
+  class="popover popover-interactive"
+  id="popover-basic"
+  popover="manual"
+  role="dialog"
+  aria-labelledby="popover-basic-title"
+>
+  <h3 class="popover-header" id="popover-basic-title">Dimensions</h3>
+  <div class="popover-body">Set the dimensions for the layer.</div>
+</div>
+```
+
+Connect the trigger to an authored surface with `data-bs-target`. Give the surface `popover="manual"`, the `.popover.popover-interactive` classes and an accessible name. The panel opens non-modally and is positioned with Floating UI.
+
+Bootstrap's `data-bs-toggle="popover"` API remains available for short, non-interactive explanations.
+
+## Examples
+
+- `basic`
+- `align`
+- `with-form`
+- `rtl`
+- `sides`
+- `in-dialog`
+- `text-only-popovers`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Toasts
+
+Announce a brief result without moving keyboard focus.
+
+URL: https://strapcn.com/components/toasts/
+
+# Toasts
+
+Announce a brief result without moving keyboard focus.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<button class="btn-outline theme-secondary" type="button" data-show-toast="#save-toast">Show toast</button>
+<div aria-live="polite">
+  <div class="toast" id="save-toast" data-bs-autohide="false">
+    <div class="toast-header">
+      <strong class="me-auto">Saved</strong>
+      <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Dismiss message"></button>
+    </div>
+    <div class="toast-body">Your changes are now live.</div>
+  </div>
+</div>
+```
+
+Components and Full wire up `data-show-toast` triggers. You can also show a toast from application code with `StrapCN.Toast.getOrCreateInstance(element).show()`. Keep the live region present before showing the message.
+
+## Examples
+
+- `basic`
+- `types`
+- `action`
+- `promise`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Tooltip
+
+Add optional context that is available on focus as well as hover.
+
+URL: https://strapcn.com/components/tooltip/
+
+# Tooltip
+
+Add optional context that is available on focus as well as hover.
+
+## Usage
+
+Copy an example from `examples/`, or start with the basic markup:
+
+```html
+<button
+  class="btn-outline theme-secondary"
+  type="button"
+  data-bs-toggle="tooltip"
+  data-bs-title="Add to library"
+  data-bs-placement="top"
+>
+  Show tooltip
+</button>
+```
+
+Keep the trigger named and focusable. The tooltip supplements the label and must not carry essential instructions. Tooltips are initialized by `StrapCN.init()`.
+
+## Examples
+
+- `basic`
+- `side`
+- `with-keyboard-shortcut`
+- `disabled-button`
+- `rtl`
+- `with-icon`
+- `long-content`
+- `on-a-link`
+- `formatted-content`
+- `dynamic-initialization`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Alert dialog
+
+Confirm a consequential action with a named native dialog.
+
+URL: https://strapcn.com/components/alert-dialog/
+
+# Alert dialog
+
+Confirm a consequential action with a named native dialog.
+
+## Usage
+
+Use a native `dialog` with `role="alertdialog"`, a static backdrop and explicit cancel/confirm actions:
+
+```html
+<button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#delete-dialog">
+  Delete account
+</button>
+<dialog
+  class="dialog"
+  id="delete-dialog"
+  data-bs-backdrop="static"
+  role="alertdialog"
+  aria-labelledby="delete-dialog-title"
+  aria-describedby="delete-dialog-description"
+>
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="delete-dialog-title">Are you absolutely sure?</h2>
+    <p class="dialog-description" id="delete-dialog-description">This action cannot be undone.</p>
+  </div>
+  <div class="dialog-footer">
+    <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="dialog" autofocus>Cancel</button>
+    <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Continue</button>
+  </div>
+</dialog>
+```
+
+Add `.alert-dialog-sm` for a compact dialog with equal-width actions. Use `.alert-dialog-media` for an optional visual cue.
+
+## Examples
+
+- `reference`
+- `basic`
+- `small`
+- `media`
+- `small-with-media`
+- `destructive`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Sheet
+
+Open a side panel with the native Drawer and a complete footer.
+
+URL: https://strapcn.com/components/sheet/
+
+# Sheet
+
+Open a side panel with the native Drawer and a complete footer.
+
+## Usage
+
+A sheet is a Drawer panel that enters from an edge:
+
+```html
+<button class="btn-outline theme-secondary" type="button" data-bs-toggle="drawer" data-bs-target="#filter-sheet">
+  Open filters
+</button>
+<dialog class="drawer drawer-start" id="filter-sheet" aria-labelledby="filter-sheet-title">
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="filter-sheet-title">Collection filters</h2>
+    <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close collection filters"></button>
+  </div>
+  <div class="drawer-body">...</div>
+  <div class="drawer-footer">
+    <button class="btn-solid theme-primary" type="button" data-bs-dismiss="drawer">Apply filters</button>
+    <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="drawer">Reset</button>
+  </div>
+</dialog>
+```
+
+Use `.drawer-start` or `.drawer-end` for the logical side. Only the body should scroll.
+
+## Examples
+
+- `basic`
+- `side`
+- `no-close-button`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Command
+
+Search and run quick actions with a keyboard-friendly command menu.
+
+URL: https://strapcn.com/components/command/
+
+# Command
+
+Search and run quick actions with a keyboard-friendly command menu.
+
+## Usage
+
+```html
+<div class="command" id="command-palette" data-bs-command>
+  <div class="command-input-wrapper">
+    <div class="command-input-group">
+      <input
+        class="command-input"
+        type="text"
+        data-command-input
+        placeholder="Type a command or search..."
+        aria-label="Search commands"
+      />
+    </div>
+  </div>
+  <div class="command-list">
+    <div class="command-empty" data-command-empty hidden>No results found.</div>
+    <div class="command-group" data-command-group role="group">
+      <div class="command-group-label">Suggestions</div>
+      <button type="button" class="command-item" data-command-item>Calendar</button>
+      <button type="button" class="command-item" data-command-item data-keywords="account user">Profile</button>
+    </div>
+  </div>
+</div>
+```
+
+Every `[data-command-item]` is matched against its visible label plus optional `data-keywords`. All whitespace-separated words must match. Listen for `select.bs.command` to run the chosen action.
+
+## Examples
+
+- `inline`
+- `basic`
+- `shortcuts`
+- `groups`
+- `scrollable`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Hover card
+
+Reveal a richer preview without leaving the current page.
+
+URL: https://strapcn.com/components/hover-card/
+
+# Hover card
+
+Reveal a richer preview without leaving the current page.
+
+## Usage
+
+```html
+<button
+  class="btn btn-link p-0"
+  type="button"
+  data-bs-toggle="hover-card"
+  data-bs-target="#route-card"
+  data-bs-placement="bottom"
+>
+  Harbor loop
+</button>
+<div class="hover-card" id="route-card">
+  <h3>Harbor loop</h3>
+  <p class="mb-2">A 6 km waterfront route with two covered rest points.</p>
+  <a href="/components/menu">Review menu guidance</a>
+</div>
+```
+
+The card opens on hover or focus and closes after a short grace period. Clicking the trigger toggles it on touch devices. Only one hover card is open at a time, and `data-bs-placement` accepts the usual Floating UI placements.
+
+Listen for `show.bs.hover-card` and `hide.bs.hover-card` on the trigger; the card is provided as `event.relatedTarget`.
+
+## Examples
+
+- `preview-a-route-from-its-name`
+- `sides`
+- `rtl`
+- `in-dialog`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Context menu
+
+Open a native menu at the pointer or from the keyboard.
+
+URL: https://strapcn.com/components/context-menu/
+
+# Context menu
+
+Open a native menu at the pointer or from the keyboard.
+
+## Usage
+
+```html
+<div class="p-4 text-center" role="button" tabindex="0" data-bs-toggle="context-menu" data-bs-target="#route-menu">
+  Right-click here, or press Shift+F10.
+</div>
+<div class="menu" id="route-menu">
+  <button class="menu-item" type="button">Open route</button>
+  <button class="menu-item" type="button">Duplicate</button>
+  <div class="menu-divider"></div>
+  <button class="menu-item" type="button">Archive</button>
+</div>
+```
+
+The menu opens at the pointer on right-click and at the trigger for Shift+F10 or the Menu key. It is clamped to the viewport, focuses the first item, and dismisses on Escape, an outside press, scroll or resize.
+
+## Examples
+
+- `a-route-area-with-a-context-menu`
+- `submenu`
+- `groups`
+- `icons`
+- `checkboxes`
+- `radio`
+- `destructive`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Calendar
+
+Select a date from an inline native Datepicker calendar.
+
+URL: https://strapcn.com/components/calendar/
+
+# Calendar
+
+Select a date from an inline native Datepicker calendar.
+
+## Usage
+
+A calendar keeps the month grid visible. Use a non-input container with `data-bs-toggle="datepicker"` and `data-bs-inline="true"`:
+
+```html
+<div class="strapcn-calendar-frame" data-bs-toggle="datepicker" data-bs-inline="true" data-bs-first-weekday="0">
+  <input type="hidden" name="day" />
+</div>
+```
+
+The Datepicker appends its native calendar inside the labelled container. Selecting a date updates the hidden input and emits `change.bs.datepicker`; read the ISO date from `FormData`.
+
+Use an inline calendar in a booking panel, filter bar or narrow screen where a popup would be clipped. Use the Datepicker popup when the field should stay compact.
+
+## Examples
+
+- `basic`
+- `range-calendar`
+- `month-and-year-selector`
+- `booked-dates`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Carousel
+
+Move through related panels with the rebuilt native carousel.
+
+URL: https://strapcn.com/components/carousel/
+
+# Carousel
+
+Move through related panels with the rebuilt native carousel.
+
+## Usage
+
+```html
+<div
+  id="route-carousel"
+  class="carousel"
+  data-bs-ends="stop"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Collection stops"
+>
+  <div class="carousel-inner">
+    <section class="carousel-item active" role="group" aria-roledescription="slide" aria-label="1 of 2">
+      <h2>Reception shelf</h2>
+    </section>
+    <section class="carousel-item" role="group" aria-roledescription="slide" aria-label="2 of 2">
+      <h2>Workshop desk</h2>
+    </section>
+  </div>
+  <button
+    class="btn-outline theme-secondary btn-sm"
+    type="button"
+    data-bs-target="#route-carousel"
+    data-bs-slide="prev"
+  >
+    Previous
+  </button>
+  <button
+    class="btn-outline theme-secondary btn-sm"
+    type="button"
+    data-bs-target="#route-carousel"
+    data-bs-slide="next"
+  >
+    Next
+  </button>
+</div>
+```
+
+Put equal-sized `.carousel-item` panels inside `.carousel-inner`, with one initial `.active` item. Controls target the unique carousel ID.
+
+Keep manual controls available and avoid putting essential content only in a timed slide. If enabling autoplay, provide pause/resume and honor reduced motion.
+
+## Examples
+
+- `basic`
+- `multiple`
+- `spacing`
+- `events`
+- `autoplay`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Data table
+
+Filter and sort a real table with accessible header controls.
+
+URL: https://strapcn.com/components/data-table/
+
+# Data table
+
+Components and Full include local sorting and filtering. Copy the [complete example](examples/filter-and-sort.html) or wrap a semantic table with `data-strapcn-data-table`.
+
+```html
+<section data-strapcn-data-table>
+  <label for="queue-filter">Filter parcels</label>
+  <input id="queue-filter" type="search" data-table-filter />
+  <p role="status" data-table-status></p>
+  <div class="table-responsive">
+    <table class="table">
+      <caption>
+        Collection queue
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" aria-sort="none"><button type="button" data-sort="parcel">Parcel</button></th>
+          <th scope="col">Destination</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">P-204</th>
+          <td>Library desk</td>
+        </tr>
+        <tr>
+          <th scope="row">P-203</th>
+          <td>Reception</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+```
+
+Each sortable header updates its `aria-sort` state. The filter operates on the rows of its own table and the status region announces the visible row count. Call `StrapCN.init(root)` after inserting a new table into the page. Connect large or remote datasets to your own server-side sorting and pagination.
+
+# Empty
+
+Explain an empty result and offer a useful next step.
+
+URL: https://strapcn.com/components/empty/
+
+# Empty
+
+Give an empty collection a clear next step.
+
+## Usage
+
+```html
+<section class="strapcn-empty" aria-labelledby="empty-basic-title">
+  <div class="strapcn-empty-header">
+    <div class="strapcn-empty-icon" aria-hidden="true">...</div>
+    <h2 class="strapcn-empty-title" id="empty-basic-title">No projects yet</h2>
+    <p class="strapcn-empty-description">You have not created a project yet.</p>
+  </div>
+  <div class="strapcn-empty-content">
+    <a class="btn-solid theme-primary" href="/guide/installation">Create project</a>
+    <a class="btn-outline theme-secondary" href="/guide/installation">Import project</a>
+  </div>
+</section>
+```
+
+Keep the title specific and offer one primary action. Add `.strapcn-empty-outline` or `.strapcn-empty-background` for the alternate surfaces.
+
+## Examples
+
+- `basic`
+- `outline`
+- `background`
+- `inputgroup`
+- `rtl`
+- `in-card`
+
+## Requirements
+
+- strapcn base CSS
+
+# Item
+
+Compose a compact row with optional media and actions.
+
+URL: https://strapcn.com/components/item/
+
+# Item
+
+Present one record with its content, metadata and actions.
+
+## Usage
+
+```html
+<article class="strapcn-item strapcn-item-outline" style="max-width: 28rem">
+  <div class="strapcn-item-content">
+    <h2 class="strapcn-item-title">Documentation</h2>
+    <p class="strapcn-item-description">Read the setup guide and choose a starting point.</p>
+  </div>
+  <div class="strapcn-item-actions">
+    <a class="btn-outline theme-secondary btn-sm" href="/guide/installation">Open</a>
+  </div>
+</article>
+```
+
+Use `.strapcn-item-media` for an avatar or thumbnail, `.strapcn-item-group` for related rows and `.strapcn-item-dropdown` for secondary actions. Keep one clear title and one primary action.
+
+## Examples
+
+- `basic`
+- `variant`
+- `size`
+- `group`
+- `link`
+- `dropdown`
+- `rtl`
+- `media`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript for dropdowns
+
+# Resizable
+
+Let people rebalance two panes with a drag or the keyboard.
+
+URL: https://strapcn.com/components/resizable/
+
+# Resizable
+
+Let people rebalance two panes with a drag or the keyboard.
+
+## Usage
+
+```html
+<div class="resizable" data-bs-resizable data-bs-min="25" data-bs-max="75">
+  <div class="resizable-pane">Manifest</div>
+  <div
+    class="resizable-handle"
+    data-bs-resize-handle
+    role="separator"
+    aria-orientation="vertical"
+    tabindex="0"
+    aria-label="Resize panes"
+  ></div>
+  <div class="resizable-pane">Preview</div>
+</div>
+```
+
+The first pane keeps a percentage-based flex basis. Drag the handle or focus it and use Arrow keys. Home and End jump to the configured minimum and maximum; Shift moves in larger steps. Double-click resets the split to 50%.
+
+Each change dispatches `resize.bs.resizable` with the current `event.percent`. Add `data-bs-direction="horizontal"` to stack the panes as rows.
+
+## Examples
+
+- `a-route-manifest-beside-its-preview`
+- `vertical`
+- `handle`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Scroll area
+
+Bound a region with native overflow, a focus target and quiet scrollbars.
+
+URL: https://strapcn.com/components/scroll-area/
+
+# Scroll area
+
+Bound a region with native overflow, a focus target and quiet scrollbars.
+
+## Usage
+
+```html
+<div class="scroll-area overflow-y-auto border rounded-5 p-5" tabindex="0" role="region" aria-labelledby="notes-title">
+  <p>08:00 - Reception opened the collection shelf.</p>
+  <p>08:20 - Parcel P-204 moved to the library desk.</p>
+</div>
+```
+
+There is no custom scroll-area widget. Use native overflow, a fixed maximum size and a keyboard-focusable container. Style the scrollbar quietly so it does not compete with the content.
+
+The region needs a name and a visible focus treatment. Tab into it, then use Arrow keys, Page Up/Page Down, Home and End. Its max height keeps the surrounding card stable.
+
+## Examples
+
+- `vertical`
+- `horizontal`
+- `rtl`
+
+## Requirements
+
+- Components or Full CSS
+
+# Stepper
+
+Show workflow position with the native CSS-only Stepper.
+
+URL: https://strapcn.com/components/stepper/
+
+# Stepper
+
+Show workflow position with the native CSS-only Stepper.
+
+## Usage
+
+```html
+<ol class="stepper">
+  <li class="stepper-item active">
+    <span>Pack <small class="d-block fg-2">Completed</small></span>
+  </li>
+  <li class="stepper-item active" aria-current="step">
+    <span>Label <small class="d-block">Current step</small></span>
+  </li>
+  <li class="stepper-item"><span>Leave at reception</span></li>
+</ol>
+```
+
+`.stepper` and `.stepper-item` draw an ordered workflow. `.active` marks reached steps visually; `aria-current="step"` identifies the current one. Keep completed/current text explicit.
+
+There is no Stepper JavaScript class. The application owns step transitions, validation and persistence.
+
+## Examples
+
+- `reference`
+
+## Requirements
+
+- strapcn base CSS
+
+# Table
+
+Present related data with captions, headers and local overflow.
+
+URL: https://strapcn.com/components/table/
+
+# Table
+
+Present related data with captions, headers and local overflow.
+
+## Usage
+
+```html
+<div class="table-responsive">
+  <table class="table">
+    <caption>
+      Today's reception collections
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Parcel</th>
+        <th scope="col">Destination</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">P-204</th>
+        <td>Library desk</td>
+        <td>Label ready</td>
+      </tr>
+      <tr>
+        <th scope="row">P-205</th>
+        <td>Workshop</td>
+        <td>Awaiting seal</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+Use a table for comparable rows, not page layout. Add a caption, column headers and `scope`. Use `<tfoot>` for totals and keep essential actions keyboard-reachable.
+
+## Examples
+
+- `basic`
+- `footer`
+- `badges`
+- `actions`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+
+# Aspect ratio
+
+Constrain media to a chosen width-to-height ratio.
+
+URL: https://strapcn.com/components/aspect-ratio/
+
+# Aspect ratio
+
+Constrain media to a chosen width-to-height ratio.
+
+## Usage
+
+```html
+<div class="ratio-16x9 position-relative" style="overflow: hidden; border-radius: 0.625rem">
+  <img class="w-100 h-100 object-fit-cover" src="/media/route.jpg" alt="Harbor route" />
+</div>
+```
+
+Bootstrap's ratio utilities use the native `aspect-ratio` property and need no JavaScript. Use `ratio-1x1`, `ratio-4x3`, `ratio-16x9` or `ratio-21x9`. Put the media inside the wrapper and let it fill the reserved shape.
+
+## Examples
+
+- `reference`
+- `square`
+- `portrait`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+
+# Chart
+
+Summarize data with accessible CSS and SVG charts.
+
+URL: https://strapcn.com/components/chart/
+
+# Chart
+
+Summarize data with accessible CSS and SVG charts.
+
+## Usage
+
+Compose a chart card from `.chart-bars` or `.chart-donut` and pair it with a summary table. Components and Full include the styles, series switcher and keyboard-accessible bar tooltips.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `a-chart-card-with-a-summary-table`
+
+## Requirements
+
+- Components or Full CSS
+
+# Button group
+
+Group related actions and controls with shared edges and consistent spacing.
+
+URL: https://strapcn.com/components/button-group/
+
+# Button group
+
+Join related buttons into one visual control.
+
+## Usage
+
+```html
+<div class="btn-group" role="group" aria-label="Text alignment">
+  <button class="btn-outline theme-secondary" type="button">Left</button>
+  <button class="btn-outline theme-secondary" type="button">Center</button>
+  <button class="btn-outline theme-secondary" type="button">Right</button>
+</div>
+```
+
+Use `.btn-group` for a horizontal row, `.btn-group-vertical` for a column, and `.btn-icon` for icon-only buttons. Keep one shared label on the group and give every button its own accessible name when it is icon-only.
+
+For a split action, keep the primary action and the menu trigger as separate buttons in the same group.
+
+## Examples
+
+- `orientation`
+- `size`
+- `voice-mode`
+- `separator`
+- `split`
+- `input`
+- `voice-mode-2`
+- `dropdown-menu`
+- `select`
+- `popover`
+- `rtl`
+- `group-text`
+- `bootstrap-features`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript for menus, popovers and selects
+
+# Code Block
+
+Display code, terminal output and diffs with a header, line numbers, copy and wrap actions.
+
+URL: https://strapcn.com/components/code-block/
+
+# Code Block
+
+Display code, terminal output and diffs with a header, line numbers, copy and wrap actions.
+
+## Usage
+
+Wrap a title, actions and a `<pre><code>` in `.strapcn-code-block` with `data-strapcn-code-block`.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `basic`
+- `header`
+- `actions`
+- `floating-actions`
+- `line-numbers`
+- `start-line`
+- `wrap`
+- `highlighted-lines`
+- `diff`
+- `height`
+- `show-more`
+- `show-more-2`
+- `size`
+- `destructive`
+- `trace`
+- `tabs`
+- `message`
+- `typeset`
+- `rtl`
+- `syntax-highlighting`
+- `syntax-highlighting-2`
+- `syntax-highlighting-3`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+# Collapsible
+
+Reveal secondary content with native details or Collapse.
+
+URL: https://strapcn.com/components/collapsible/
+
+# Collapsible
+
+Reveal extra content with native HTML or Bootstrap Collapse. All examples work with strapcn Lite, Components and Full.
+
+## Native disclosure
+
+```html
+<details class="collapsible">
+  <summary class="collapsible-trigger">
+    <span>Collection instructions</span>
+    <span class="collapsible-chevron" aria-hidden="true"></span>
+  </summary>
+  <div class="collapsible-content">
+    <p class="mb-0">Seal the parcel and keep the barcode visible.</p>
+  </div>
+</details>
+```
+
+The summary works without JavaScript. Add `open` to the details element for an expanded initial state.
+
+## Examples
+
+Copy the HTML and any CSS and JavaScript shown with it. In the download, each example has its own matching filenames.
+
+| Example          | Behavior                                                                         |
+| ---------------- | -------------------------------------------------------------------------------- |
+| `reference`      | Show the shipping address and items while keeping the order status visible.      |
+| `basic`          | Reveal product details and a Learn More link with a native summary.              |
+| `settings-panel` | Expand two radius inputs to four without losing edits.                           |
+| `file-tree`      | Toggle nested folders, select a file and switch tabs without resetting the tree. |
+| `rtl`            | Change the order language and direction without resetting the open state.        |
+
+Load the strapcn script for Bootstrap Collapse, tabs and the translation popover. Keep panel IDs unique, update each trigger’s `aria-controls` and `data-bs-target` together, and load example scripts after the markup.
+
+# Skeleton
+
+Reserve layout for loading content with Placeholder and a local shimmer.
+
+URL: https://strapcn.com/components/skeleton/
+
+# Skeleton
+
+Reserve layout for loading content with Placeholder and a local shimmer.
+
+## Usage
+
+Use `.placeholder` with the shared skeleton CSS and mark the loading region `aria-busy`.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `avatar`
+- `card`
+- `text`
+- `form`
+- `table`
+- `rtl`
+- `reduced-motion-variant`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+# Menubar
+
+Compose a horizontal row of native menus with real keyboard behavior.
+
+URL: https://strapcn.com/components/menubar/
+
+# Menubar
+
+Compose a horizontal row of native menus with real keyboard behavior.
+
+## Usage
+
+```html
+<div class="menubar" data-strapcn-menubar role="group" aria-label="Editor menubar">
+  <div class="btn-group">
+    <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" aria-expanded="false">File</button>
+    <div class="menu">
+      <button class="menu-item" type="button">New draft</button>
+      <button class="menu-item" type="button">Open</button>
+      <div class="menu-divider"></div>
+      <button class="menu-item" type="button">Print</button>
+    </div>
+  </div>
+</div>
+```
+
+The `.menubar` wrapper supplies the shared rail. The bundled JavaScript adds roles and keeps one trigger in the tab order. Use Left and Right to move between triggers. Down and Up move inside menus, and Escape returns focus to the trigger.
+
+## Examples
+
+- `basic`
+- `checkboxes-and-radio`
+- `submenu`
+- `icons`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Nav overflow
+
+Move overflowing native navigation items into a More menu.
+
+URL: https://strapcn.com/components/nav-overflow/
+
+# Nav overflow
+
+Move overflowing native navigation items into a More menu.
+
+## Usage
+
+```html
+<div class="nav-overflow" data-bs-toggle="nav-overflow" style="max-width: 16rem">
+  <ul class="nav">
+    <li class="nav-item"><a class="nav-link" href="/components/table/">Manifest</a></li>
+    <li class="nav-item"><a class="nav-link" href="/components/input/">Contact</a></li>
+    <li class="nav-item"><a class="nav-link" href="/components/collapse/">Packing</a></li>
+    <li class="nav-item"><a class="nav-link" href="/components/accordion/">Help</a></li>
+  </ul>
+</div>
+```
+
+Native NavOverflow measures the available width and moves excess items into its menu; the real links remain reachable. Use the More button with the keyboard. `update()` recalculates after application changes, and `StrapCN.init(wrapper)` initializes a late-mounted wrapper.
+
+## Examples
+
+- `reference`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Navigation menu
+
+Build a responsive site navigation with menus and a mobile Drawer.
+
+URL: https://strapcn.com/components/navigation-menu/
+
+# Navigation menu
+
+Build a responsive site navigation with menus and a mobile Drawer.
+
+## Usage
+
+```html
+<nav class="navbar sm:navbar-expand bg-1" aria-label="Product documentation">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">strapcn</a>
+    <div class="navbar-nav nav">
+      <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">Getting started</button>
+      <div class="menu" id="nav-getting-started">
+        <a class="menu-item" href="/guide/introduction/">Introduction</a>
+        <a class="menu-item" href="/guide/installation/">Installation</a>
+      </div>
+    </div>
+  </div>
+</nav>
+```
+
+Compose it from `.navbar`, `.nav`, `.nav-link`, native `.menu` and the responsive Drawer pattern. Keep it to a handful of destinations; a mega-menu or a deep tree belongs in a sidebar.
+
+## Examples
+
+- `grouped-links`
+- `responsive-site-navigation`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Placeholder
+
+Reserve space while representing loading as a real state.
+
+URL: https://strapcn.com/components/placeholder/
+
+# Placeholder
+
+Reserve the shape of content while it loads.
+
+## Usage
+
+```html
+<section class="border rounded-5 p-5" aria-busy="true" aria-label="Collection summary loading">
+  <p role="status">Loading collection summary.</p>
+  <div aria-hidden="true"><span class="placeholder w-75"></span><span class="placeholder w-50"></span></div>
+</section>
+```
+
+Keep the live region present and describe what is loading. Placeholders are decorative, so mark them `aria-hidden`. Use `.placeholder-glow` or `.placeholder-wave` for motion, and honor reduced motion through the shared motion reset.
+
+## Examples
+
+- `reference`
+
+## Requirements
+
+- strapcn base CSS
+
+# Scrollspy
+
+Track sections in a scrollable region with native ScrollSpy.
+
+URL: https://strapcn.com/components/scrollspy/
+
+# Scrollspy
+
+Track sections in a scrollable region with native ScrollSpy.
+
+## Usage
+
+```html
+<nav class="nav nav-pills mb-3" id="collection-sections" aria-label="Collection steps">
+  <a class="nav-link" href="#spy-pack">Pack</a>
+  <a class="nav-link" href="#spy-label">Label</a>
+  <a class="nav-link" href="#spy-leave">Leave</a>
+</nav>
+<div
+  class="overflow-auto border rounded-5 p-5"
+  style="height: 12rem"
+  data-bs-spy="scroll"
+  data-bs-target="#collection-sections"
+  tabindex="0"
+  aria-label="Collection instructions"
+>
+  <section id="spy-pack">...</section>
+  <section id="spy-label">...</section>
+  <section id="spy-leave">...</section>
+</div>
+```
+
+The scroll region points to a nav whose links target real section IDs. Native ScrollSpy uses IntersectionObserver to mark the active link; it is not a document router.
+
+Give the region a name and keyboard access, and keep its height bounded. Call `refresh()` after changing the observed sections.
+
+## Examples
+
+- `reference`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Separator
+
+Divide content with native rules, .vr and explicit roles.
+
+URL: https://strapcn.com/components/separator/
+
+# Separator
+
+Divide content with native rules, `.vr` and explicit roles.
+
+## Usage
+
+```html
+<div style="max-width: 28rem">
+  <h2 class="fs-lg mb-1">strapcn</h2>
+  <p class="fg-2">The foundation for your design system.</p>
+  <hr class="my-4" />
+  <p class="mb-0">A set of reusable components you can extend.</p>
+</div>
+```
+
+Use a native `<hr>` for a horizontal break, `.vr` for a vertical rule inside a flex row, or `.divider` for a project-styled line. Add `role="separator"` and `aria-orientation="vertical"` when a `div` is the line.
+
+Do not use a separator as the only way to create space. Start with margins and padding, then add a line when it clarifies a boundary.
+
+## Examples
+
+- `horizontal`
+- `vertical`
+- `menu`
+- `list`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+
+# Sidebar
+
+Compose an application sidebar from nav, details and a Drawer.
+
+URL: https://strapcn.com/components/sidebar/
+
+# Sidebar
+
+Compose an application sidebar from nav, details and a Drawer.
+
+## Usage
+
+```html
+<aside class="app-sidebar d-flex flex-column" aria-label="Workspace sidebar">
+  <a class="sidebar-brand" href="/">Parcel desk</a>
+  <details class="sidebar-section" open>
+    <summary class="sidebar-summary">
+      <span>Workspace</span>
+      <span class="sidebar-chevron" aria-hidden="true"></span>
+    </summary>
+    <nav class="nav flex-column" aria-label="Workspace">
+      <a class="nav-link active" href="/" aria-current="page">Overview</a>
+      <a class="nav-link" href="/components/table/">Manifests</a>
+    </nav>
+  </details>
+</aside>
+```
+
+There is no sidebar provider. Build one from an `<aside>`, `.nav` or `.list-group` links, native `<details>` for collapsible groups and a Drawer for the compact layout.
+
+A sidebar should answer “where can I go?” not “what can I do here?”. Keep page actions in the page toolbar and active state in `aria-current="page"`.
+
+## Examples
+
+- `brand-groups-and-a-compact-drawer`
+- `badges`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript for the compact drawer
+
+# Toggle
+
+Use a button's native pressed state for an on/off action.
+
+URL: https://strapcn.com/components/toggle/
+
+# Toggle
+
+Use a button's native pressed state for an on/off action.
+
+## Usage
+
+```html
+<button class="btn-outline theme-primary" type="button" data-bs-toggle="button" aria-pressed="false">
+  Mark as priority
+</button>
+```
+
+Bootstrap's Button data API toggles `aria-pressed`. Use it for an action with a persistent on/off state; use a checkbox or switch when the control submits a form value.
+
+Store the state in your application when it needs to persist.
+
+## Examples
+
+- `basic`
+- `icon`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Toggle group
+
+Join pressed-state buttons with native radios or checkboxes.
+
+URL: https://strapcn.com/components/toggle-group/
+
+# Toggle group
+
+Join pressed-state buttons with native radios or checkboxes.
+
+## Usage
+
+```html
+<div class="btn-group toggle-group" role="group" aria-label="Row density">
+  <label class="btn-check btn-outline theme-secondary">
+    <input type="radio" name="density" value="compact" checked />
+    Compact
+  </label>
+  <label class="btn-check btn-outline theme-secondary">
+    <input type="radio" name="density" value="comfortable" />
+    Comfortable
+  </label>
+</div>
+```
+
+Single selection uses native radios; multiple selection uses native checkboxes. Style each option with `.btn-group.toggle-group` and `.btn-check` so the pressed state is real, focusable and submitted.
+
+Do not imitate selection with an `.active` class alone. The native input keeps the state, the label is the visible target and the group shares one `name`.
+
+## Examples
+
+- `single-selection`
+- `an-independent-pressed-button`
+
+## Requirements
+
+- strapcn base CSS
+
+# Toggler
+
+Toggle one native attribute with an explicit application state adapter.
+
+URL: https://strapcn.com/components/toggler/
+
+# Toggler
+
+Toggle one native attribute with an explicit application state adapter.
+
+## Usage
+
+```html
+<button
+  class="btn-outline theme-primary"
+  type="button"
+  data-bs-toggle="toggler"
+  data-bs-attribute="data-density"
+  data-bs-value="compact"
+  aria-pressed="false"
+>
+  Compact action spacing
+</button>
+```
+
+Native Toggler changes one configured class or attribute on its target. It does not automatically implement a disclosure, pressed-state model or form validation.
+
+Mirror the attribute into `aria-pressed` in your application when the control has an on/off meaning. Use Collapse, Tab or Drawer when those complete behaviors match the task.
+
+## Examples
+
+- `reference`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript
+
+# Chain of Thought
+
+Show a summary line that expands into the steps an agent took.
+
+URL: https://strapcn.com/components/chain-of-thought/
+
+# Chain of Thought
+
+Show a summary line that expands into the steps an agent took.
+
+## Usage
+
+Wrap the steps in `.trace` and use native `<details>` rows so each step stays readable.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `usage`
+- `steps`
+- `search-results`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Chat
+
+The thread, with message scrolling that keeps your place.
+
+URL: https://strapcn.com/components/chat/
+
+# Chat
+
+The thread, with message scrolling that keeps your place.
+
+## Usage
+
+Compose a thread from `.message-scroller`, `.chat-message`, `.chat-bubble` and a prompt form.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `thread`
+- `empty-thread`
+- `a-turn-with-a-tool-call`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Checkpoint
+
+Mark a turn you can return to and restore it.
+
+URL: https://strapcn.com/components/checkpoint/
+
+# Checkpoint
+
+Mark a turn you can return to and restore it.
+
+## Usage
+
+Use a `.chat-message` with checkpoint actions and a restore confirmation.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `basic`
+- `after-a-turn`
+- `restore-confirmation`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Confirmation
+
+Ask for approval before a tool call runs.
+
+URL: https://strapcn.com/components/confirmation/
+
+# Confirmation
+
+Ask for approval before a tool call runs.
+
+## Usage
+
+Present the request, the consequence and explicit approve/deny buttons.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `approval-request`
+- `approved-and-denied`
+- `multiple-requests`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Context
+
+Show how much of the context window a conversation has used.
+
+URL: https://strapcn.com/components/context/
+
+# Context
+
+Show how much of the context window a conversation has used.
+
+## Usage
+
+Show the context budget with a meter, labels and a plain-language explanation.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `basic`
+- `breakdown`
+- `near-the-limit`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# File Tree
+
+Show the files an agent changed as a folder tree.
+
+URL: https://strapcn.com/components/file-tree/
+
+# File Tree
+
+Show the files an agent changed as a folder tree.
+
+## Usage
+
+Build the tree from nested lists, real links and a selected-file state.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `basic`
+- `nested-folders`
+- `selected-file`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Inline Citation
+
+Put a source beside the sentence it supports.
+
+URL: https://strapcn.com/components/inline-citation/
+
+# Inline Citation
+
+Put a source beside the sentence it supports.
+
+## Usage
+
+Use a real link or button beside the claim and put long details in a dialog.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `basic`
+- `multiple-citations`
+- `dialog-for-long-details`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Message
+
+One turn: the person's message and the agent's reply with its actions.
+
+URL: https://strapcn.com/components/message/
+
+# Message
+
+One turn: the person's message and the agent's reply with its actions.
+
+## Usage
+
+One turn uses `.chat-message`, `.chat-message-content`, `.chat-bubble` and an optional footer.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `basic`
+- `actions`
+- `markdown`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Model Selector
+
+Pick the model and how hard it should think.
+
+URL: https://strapcn.com/components/model-selector/
+
+# Model Selector
+
+Pick the model and how hard it should think.
+
+## Usage
+
+Use a menu-backed selector inside the prompt input and keep the chosen model visible.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `in-a-prompt-input`
+- `model-and-effort`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Plan
+
+Show the steps an agent plans to take and how far it has got.
+
+URL: https://strapcn.com/components/plan/
+
+# Plan
+
+Show the steps an agent plans to take and how far it has got.
+
+## Usage
+
+List the steps with status labels and disclosure for the details.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `usage`
+- `details`
+- `progress`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Prompt Input
+
+A message field with attachments and a send button.
+
+URL: https://strapcn.com/components/prompt-input/
+
+# Prompt Input
+
+A message field with attachments and a send button.
+
+## Usage
+
+Use a labelled textarea, attachments and a real submit button inside a form.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `basic`
+- `attachments`
+- `model-and-effort`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Queue
+
+Show the agent’s todo list, split into what is left and what is done.
+
+URL: https://strapcn.com/components/queue/
+
+# Queue
+
+Show the agent’s todo list, split into what is left and what is done.
+
+## Usage
+
+Show pending work with status, descriptions and a clear progress state.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `usage`
+- `descriptions`
+- `progress`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Reasoning
+
+Show the agent’s thinking as a line that opens while it streams.
+
+URL: https://strapcn.com/components/reasoning/
+
+# Reasoning
+
+Show the agent’s thinking as a line that opens while it streams.
+
+## Usage
+
+Put the reasoning in a `.trace` with a duration and collapsed details.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `usage`
+- `duration`
+- `states`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Sources
+
+List the links an agent used for a reply.
+
+URL: https://strapcn.com/components/sources/
+
+# Sources
+
+List the links an agent used for a reply.
+
+## Usage
+
+List real links with hostnames, titles and an expandable closed state.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `basic`
+- `closed-state`
+- `titles-and-hostnames`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Stack Trace
+
+Show a failed tool call and its stack frames.
+
+URL: https://strapcn.com/components/stack-trace/
+
+# Stack Trace
+
+Show a failed tool call and its stack frames.
+
+## Usage
+
+Use a code block with frame links and keep the error summary outside the trace.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `usage`
+- `frame-links`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Subagent
+
+Show a subagent run, with its tool calls and result.
+
+URL: https://strapcn.com/components/subagent/
+
+# Subagent
+
+Show a subagent run, with its tool calls and result.
+
+## Usage
+
+Show the delegated task, its running state and the result in a trace.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `usage`
+- `running`
+- `details`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Suggestion
+
+A short prompt you can send to the agent in one click.
+
+URL: https://strapcn.com/components/suggestion/
+
+# Suggestion
+
+A short prompt you can send to the agent in one click.
+
+## Usage
+
+Offer a short set of real prompt suggestions as buttons.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `basic`
+- `scrolling`
+- `with-prompt-input`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Task
+
+Show the steps an agent takes, as it takes them.
+
+URL: https://strapcn.com/components/task/
+
+# Task
+
+Show the steps an agent takes, as it takes them.
+
+## Usage
+
+Use a compact task row with a status label and progress.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `usage`
+- `status`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Terminal
+
+Show a command the agent runs, with its output as it streams.
+
+URL: https://strapcn.com/components/terminal/
+
+# Terminal
+
+Show a command the agent runs, with its output as it streams.
+
+## Usage
+
+Use a code block for the command and output, with an exit-code status.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `usage`
+- `exit-code`
+- `open-while-running`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Test Results
+
+Show a test run by the agent, with its suites and failures.
+
+URL: https://strapcn.com/components/test-results/
+
+# Test Results
+
+Show a test run by the agent, with its suites and failures.
+
+## Usage
+
+Group suites and cases, and keep the clean-run summary explicit.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `usage`
+- `suites`
+- `clean-run`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Tool
+
+Show a tool call the agent makes, from input to output.
+
+URL: https://strapcn.com/components/tool/
+
+# Tool
+
+Show a tool call the agent makes, from input to output.
+
+## Usage
+
+Use a trace row for the tool call, its output and any approval action.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `usage`
+- `states`
+- `output-in-a-drawer`
+- `approval`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+# Attachment
+
+Show a file or image with its state and independent actions.
+
+URL: https://strapcn.com/components/attachment/
+
+# Attachment
+
+Show a file or image with its state and independent actions.
+
+## Usage
+
+Use `.chat-attachment-group` for a row of files and `.chat-attachment` for one file with media, content and actions.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `reference`
+- `image`
+- `states`
+- `sizes`
+- `group`
+- `trigger`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+# Bubble
+
+Frame conversational content with alignment, variants and reactions.
+
+URL: https://strapcn.com/components/bubble/
+
+# Bubble
+
+Frame conversational content with alignment, variants and reactions.
+
+## Usage
+
+Use `.chat-bubble` for one surface, `.chat-bubble-group` for consecutive turns and `data-variant` for emphasis.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `reference`
+- `variants`
+- `alignment`
+- `bubble-group`
+- `links-and-buttons`
+- `reactions`
+- `show-more-collapsible`
+- `read-on-jan-5-2026-at-4-32-pm`
+- `popover`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+# Marker
+
+Add a conversation status, system note or labeled divider.
+
+URL: https://strapcn.com/components/marker/
+
+# Marker
+
+Add a conversation status, system note or labeled divider.
+
+## Usage
+
+Use `.chat-marker` for a note between messages and `data-variant="border"` or `"separator"` for dividers.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `basic`
+- `shimmer`
+- `links-and-buttons`
+- `rtl`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+# Message scroller
+
+Keep a conversation readable while messages are added and streamed.
+
+URL: https://strapcn.com/components/message-scroller/
+
+# Message scroller
+
+Keep a conversation readable while messages are added and streamed.
+
+## Usage
+
+Use `.message-scroller` with a `.message-scroller-viewport` and `.message-scroller-content`; add `data-bs-message-scroller` for follow mode.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `reference`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+# Questionnaire
+
+Collect answers through an accessible sequence of questions.
+
+URL: https://strapcn.com/components/questionnaire/
+
+# Questionnaire
+
+Collect answers through an accessible sequence of questions.
+
+## Usage
+
+Use native fieldsets and radios inside a form with `data-strapcn-questionnaire`; the runtime adds progress and navigation.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `reference`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+# Trace
+
+Show an activity sequence with expandable detail, status and links.
+
+URL: https://strapcn.com/components/trace/
+
+# Trace
+
+Show an activity sequence with expandable detail, status and links.
+
+## Usage
+
+Use `.strapcn-trace` for the list, `.strapcn-trace-entry` for a `<details>` row and `.strapcn-trace-line` for one step.
+
+Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
+
+## Examples
+
+- `reference`
+- `trace-line`
+- `status`
+- `description`
+- `collapsible`
+- `open-state`
+- `link`
+- `dialog`
+- `sheet`
+- `group`
+- `sources`
+- `chain-of-thought`
+- `commit`
+- `whole-turn`
+- `rtl`
+- `reasoning`
+- `tool`
+
+## Requirements
+
+- strapcn base CSS
+- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+# App Sidebar
+
+A responsive application shell with a navigation sidebar, top bar and content area.
+
+URL: https://strapcn.com/blocks/app-sidebar/
+
+# App Sidebar
+
+A responsive application shell with a navigation sidebar, top bar and content area. On small screens the sidebar becomes a native modal dialog that returns focus to the toggle.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+## Requirements
+
+- StrapCN Full CSS and JavaScript.
+
+# Login 01
+
+A compact sign-in card with email, password, a Google option and a sign-up link.
+
+URL: https://strapcn.com/blocks/login-01/
+
+# Login 01
+
+A compact sign-in card with email, password, a Google option and a sign-up link.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Set the form action to your authentication endpoint and configure the provider buttons. The docs preview uses a demonstration handler.
+
+# Login 02
+
+A standalone email and password form beside a cover image.
+
+URL: https://strapcn.com/blocks/login-02/
+
+# Login 02
+
+A standalone email and password form beside a cover image.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Set the form action to your authentication endpoint and configure the provider buttons. The docs preview uses a demonstration handler.
+
+# Login 03
+
+A centered card on a muted background with Apple and Google choices before the email form.
+
+URL: https://strapcn.com/blocks/login-03/
+
+# Login 03
+
+A centered card on a muted background with Apple and Google choices before the email form.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Set the form action to your authentication endpoint and configure the provider buttons. The docs preview uses a demonstration handler.
+
+# Login 04
+
+A split card pairing an email and password form with an image and three social sign-in options.
+
+URL: https://strapcn.com/blocks/login-04/
+
+# Login 04
+
+A split card pairing an email and password form with an image and three social sign-in options.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Set the form action to your authentication endpoint and configure the provider buttons. The docs preview uses a demonstration handler.
+
+# Login 05
+
+An email-only sign-in form with Apple and Google alternatives.
+
+URL: https://strapcn.com/blocks/login-05/
+
+# Login 05
+
+An email-only sign-in form with Apple and Google alternatives.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Set the form action to your authentication endpoint and configure the provider buttons. The docs preview uses a demonstration handler.
+
+# Signup 01
+
+A compact registration card with name, email, password and a Google option.
+
+URL: https://strapcn.com/blocks/signup-01/
+
+# Signup 01
+
+A compact registration card with name, email, password and a Google option.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Set the form action to your authentication endpoint and configure the provider buttons. The docs preview uses a demonstration handler.
+
+# Signup 02
+
+A registration form and brand beside a cover image.
+
+URL: https://strapcn.com/blocks/signup-02/
+
+# Signup 02
+
+A registration form and brand beside a cover image.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Set the form action to your authentication endpoint and configure the provider buttons. The docs preview uses a demonstration handler.
+
+# Signup 03
+
+A branded card on a muted surface with paired password fields.
+
+URL: https://strapcn.com/blocks/signup-03/
+
+# Signup 03
+
+A branded card on a muted surface with paired password fields.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Set the form action to your authentication endpoint and configure the provider buttons. The docs preview uses a demonstration handler.
+
+# Signup 04
+
+An image-backed registration card with three social options.
+
+URL: https://strapcn.com/blocks/signup-04/
+
+# Signup 04
+
+An image-backed registration card with three social options.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Set the form action to your authentication endpoint and configure the provider buttons. The docs preview uses a demonstration handler.
+
+# Signup 05
+
+A minimal email-only sign-up pattern with Apple and Google options.
+
+URL: https://strapcn.com/blocks/signup-05/
+
+# Signup 05
+
+A minimal email-only sign-up pattern with Apple and Google options.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Set the form action to your authentication endpoint and configure the provider buttons. The docs preview uses a demonstration handler.
+
+# Sidebar 01
+
+Grouped documentation sidebar. A searchable documentation sidebar with grouped links and version selection.
+
+URL: https://strapcn.com/blocks/sidebar-01/
+
+# Sidebar 01
+
+Grouped documentation sidebar. A searchable documentation sidebar with grouped links and version selection.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 02
+
+Collapsible documentation sidebar. A searchable documentation sidebar with independently collapsible navigation groups.
+
+URL: https://strapcn.com/blocks/sidebar-02/
+
+# Sidebar 02
+
+Collapsible documentation sidebar. A searchable documentation sidebar with independently collapsible navigation groups.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 03
+
+Inset navigation sidebar. A documentation sidebar with nested links and a visual guide for each group.
+
+URL: https://strapcn.com/blocks/sidebar-03/
+
+# Sidebar 03
+
+Inset navigation sidebar. A documentation sidebar with nested links and a visual guide for each group.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 04
+
+Floating navigation sidebar. A floating documentation sidebar with nested links and an inset content area.
+
+URL: https://strapcn.com/blocks/sidebar-04/
+
+# Sidebar 04
+
+Floating navigation sidebar. A floating documentation sidebar with nested links and an inset content area.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 05
+
+Sidebar with collapsible submenus. A searchable documentation sidebar with independently expandable nested navigation.
+
+URL: https://strapcn.com/blocks/sidebar-05/
+
+# Sidebar 05
+
+Sidebar with collapsible submenus. A searchable documentation sidebar with independently expandable nested navigation.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 06
+
+Sidebar with dropdown submenus. A documentation sidebar with dropdown navigation and a newsletter card.
+
+URL: https://strapcn.com/blocks/sidebar-06/
+
+# Sidebar 06
+
+Sidebar with dropdown submenus. A documentation sidebar with dropdown navigation and a newsletter card.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 07
+
+Icon-collapsible workspace sidebar. A workspace sidebar with a team switcher, expandable groups and an icon-only rail.
+
+URL: https://strapcn.com/blocks/sidebar-07/
+
+# Sidebar 07
+
+Icon-collapsible workspace sidebar. A workspace sidebar with a team switcher, expandable groups and an icon-only rail.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 08
+
+Inset workspace sidebar. A workspace sidebar with nested and secondary navigation beside an inset content panel.
+
+URL: https://strapcn.com/blocks/sidebar-08/
+
+# Sidebar 08
+
+Inset workspace sidebar. A workspace sidebar with nested and secondary navigation beside an inset content panel.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 09
+
+Nested inbox sidebar. A two-pane mail sidebar with an icon rail, message search and unread filter.
+
+URL: https://strapcn.com/blocks/sidebar-09/
+
+# Sidebar 09
+
+Nested inbox sidebar. A two-pane mail sidebar with an icon rail, message search and unread filter.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 10
+
+Workspace sidebar and popover. A workspace sidebar with favorites, expandable pages and an interactive page-actions popover.
+
+URL: https://strapcn.com/blocks/sidebar-10/
+
+# Sidebar 10
+
+Workspace sidebar and popover. A workspace sidebar with favorites, expandable pages and an interactive page-actions popover.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 11
+
+File tree sidebar. A file browser sidebar with changed files and expandable nested folders.
+
+URL: https://strapcn.com/blocks/sidebar-11/
+
+# Sidebar 11
+
+File tree sidebar. A file browser sidebar with changed files and expandable nested folders.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 12
+
+Calendar sidebar. A calendar sidebar with date selection and collapsible calendar filters.
+
+URL: https://strapcn.com/blocks/sidebar-12/
+
+# Sidebar 12
+
+Calendar sidebar. A calendar sidebar with date selection and collapsible calendar filters.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 13
+
+Settings dialog sidebar. A settings dialog with section navigation and a scrollable content area.
+
+URL: https://strapcn.com/blocks/sidebar-13/
+
+# Sidebar 13
+
+Settings dialog sidebar. A settings dialog with section navigation and a scrollable content area.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 14
+
+Right table-of-contents sidebar. A right-aligned documentation sidebar with nested page navigation.
+
+URL: https://strapcn.com/blocks/sidebar-14/
+
+# Sidebar 14
+
+Right table-of-contents sidebar. A right-aligned documentation sidebar with nested page navigation.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 15
+
+Two-sided workspace sidebar. A workspace layout with navigation on the left and calendar controls on the right.
+
+URL: https://strapcn.com/blocks/sidebar-15/
+
+# Sidebar 15
+
+Two-sided workspace sidebar. A workspace layout with navigation on the left and calendar controls on the right.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Sidebar 16
+
+Sidebar with sticky site header. A workspace sidebar beneath a sticky header with navigation search.
+
+URL: https://strapcn.com/blocks/sidebar-16/
+
+# Sidebar 16
+
+Sidebar with sticky site header. A workspace sidebar beneath a sticky header with navigation search.
+
+## Usage
+
+Load the Full stylesheet and deferred script, then copy the block markup. Replace sample content and destinations. Give repeated instances unique control and label IDs.
+
+# Hero
+
+Introduce Acme with a focused headline, supporting copy and a primary action.
+
+URL: https://strapcn.com/blocks/hero/
+
+# hero
+
+Introduce Acme with a focused headline, supporting copy and a primary action.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# Features
+
+Explain what Acme does with a restrained feature grid or list.
+
+URL: https://strapcn.com/blocks/features/
+
+# features
+
+Explain what Acme does with a restrained feature grid or list.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# CTA
+
+Ask for one clear next step with a bordered card or a short newsletter form.
+
+URL: https://strapcn.com/blocks/call-to-action/
+
+# call-to-action
+
+Ask for one clear next step with a bordered card or a short newsletter form.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# Clients
+
+Show a quiet logo row and a short proof statement.
+
+URL: https://strapcn.com/blocks/clients/
+
+# clients
+
+Show a quiet logo row and a short proof statement.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# Testimonials
+
+Build trust with customer quotes and ratings.
+
+URL: https://strapcn.com/blocks/testimonials/
+
+# testimonials
+
+Build trust with customer quotes and ratings.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# Pricing
+
+Compare plans, features and prices.
+
+URL: https://strapcn.com/blocks/pricing/
+
+# pricing
+
+Compare plans, features and prices.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# FAQ
+
+Answer common questions with an accordion.
+
+URL: https://strapcn.com/blocks/faq/
+
+# faq
+
+Answer common questions with an accordion.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# About Us
+
+Introduce the team, story and mission behind the product.
+
+URL: https://strapcn.com/blocks/about-us/
+
+# about-us
+
+Introduce the team, story and mission behind the product.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# Team
+
+Introduce people with roles and social links.
+
+URL: https://strapcn.com/blocks/team/
+
+# team
+
+Introduce people with roles and social links.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# Contact Us
+
+Collect messages with a contact form and clear team details.
+
+URL: https://strapcn.com/blocks/contact/
+
+# contact
+
+Collect messages with a contact form and clear team details.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# Blog
+
+Show a featured story, recent posts and a newsletter signup.
+
+URL: https://strapcn.com/blocks/blog/
+
+# blog
+
+Show a featured story, recent posts and a newsletter signup.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# Portfolio
+
+Showcase work with a filterable project gallery.
+
+URL: https://strapcn.com/blocks/portfolio/
+
+# portfolio
+
+Showcase work with a filterable project gallery.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# Process
+
+Explain how the product works in ordered steps.
+
+URL: https://strapcn.com/blocks/process/
+
+# process
+
+Explain how the product works in ordered steps.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# Facts
+
+Summarize key numbers and achievements.
+
+URL: https://strapcn.com/blocks/facts/
+
+# facts
+
+Summarize key numbers and achievements.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# Navbar
+
+Give a marketing site a compact header with links and search.
+
+URL: https://strapcn.com/blocks/navbar/
+
+# navbar
+
+Give a marketing site a compact header with links and search.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+
+# Footer
+
+Close the page with navigation, a newsletter and legal links.
+
+URL: https://strapcn.com/blocks/footer/
+
+# footer
+
+Close the page with navigation, a newsletter and legal links.
+
+## Usage
+
+Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.

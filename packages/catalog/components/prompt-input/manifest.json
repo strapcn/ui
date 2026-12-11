@@ -1,0 +1,56 @@
+{
+  "name": "prompt-input",
+  "type": "component",
+  "title": "Prompt Input",
+  "description": "A message field with attachments and a send button.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/prompt-input",
+    "order": 80
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "attachments",
+      "title": "Attachments",
+      "html": "examples/attachments.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "model-and-effort",
+      "title": "Model and effort",
+      "html": "examples/model-and-effort.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "requires": ["components/input", "components/attachment"]
+  },
+  "overview": {
+    "summary": "the message field, attachments and send.",
+    "title": "Prompt input"
+  }
+}

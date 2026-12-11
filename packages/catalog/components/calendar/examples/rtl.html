@@ -1,0 +1,27 @@
+<div id="calendar-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="calendar-rtl-language">Preview language</label>
+    <select class="form-control" id="calendar-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div id="calendar-rtl-region" dir="rtl" lang="ar">
+    <p class="form-label" id="calendar-rtl-label">تاريخ الاستلام</p>
+    <div
+      class="strapcn-calendar-frame"
+      id="calendar-rtl-host"
+      dir="rtl"
+      lang="ar"
+      data-bs-toggle="datepicker"
+      data-bs-inline="true"
+      data-bs-first-weekday="0"
+      data-strapcn-calendar
+      role="group"
+      aria-labelledby="calendar-rtl-label"
+    >
+      <input type="hidden" name="rtl_day" />
+    </div>
+  </div>
+</div>

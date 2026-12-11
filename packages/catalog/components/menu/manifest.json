@@ -1,0 +1,165 @@
+{
+  "name": "menu",
+  "type": "component",
+  "title": "Menu",
+  "description": "Use native Menu placement and keyboard navigation.",
+  "categories": ["overlays"],
+  "requirements": ["strapcn base CSS", "strapcn base JavaScript"],
+  "meta": {
+    "docs": "/components/menu",
+    "order": 31
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "submenu",
+      "title": "Submenu",
+      "html": "examples/submenu.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "shortcuts",
+      "title": "Shortcuts",
+      "html": "examples/shortcuts.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "icons",
+      "title": "Icons",
+      "html": "examples/icons.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "checkboxes",
+      "title": "Checkboxes",
+      "html": "examples/checkboxes.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "radio-group",
+      "title": "Radio Group",
+      "html": "examples/radio-group.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "destructive",
+      "title": "Destructive",
+      "html": "examples/destructive.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "avatar",
+      "title": "Avatar",
+      "html": "examples/avatar.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "sides",
+      "title": "Sides",
+      "html": "examples/sides.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "in-dialog",
+      "title": "In dialog",
+      "html": "examples/in-dialog.html",
+      "js": "examples/in-dialog.js",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "dropdown-menu",
+    "bootstrap": ["menu"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "controls",
+            "order": 160,
+            "mixins": ["form-options"]
+          },
+          {
+            "phase": "overlays",
+            "order": 330,
+            "mixins": ["base", "surface"]
+          }
+        ]
+      }
+    ],
+    "plugins": [
+      {
+        "name": "Menu",
+        "selector": "[data-bs-toggle=\"menu\"]"
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "export": "initializeMenuKeyboardFocus",
+        "selector": "[data-strapcn-menu][data-bs-toggle=\"menu\"], :is([data-strapcn-menu], [data-strapcn-menubar], [data-sidebar-block], [data-workspace-block], [data-special-block]) [data-bs-toggle=\"menu\"]"
+      },
+      {
+        "file": "menu-selection.js",
+        "export": "initializeMenuSelection"
+      }
+    ],
+    "focus": [".menu-item"]
+  },
+  "overview": {
+    "summary": "trigger-based action and choice menus."
+  }
+}

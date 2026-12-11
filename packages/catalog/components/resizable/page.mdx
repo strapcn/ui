@@ -1,0 +1,63 @@
+---
+title: 'Resizable'
+description: 'Let people rebalance two panes with a drag or the keyboard.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Resizable panes split a workspace into two areas and let the user rebalance them. The first pane keeps a percentage-based flex basis; a visible separator handle changes it. The default split is 50%, drag changes it proportionally, and `data-bs-min` / `data-bs-max` limit how far either side can collapse.
+
+Give the group `data-bs-resizable` and mark the divider with `data-bs-resize-handle`. A separator role and `aria-orientation` describe the control; the component also makes the handle a tab stop if the markup omits one.
+
+## Horizontal
+
+<Example name="resizable" id="a-route-manifest-beside-its-preview" />
+
+Drag the handle, or focus it and use Arrow keys. Home and End jump to the configured minimum and maximum; holding Shift moves in larger steps. A double-click resets the split to 50%. Each change dispatches `resize.bs.resizable` with the current `event.percent`.
+
+## Vertical
+
+Add `data-bs-direction="horizontal"` to stack the panes as rows. The handle becomes horizontal and Up/Down adjust the first (top) pane.
+
+<Example name="resizable" id="vertical" />
+
+## Handle
+
+A visible grip makes the divider easier to find. It is decorative; the separator role and label stay on the handle.
+
+<Example name="resizable" id="handle" />
+
+## RTL
+
+Pane order and drag direction follow the writing direction, and Arrow Left increases the first pane in RTL. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="resizable" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Orientation
+
+The default direction stacks the panes as columns and uses a vertical separator, so Left and Right adjust the first pane. Add `data-bs-direction="horizontal"` to stack the panes as rows; the handle then uses `aria-orientation="horizontal"` and Up/Down adjust the top pane. Set `data-bs-min` and `data-bs-max` on the group to keep both sides usable.
+
+```html
+<div class="resizable" data-bs-resizable data-bs-direction="horizontal" data-bs-min="30" data-bs-max="70">
+  <div class="resizable-pane">Top</div>
+  <div class="resizable-handle" data-bs-resize-handle role="separator" tabindex="0"></div>
+  <div class="resizable-pane">Bottom</div>
+</div>
+```
+
+Use `StrapCN.Resizable.getOrCreateInstance(element)` for programmatic access. The instance exposes a read-only `percent` value; `getInstance` and `dispose` follow the same lifecycle as the native components.
+
+## Accessibility
+
+Resizing is not the only way to read the content. Both panes scroll independently, and the handle is keyboard operable with arrow keys, Home and End. Keep the handle's accessible name specific to the two panes, for example "Resize manifest and preview panes".
+
+Do not store essential content behind a pane the user could drag to its minimum. If the layout has more than two areas or needs to persist across visits, save the percentage in application state after `resize.bs.resizable`.
+
+## Related
+
+- [Bootstrap grid](https://getbootstrap.com/docs/6.0/layout/grid/) for fixed responsive columns
+- [List group](/components/list-group) for a single scrollable set of rows
+- [Drawer](/components/drawer) for a panel that opens over the page

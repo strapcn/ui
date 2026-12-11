@@ -1,0 +1,24 @@
+<button type="button" class="btn-outline theme-secondary" data-bs-toggle="dialog" data-bs-target="#responsive-editor">
+  Edit profile
+</button>
+<dialog class="dialog" id="responsive-editor" aria-labelledby="editor-title" aria-describedby="editor-description">
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="editor-title">Edit profile</h2>
+    <p class="dialog-description" id="editor-description">
+      Update your email and username, then save your profile changes.
+    </p>
+  </div>
+  <div class="dialog-body dialog-fields">
+    <div class="form-field">
+      <label class="form-label" for="editor-email">Email</label>
+      <input class="form-control" id="editor-email" type="email" value="avery@example.com" autofocus />
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="editor-user">Username</label>
+      <input class="form-control" id="editor-user" value="@avery" />
+    </div>
+    <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Save changes</button>
+    <button class="btn-outline theme-secondary editor-cancel" type="button" data-bs-dismiss="dialog">Cancel</button>
+  </div>
+  <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close profile editor"></button>
+</dialog>

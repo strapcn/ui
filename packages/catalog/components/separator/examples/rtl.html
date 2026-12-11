@@ -1,0 +1,24 @@
+<div id="separator-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="separator-rtl-language">Preview language</label>
+    <select class="form-control" id="separator-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div id="separator-rtl" dir="rtl" lang="ar" style="max-width: 28rem">
+    <div class="mb-4">
+      <h2 class="fs-lg mb-1" data-rtl-text="title">ستراب سي إن</h2>
+      <p class="fg-2 mb-0" data-rtl-text="subtitle">الأساس لنظام التصميم الخاص بك.</p>
+    </div>
+    <hr class="my-4" />
+    <div class="d-flex flex-wrap align-items-center gap-4" style="height: 1.25rem; line-height: 1.25rem">
+      <a href="/guide/introduction/" data-rtl-text="first">المدونة</a>
+      <div class="vr" role="separator" aria-orientation="vertical"></div>
+      <a href="/guide/installation/" data-rtl-text="second">التوثيق</a>
+      <div class="vr" role="separator" aria-orientation="vertical"></div>
+      <a href="/components/separator/" data-rtl-text="third">المصدر</a>
+    </div>
+  </div>
+</div>

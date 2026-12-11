@@ -1,0 +1,64 @@
+{
+  "name": "navigation-menu",
+  "type": "component",
+  "title": "Navigation menu",
+  "description": "Build a responsive site navigation with menus and a mobile Drawer.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS", "strapcn base JavaScript"],
+  "meta": {
+    "docs": "/components/navigation-menu",
+    "order": 54
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "grouped-links",
+      "title": "Grouped links",
+      "html": "examples/grouped-links.html",
+      "preview": {
+        "height": 520,
+        "align": "start"
+      }
+    },
+    {
+      "id": "responsive-site-navigation",
+      "title": "Responsive site navigation",
+      "html": "examples/responsive-site-navigation.html",
+      "preview": {
+        "height": 520,
+        "align": "start"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 520,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "requires": ["components/navbar", "components/menu"],
+    "shadcn": "navigation-menu",
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "export": "initializeNavigationMenu",
+        "selector": "[data-strapcn-navigation-menu]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "responsive site navigation."
+  }
+}

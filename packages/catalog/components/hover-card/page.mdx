@@ -1,0 +1,66 @@
+---
+title: 'Hover card'
+description: 'Reveal a richer preview without leaving the current page.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A hover card adds context to a name, route or record: a short description, a status and one relevant link. It opens on hover or focus and closes after a short grace period, so the pointer can move from the trigger into the card. Clicking the trigger toggles the card on touch devices.
+
+Keep the trigger and the card connected with `data-bs-toggle="hover-card"` and `data-bs-target`. The card is positioned next to the trigger with Floating UI and stays inside the viewport.
+
+## Basic
+
+<Example name="hover-card" id="preview-a-route-from-its-name" />
+
+Hover or focus the trigger, then move into the card. Leaving either surface starts a short close delay that is cancelled when the pointer returns. The card also remains open while its trigger or content has focus. Escape closes an open card and returns focus to the trigger if the card had focus.
+
+## Trigger Delays
+
+The open delay is immediate; leaving the trigger or card starts a short close delay so the pointer can cross the gap. Returning cancels the pending close. Focus keeps the card open independently, so keyboard users can reach links inside it.
+
+Only one hover card is open at a time. Pointer and focus events are handled separately, so the card also works without a mouse. The `click` fallback is limited to touch input or devices that report no hover capability, which avoids closing a card that just opened from hover.
+
+`data-bs-placement` accepts the usual Floating UI placements. The default is `bottom`.
+
+Use `StrapCN.HoverCard.getOrCreateInstance(trigger)` to access the instance. Listen for `show.bs.hover-card` and `hide.bs.hover-card` on the trigger; the card element is provided as `event.relatedTarget`.
+
+```js
+const trigger = document.querySelector('[data-bs-toggle="hover-card"]');
+trigger.addEventListener('show.bs.hover-card', () => {
+  // Load a heavier preview only when it is actually needed.
+});
+```
+
+## Sides
+
+`data-bs-placement` accepts `top`, `right`, `bottom` and `left`. The card flips and shifts to stay in the viewport.
+
+<Example name="hover-card" id="sides" />
+
+## RTL
+
+Set the card direction with `dir`. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="hover-card" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## In dialog
+
+A hover card can open from inside a dialog. The card stays supplementary; the dialog keeps its modal focus behavior.
+
+<Example name="hover-card" id="in-dialog" />
+
+## Accessibility
+
+Hover cards are supplementary. Never put the only copy of an essential instruction or the only path to an action inside one. The trigger is focusable, the card stays open while its own links have focus, and Escape dismisses it, but screen reader users may still miss hover-only content.
+
+Label links and buttons inside the card normally. If the preview repeats information already visible on the page, keep it brief and avoid duplicating interactive controls.
+
+## Related
+
+- [Popover](/components/popover) for a short, noninteractive explanation
+- [Tooltip](/components/tooltip) for a text label without rich content
+- [Dialog](/components/dialog) when the content needs a deliberate modal decision

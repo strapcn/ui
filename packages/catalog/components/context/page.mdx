@@ -1,0 +1,57 @@
+---
+title: 'Context'
+description: 'Show how much of the context window a conversation has used.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Context shows how much of the model's context window the conversation has used. It composes a [Hover card](/components/hover-card) trigger with a [Progress](/components/progress) bar and a token breakdown. Set the limit from the model you use; the application supplies the token counts.
+
+## Basic
+
+Keep the trigger short: the percent is the part people check while reading. Open the card for the exact used and total values.
+
+<Example name="context" id="basic" />
+
+## Breakdown
+
+The total is more useful when it separates input, output and reasoning tokens. Keep every row visible in the card.
+
+<Example name="context" id="breakdown" />
+
+## Near the limit
+
+A high value needs a plain warning, not only a fuller bar. Tell the person how much room is left and what to do next.
+
+<Example name="context" id="near-the-limit" />
+
+## Accessibility
+
+- The trigger is a button that reports the current percent in its visible text, such as “82% context”.
+- The progress region has `role="progressbar"`, a label, and `aria-valuenow`, `aria-valuemin` and `aria-valuemax`. Update the value and the bar width together.
+- The card repeats the numbers as text. Color and bar length are not the only indication of a full window.
+- Hover cards open on hover or focus and close after a short delay. They are not modals and do not trap focus.
+- Usage numbers are application data from the model response. Do not animate a made-up value while a request is still running.
+
+## Composition
+
+```text
+Context
+├── Trigger button (“8% context”)
+└── Hover card
+    ├── Header (label and used / limit)
+    ├── Progress (role="progressbar")
+    ├── Usage rows (input, output, reasoning)
+    └── Optional footer (model and window)
+```
+
+| Part                     | Contract                                                                      |
+| ------------------------ | ----------------------------------------------------------------------------- |
+| `button[data-bs-toggle]` | Opens the card with `hover-card` and names the card through `data-bs-target`. |
+| `.hover-card`            | The positioned panel. It is 16rem wide and stays inside the viewport.         |
+| `.progress`              | Needs `role="progressbar"`, a label and the numeric range.                    |
+| `.progress-bar`          | Set its width to the same value as `aria-valuenow`.                           |
+| `.fw-medium` / `.fg-2`   | Separate the label from the secondary token count.                            |
+
+`limit` is the model's context window. The application reads the used tokens from the response metadata; the component does not calculate or fetch them.

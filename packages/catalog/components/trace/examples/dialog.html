@@ -1,0 +1,55 @@
+<div class="strapcn-trace" aria-label="Search source" style="max-width: 28rem">
+  <button
+    class="strapcn-trace-trigger"
+    type="button"
+    aria-haspopup="dialog"
+    data-bs-toggle="dialog"
+    data-bs-target="#trace-search-dialog"
+  >
+    <span class="strapcn-trace-line"
+      ><i class="ri-global-line strapcn-trace-icon" aria-hidden="true"></i
+      ><span class="strapcn-trace-title">Searched the web for cache keys</span
+      ><i class="ri-arrow-right-s-line strapcn-trace-icon" aria-hidden="true"></i
+    ></span>
+  </button>
+  <dialog
+    class="dialog"
+    id="trace-search-dialog"
+    aria-labelledby="trace-search-title"
+    aria-describedby="trace-search-description"
+  >
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="trace-search-title">Cache keys</h2>
+      <p class="dialog-description" id="trace-search-description">
+        The search found the cache-key helpers in the settings module.
+      </p>
+      <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close"></button>
+    </div>
+    <div class="dialog-body">
+      <div class="strapcn-trace">
+        <a class="strapcn-trace-trigger" href="https://bun.com/docs/install/cache" target="_blank" rel="noreferrer"
+          ><span class="strapcn-trace-line"
+            ><i class="ri-file-text-line strapcn-trace-icon" aria-hidden="true"></i
+            ><span class="strapcn-trace-title"
+              >Bun cache <span class="visually-hidden">(opens in a new tab)</span></span
+            ></span
+          ></a
+        ><a class="strapcn-trace-trigger" href="https://bun.com/docs/install/lockfile" target="_blank" rel="noreferrer"
+          ><span class="strapcn-trace-line"
+            ><i class="ri-file-text-line strapcn-trace-icon" aria-hidden="true"></i
+            ><span class="strapcn-trace-title"
+              >Bun lockfile <span class="visually-hidden">(opens in a new tab)</span></span
+            ></span
+          ></a
+        ><a class="strapcn-trace-trigger" href="https://bun.com/docs/cli/install" target="_blank" rel="noreferrer"
+          ><span class="strapcn-trace-line"
+            ><i class="ri-file-text-line strapcn-trace-icon" aria-hidden="true"></i
+            ><span class="strapcn-trace-title"
+              >bun install <span class="visually-hidden">(opens in a new tab)</span></span
+            ></span
+          ></a
+        >
+      </div>
+    </div>
+  </dialog>
+</div>

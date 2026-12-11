@@ -1,0 +1,87 @@
+---
+title: 'Terminal'
+description: 'Show a command the agent runs, with its output as it streams.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Terminal is a shell command the agent runs, such as a lint, a test run or a build. The line shows the command, and its output streams in underneath while it runs.
+
+Terminal is built with [Trace](/components/trace) and [Code Block](/components/code-block). Each command is a collapsible row whose content is a small code block.
+
+## Usage
+
+Keep each command on its own line. Open the line that has output worth reading and leave the quick checks closed.
+
+<Example name="terminal" id="usage" />
+
+The output is plain text in a `pre`, so the block scrolls by keyboard and keeps its own left-to-right direction.
+
+## Exit Code
+
+A command that exits with any code other than `0` failed. Set `data-status="error"` and use the destructive code block variant for its output.
+
+<Example name="terminal" id="exit-code" />
+
+| Command                  | `data-status` | Title                        |
+| ------------------------ | ------------- | ---------------------------- |
+| Running                  | `"running"`   | Running pnpm build           |
+| Exited with `0`          | none          | Ran pnpm build               |
+| Exited with another code | `"error"`     | pnpm lint exited with code 1 |
+
+A command is a tool call, so the other states map the same way as in [Tool](/components/tool#states).
+
+## Open While Running
+
+Open the line once the first output arrives, so the output is visible while the command runs. The application appends new lines to the block; this static example shows the open state.
+
+<Example name="terminal" id="open-while-running" />
+
+Leave the line open or closed after the command exits, as in [Trace](/components/trace#open-state). The reader's choice wins.
+
+## AI SDK
+
+A tool result arrives only once the command exits. To stream the output while it runs, write it from the tool as a data part with the tool call's id. The AI SDK replaces a data part with the same id, so the output grows in place.
+
+- Render each command as a row in the same trace.
+- Set the status from the tool state: running, done or error.
+- Put the output in a `.strapcn-code-block` with `data-size="sm"`.
+- On error, add the destructive variant and keep the exit code in the title.
+- Read the matching data part on the client to get the output.
+
+## Accessibility
+
+- The output is a focusable `pre`, so keyboard users can scroll it.
+- The line is a native `details` summary when it has output, and plain text when it does not.
+- The exit code and failure are written in the title as well as shown with color.
+- The code content stays left to right inside an RTL page.
+- The running status is written in the title and is not only a spinner.
+- The shimmer and spinner stop under reduced motion and forced colors.
+
+## Composition
+
+```text
+Terminal
+└── Trace
+    ├── TraceLine (no output)
+    └── details.strapcn-trace-entry
+        ├── summary.strapcn-trace-trigger
+        │   └── TraceLine
+        └── TraceContent
+            └── CodeBlock
+                └── CodeBlockContent
+```
+
+| Part                         | Contract                                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------ |
+| `.strapcn-trace`             | The sequence of commands.                                                      |
+| `.strapcn-trace-entry`       | Native `details` for a command with output.                                    |
+| `.strapcn-trace-trigger`     | The `summary` that owns the expanded state.                                    |
+| `.strapcn-trace-line`        | One command. `data-status` accepts `running` and `error`.                      |
+| `.strapcn-trace-title`       | The command and what happened, such as “Ran pnpm build”.                       |
+| `.strapcn-trace-description` | A duration, count or exit code.                                                |
+| `.strapcn-trace-content`     | The output block and any short note.                                           |
+| `.strapcn-code-block`        | The command output, with `data-size="sm"` and an optional destructive variant. |
+
+For the full contracts, see [Trace](/components/trace) and [Code Block](/components/code-block).

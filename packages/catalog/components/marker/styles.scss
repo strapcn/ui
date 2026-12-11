@@ -1,0 +1,36 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    .chat-marker {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      width: 100%;
+      min-height: 1rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      color: var(--bs-fg-2);
+      text-align: start;
+    }
+
+    .chat-marker-icon {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .chat-marker[data-variant='border'] {
+      padding-block-end: 0.5rem;
+      border-block-end: 1px solid var(--bs-border-color);
+    }
+
+    .chat-marker[data-variant='separator']::before,
+    .chat-marker[data-variant='separator']::after {
+      flex: 1;
+      height: 1px;
+      content: '';
+      background: var(--bs-border-color);
+    }
+  }
+}

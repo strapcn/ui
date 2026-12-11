@@ -1,0 +1,60 @@
+---
+title: 'Message'
+description: "One turn: the person's message and the agent's reply with its actions."
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Message is one turn in a thread. The person's text is a bubble aligned to the inline end; the agent's reply is usually a ghost bubble with normal paragraphs, lists or a code block. Actions sit under the reply in the message footer. A [Chat](/components/chat) is a sequence of these turns.
+
+## Basic
+
+A turn names its sender, aligns the person's bubble and keeps the agent's reply in the reading flow. The avatar is optional; the header text identifies the speaker even when the avatar is hidden.
+
+<Example name="message" id="basic" />
+
+## Actions
+
+Put actions in `.chat-message-footer`. It follows the message alignment, so the person's controls sit on the right. Use real buttons with a visible label or an accessible name; toggles keep their state in `aria-pressed`.
+
+<Example name="message" id="actions" />
+
+## Markdown
+
+Agent replies often contain paragraphs, lists and fenced code. Keep the markdown structure in the ghost bubble and render fenced code with a [Code block](/components/code-block) so it gets a title, copy action and keyboard-scrollable output. The application streams text into the same elements; this example is the finished reply.
+
+<Example name="message" id="markdown" />
+
+## Accessibility
+
+- Keep the sender in `.chat-message-header` as text. Avatar initials are decorative and should not be the only way to identify a person.
+- Alignment is visual. The header and the surrounding transcript must already make clear who is speaking.
+- Give every footer action a visible label or an accessible name. Toggle controls need `aria-pressed`; a control that opens a menu needs `aria-expanded`.
+- Do not put interactive controls inside a bubble that is itself a button or link. Keep the reply content and its actions as separate elements.
+- Set `aria-busy="true"` on the message while its reply is still arriving and clear it when the turn is complete. Announce completion once instead of reading every streamed token.
+- Use real headings, lists and code markup inside the ghost bubble so screen-reader navigation matches the visible structure.
+
+## Composition
+
+```text
+Message
+├─ Message avatar
+├─ Message header
+├─ Bubble
+│  └─ Bubble content
+├─ Attachment (optional)
+└─ Message footer
+```
+
+| Part            | Markup                               | Purpose                                                      |
+| --------------- | ------------------------------------ | ------------------------------------------------------------ |
+| Turn            | `.chat-message`                      | Places the avatar beside the content and controls alignment. |
+| Outgoing turn   | `data-align="end"`                   | Moves the person's turn to the inline end, including in RTL. |
+| Body            | `.chat-message-content`              | Stacks the header, bubble, attachments and footer.           |
+| Sender          | `.chat-message-header`               | Names the speaker and can hold a timestamp.                  |
+| Reply           | `.chat-bubble[data-variant="ghost"]` | Keeps long agent text unframed and full width.               |
+| Person's bubble | `.chat-bubble[data-variant="muted"]` | Gives the person's text a quiet surface.                     |
+| Footer          | `.chat-message-footer`               | Holds copy, response toggles, retry and edit actions.        |
+
+The turn is static markup. Clipboard, retry, edit and response toggles are application actions; connect them to the real message and stream state.

@@ -1,0 +1,55 @@
+{
+  "name": "message-scroller",
+  "type": "component",
+  "title": "Message scroller",
+  "description": "Keep a conversation readable while messages are added and streamed.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/message-scroller",
+    "order": 94
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "js": "examples/reference.js",
+      "preview": {
+        "height": 620,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "details",
+            "order": 750
+          }
+        ]
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "MessageScroller",
+        "selector": "[data-bs-message-scroller]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "follow and restore transcript position."
+  }
+}

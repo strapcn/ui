@@ -1,0 +1,55 @@
+<div id="dialog-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="dialog-rtl-language">Preview language</label>
+    <select class="form-control" id="dialog-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <button
+    class="btn-outline theme-primary"
+    type="button"
+    data-bs-toggle="dialog"
+    data-bs-target="#rtl-dialog"
+    data-rtl-text="trigger"
+  >
+    تعديل الملف الشخصي
+  </button>
+  <dialog
+    class="dialog"
+    id="rtl-dialog"
+    dir="rtl"
+    lang="ar"
+    aria-labelledby="rtl-dialog-title"
+    aria-describedby="rtl-dialog-description"
+  >
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="rtl-dialog-title" data-rtl-text="title">تفاصيل الملف الشخصي</h2>
+      <p class="dialog-description" id="rtl-dialog-description" data-rtl-text="description">
+        حدّث التفاصيل التي تظهر لأعضاء مساحة العمل.
+      </p>
+    </div>
+    <div class="dialog-body">
+      <div class="dialog-fields">
+        <div class="form-field">
+          <label class="form-label" for="rtl-dialog-name" data-rtl-text="nameLabel">الاسم المعروض</label>
+          <input class="form-control" id="rtl-dialog-name" autofocus value="أفيري مورغان" />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="rtl-dialog-account" data-rtl-text="accountLabel">اسم الحساب</label>
+          <input class="form-control" id="rtl-dialog-account" value="@afiri" />
+        </div>
+      </div>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="dialog" data-rtl-text="cancel">
+        إلغاء
+      </button>
+      <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog" data-rtl-text="save">
+        حفظ التغييرات
+      </button>
+    </div>
+    <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="إغلاق محرر الملف الشخصي"></button>
+  </dialog>
+</div>

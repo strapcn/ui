@@ -1,0 +1,123 @@
+{
+  "name": "range",
+  "type": "component",
+  "title": "Range",
+  "description": "Use the enhanced native range wrapper with single or multiple thumbs.",
+  "categories": ["forms"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/range",
+    "order": 21
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 320,
+        "align": "center"
+      }
+    },
+    {
+      "id": "range",
+      "title": "Range",
+      "html": "examples/range.html",
+      "preview": {
+        "height": 320,
+        "align": "center"
+      }
+    },
+    {
+      "id": "multiple-thumbs",
+      "title": "Multiple Thumbs",
+      "html": "examples/multiple-thumbs.html",
+      "preview": {
+        "height": 320,
+        "align": "center"
+      }
+    },
+    {
+      "id": "vertical",
+      "title": "Vertical",
+      "html": "examples/vertical.html",
+      "preview": {
+        "height": 320,
+        "align": "center"
+      }
+    },
+    {
+      "id": "controlled",
+      "title": "Controlled",
+      "html": "examples/controlled.html",
+      "js": "examples/controlled.js",
+      "preview": {
+        "height": 320,
+        "align": "center"
+      }
+    },
+    {
+      "id": "disabled",
+      "title": "Disabled",
+      "html": "examples/disabled.html",
+      "preview": {
+        "height": 320,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 320,
+        "align": "center"
+      }
+    },
+    {
+      "id": "form-submission",
+      "title": "Form submission",
+      "html": "examples/form-submission.html",
+      "preview": {
+        "height": 320,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "shadcn": "slider",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "controls",
+            "order": 120
+          }
+        ]
+      }
+    ],
+    "plugins": ["Range"],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "Range",
+        "selector": ".form-range"
+      }
+    ],
+    "focus": [".form-range-input"],
+    "selection": [".form-range"]
+  },
+  "overview": {
+    "summary": "single and multi-thumb sliders."
+  }
+}

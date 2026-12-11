@@ -1,0 +1,42 @@
+{
+  "name": "sidebar-10",
+  "type": "block",
+  "title": "Sidebar 10",
+  "description": "Workspace sidebar and popover. A workspace sidebar with favorites, expandable pages and an interactive page-actions popover.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn Full CSS", "strapcn Full JavaScript"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/sidebar-10",
+    "preview": "/previews/blocks/sidebar-10.html",
+    "previewHeight": 640,
+    "order": 30
+  },
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "html": "examples/default.html",
+      "preview": {
+        "legacyPath": true,
+        "align": "center",
+        "height": 640,
+        "demo": "sidebar"
+      }
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "family": "workspace-tools",
+    "legacyAssets": true
+  },
+  "overview": {
+    "summary": "favorites, pages and a page-actions popover.",
+    "order": 20
+  }
+}

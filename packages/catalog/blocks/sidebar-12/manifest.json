@@ -1,0 +1,42 @@
+{
+  "name": "sidebar-12",
+  "type": "block",
+  "title": "Sidebar 12",
+  "description": "Calendar sidebar. A calendar sidebar with date selection and collapsible calendar filters.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn Full CSS", "strapcn Full JavaScript"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/sidebar-12",
+    "preview": "/previews/blocks/sidebar-12.html",
+    "previewHeight": 640,
+    "order": 32
+  },
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "html": "examples/default.html",
+      "preview": {
+        "legacyPath": true,
+        "align": "center",
+        "height": 640,
+        "demo": "sidebar"
+      }
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "family": "workspace-tools",
+    "legacyAssets": true
+  },
+  "overview": {
+    "summary": "a calendar sidebar with filters.",
+    "order": 22
+  }
+}

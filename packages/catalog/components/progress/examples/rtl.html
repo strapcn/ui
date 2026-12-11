@@ -1,0 +1,26 @@
+<div id="progress-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="progress-rtl-language">Preview language</label>
+    <select class="form-control" id="progress-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div class="d-grid gap-3" id="progress-rtl" dir="rtl" lang="ar" style="max-width: 24rem; row-gap: 0.75rem">
+    <div class="d-flex align-items-center justify-content-between gap-3">
+      <span id="progress-rtl-label" data-rtl-text="label">تقدم الرفع</span>
+      <span class="fg-2" id="progress-rtl-value" data-rtl-text="value">٥٦%</span>
+    </div>
+    <div
+      class="progress"
+      role="progressbar"
+      aria-labelledby="progress-rtl-label"
+      aria-valuenow="56"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div class="progress-bar" style="width: 56%"></div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div id="sheet-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="sheet-rtl-language">Preview language</label>
+    <select class="form-control" id="sheet-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <button
+    class="btn-outline theme-secondary"
+    type="button"
+    data-bs-toggle="drawer"
+    data-bs-target="#rtl-sheet"
+    data-rtl-text="trigger"
+  >
+    تعديل الملف الشخصي
+  </button>
+  <dialog
+    class="drawer drawer-end"
+    id="rtl-sheet"
+    dir="rtl"
+    lang="ar"
+    aria-labelledby="rtl-profile-title"
+    aria-describedby="rtl-profile-description"
+  >
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="rtl-profile-title" data-rtl-text="title">تعديل الملف الشخصي</h2>
+      <p class="drawer-description" id="rtl-profile-description" data-rtl-text="description">
+        حدّث التفاصيل التي تظهر لأعضاء مساحة العمل.
+      </p>
+    </div>
+    <div class="drawer-body" style="padding-block-start: 0.75rem">
+      <div class="form-field">
+        <label class="form-label" for="rtl-profile-name" data-rtl-text="nameLabel">الاسم</label>
+        <input id="rtl-profile-name" class="form-control" name="name" value="أفيري مورغان" autofocus />
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="rtl-profile-user" data-rtl-text="accountLabel">اسم المستخدم</label>
+        <input id="rtl-profile-user" class="form-control" name="username" value="@afiri" />
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button class="btn-solid theme-primary" type="button" data-bs-dismiss="drawer" data-rtl-text="save">
+        حفظ التغييرات
+      </button>
+      <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="drawer" data-rtl-text="cancel">
+        إغلاق
+      </button>
+    </div>
+    <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="إغلاق محرر الملف الشخصي"></button>
+  </dialog>
+</div>

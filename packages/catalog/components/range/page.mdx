@@ -1,0 +1,61 @@
+---
+title: 'Range'
+description: 'Use the enhanced native range wrapper with single or multiple thumbs.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A `.form-range` wrapper contains one or more `.form-range-input` elements. The runtime keeps the fill in sync, supports a vertical orientation and preserves the native input for keyboard and form submission.
+
+Give every input an accessible name. Multiple thumbs must appear in order; the runtime clamps each value between its neighbours so the range cannot invert. The live Base UI slider permits the upper thumb to cross below the lower thumb; strapcn clamps only the thumb that moved, leaving the other value unchanged. After changing an input programmatically, call `Range.update()` or dispatch `input`.
+
+## Basic
+
+The accessible name stays available to assistive technology even when the visible design is just the slider.
+
+<Example name="range" id="basic" />
+
+## Range
+
+Two thumbs share one track. The filled segment runs between the lower and upper values.
+
+<Example name="range" id="range" />
+
+## Multiple Thumbs
+
+Add more inputs for additional handles. Each value is clamped between its neighbours.
+
+<Example name="range" id="multiple-thumbs" />
+
+## Vertical
+
+Set `data-range-orientation="vertical"` on the wrapper. The input keeps its native keyboard behavior; the track and fill run from bottom to top.
+
+<Example name="range" id="vertical" />
+
+## Controlled
+
+Read the current values from `Range.getValues()` and update your own display on `changed.bs.range`.
+
+<Example name="range" id="controlled" />
+
+## Disabled
+
+A disabled native range cannot be changed or submitted. The wrapper and thumbs use reduced opacity.
+
+<Example name="range" id="disabled" />
+
+## RTL
+
+The fill and thumbs use logical placement. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="range" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Form submission
+
+The native inputs submit their values and reset with the form.
+
+<Example name="range" id="form-submission" />

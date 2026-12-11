@@ -1,0 +1,20 @@
+.bubble-reaction-tooltip .tooltip-inner {
+  border-radius: 0.875rem;
+}
+.bubble-reaction-tooltip .tooltip-arrow {
+  display: block;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 0.125rem;
+  background: var(--bs-fg-body);
+  transform: rotate(45deg);
+}
+.bubble-reaction-tooltip .tooltip-arrow::before {
+  display: none;
+}
+.bubble-reaction-tooltip[data-bs-placement^='top'] .tooltip-arrow {
+  bottom: -0.1875rem;
+}
+.bubble-reaction-tooltip[data-bs-placement^='bottom'] .tooltip-arrow {
+  top: -0.1875rem;
+}

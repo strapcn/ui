@@ -1,0 +1,79 @@
+---
+title: 'Menu'
+description: 'Use native Menu placement and keyboard navigation.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Place a `.menu` immediately after its `data-bs-toggle="menu"` button. Add `data-strapcn-menu` to the button for the action-menu roles and keyboard behavior shown here. Direct `.menu-item` controls form the choices, and a `.submenu` can contain a nested menu.
+
+Enter and Space open the menu and focus the first available item. Arrow keys move between options and submenus. Escape returns focus to the trigger, and Tab closes the menu and proceeds to the next control. On narrow screens submenus open in place with a Back action.
+
+Connect command buttons to the actions in your application. Use anchors for items with destinations.
+
+## Basic
+
+A menu groups related actions. Use `.menu-header` for a group label, `.menu-divider` to separate groups, and the native `disabled` attribute for an unavailable action.
+
+<Example name="menu" id="basic" />
+
+## Submenu
+
+<Example name="menu" id="submenu" />
+
+## Shortcuts
+
+Put the label in `.menu-item-content` so `.menu-shortcut` is pushed to the inline end. Shortcuts are hints; the item still works without a keyboard.
+
+<Example name="menu" id="shortcuts" />
+
+## Icons
+
+Add `.menu-item-icon` before the label. The icon inherits the item color and is hidden from assistive technology; the label stays the accessible name.
+
+<Example name="menu" id="icons" />
+
+## Checkboxes
+
+Use `.selected` and `aria-checked` on a `.menu-item` with a `.menu-item-check`. The check is decorative; the accessible state lives on the item.
+
+<Example name="menu" id="checkboxes" />
+
+## Radio Group
+
+A radio group uses the same `.selected` styling. Toggle the selected state across sibling items and keep one value.
+
+<Example name="menu" id="radio-group" />
+
+## Destructive
+
+Mark a destructive action with `.menu-item.danger`. Keep it below a divider and away from everyday actions.
+
+<Example name="menu" id="destructive" />
+
+## Avatar
+
+A menu trigger can show the signed-in account. Keep the visible name and the accessible name aligned.
+
+<Example name="menu" id="avatar" />
+
+## RTL
+
+Menu items and submenu chevrons follow the document direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="menu" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Sides
+
+Set `data-bs-placement` to `top`, `right`, `bottom` or `left`. The menu flips and shifts to stay in the viewport.
+
+<Example name="menu" id="sides" />
+
+## In dialog
+
+A menu can open inside a dialog. Closing the dialog also closes its menu.
+
+<Example name="menu" id="in-dialog" />

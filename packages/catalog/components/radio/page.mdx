@@ -1,0 +1,65 @@
+---
+title: 'Radio'
+description: 'Choose one value from a named group.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use `.radio` on each input and share one `name` within the group. IDs remain unique. A fieldset and legend give the choices a common question.
+
+Arrow keys change the selected radio in the native group. Do not replace these inputs with styled divs. Only the selected enabled input contributes a value; Reset restores the initial choice.
+
+## Basic
+
+<Example name="radio" id="basic" />
+
+## Description
+
+Place the label and supporting text in a row with the radio at the inline end. The whole row remains clickable because the label wraps the input.
+
+<Example name="radio" id="description" />
+
+## Choice Card
+
+Wrap the row in `.form-field-card` for a card-style selection. The checked card gets the selected background and border from the native input state.
+
+<Example name="radio" id="choice-card" />
+
+## Fieldset
+
+A fieldset and legend give the group a shared question. Keep the description outside the individual rows.
+
+<Example name="radio" id="fieldset" />
+
+## Disabled
+
+Disable every input in the group with the native `disabled` attribute. The labels and radio controls stay visible but cannot change.
+
+<Example name="radio" id="disabled" />
+
+## Invalid
+
+Set `aria-invalid="true"` on each invalid radio and mark the fieldset with `data-invalid`. The native state and the visual error stay aligned.
+
+<Example name="radio" id="invalid" />
+
+## RTL
+
+Radio spacing uses logical placement. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="radio" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Grid layout
+
+A two-column grid keeps compact choices aligned while preserving one radio group.
+
+<Example name="radio" id="grid-layout" />
+
+## Form submission
+
+The selected radio submits one value, and reset restores the initial morning choice.
+
+<Example name="radio" id="form-submission" />

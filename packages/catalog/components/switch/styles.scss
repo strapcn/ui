@@ -1,0 +1,80 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    .switch:has(input:focus-visible) {
+      outline: none;
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    .switch input:focus-visible {
+      outline: none;
+    }
+
+    .switch {
+      position: relative;
+      --switch-height: 1.15rem;
+      --switch-width: 2rem;
+      --switch-padding: 0rem;
+      --switch-margin-block: 0;
+      --switch-bg: light-dark(var(--bs-border-color), rgb(255 255 255 / 12%));
+      --switch-border-color: transparent;
+      --switch-indicator-bg: light-dark(#fff, #fafafa);
+      --switch-indicator-width: 1rem;
+      --switch-indicator-height: 1rem;
+      --switch-checked-bg: var(--bs-primary-base);
+      --switch-checked-border-color: transparent;
+      --switch-checked-indicator-bg: var(--bs-primary-contrast);
+      box-shadow: none;
+    }
+
+    .switch input {
+      inset: -8px -12px;
+    }
+
+    .switch:has(input:disabled) {
+      opacity: 0.5;
+    }
+
+    .form-field:has(.switch input:disabled) :is(label, .form-label, .form-text) {
+      opacity: 0.5;
+    }
+
+    .switch::before {
+      box-shadow: none;
+    }
+
+    .switch.switch-sm {
+      --switch-width: 1.5rem;
+      --switch-height: 0.875rem;
+      --switch-indicator-width: 0.75rem;
+      --switch-indicator-height: 0.75rem;
+    }
+
+    .switch:has(input[aria-invalid='true']) {
+      border-color: light-dark(var(--bs-danger-fg), color-mix(in oklab, var(--bs-danger-fg) 50%, transparent));
+      box-shadow: 0 0 0 3px
+        light-dark(
+          color-mix(in oklab, var(--bs-danger-fg) 20%, transparent),
+          color-mix(in oklab, var(--bs-danger-fg) 40%, transparent)
+        );
+    }
+
+    .form-field:has(> .switch input[aria-invalid='true']) :is(label, .form-label, .form-text) {
+      color: var(--bs-danger-fg);
+    }
+
+    .switch:has(input:disabled:not(:checked)) {
+      --switch-bg: light-dark(var(--bs-border-color), rgb(255 255 255 / 12%));
+      --switch-indicator-bg: light-dark(#fff, #fafafa);
+    }
+
+    .switch:has(input:disabled:not(:checked))::before {
+      opacity: 1;
+    }
+  }
+
+  .switch input:focus-visible {
+    outline: none;
+  }
+}

@@ -1,0 +1,78 @@
+<section class="card" data-strapcn-data-table aria-labelledby="queue-title">
+  <div class="card-body">
+    <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+      <div>
+        <h2 class="fs-lg mb-1" id="queue-title">Collection queue</h2>
+        <p class="fg-2 mb-0">Filter by parcel or destination, then sort a column.</p>
+      </div>
+      <div>
+        <label class="form-label" for="queue-filter">Filter rows</label>
+        <input
+          class="form-control"
+          id="queue-filter"
+          data-table-filter
+          type="search"
+          placeholder="P-204 or library"
+          autocomplete="off"
+        />
+      </div>
+    </div>
+    <p class="visually-hidden" id="queue-status" data-table-status role="status">5 rows shown.</p>
+    <div class="table-responsive">
+      <table class="table" id="queue-table">
+        <caption class="visually-hidden">
+          Collection queue with sortable columns
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="none">
+              <button class="btn-text sort-button" type="button" data-sort="parcel">
+                Parcel <span data-sort-indicator aria-hidden="true">↕</span>
+              </button>
+            </th>
+            <th scope="col" aria-sort="none">
+              <button class="btn-text sort-button" type="button" data-sort="destination">
+                Destination <span data-sort-indicator aria-hidden="true">↕</span>
+              </button>
+            </th>
+            <th scope="col" aria-sort="none">
+              <button class="btn-text sort-button" type="button" data-sort="status">
+                Status <span data-sort-indicator aria-hidden="true">↕</span>
+              </button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">P-204</th>
+            <td>Library desk</td>
+            <td>Label ready</td>
+          </tr>
+          <tr>
+            <th scope="row">P-205</th>
+            <td>Workshop</td>
+            <td>Awaiting seal</td>
+          </tr>
+          <tr>
+            <th scope="row">P-203</th>
+            <td>Reception</td>
+            <td>Collected</td>
+          </tr>
+          <tr>
+            <th scope="row">P-207</th>
+            <td>Workshop</td>
+            <td>Label ready</td>
+          </tr>
+          <tr>
+            <th scope="row">P-201</th>
+            <td>Library desk</td>
+            <td>Collected</td>
+          </tr>
+          <tr id="queue-empty" data-table-empty hidden>
+            <td colspan="3" class="text-center fg-2">No results.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

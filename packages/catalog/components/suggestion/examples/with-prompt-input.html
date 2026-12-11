@@ -1,0 +1,37 @@
+<form class="mx-auto" style="width: min(100%, 32rem)" aria-label="Message the agent">
+  <div class="d-flex flex-wrap gap-2 mb-2">
+    <button class="btn-outline theme-secondary btn-sm" type="button">Add a dark mode toggle</button>
+    <button class="btn-outline theme-secondary btn-sm" type="button">Fix the failing build</button>
+    <button class="btn-outline theme-secondary btn-sm" type="button">Write tests for the form</button>
+  </div>
+  <div class="form-field">
+    <label class="visually-hidden" for="suggestion-prompt">Message</label>
+    <div class="input-group flex-column align-items-stretch">
+      <textarea
+        class="form-control"
+        id="suggestion-prompt"
+        name="message"
+        rows="2"
+        placeholder="Or describe your own change..."
+      ></textarea>
+      <div class="input-group-text justify-content-end">
+        <button class="btn-solid theme-primary btn-icon btn-sm" type="submit" aria-label="Send message">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m5 12 7-7 7 7"></path>
+            <path d="M12 19V5"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

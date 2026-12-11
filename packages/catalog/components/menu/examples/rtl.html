@@ -1,0 +1,33 @@
+<div id="menu-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="menu-rtl-language">Preview language</label>
+    <select class="form-control" id="menu-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <button
+    class="btn-outline theme-secondary"
+    type="button"
+    data-bs-toggle="menu"
+    data-strapcn-menu
+    data-rtl-text="trigger"
+  >
+    فتح القائمة
+  </button>
+  <div class="menu" id="menu-rtl" dir="rtl" lang="ar" style="min-width: 12rem">
+    <div class="menu-header" data-rtl-text="header">الحساب</div>
+    <button class="menu-item" type="button" data-rtl-text="profile">الملف الشخصي</button>
+    <button class="menu-item" type="button" data-rtl-text="billing">الفواتير</button>
+    <button class="menu-item" type="button" data-rtl-text="settings">الإعدادات</button>
+    <div class="menu-divider"></div>
+    <div class="submenu">
+      <button class="menu-item" type="button" aria-expanded="false" data-rtl-text="more">المزيد</button>
+      <div class="menu">
+        <button class="menu-item" type="button" data-rtl-text="workshop">ورشة العمل</button>
+        <button class="menu-item" type="button" data-rtl-text="library">المكتبة</button>
+      </div>
+    </div>
+  </div>
+</div>

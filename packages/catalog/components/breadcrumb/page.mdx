@@ -1,0 +1,59 @@
+---
+title: 'Breadcrumb'
+description: 'Show the current page within a hierarchy of links.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A breadcrumb shows the path to the current page. Use a named navigation region, an ordered list, real links for ancestors, and `aria-current="page"` on the current location.
+
+<Example name="breadcrumb" id="reference" />
+
+## Basic
+
+Keep the current page as text, and use the empty divider for the default chevron.
+
+<Example name="breadcrumb" id="basic" />
+
+## Custom separator
+
+Place an icon or text inside `.breadcrumb-divider` to replace its default chevron. Separators are decorative.
+
+<Example name="breadcrumb" id="custom-separator" />
+
+## Dropdown
+
+Place a [Menu](/components/menu) inside an item when the trail needs related navigation choices. Move focus to the menu on open so keyboard and screen reader users can navigate its items.
+
+<Example name="breadcrumb" id="dropdown" />
+
+## Collapsed
+
+An ellipsis can indicate omitted levels. If those levels must remain reachable, put a named menu button there as in the first example.
+
+<Example name="breadcrumb" id="collapsed" />
+
+## Link component
+
+For a client-side router, render its link as an anchor and apply `.breadcrumb-link`. The destination remains available to the browser and assistive technology.
+
+<Example name="breadcrumb" id="link-component" />
+
+## RTL
+
+The default chevron flips with the document direction. Switch the language to check a breadcrumb with a custom separator and a menu in both reading orders.
+
+<Example name="breadcrumb" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Reference
+
+`.breadcrumb` belongs on the ordered list. Put links in `.breadcrumb-item` elements with `.breadcrumb-link`, mark the current item `.active` and `aria-current="page"`, and place decorative `.breadcrumb-divider` elements between items. An empty divider renders the default chevron; content replaces it.
+
+Use `.breadcrumb-menu-trigger` for a text menu control and `.breadcrumb-ellipsis` for an omitted-level indicator. Dropdown examples use the existing Bootstrap Menu data API, so include the strapcn JavaScript bundle. Ordinary breadcrumb links work without JavaScript.
+
+## Accessibility
+
+Do not use the breadcrumb as the only way to navigate a site. Ensure icon-only controls have names, and keep decorative separators hidden from assistive technology.

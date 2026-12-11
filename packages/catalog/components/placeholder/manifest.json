@@ -1,0 +1,48 @@
+{
+  "name": "placeholder",
+  "type": "component",
+  "title": "Placeholder",
+  "description": "Reserve space while representing loading as a real state.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "bootstrap": true,
+    "docs": "/components/placeholder",
+    "order": 55
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "preview": {
+        "height": 300,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 510
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "loading shapes for reserved content."
+  }
+}

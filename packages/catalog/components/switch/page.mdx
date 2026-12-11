@@ -1,0 +1,67 @@
+---
+title: 'Switch'
+description: 'Present an on/off choice using the native switch treatment.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+The `.switch` wrapper contains a real checkbox. Give the input `role="switch"` and a persistent label describing the setting, not its current state.
+
+Space toggles it; unchecked values are absent from `FormData`. A real immediate preference switch needs an explicit save/error contract.
+
+## Basic
+
+Pair the switch with `.form-field` so the label stays clickable and aligned with the control.
+
+<Example name="switch" id="basic" />
+
+## With label
+
+A short label beside the switch is enough when the setting name is unambiguous.
+
+<Example name="switch" id="with-label" />
+
+## Description
+
+Use `.form-field-content` when the switch needs an explanation. Place the switch at the inline end.
+
+<Example name="switch" id="description" />
+
+## Choice Card
+
+Wrap the row in `.form-field-card` for a card-style setting. The checked card gets the selected background and border.
+
+<Example name="switch" id="choice-card" />
+
+## Disabled
+
+The native `disabled` attribute removes the switch from submission and stops changes. The label stays visible at reduced opacity.
+
+<Example name="switch" id="disabled" />
+
+## Invalid
+
+Set `aria-invalid="true"` on the switch and mark the field with `data-invalid`. The label, description and switch ring use the destructive colour.
+
+<Example name="switch" id="invalid" />
+
+## Size
+
+Use `.switch-sm` for a compact switch. The default size keeps the standard hit area.
+
+<Example name="switch" id="size" />
+
+## RTL
+
+Switch placement and labels use logical spacing. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="switch" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Form submission
+
+The native checkbox submits its value and resets with the form.
+
+<Example name="switch" id="form-submission" />

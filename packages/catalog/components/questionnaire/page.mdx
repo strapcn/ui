@@ -1,0 +1,27 @@
+---
+title: 'Questionnaire'
+description: 'Collect answers through an accessible sequence of questions.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A questionnaire guides someone through a small set of questions. Each step uses a native `fieldset` and `legend`, while its choices remain ordinary radio buttons, checkboxes or text inputs. strapcn adds progress, navigation, validation and optional keyboard shortcuts to the form.
+
+<Example name="questionnaire" id="reference" />
+
+## Composition and forms
+
+Place `data-strapcn-questionnaire` on a form, one `data-strapcn-question` on each fieldset, and the four navigation attributes on real buttons. Add `data-strapcn-required` when a step must have an answer. Give each question a legend, associate its description using `aria-describedby`, and give its error element an ID and `data-strapcn-questionnaire-error`. A text answer needs its own accessible name. Choice inputs with the same `name` use standard radio or checkbox form semantics.
+
+A single-choice question may include one `data-strapcn-questionnaire-input` with the same name as its radios. Typing a value clears the selected radio; choosing a radio clears the text. For checkboxes, freeform text can accompany the checked values. Empty freeform fields do not add an empty value to `FormData` while the component is active. Use `FormData.get()` for a single answer and `getAll()` for multiple answers.
+
+Skip is available on optional, non-final questions and clears any answer already given for that step. Previous preserves answers. On a failed required or native constraint check, the component associates the error with the fieldset and focuses an answer. It checks every question again before the final native `submit` event. Your application owns persistence and can handle submission normally.
+
+The form remains visible without JavaScript, with its submit button and native controls. Use native `required` and other constraint attributes where they express the form's rules. A required choice **or** a freeform answer needs server-side validation when JavaScript is unavailable; HTML alone cannot express that alternative as one constraint.
+
+## Keyboard and API
+
+Radio and checkbox controls support their native keyboard interactions. Add `data-strapcn-shortcuts="letters"` or `"numbers"` to enable the displayed choice shortcuts while focus is inside the questionnaire. Shortcuts do not intercept typing in text controls. Enter advances from a fieldset or text input; Ctrl+Enter or Command+Enter also advances from a textarea.
+
+Use `StrapCN.Questionnaire.getOrCreateInstance(form)` to call `next()`, `previous()`, `skip()`, `goTo(index)` or `dispose()`. Indexes are zero-based; `goTo()` is an explicit host-controlled navigation operation and does not validate earlier answers. The form emits `changed.strapcn.questionnaire` when its active index changes and `invalid.strapcn.questionnaire` after a failed check. Revalidate submitted data on the server.

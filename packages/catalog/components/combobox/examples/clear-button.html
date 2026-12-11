@@ -1,0 +1,56 @@
+<div style="width: 14.825rem; max-width: 100%">
+  <div
+    class="combobox-control strapcn-combobox"
+    data-strapcn-combobox-empty
+    data-bs-offset="0,6"
+    data-bs-name="framework-clear"
+  >
+    <input
+      class="combobox-input"
+      id="combo-clear"
+      type="text"
+      placeholder="Select a framework"
+      aria-label="Framework"
+    />
+    <button
+      type="button"
+      class="combobox-trigger"
+      data-combobox-trigger
+      aria-label="Toggle framework choices"
+      aria-haspopup="listbox"
+      aria-expanded="false"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+    <button type="button" class="combobox-clear" data-combobox-clear hidden aria-label="Clear framework">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="m18 6-12 12M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+  <div class="menu" role="listbox" aria-label="Framework">
+    <button type="button" class="menu-item selected" data-bs-value="next">Next.js</button>
+    <button type="button" class="menu-item" data-bs-value="svelte">SvelteKit</button>
+    <button type="button" class="menu-item" data-bs-value="nuxt">Nuxt.js</button>
+    <button type="button" class="menu-item" data-bs-value="remix">Remix</button>
+    <button type="button" class="menu-item" data-bs-value="astro">Astro</button>
+    <div class="combobox-no-results d-none" role="status">No items found.</div>
+  </div>
+</div>

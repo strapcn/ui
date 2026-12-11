@@ -1,0 +1,120 @@
+---
+title: 'Button'
+description: 'Use buttons for actions, with matching variants, sizes and interaction states.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Buttons start an action. Use a native button for an action and a link when the destination is another page. The examples below use the same labels, variants and icon positions as the [shadcn/ui Button examples](https://ui.shadcn.com/components/button/) so their appearance is easy to compare.
+
+<Example name="button" id="reference" />
+
+Use `type="button"` for actions inside a form that should not submit it. Use `type="submit"` for the form's submit action.
+
+## Cursor
+
+Buttons use the default cursor, as in the reference. If your application prefers a pointer cursor, opt in for enabled buttons:
+
+```css
+button:not(:disabled):not([aria-disabled='true']),
+[role='button']:not(:disabled):not([aria-disabled='true']) {
+  cursor: pointer;
+}
+```
+
+## Size
+
+Each size also has a square icon-only version. At 640px and wider the pairs appear in a row; on narrower screens they stack.
+
+<Example name="button" id="size" />
+
+The heights are 24px, 28px, 32px and 36px. Add `btn-icon` to make the corresponding size square.
+
+## Default
+
+<Example name="button" id="default" />
+
+## Outline
+
+<Example name="button" id="outline" />
+
+## Secondary
+
+<Example name="button" id="secondary" />
+
+## Ghost
+
+<Example name="button" id="ghost" />
+
+## Destructive
+
+Use the danger role for an action that removes or changes something consequential.
+
+<Example name="button" id="destructive" />
+
+## Link
+
+The link treatment can still be a button when it performs an action. It gains an underline on hover.
+
+<Example name="button" id="link" />
+
+## Icon
+
+An icon-only button needs an accessible name describing its action.
+
+<Example name="button" id="icon" />
+
+## With Icon
+
+Place `data-icon="inline-start"` or `data-icon="inline-end"` on an icon beside text to adjust the padding at that edge. These logical positions also work in right-to-left layouts.
+
+<Example name="button" id="with-icon" />
+
+## Rounded
+
+<Example name="button" id="rounded" />
+
+## Spinner
+
+Disable a button while its action cannot be repeated, and provide a status for the loading indicator. Restore the control when the operation ends.
+
+<Example name="button" id="spinner" />
+
+## Button Group
+
+Use a button group to keep related actions together. See the [Button group guide](/components/) for the full set of patterns.
+
+<Example name="button" id="button-group" />
+
+## RTL
+
+Buttons use logical spacing so icons stay on the correct side in right-to-left layouts. Switch languages to compare directions, and see the [RTL guide](/guide/rtl/) for the stylesheet and document setup.
+
+<Example name="button" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## As a link
+
+Apply the same button classes to an anchor when it navigates. The element keeps its native link semantics.
+
+<Example name="button" id="as-a-link" />
+
+## Toggle state
+
+Bootstrap's Button data API can toggle `aria-pressed`. Store the state in your application when it needs to persist.
+
+<Example name="button" id="toggle-state" />
+
+## Accessibility
+
+- Label icon-only actions and hide decorative icons from assistive technology.
+- Keep the focus ring visible and use `disabled` for unavailable actions.
+- Use `aria-pressed` only for controls that have an on/off state.
+
+## Related
+
+- [Button group](/components/)
+- [Toggle group](/components/)
+- [Color](/guide/introduction/)

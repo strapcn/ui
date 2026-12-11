@@ -1,0 +1,290 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* Buttons */
+    :is(.btn-solid, .btn-outline, .btn-text) {
+      --btn-border-radius: var(--shadcn-control-radius);
+      flex-shrink: 0;
+      font-weight: 500;
+      letter-spacing: 0;
+      white-space: nowrap;
+      user-select: none;
+      background-clip: padding-box;
+      transition:
+        color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+        background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+        border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+        translate 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    button:is(.btn-solid, .btn-outline, .btn-text) {
+      cursor: default;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text):active:not(:disabled, [aria-haspopup]) {
+      translate: 0 1px;
+    }
+
+    @media (width < 48rem) {
+      :is(.btn-solid, .btn-outline, .btn-text):active:not(:disabled) {
+        opacity: 0.6;
+      }
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text):not(.btn-xs):not(.btn-sm):not(.btn-lg) {
+      box-sizing: border-box;
+      display: inline-flex;
+      gap: 0.375rem;
+      align-items: center;
+      justify-content: center;
+      height: 2rem;
+      min-height: 2rem;
+      padding: 0 0.625rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    .btn-solid {
+      border: 1px solid transparent;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text):disabled {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    button:is(.btn-solid, .btn-outline, .btn-text):disabled {
+      cursor: revert;
+    }
+
+    .btn-solid:hover {
+      background-color: color-mix(in oklab, var(--btn-bg) 80%, transparent);
+      border-color: transparent;
+    }
+
+    // Keep the neutral foreground steady while the solid background changes.
+    .btn-solid:is(.theme-primary, .theme-secondary):hover {
+      --btn-hover-color: var(--btn-color);
+    }
+
+    .btn-outline {
+      color: var(--bs-fg-body);
+      background-color: light-dark(var(--bs-bg-body), oklab(100% 0 0 / 0.045));
+      border: 1px solid light-dark(var(--bs-border-color), rgb(255 255 255 / 15%));
+      box-shadow: none;
+    }
+
+    .btn-text {
+      color: var(--bs-fg-body);
+    }
+
+    :is(.btn-outline, .btn-text):hover {
+      color: var(--bs-fg-body);
+    }
+
+    .btn-outline:hover {
+      background-color: light-dark(var(--bs-bg-1), oklab(100% 0 0 / 0.075));
+      border-color: light-dark(var(--bs-border-color), rgb(255 255 255 / 15%));
+    }
+
+    .btn-text:hover {
+      background-color: light-dark(var(--bs-bg-1), color-mix(in oklab, var(--bs-bg-1) 50%, transparent));
+      border-color: transparent;
+    }
+
+    .btn-text.btn-link-style {
+      color: var(--bs-primary-base);
+      text-decoration: none;
+      text-underline-offset: 0.25rem;
+    }
+
+    .btn-text.btn-link-style:hover {
+      color: var(--bs-primary-base);
+      text-decoration: underline;
+      background-color: transparent;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text).btn-xs {
+      gap: 0.25rem;
+      height: 1.5rem;
+      min-height: 1.5rem;
+      padding: 0 0.5rem;
+      font-size: 0.75rem;
+      line-height: 1rem;
+      border-radius: 0.5rem;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text).btn-sm {
+      gap: 0.25rem;
+      height: 1.75rem;
+      min-height: 1.75rem;
+      padding: 0 0.625rem;
+      font-size: 0.8rem;
+      line-height: 1.4rem;
+      border-radius: 0.5rem;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text).btn-lg {
+      height: 2.25rem;
+      min-height: 2.25rem;
+      padding: 0 0.625rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text).btn-icon:not(.btn-xs):not(.btn-sm):not(.btn-lg) {
+      gap: normal;
+      width: 2rem;
+      padding: 0;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text).btn-icon.btn-xs {
+      gap: normal;
+      width: 1.5rem;
+      padding: 0;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text).btn-icon.btn-sm {
+      gap: normal;
+      width: 1.75rem;
+      padding: 0;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text).btn-icon.btn-lg {
+      gap: normal;
+      width: 2.25rem;
+      padding: 0;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text) i {
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text) > svg:not([class*='size-']) {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      pointer-events: none;
+    }
+
+    @keyframes strapcn-button-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text) > .btn-spinner {
+      animation: strapcn-button-spin 1s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      :is(.btn-solid, .btn-outline, .btn-text) > .btn-spinner {
+        animation: none;
+      }
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text).btn-xs :is(i, svg:not([class*='size-'])) {
+      width: 0.75rem;
+      height: 0.75rem;
+      font-size: 0.75rem;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text).btn-sm :is(i, svg:not([class*='size-'])) {
+      width: 0.875rem;
+      height: 0.875rem;
+      font-size: 0.875rem;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text).btn-sm.btn-icon :is(i, svg:not([class*='size-'])) {
+      width: 1rem;
+      height: 1rem;
+      font-size: 1rem;
+    }
+
+    $button-with-text-icon: ':is(.btn-solid, .btn-outline, .btn-text):not(.btn-icon):not(.btn-xs):not(.btn-sm)';
+
+    #{$button-with-text-icon}:has(> [data-icon='inline-start']) {
+      padding-inline-start: 0.5rem;
+    }
+
+    #{$button-with-text-icon}:has(> [data-icon='inline-end']) {
+      padding-inline-end: 0.5rem;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text):is(.btn-xs, .btn-sm):not(.btn-icon):has(> [data-icon='inline-start']) {
+      padding-inline-start: 0.375rem;
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text):is(.btn-xs, .btn-sm):not(.btn-icon):has(> [data-icon='inline-end']) {
+      padding-inline-end: 0.375rem;
+    }
+
+    .btn-solid.theme-danger {
+      color: light-dark(oklch(57.7% 0.245 27.325deg), oklch(70.4% 0.191 22.216deg));
+      background-color: light-dark(
+        color-mix(in oklab, oklch(57.7% 0.245 27.325deg) 10%, transparent),
+        color-mix(in oklab, oklch(70.4% 0.191 22.216deg) 20%, transparent)
+      );
+      border-color: transparent;
+    }
+
+    .btn-solid.theme-danger:hover {
+      background-color: light-dark(
+        color-mix(in oklab, oklch(57.7% 0.245 27.325deg) 20%, transparent),
+        color-mix(in oklab, oklch(70.4% 0.191 22.216deg) 30%, transparent)
+      );
+      border-color: transparent;
+    }
+
+    .theme-secondary.btn-solid:hover {
+      background-color: color-mix(in oklch, var(--btn-bg), var(--bs-fg-body) 5%);
+    }
+
+    .btn-text:not(.btn-link-style)[aria-expanded='true'] {
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-1);
+    }
+
+    .btn-outline[aria-expanded='true'] {
+      background-color: light-dark(var(--bs-bg-1), oklab(100% 0 0 / 0.045));
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text):focus-visible {
+      border-color: var(--shadcn-ring);
+      outline: 0;
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    .btn-outline:focus-visible {
+      border-color: light-dark(var(--shadcn-ring), rgb(255 255 255 / 15%));
+    }
+
+    .btn-solid.theme-danger:focus-visible {
+      border-color: light-dark(
+        color-mix(in oklab, oklch(57.7% 0.245 27.325deg) 40%, transparent),
+        color-mix(in oklab, oklch(70.4% 0.191 22.216deg) 40%, transparent)
+      );
+      box-shadow: 0 0 0 3px
+        light-dark(
+          color-mix(in oklab, oklch(57.7% 0.245 27.325deg) 20%, transparent),
+          color-mix(in oklab, oklch(70.4% 0.191 22.216deg) 40%, transparent)
+        );
+    }
+
+    :is(.btn-solid, .btn-outline, .btn-text)[aria-invalid='true'],
+    .btn-solid.theme-danger[aria-invalid='true'] {
+      border-color: light-dark(
+        oklch(57.7% 0.245 27.325deg),
+        color-mix(in oklab, oklch(70.4% 0.191 22.216deg) 50%, transparent)
+      );
+      box-shadow: 0 0 0 3px
+        light-dark(
+          color-mix(in oklab, oklch(57.7% 0.245 27.325deg) 20%, transparent),
+          color-mix(in oklab, oklch(70.4% 0.191 22.216deg) 40%, transparent)
+        );
+    }
+  }
+}

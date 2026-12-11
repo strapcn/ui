@@ -1,0 +1,107 @@
+{
+  "name": "input-group",
+  "type": "component",
+  "title": "Input group",
+  "description": "Attach a unit, icon or action while keeping a separate control label.",
+  "categories": ["forms"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/input-group",
+    "order": 13
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "align",
+      "title": "Align",
+      "html": "examples/align.html"
+    },
+    {
+      "id": "icon",
+      "title": "Icon",
+      "html": "examples/icon.html"
+    },
+    {
+      "id": "text",
+      "title": "Text",
+      "html": "examples/text.html"
+    },
+    {
+      "id": "button",
+      "title": "Button",
+      "html": "examples/button.html",
+      "css": "examples/button.css",
+      "js": "examples/button.js"
+    },
+    {
+      "id": "kbd",
+      "title": "Kbd",
+      "html": "examples/kbd.html",
+      "requires": ["components/kbd"]
+    },
+    {
+      "id": "spinner",
+      "title": "Spinner",
+      "html": "examples/spinner.html"
+    },
+    {
+      "id": "textarea",
+      "title": "Textarea",
+      "html": "examples/textarea.html",
+      "css": "examples/textarea.css",
+      "js": "examples/textarea.js"
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js"
+    },
+    {
+      "id": "form-submission",
+      "title": "Form submission",
+      "html": "examples/form-submission.html"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "requires": ["components/input"],
+    "shadcn": "input-group",
+    "bootstrap": ["forms/input-group", "forms/form-adorn"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "controls",
+            "order": 130
+          }
+        ]
+      },
+      {
+        "file": "adornment.scss",
+        "emit": [
+          {
+            "phase": "controls",
+            "order": 140
+          }
+        ]
+      }
+    ],
+    "focus": [
+      {
+        "normal": ".form-adorn:focus-visible",
+        "forced": ".form-adorn:has(:focus-visible)"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "prefix, suffix and action addons."
+  }
+}

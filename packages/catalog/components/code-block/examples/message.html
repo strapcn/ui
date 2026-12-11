@@ -1,0 +1,24 @@
+<div class="chat-message" style="max-width: 32rem; margin-inline: auto">
+  <div class="chat-message-avatar" aria-hidden="true">AI</div>
+  <div class="chat-message-content">
+    <div class="chat-bubble">
+      <div class="chat-bubble-content">Create a route handler that returns the stream:</div>
+    </div>
+    <section class="strapcn-code-block" style="max-width: 32rem" data-strapcn-code-block data-size="sm">
+      <div class="strapcn-code-block-header"><span class="strapcn-code-block-title">app/api/chat/route.ts</span></div>
+      <pre
+        class="strapcn-code-block-content"
+        tabindex="0"
+        aria-label="Route handler"
+      ><code>import { streamText } from "ai";
+
+export async function POST(request: Request) {
+  const { messages } = await request.json();
+  return streamText({ model: "anthropic/claude-sonnet-4.5", messages });
+}</code></pre>
+    </section>
+    <div class="chat-bubble" data-variant="muted">
+      <div class="chat-bubble-content">The client reads it with useChat.</div>
+    </div>
+  </div>
+</div>

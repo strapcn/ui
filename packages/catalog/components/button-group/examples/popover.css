@@ -1,0 +1,18 @@
+#button-group-popover {
+  width: 20rem;
+  max-width: calc(100vw - 2rem);
+}
+#button-group-popover h3 {
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+#button-group-popover p {
+  margin: 0 0 0.75rem;
+  color: var(--bs-fg-2);
+  font-size: 0.875rem;
+}
+#button-group-popover p:last-child {
+  margin: 0.5rem 0 0;
+}

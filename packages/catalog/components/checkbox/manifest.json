@@ -1,0 +1,79 @@
+{
+  "name": "checkbox",
+  "type": "component",
+  "title": "Checkbox",
+  "description": "Represent an independent yes-or-no choice with a native checkbox.",
+  "categories": ["forms"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/checkbox",
+    "order": 10
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "checked-state",
+      "title": "Checked State",
+      "html": "examples/checked-state.html"
+    },
+    {
+      "id": "invalid-state",
+      "title": "Invalid State",
+      "html": "examples/invalid-state.html"
+    },
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html"
+    },
+    {
+      "id": "description",
+      "title": "Description",
+      "html": "examples/description.html"
+    },
+    {
+      "id": "disabled",
+      "title": "Disabled",
+      "html": "examples/disabled.html"
+    },
+    {
+      "id": "group",
+      "title": "Group",
+      "html": "examples/group.html"
+    },
+    {
+      "id": "table",
+      "title": "Table",
+      "html": "examples/table.html",
+      "css": "examples/table.css",
+      "js": "examples/table.js"
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js"
+    },
+    {
+      "id": "form-submission",
+      "title": "Form submission",
+      "html": "examples/form-submission.html"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "checkbox",
+    "bootstrap": ["forms/check"],
+    "styles": ["shared/check-radio", "shared/selection"],
+    "focus": [".check"]
+  },
+  "overview": {
+    "summary": "native checkbox states, groups and validation."
+  }
+}

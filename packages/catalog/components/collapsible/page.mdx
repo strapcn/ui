@@ -1,0 +1,54 @@
+---
+title: 'Collapsible'
+description: 'Show extra content on demand with native details or Bootstrap Collapse.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A collapsible lets people reveal extra information without leaving the page. In this order summary, the status stays visible while the button shows or hides the shipping address and items.
+
+<Example name="collapsible" id="reference" />
+
+## Basic
+
+Use `<details>` for a disclosure with a built-in trigger. The first `<summary>` is keyboard accessible and the browser manages the `open` attribute. Keep links and other actions in the content so they have their own place in the tab order.
+
+<Example name="collapsible" id="basic" />
+
+## Settings panel
+
+The first two radius fields stay visible. The button uses [Bootstrap Collapse](/components/collapse/) to reveal a second pair. Close the panel and reopen it to see that both pairs retain their values.
+
+<Example name="collapsible" id="settings-panel" />
+
+## File tree
+
+Each folder is an independent disclosure. Use Enter or Space on a folder to toggle it. Select a file and use the arrow keys on the tabs to switch views. Explorer and Outline share the tree, so the open folders and selection stay in place.
+
+<Example name="collapsible" id="file-tree" />
+
+For a conversation with code attachments, see [File Tree](/components/file-tree/).
+
+## RTL
+
+Switch between Arabic, Hebrew and English with the order open. The labels and reading direction change while the order stays expanded. The [RTL guide](/guide/rtl/) explains how to load the matching stylesheet for an entire site.
+
+<Example name="collapsible" id="rtl" />
+
+## States and motion
+
+Set the initial state consistently. A closed Bootstrap panel uses `class="collapse"` and `aria-expanded="false"`. An open panel uses `class="collapse show"` and `aria-expanded="true"`. Native disclosures use only `open`. The shared chevrons follow these states and respect reduced motion.
+
+## Accessibility
+
+- Give an icon-only button an accessible name and hide its decorative icon with `aria-hidden="true"`.
+- Check that Enter and Space toggle the panel and that Tab reaches its controls only while it is open.
+- Keep focus on the trigger when opening a disclosure. If a script closes the panel while focus is inside, return focus to the trigger.
+
+## Related
+
+- [Accordion](/components/accordion/)
+- [Collapse](/components/collapse/)
+- [File Tree](/components/file-tree/)
+- [Drawer](/components/drawer/)

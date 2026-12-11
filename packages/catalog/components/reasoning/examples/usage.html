@@ -1,0 +1,22 @@
+<div style="max-width: 30rem; margin-inline: auto">
+  <div class="chat-bubble ms-auto mb-3" data-variant="muted">
+    <div class="chat-bubble-content">Why is the checkout deploy so slow?</div>
+  </div>
+  <div class="strapcn-trace" aria-label="Reasoning">
+    <details class="strapcn-trace-entry" open>
+      <summary class="strapcn-trace-trigger">
+        <span class="strapcn-trace-line"
+          ><i class="ri-brain-line strapcn-trace-icon" aria-hidden="true"></i
+          ><span class="strapcn-trace-title">Thought for 5s</span></span
+        >
+        <i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="strapcn-trace-content">
+        <div class="strapcn-trace-text">
+          The deploy log has three phases. Install takes 38s and next build takes 52s, both normal for this repository.
+          Image optimization takes 3m 50s and reruns on every deploy because its cache key includes the commit hash.
+        </div>
+      </div>
+    </details>
+  </div>
+</div>

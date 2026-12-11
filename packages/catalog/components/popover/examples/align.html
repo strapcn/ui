@@ -1,0 +1,59 @@
+<div class="d-flex flex-wrap gap-2">
+  <button
+    class="btn-outline theme-secondary btn-sm"
+    type="button"
+    data-bs-toggle="interactive-popover"
+    data-bs-target="#popover-align-start"
+    data-bs-placement="bottom-start"
+  >
+    Start
+  </button>
+  <button
+    class="btn-outline theme-secondary btn-sm"
+    type="button"
+    data-bs-toggle="interactive-popover"
+    data-bs-target="#popover-align-center"
+    data-bs-placement="bottom"
+  >
+    Center
+  </button>
+  <button
+    class="btn-outline theme-secondary btn-sm"
+    type="button"
+    data-bs-toggle="interactive-popover"
+    data-bs-target="#popover-align-end"
+    data-bs-placement="bottom-end"
+  >
+    End
+  </button>
+</div>
+<div
+  class="popover popover-interactive"
+  id="popover-align-start"
+  popover="manual"
+  role="dialog"
+  aria-labelledby="popover-align-start-title"
+>
+  <h3 class="popover-header" id="popover-align-start-title">Start</h3>
+  <div class="popover-body">Aligned to start.</div>
+</div>
+<div
+  class="popover popover-interactive"
+  id="popover-align-center"
+  popover="manual"
+  role="dialog"
+  aria-labelledby="popover-align-center-title"
+>
+  <h3 class="popover-header" id="popover-align-center-title">Center</h3>
+  <div class="popover-body">Aligned to center.</div>
+</div>
+<div
+  class="popover popover-interactive"
+  id="popover-align-end"
+  popover="manual"
+  role="dialog"
+  aria-labelledby="popover-align-end-title"
+>
+  <h3 class="popover-header" id="popover-align-end-title">End</h3>
+  <div class="popover-body">Aligned to end.</div>
+</div>

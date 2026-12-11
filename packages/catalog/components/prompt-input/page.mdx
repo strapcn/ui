@@ -1,0 +1,66 @@
+---
+title: 'Prompt Input'
+description: 'A message field with attachments and a send button.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Prompt input is the field a person types into to message the agent. It is a native form with a textarea, an attach control and a submit button. Files appear as [attachments](/components/attachment) above the text, and the [model selector](/components/model-selector) can sit next to the send button. Submitting is an application action; the field does not send by itself.
+
+## Basic
+
+Keep the label associated with the textarea even when it is visually hidden. The submit button is a real `type="submit"` control, so the browser validates `required` and the form can submit without a custom click handler.
+
+<Example name="prompt-input" id="basic" />
+
+## Attachments
+
+Show each selected file as an attachment chip above the text, with its own remove button. Use a native file input so the browser supplies the picker, the accepted types and the selected files. The application owns the file list and removal.
+
+<Example name="prompt-input" id="attachments" />
+
+## Model and effort
+
+Put the model and reasoning effort controls in the bottom addon, next to the send button. Both are native `select` elements inside `.strapcn-select`, so they keep their labels, names and submitted values. On narrow screens the controls wrap instead of shrinking below a readable width.
+
+<Example name="prompt-input" id="model-and-effort" />
+
+## Keyboard
+
+The native textarea uses Enter to insert a newline. If your application sends on Enter, handle `keydown`, skip the handler while an IME composition is active, and call `requestSubmit()` only when Shift is not pressed; keep Shift+Enter as the newline path. Do not remove the submit button, because it remains the keyboard and screen-reader path that does not depend on a key handler.
+
+## Accessibility
+
+- Keep a `<label>` connected to the textarea. A placeholder is not a label.
+- Use a real submit button and keep it in the tab order. If the field is empty, `required` and the browser's validation provide the first error.
+- Give the attach control a visible label, or an accessible name plus a visible focus state. A hidden file input that only a mouse can reach is not enough.
+- Label each attachment's remove button with the file name, for example "Remove briefing-notes.pdf".
+- Announce upload or send failures in a status or alert region, not only with color.
+- Let the toolbar wrap at narrow widths. Do not shrink a select below the point where its value is readable.
+- Respect the person's text: do not clear the field until the application has accepted the message.
+
+## Composition
+
+```text
+Prompt input
+├─ Form
+├─ Textarea (labelled)
+├─ Attachment chips (optional)
+├─ Attach control (native file input)
+├─ Model selector (optional)
+└─ Submit button
+```
+
+| Part             | Markup                                   | Purpose                                                       |
+| ---------------- | ---------------------------------------- | ------------------------------------------------------------- |
+| Form             | `<form>` with an accessible name         | Owns submission, validation and reset.                        |
+| Field            | `.form-field` + `.form-label`            | Keeps the label and help text connected to the control.       |
+| Composer surface | `.input-group.flex-column`               | Stacks the textarea and the bottom toolbar.                   |
+| Textarea         | `textarea.form-control`                  | Accepts multi-line text and keeps the native editing keys.    |
+| Toolbar          | `.input-group-text`                      | Holds the attach, model and send controls.                    |
+| Attachment       | `.chat-attachment[data-size="xs"]`       | Shows a selected file and its remove action.                  |
+| Model control    | `.strapcn-select` over a native `select` | Submits the model or effort as a normal form value.           |
+| Send             | `button[type="submit"]`                  | Submits the form and remains available to every input method. |
+
+The markup is a complete form. Sending, clearing, file previews and removal belong to the application; the example does not simulate them.

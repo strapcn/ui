@@ -1,0 +1,61 @@
+---
+title: 'Sheet'
+description: 'Open a side panel with the native Drawer and a complete footer.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A sheet is a panel that enters from an edge and stays in the modal top layer. strapcn's Drawer is that component: use a real `<dialog class="drawer">` with `.drawer-start` or `.drawer-end` for the logical side. The former Offcanvas API is the Drawer API.
+
+Use a sheet for a short task that benefits from the page staying visible behind it: filters, record details or a compact edit form. Use a full Dialog for a centered decision, and a page for long workflows.
+
+## Basic
+
+Each trigger names its own panel. Header, body and footer are separate regions; only the body should scroll. The footer keeps the primary action and its cancel together.
+
+<Example name="sheet" id="basic" />
+
+## Filters
+
+<Example name="sheet" id="filters" />
+
+## Side
+
+Place the panel on any edge with `.drawer-top`, `.drawer-end`, `.drawer-bottom` or `.drawer-start`. The logical start and end follow the writing direction.
+
+<Example name="sheet" id="side" />
+
+## No Close Button
+
+Omit the header close control and provide an explicit action in the footer. Escape still closes the sheet and focus returns to the trigger.
+
+<Example name="sheet" id="no-close-button" />
+
+## RTL
+
+Placement classes use logical edges, so `.drawer-end` follows the writing direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="sheet" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Anatomy and states
+
+The header names the sheet and provides a close control. The body holds the task; keep it scrollable when it grows. The footer is for the final actions. In left-to-right layouts `.drawer-start` opens at the inline start and `.drawer-end` at the inline end; the classes follow writing direction.
+
+The closed state is the page. The open state adds the native backdrop, moves focus into the panel and makes the rest of the page inert. Escape closes it, and focus returns to the trigger.
+
+## Accessibility
+
+- Connect each drawer to a unique title with `aria-labelledby`.
+- Name the close button and make it a real button.
+- Keep the primary action in the footer and do not hide the cancel control.
+- Test Tab and Shift+Tab containment, Escape and focus return.
+- Do not nest a sheet inside another sheet or a dialog.
+
+## Related
+
+- [Drawer](/components/drawer)
+- [Dialog](/components/dialog)
+- [Sidebar](/components/sidebar)

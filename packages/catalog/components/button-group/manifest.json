@@ -1,0 +1,181 @@
+{
+  "name": "button-group",
+  "type": "component",
+  "title": "Button group",
+  "description": "Group related actions and controls with shared edges and consistent spacing.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/button-group",
+    "order": 50
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "css": "examples/reference.css",
+      "js": "examples/reference.js",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "orientation",
+      "title": "Orientation",
+      "html": "examples/orientation.html",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "size",
+      "title": "Size",
+      "html": "examples/size.html",
+      "css": "examples/size.css",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "voice-mode",
+      "title": "Voice Mode",
+      "html": "examples/voice-mode.html",
+      "css": "examples/voice-mode.css",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "separator",
+      "title": "Separator",
+      "html": "examples/separator.html",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "split",
+      "title": "Split",
+      "html": "examples/split.html",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "input",
+      "title": "Input",
+      "html": "examples/input.html",
+      "css": "examples/input.css",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "voice-mode-2",
+      "title": "Voice Mode",
+      "html": "examples/voice-mode-2.html",
+      "css": "examples/voice-mode-2.css",
+      "js": "examples/voice-mode-2.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "html": "examples/dropdown-menu.html",
+      "css": "examples/dropdown-menu.css",
+      "js": "examples/dropdown-menu.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "select",
+      "title": "Select",
+      "html": "examples/select.html",
+      "css": "examples/select.css",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "popover",
+      "title": "Popover",
+      "html": "examples/popover.html",
+      "css": "examples/popover.css",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "css": "examples/rtl.css",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "group-text",
+      "title": "Group text",
+      "html": "examples/group-text.html",
+      "css": "examples/group-text.css",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "bootstrap-features",
+      "title": "Bootstrap features",
+      "html": "examples/bootstrap-features.html",
+      "css": "examples/bootstrap-features.css",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "requires": ["components/button"],
+    "shadcn": "button-group",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "controls",
+            "order": 50
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "joined related actions."
+  }
+}

@@ -1,0 +1,33 @@
+<div class="position-relative" id="avatar-dropdown">
+  <button
+    class="btn-text theme-secondary btn-icon"
+    type="button"
+    aria-label="Open account menu"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    data-bs-toggle="menu"
+    data-bs-offset="0,4"
+  >
+    <span class="avatar" style="color: var(--bs-fg-2)" aria-hidden="true" data-strapcn-avatar
+      ><img class="avatar-img" src="https://github.com/shadcn.png" alt="" aria-hidden="true" /><span
+        class="avatar-fallback"
+        aria-hidden="true"
+        >CN</span
+      ></span
+    >
+  </button>
+  <div class="menu" role="menu" aria-label="Account" tabindex="-1">
+    <button class="menu-item" role="menuitem" type="button">Profile</button>
+    <button class="menu-item" role="menuitem" type="button">Billing</button>
+    <button class="menu-item" role="menuitem" type="button">Settings</button>
+    <div class="menu-divider" role="separator"></div>
+    <button
+      class="menu-item"
+      role="menuitem"
+      type="button"
+      style="color: light-dark(oklch(57.7% 0.245 27.325), oklch(70.4% 0.191 22.216))"
+    >
+      Log out
+    </button>
+  </div>
+</div>

@@ -1,0 +1,68 @@
+<div class="d-flex flex-wrap gap-2">
+  <button class="btn-outline theme-secondary" type="button" data-bs-toggle="drawer" data-bs-target="#drawer-size-tall">
+    Tall
+  </button>
+  <button class="btn-outline theme-secondary" type="button" data-bs-toggle="drawer" data-bs-target="#drawer-size-wide">
+    Wide
+  </button>
+  <button
+    class="btn-outline theme-secondary"
+    type="button"
+    data-bs-toggle="drawer"
+    data-bs-target="#drawer-size-narrow"
+  >
+    Narrow
+  </button>
+</div>
+<dialog
+  class="drawer drawer-bottom"
+  id="drawer-size-tall"
+  style="--bs-drawer-height: 22rem"
+  aria-labelledby="drawer-size-tall-title"
+>
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="drawer-size-tall-title">Down drawer</h2>
+    <p class="drawer-description">Drawer with a custom height.</p>
+    <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close tall drawer"></button>
+  </div>
+  <div class="drawer-body">
+    <p class="mb-0">The height is set with <code>--bs-drawer-height</code>.</p>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="drawer">Close</button>
+  </div>
+</dialog>
+<dialog
+  class="drawer drawer-end"
+  id="drawer-size-wide"
+  style="--bs-drawer-width: 26rem"
+  aria-labelledby="drawer-size-wide-title"
+>
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="drawer-size-wide-title">Right drawer</h2>
+    <p class="drawer-description">Drawer with a custom width.</p>
+    <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close wide drawer"></button>
+  </div>
+  <div class="drawer-body">
+    <p class="mb-0">The width is set with <code>--bs-drawer-width</code>.</p>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="drawer">Close</button>
+  </div>
+</dialog>
+<dialog
+  class="drawer drawer-start"
+  id="drawer-size-narrow"
+  style="--bs-drawer-width: 18rem"
+  aria-labelledby="drawer-size-narrow-title"
+>
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="drawer-size-narrow-title">Left drawer</h2>
+    <p class="drawer-description">A narrow side drawer.</p>
+    <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close narrow drawer"></button>
+  </div>
+  <div class="drawer-body"><p class="mb-0">Narrow drawers keep the same header, body and footer contract.</p></div>
+  <div class="drawer-footer">
+    <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="drawer">Close</button>
+  </div>
+</dialog>

@@ -1,0 +1,68 @@
+<div id="breadcrumb-rtl-example">
+  <div class="breadcrumb-rtl-toolbar" dir="ltr">
+    <label class="visually-hidden" for="breadcrumb-rtl-language">Preview language</label>
+    <select class="form-control breadcrumb-rtl-language" id="breadcrumb-rtl-language" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div class="breadcrumb-rtl-controls">
+    <nav aria-label="مسار التنقل" data-rtl-nav dir="rtl" lang="ar">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+          <a class="breadcrumb-link" href="/guide/introduction/" data-rtl-label="home">الرئيسية</a>
+        </li>
+        <li class="breadcrumb-divider" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12.1" cy="12.1" r="1"></circle>
+          </svg>
+        </li>
+        <li class="breadcrumb-item">
+          <button
+            class="breadcrumb-menu-trigger"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="bottom-start"
+            data-bs-offset="0,4"
+            aria-haspopup="menu"
+            aria-expanded="false"
+          >
+            <span data-rtl-label="components">المكونات</span
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+          <div class="menu" role="menu" tabindex="-1" data-rtl-menu aria-label="المكونات">
+            <a
+              class="menu-item"
+              role="menuitem"
+              tabindex="-1"
+              href="/guide/introduction/"
+              data-rtl-label="documentation"
+              >التوثيق</a
+            ><a class="menu-item" role="menuitem" tabindex="-1" href="/guide/introduction/" data-rtl-label="themes"
+              >السمات</a
+            ><a class="menu-item" role="menuitem" tabindex="-1" href="https://strapcn.com/" data-rtl-label="strapcn"
+              >ستراب سي إن</a
+            >
+          </div>
+        </li>
+        <li class="breadcrumb-divider" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12.1" cy="12.1" r="1"></circle>
+          </svg>
+        </li>
+        <li class="breadcrumb-item active" aria-current="page" data-rtl-label="current">مسار التنقل</li>
+      </ol>
+    </nav>
+  </div>
+</div>

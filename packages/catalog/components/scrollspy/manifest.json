@@ -1,0 +1,42 @@
+{
+  "name": "scrollspy",
+  "type": "component",
+  "title": "Scrollspy",
+  "description": "Track sections in a scrollable region with native ScrollSpy.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/scrollspy",
+    "order": 56
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "preview": {
+        "height": 440,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "plugins": [
+      {
+        "name": "ScrollSpy",
+        "selector": "[data-bs-spy=\"scroll\"]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "active section tracking."
+  }
+}

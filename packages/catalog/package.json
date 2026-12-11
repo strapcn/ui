@@ -1,0 +1,14 @@
+{
+  "name": "@strapcn/catalog",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Internal source catalog for strapcn components, blocks and themes.",
+  "scripts": {
+    "generate": "bun ../../apps/docs/build/generate.mjs"
+  },
+  "devDependencies": {
+    "bootstrap": "6.0.0-alpha.2",
+    "@floating-ui/dom": "^1.8.0"
+  }
+}

@@ -1,0 +1,12 @@
+.table-check td,
+.table-check th {
+  vertical-align: middle;
+}
+
+.table-check tr.is-selected {
+  background-color: var(--bs-bg-1);
+}
+
+.table-check .check {
+  margin-block: 0;
+}

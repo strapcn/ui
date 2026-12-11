@@ -1,0 +1,42 @@
+{
+  "name": "sidebar-07",
+  "type": "block",
+  "title": "Sidebar 07",
+  "description": "Icon-collapsible workspace sidebar. A workspace sidebar with a team switcher, expandable groups and an icon-only rail.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn Full CSS", "strapcn Full JavaScript"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/sidebar-07",
+    "preview": "/previews/blocks/sidebar-07.html",
+    "previewHeight": 640,
+    "order": 27
+  },
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "html": "examples/default.html",
+      "preview": {
+        "legacyPath": true,
+        "align": "center",
+        "height": 640,
+        "demo": "sidebar"
+      }
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "family": "workspace-sidebar",
+    "legacyAssets": true
+  },
+  "overview": {
+    "summary": "an icon-collapsible workspace rail.",
+    "order": 17
+  }
+}

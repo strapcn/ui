@@ -1,0 +1,39 @@
+<div
+  class="message-scroller mx-auto"
+  style="width: min(100%, 30rem); height: 30rem; border: 1px solid var(--bs-border-color); border-radius: 1rem"
+>
+  <div class="message-scroller-viewport" role="region" aria-label="Conversation" tabindex="0">
+    <div class="message-scroller-content" role="log" aria-live="polite" aria-relevant="additions">
+      <div class="chat-marker" data-variant="separator"><span>Today</span></div>
+      <div class="chat-message" data-align="end" data-message-id="dark-mode-question" data-scroll-anchor="true">
+        <div class="chat-message-avatar" aria-hidden="true">AM</div>
+        <div class="chat-message-content">
+          <div class="chat-message-header">You <span class="ms-auto small fg-3">10:24</span></div>
+          <div class="chat-bubble" data-variant="muted">
+            <div class="chat-bubble-content">Add a dark mode toggle to the settings page.</div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-message" data-message-id="dark-mode-reply">
+        <div class="chat-message-avatar" aria-hidden="true">S</div>
+        <div class="chat-message-content">
+          <div class="chat-message-header">Strap</div>
+          <div class="chat-bubble" data-variant="ghost">
+            <div class="chat-bubble-content">
+              <p class="mb-2">
+                I found the theme provider in <code>app/layout.tsx</code>. It already reads the system preference, so
+                the toggle only needs to set the theme on the document.
+              </p>
+              <p class="mb-0">I added a switch to the settings form and connected it to the saved preference.</p>
+            </div>
+          </div>
+          <div class="chat-message-footer flex-wrap">
+            <button class="btn-text btn-xs" type="button">Copy</button>
+            <button class="btn-text btn-xs" type="button" aria-pressed="false">Good response</button>
+            <button class="btn-text btn-xs" type="button" aria-pressed="false">Bad response</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

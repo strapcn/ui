@@ -1,0 +1,9 @@
+#upload-progress-label,
+#upload-progress-value {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+#upload-progress-label {
+  font-weight: 500;
+}

@@ -1,0 +1,97 @@
+<div id="carousel-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="carousel-rtl-language">Preview language</label>
+    <select class="form-control" id="carousel-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div
+    id="rtl-carousel"
+    class="carousel"
+    aria-roledescription="carousel"
+    data-bs-ends="stop"
+    dir="rtl"
+    lang="ar"
+    role="region"
+    aria-label="محطات الاستلام"
+  >
+    <div class="carousel-inner">
+      <section
+        class="carousel-item active bg-1 p-6"
+        role="group"
+        aria-roledescription="slide"
+        aria-label="1 of 3"
+        style="min-height: 8rem"
+      >
+        <h2 class="fs-lg" data-rtl-text="first">رف الاستقبال</h2>
+        <p class="mb-0 fg-2" data-rtl-text="firstBody">اجمع الطرود الموسومة.</p>
+      </section>
+      <section
+        class="carousel-item bg-2 p-6"
+        role="group"
+        aria-roledescription="slide"
+        aria-label="2 of 3"
+        style="min-height: 8rem"
+      >
+        <h2 class="fs-lg" data-rtl-text="second">مكتب الورشة</h2>
+        <p class="mb-0 fg-2" data-rtl-text="secondBody">أكّد التغليف الواقي.</p>
+      </section>
+      <section
+        class="carousel-item bg-1 p-6"
+        role="group"
+        aria-roledescription="slide"
+        aria-label="3 of 3"
+        style="min-height: 8rem"
+      >
+        <h2 class="fs-lg" data-rtl-text="third">خزانة المكتبة</h2>
+        <p class="mb-0 fg-2" data-rtl-text="thirdBody">اترك إيصال الاستلام.</p>
+      </section>
+    </div>
+    <div class="d-flex gap-2 mt-3">
+      <button
+        class="btn-outline theme-secondary btn-icon btn-sm rounded-pill"
+        type="button"
+        data-bs-target="#rtl-carousel"
+        data-bs-slide="prev"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 12H4m7-7-7 7 7 7"></path>
+        </svg>
+        <span class="visually-hidden" data-rtl-text="prev">السابق</span>
+      </button>
+      <button
+        class="btn-outline theme-secondary btn-icon btn-sm rounded-pill"
+        type="button"
+        data-bs-target="#rtl-carousel"
+        data-bs-slide="next"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 12h16m-7-7 7 7-7 7"></path>
+        </svg>
+        <span class="visually-hidden" data-rtl-text="next">التالي</span>
+      </button>
+    </div>
+  </div>
+</div>

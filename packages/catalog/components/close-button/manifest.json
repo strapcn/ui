@@ -1,0 +1,50 @@
+{
+  "name": "close-button",
+  "type": "component",
+  "title": "Close button",
+  "description": "Name a close control and connect it to a dismissible component.",
+  "categories": ["feedback"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "bootstrap": true,
+    "docs": "/components/close-button",
+    "order": 1
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "js": "examples/reference.js",
+      "preview": {
+        "height": 280,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "overlays",
+            "order": 410,
+            "mixins": ["close"]
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "named dismiss controls."
+  }
+}

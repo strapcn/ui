@@ -1,0 +1,38 @@
+<div id="menubar-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="menubar-rtl-language">Preview language</label>
+    <select class="form-control" id="menubar-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div
+    class="menubar"
+    data-strapcn-menubar
+    role="group"
+    aria-label="قائمة المحرر"
+    data-rtl-aria="label"
+    dir="rtl"
+    lang="ar"
+  >
+    <div class="btn-group">
+      <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" data-rtl-text="file">ملف</button>
+      <div class="menu" id="menubar-rtl-file" dir="rtl" lang="ar" style="min-width: 12rem">
+        <button class="menu-item" type="button" data-rtl-text="newDraft">مسودة جديدة</button>
+        <button class="menu-item" type="button" data-rtl-text="open">فتح…</button>
+        <div class="menu-divider"></div>
+        <button class="menu-item" type="button" data-rtl-text="print">طباعة</button>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" data-rtl-text="edit">
+        تحرير
+      </button>
+      <div class="menu" id="menubar-rtl-edit" dir="rtl" lang="ar" style="min-width: 12rem">
+        <button class="menu-item" type="button" data-rtl-text="undo">تراجع</button>
+        <button class="menu-item" type="button" data-rtl-text="redo">إعادة</button>
+      </div>
+    </div>
+  </div>
+</div>

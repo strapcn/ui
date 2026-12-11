@@ -1,0 +1,46 @@
+{
+  "name": "pagination",
+  "type": "component",
+  "title": "Pagination",
+  "description": "Style page controls and implement the actual local page change.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/pagination",
+    "order": 26
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "js": "examples/reference.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "pagination",
+    "bootstrap": ["pagination"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 500
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "page and result controls."
+  }
+}

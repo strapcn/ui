@@ -1,0 +1,22 @@
+.marker-shimmer {
+  color: transparent;
+  background: linear-gradient(90deg, var(--bs-fg-2) 0%, var(--bs-fg-body) 45%, var(--bs-fg-2) 90%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: marker-shimmer 1.8s linear infinite;
+}
+
+@keyframes marker-shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker-shimmer {
+    color: var(--bs-fg-body);
+    background: none;
+    animation: none;
+  }
+}

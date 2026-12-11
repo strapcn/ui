@@ -1,0 +1,4 @@
+interface:
+  display_name: 'strapcn Parity'
+  short_description: 'Compare strapcn components and blocks with shadcn/ui'
+  default_prompt: 'Use $strapcn-component-parity to compare [component or block] with [shadcn URL], preserve Bootstrap behavior, and arrange independent review when permitted.'

@@ -1,0 +1,7 @@
+{
+  "styles": ["auth/layout.css", "auth/signup.css"],
+  "behavior": "signup/behavior.js",
+  "legacyScopes": {
+    "auth/layout.css": ".signup-block"
+  }
+}

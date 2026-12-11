@@ -1,0 +1,191 @@
+{
+  "name": "trace",
+  "type": "component",
+  "title": "Trace",
+  "description": "Show an activity sequence with expandable detail, status and links.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/trace",
+    "order": 96
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "trace-line",
+      "title": "Trace Line",
+      "html": "examples/trace-line.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "status",
+      "title": "Status",
+      "html": "examples/status.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "description",
+      "title": "Description",
+      "html": "examples/description.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "collapsible",
+      "title": "Collapsible",
+      "html": "examples/collapsible.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "open-state",
+      "title": "Open State",
+      "html": "examples/open-state.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "link",
+      "title": "Link",
+      "html": "examples/link.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "dialog",
+      "title": "Dialog",
+      "html": "examples/dialog.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "sheet",
+      "title": "Sheet",
+      "html": "examples/sheet.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "group",
+      "title": "Group",
+      "html": "examples/group.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "sources",
+      "title": "Sources",
+      "html": "examples/sources.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "chain-of-thought",
+      "title": "Chain of Thought",
+      "html": "examples/chain-of-thought.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "commit",
+      "title": "Commit",
+      "html": "examples/commit.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "whole-turn",
+      "title": "Whole Turn",
+      "html": "examples/whole-turn.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "reasoning",
+      "title": "Reasoning",
+      "html": "examples/reasoning.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "tool",
+      "title": "Tool",
+      "html": "examples/tool.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "details",
+            "order": 770
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "activity sequences with expandable detail."
+  }
+}

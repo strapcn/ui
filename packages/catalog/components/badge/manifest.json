@@ -1,0 +1,113 @@
+{
+  "name": "badge",
+  "type": "component",
+  "title": "Badge",
+  "description": "Display a compact label for a status, category or action.",
+  "categories": ["data-display"],
+  "requirements": ["strapcn base CSS"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/components/badge",
+    "previewHeight": 430,
+    "order": 3
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "variants",
+      "title": "Variants",
+      "html": "examples/variants.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "with-icon",
+      "title": "With Icon",
+      "html": "examples/with-icon.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "with-spinner",
+      "title": "With Spinner",
+      "html": "examples/with-spinner.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "link",
+      "title": "Link",
+      "html": "examples/link.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "custom-colors",
+      "title": "Custom Colors",
+      "html": "examples/custom-colors.html",
+      "css": "examples/custom-colors.css",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "css": "examples/rtl.css",
+      "js": "examples/rtl.js"
+    },
+    {
+      "id": "bootstrap-features",
+      "title": "Bootstrap features",
+      "html": "examples/bootstrap-features.html"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "badge",
+    "bootstrap": ["badge"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 560
+          },
+          {
+            "phase": "overrides",
+            "order": 790,
+            "mixins": ["appearance"]
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "compact labels for status and categories."
+  }
+}

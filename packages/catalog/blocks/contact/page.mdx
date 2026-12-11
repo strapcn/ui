@@ -1,0 +1,42 @@
+---
+title: 'Contact Us'
+description: 'Collect messages with a contact form and clear team details.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Contact blocks pair a short form with the few details a visitor needs before writing. Keep the form to name, email and message, and put the response time beside it so people know what to expect.
+
+The forms in these examples are local demonstrations. They validate input and show feedback, but nothing is sent or stored.
+
+## Examples
+
+### Split form with contact details
+
+<Example name="contact" id="split-form-with-contact-details" />
+
+### Route requests by team
+
+<Example name="contact" id="route-requests-by-team" />
+
+### Newsletter with office hours
+
+<Example name="contact" id="newsletter-with-office-hours" />
+
+## Composition
+
+The split layout gives the form most of the width and keeps contact details close enough to scan. On narrow screens the details stack above the form, so the reader sees who they are writing to before the fields.
+
+Use the three-card row when different teams handle different requests. Each card points to a real address and explains what that team covers, which keeps the main form for general questions.
+
+The newsletter section is a quieter close. Pair it with a single practical detail such as support hours instead of a second list of contacts.
+
+## Accessibility
+
+- Associate every control with a visible `<label>` using `for` and `id`, and keep labels above the field.
+- Required fields rely on the native `required` attribute, so the browser blocks an empty submission and focuses the first invalid field.
+- Show the demo result in a `role="status"` element placed directly after the form so assistive technology announces it.
+- Icons are decorative and marked `aria-hidden="true"`; the text beside them carries the meaning.
+- Do not use placeholder text as the only label, and keep email addresses as real `mailto:` links.

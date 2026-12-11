@@ -1,0 +1,65 @@
+---
+title: 'Select'
+description: 'Choose one option with a styled list and a native form value.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Select is a single-choice control that presents a styled list while keeping a real HTML `select` as the form value. Without JavaScript, the native select remains usable. The strapcn bundle enhances a `.strapcn-select[data-strapcn-select]` wrapper; its `select` retains its label, name, options, disabled state and `required` validation.
+
+## Basic
+
+Open the list with the button, Enter, Space or an arrow key. The native select remains the submitted value.
+
+<Example name="select" id="basic" />
+
+## Align Item With Trigger
+
+The default popup aligns the selected item with the trigger. Toggle the switch to use edge placement instead, where the popup opens below or above the trigger.
+
+<Example name="select" id="align-item-with-trigger" />
+
+## Groups
+
+Use native `optgroup` elements to label related choices. The list keeps the group labels while the native control still submits one value.
+
+<Example name="select" id="groups" />
+
+## Scrollable
+
+A long list stays inside the viewport and scrolls. Use the arrow keys, Home and End, or the scroll arrows when more choices are available.
+
+<Example name="select" id="scrollable" />
+
+## Disabled
+
+A disabled native select disables the styled trigger and cannot be opened or submitted.
+
+<Example name="select" id="disabled" />
+
+## Invalid
+
+Set `aria-invalid="true"` on the native select and connect the error text with `aria-describedby`. The trigger border and message use the destructive colour.
+
+<Example name="select" id="invalid" />
+
+## RTL
+
+Select labels, the trigger, the popup and the checkmark use logical placement. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="select" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Forms and updates
+
+The native select remains the source of truth, so normal `FormData`, disabled fieldsets, form reset and constraint validation apply. Associate a visible label with the native select using `for` and `id`. The enhancement connects that label and any `aria-describedby` text to the displayed trigger. An invalid required selection moves focus to the trigger and announces the browser's validation message.
+
+For a compact trigger, set `data-strapcn-select-trigger-label` on an `option`. The trigger displays that text while the list keeps the full option label and the form submits the original value. Without JavaScript, the native select still displays the full option label.
+
+Use `StrapCN.Select.getOrCreateInstance(wrapper)` to access `show()`, `hide()`, `getValue()`, `setValue(value)`, `update()` and `dispose()`. The component observes option and disabled-attribute changes. After assigning `select.value` directly, dispatch a `change` event or call `update()` to refresh the presentation. `setValue()` refuses disabled options and emits native `input` and `change` events when the value changes.
+
+This component supports a single choice. Use a native `select multiple` for multiple values, or [Combobox](/components/combobox) for searchable or multiple selections. The popup aligns the selected item with the trigger when space permits and stays within the viewport. Set `data-strapcn-select-placement="edge"` on the wrapper to place it below the trigger, flipping above when needed.
+
+Long lists show scroll arrows when more options are available. Hover or press an arrow to scroll, or use the keyboard to move through the options. Edge-positioned popups use a short transition; reduced-motion preferences disable it. Item-aligned popups open without motion.

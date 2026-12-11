@@ -1,0 +1,60 @@
+---
+title: Installation
+description: Add strapcn CSS and JavaScript from jsDelivr.
+---
+
+import catalog from '../../../data/catalog.json';
+import EditionInstall from '../../../components/catalog/EditionInstall.astro';
+
+strapcn ships as plain CSS and JavaScript. You do not install a package or run a build command.
+
+## Choose an edition
+
+Full supplies every component and block. Choose [Components or Lite](/guide/cdn/) for a smaller install. Add the stylesheet to the document head and defer the script.
+
+<EditionInstall edition="full" />
+
+No wrapper class is required. The component styles apply to their regular Bootstrap class names.
+
+strapcn includes its configured Bootstrap 6 foundation. Do not add a second Bootstrap CSS or JavaScript bundle alongside the matching strapcn pair.
+
+## Blocks
+
+Use Full for application and authentication blocks. Components and Full bundle the marketing blocks. To use a marketing block with Lite, follow the [copy instructions](/guide/cdn/#use-marketing-blocks-with-lite). Replace sample images and destinations and connect forms to your endpoint.
+
+## Full bundle
+
+Download every component and block, the examples, and the compiled CSS and JavaScript in one archive:
+
+<a href={catalog.bundle}>Download the full strapcn bundle</a>
+
+The archive contains:
+
+```text
+dist/                 compiled CSS, JS, RTL CSS and integrity hashes
+components/<name>/    examples and README for every component
+blocks/<name>/        examples and README for every block
+examples/plain-html/  no-build starter fixture
+LICENSE
+THIRD_PARTY_NOTICES.md
+```
+
+## Integrity
+
+The installation guide uses an exact version and a `sha384` integrity hash. Copy the links from here instead of retyping the hash.
+
+## Versioning
+
+Use an exact version in production. Do not use `@latest`:
+
+<code>{catalog.baseUrl}/</code>
+
+npm versions and their jsDelivr URLs are immutable, so a pinned version will not change under you.
+
+## Fonts
+
+The examples use the Geist font. Load it in your application to match their typography, or provide a compatible local font and accept the resulting differences in text width.
+
+## Browser support
+
+strapcn targets the Bootstrap 6 browser baseline. Component pages list any additional requirements.

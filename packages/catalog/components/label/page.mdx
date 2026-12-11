@@ -1,0 +1,58 @@
+---
+title: 'Label'
+description: 'Name a form control with a real label, help and required text.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A label gives a control its accessible name. Use a real `<label>` element with a matching `for` value; `.form-label` supplies the visual treatment. A placeholder is an example of the expected value, not a label.
+
+Keep the label visible. If the surrounding context already names the control, a visually hidden label is better than no label, but it still needs correct text. Required and disabled states belong to the control's real attributes.
+
+## Label in field
+
+The label comes first in the field, then the control, then optional help. A checkbox label sits beside its control; the textarea keeps the same label rhythm as the input.
+
+<Example name="label" id="label-in-field" />
+
+## RTL
+
+Labels and help follow the writing direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="label" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Label, help and state
+
+The first field shows a visible required marker plus hidden required text. The checkbox uses its label as the name, and the disabled locker field explains why it cannot be edited. The submit control only previews local values.
+
+<Example name="label" id="label-help-and-state" />
+
+## Required and disabled
+
+Add the native `required` attribute when the value is mandatory. Pair a visible asterisk with hidden text such as "(required)" so the meaning is not carried by a symbol alone. Do not mark an optional field with an asterisk and no explanation.
+
+A disabled control is skipped by the tab order and omitted from submission. Explain the reason next to the field and provide a way to enable it. Use `readonly` when the value is visible and submitted but not editable; the two states are not interchangeable.
+
+## Grouping
+
+A `fieldset` with a `legend` names a set of related choices. Use it for checkboxes that answer one question, radio groups and repeated address fields. Keep one label per control inside the group; the legend names the group, not an individual input.
+
+For short helper text, use `.form-text` and connect it with `aria-describedby`. Do not put essential instructions only in a tooltip or only in an error message after submission.
+
+## Accessibility
+
+- Clicking the label should focus or toggle its control; `for` and `id` must match.
+- Give every control a unique `id`, even when rows repeat.
+- Keep the label text stable; do not replace it with the current value.
+- Use `fieldset` and `legend` for groups, and name the group in plain language.
+- Test the label with a screen reader, keyboard focus and forced colors.
+
+## Related
+
+- [Field](/components/field)
+- [Form control](/components/input/)
+- [Checkbox](/components/checkbox)
+- [Radio](/components/radio)

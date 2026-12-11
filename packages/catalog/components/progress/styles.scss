@@ -1,0 +1,32 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ==========================================================================
+       Progress
+       ========================================================================== */
+
+    .progress {
+      --progress-height: 0.25rem;
+      --progress-bg: var(--bs-bg-1);
+      --progress-border-radius: 9999px;
+      --progress-box-shadow: none;
+      --progress-bar-bg: var(--bs-primary-base);
+
+      height: 0.25rem;
+      border-radius: 9999px;
+      box-shadow: none;
+    }
+
+    .progress-bar {
+      background-color: var(--bs-primary-base);
+      transition: width 0.15s ease;
+    }
+
+    @media (forced-colors: active) {
+      .progress-bar {
+        border: 1px solid CanvasText;
+      }
+    }
+  }
+}

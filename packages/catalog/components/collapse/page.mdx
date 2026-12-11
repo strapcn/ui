@@ -1,0 +1,13 @@
+---
+title: 'Collapse'
+description: 'Reveal a labelled region with native Collapse behavior.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+The trigger targets a unique `.collapse` element. Native Collapse synchronizes `aria-expanded`; `aria-controls` describes the relationship.
+
+Keep the trigger a button, and avoid placing focus inside content before it opens. `getOrCreateInstance`, `show()`, `hide()` and `toggle()` provide explicit control. Wait for lifecycle readiness before another transition. Add `.collapse-instant` to skip the transition for one collapsible, and put `data-bs-hash` on the target when a matching URL fragment should open it. Use Accordion for a group of native details disclosures.
+
+<Example name="collapse" id="reference" />

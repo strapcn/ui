@@ -1,0 +1,18 @@
+@mixin apply {
+  // Shadcn parity — overlays and floating surfaces.
+  //
+  // These rules are intentionally unlayered. Documentation styles may apply prose
+  // typography (headings, paragraphs) to example previews without a cascade
+  // layer, so overlay skins have to live in the same origin to win by
+  // specificity.
+  //
+  // Reference: current shadcn/ui Base UI examples. Named Bootstrap size
+  // modifiers continue to override the default dialog width.
+
+  :root {
+    --overlay-surface: light-dark(#fff, #171717);
+    --overlay-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+    --overlay-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+    --overlay-close-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+  }
+}

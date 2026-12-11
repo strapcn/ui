@@ -1,0 +1,27 @@
+<div id="checkbox-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="checkbox-rtl-language">Preview language</label>
+    <select class="form-control" id="checkbox-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div class="d-grid gap-4" data-checkbox-rtl dir="rtl" lang="ar" style="max-width: 24rem">
+    <div class="form-field">
+      <input class="check" id="check-rtl-unchecked" type="checkbox" />
+      <label for="check-rtl-unchecked" data-rtl-text="unchecked">قبول الشروط والأحكام</label>
+    </div>
+    <div class="form-field">
+      <input class="check" id="check-rtl-checked" type="checkbox" checked />
+      <div class="form-field-content">
+        <label for="check-rtl-checked" data-rtl-text="checked">قبول الشروط والأحكام</label>
+        <p class="form-text mb-0" data-rtl-text="description">بالنقر على مربع الاختيار هذا، فإنك توافق على الشروط.</p>
+      </div>
+    </div>
+    <div class="form-field">
+      <input class="check" id="check-rtl-disabled" type="checkbox" disabled />
+      <label for="check-rtl-disabled" data-rtl-text="disabled">تفعيل الإشعارات</label>
+    </div>
+  </div>
+</div>

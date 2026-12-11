@@ -1,0 +1,34 @@
+<div
+  class="p-4 text-center"
+  id="ctx-radio-area"
+  role="button"
+  data-bs-toggle="context-menu"
+  data-bs-target="#ctx-radio"
+  data-bs-auto-close="outside"
+  tabindex="0"
+  style="border: 1px dashed var(--bs-border-color); border-radius: 8px"
+>
+  <strong>Harbor loop</strong>
+  <div class="small fg-3">Right-click here, or press Shift+F10.</div>
+</div>
+<div class="menu" id="ctx-radio" style="min-width: 12rem">
+  <div class="menu-header">Theme</div>
+  <button class="menu-item selected" type="button" aria-checked="true" data-radio-item data-value="Light">
+    <span class="menu-item-content">Light</span>
+    <svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="12" cy="12" r="5"></circle>
+    </svg>
+  </button>
+  <button class="menu-item" type="button" aria-checked="false" data-radio-item data-value="Dark">
+    <span class="menu-item-content">Dark</span>
+    <svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="12" cy="12" r="5"></circle>
+    </svg>
+  </button>
+  <button class="menu-item" type="button" aria-checked="false" data-radio-item data-value="System">
+    <span class="menu-item-content">System</span>
+    <svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <circle cx="12" cy="12" r="5"></circle>
+    </svg>
+  </button>
+</div>

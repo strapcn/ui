@@ -1,0 +1,41 @@
+---
+title: 'Chips'
+description: 'Represent people, places, tags and values with chips, or collect them with the chips input.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Chips are compact tokens for tags, filters, people and selected values. Use the standalone `.chip` element for display, and the strapcn chips input (`data-bs-chips`) when people need to add several free-form values.
+
+Chips support icons, avatars, dismiss buttons, themes and an active state. The optional chips input keeps keyboard behavior and form submission in one place: committed values are exposed through `getValues()`, so an unfinished draft never submits by accident.
+
+## Standalone chips
+
+A static chip has no hover treatment. Add `.chip-dismiss` for removal, `.chip-img` for an avatar, `.chip-icon` for a leading symbol, and a `theme-*` class to change the palette.
+
+<Example name="chips" id="standalone-chips" />
+
+## Active and interactive
+
+Use `.active` for a selected value. Chips rendered as a `<button>` or link gain a pointer cursor and hover feedback; keep the label meaningful without relying on color alone.
+
+<Example name="chips" id="active-and-interactive" />
+
+## Multiple-value input
+
+The strapcn chips input extends Bootstrap's static chip styles with a real editor. Enter or comma commits a value; Backspace on an empty editor removes the previous chip. `maxChips` limits the example to three, and `add()`, `remove()` and `clear()` are public APIs.
+
+<Example name="chips" id="multiple-value-input" />
+
+After inserting a chips input dynamically, call `StrapCN.init(wrapper)`. Reset events clear the chips as well as the form; the application stores the committed values.
+
+## Accessibility
+
+Give each dismiss control a specific accessible name (`Remove <value>`). Do not communicate selection with color alone: pair `.active` with text, a check icon or `aria-pressed`. The chips input manages focus, removal and repeated form values; keep its visible label associated with the editor.
+
+## Related
+
+- [Combobox](/components/combobox) for selectable options instead of free-form values
+- [Badge](/components/badge) for status labels that are not interactive
+- [Form control](/components/input/) for the input surface used by the editor

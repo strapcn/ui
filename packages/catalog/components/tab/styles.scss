@@ -1,0 +1,141 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ==========================================================================
+       Tabs
+       ========================================================================== */
+
+    .nav-tabs {
+      --nav-tabs-border-width: 0;
+      --nav-tabs-border-color: transparent;
+      --nav-tabs-link-hover-border-color: transparent;
+      --nav-tabs-link-active-color: var(--bs-fg-body);
+      --nav-tabs-link-active-bg: var(--bs-bg-body);
+      --nav-tabs-link-active-border-color: transparent;
+
+      display: inline-flex;
+      flex-wrap: nowrap;
+      gap: 0;
+      align-items: center;
+      height: 2.25rem;
+      padding: 3px;
+      color: var(--bs-fg-2);
+      background-color: var(--bs-bg-1);
+      border-radius: 0.625rem;
+      box-shadow: none;
+    }
+
+    .nav-tabs .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: calc(100% - 1px);
+      min-height: 0;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.25rem;
+      color: var(--bs-fg-2);
+      white-space: nowrap;
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-radius: 0.5rem;
+    }
+
+    .nav-tabs .nav-link:hover {
+      color: var(--bs-fg-body);
+      background-color: transparent;
+      border-color: transparent;
+    }
+
+    .nav-tabs .nav-link:focus-visible {
+      border-color: var(--shadcn-ring);
+      outline: 0;
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    .nav-tabs .nav-link.active,
+    .nav-tabs .nav-item.show .nav-link {
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-body);
+      border-color: transparent;
+      box-shadow: var(--shadcn-display-shadow-xs);
+    }
+
+    .tab-content {
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .tab-content > .tab-pane {
+      color: var(--bs-fg-body);
+    }
+  }
+}
+
+@mixin list {
+  @layer custom {
+    .nav-pills.strapcn-tabs-list {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      gap: 0;
+      width: fit-content;
+      max-width: 100%;
+      min-height: 2rem;
+      padding: 3px;
+      overflow-x: auto;
+      border-radius: 0.625rem;
+    }
+
+    .strapcn-tabs-list .nav-link {
+      flex: 1 0 auto;
+      gap: 0.375rem;
+      height: 25px;
+      min-height: 0;
+      padding: 2px 6px;
+      color: light-dark(color-mix(in oklab, var(--bs-fg-body) 60%, transparent), var(--bs-fg-2));
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 0.5rem;
+    }
+
+    .strapcn-tabs-list .nav-link:not(.active):hover {
+      color: var(--bs-fg-body);
+      background: transparent;
+    }
+
+    .strapcn-tabs-list .nav-link.active {
+      color: var(--bs-fg-body);
+      background: light-dark(#fff, oklab(100% 0 0 / 0.045));
+      border-color: light-dark(transparent, rgb(255 255 255 / 15%));
+      box-shadow:
+        0 1px 3px 0 rgb(0 0 0 / 10%),
+        0 1px 2px -1px rgb(0 0 0 / 10%);
+    }
+
+    .strapcn-tabs-list .nav-link:focus-visible {
+      border-color: var(--shadcn-ring);
+      outline: 1px solid var(--shadcn-ring);
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    .strapcn-tabs-list .nav-link:disabled {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .nav-pills.strapcn-tabs-list[aria-orientation='vertical'] {
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0;
+    }
+
+    .strapcn-tabs-list[aria-orientation='vertical'] .nav-link {
+      flex: none;
+      justify-content: flex-start;
+      width: 100%;
+      height: 26px;
+    }
+  }
+}

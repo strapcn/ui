@@ -1,0 +1,129 @@
+---
+import logo from '../../assets/logo.svg';
+import { fromPreset, presets, roles } from './theme.mjs';
+import './designer.css';
+
+const initial = fromPreset();
+const modes = ['Light', 'Dark'];
+---
+
+<strapcn-theme-designer class="td-designer" data-panel="preview" aria-busy="true">
+  <div class="td-toolbar" role="group" aria-label="Theme controls">
+    <div class="td-start">
+      <nav class="td-nav" aria-label="Main navigation">
+        <a href="/"><img src={logo.src} width="24" height="24" alt="" />Home</a>
+        <a href="/guide/introduction/">Docs</a>
+      </nav>
+      <label class="td-theme-picker"><span>Theme</span>
+        <select data-preset aria-label="Starting theme">
+          {Object.entries(presets).map(([id, preset]) => <option value={id}>{preset.name}</option>)}
+        </select>
+      </label>
+    </div>
+    <div class="td-swatches" aria-label="Edit a palette color">
+      {['primary-base','secondary-base','bg-body','fg-body','border-color'].map(role =>
+        <button type="button" data-swatch={'--bs-' + role} title={roles[role]} aria-label={'Edit ' + roles[role]}
+          style={'--swatch:' + initial.colors[role].light}></button>)}
+    </div>
+    <fieldset class="td-mode td-segment">
+      <legend class="td-sr">Preview appearance</legend>
+      {modes.map(mode => <label><input type="radio" name="designer-mode" value={mode.toLowerCase()} checked={mode === 'Light'}/><span>{mode}</span></label>)}
+    </fieldset>
+    <div class="td-actions">
+      <div class="td-history">
+        <button type="button" aria-label="Undo change" title="Undo change" data-undo disabled>↶</button>
+        <button type="button" aria-label="Redo change" title="Redo change" data-redo disabled>↷</button>
+      </div>
+      <button type="button" class="td-action td-shuffle" data-shuffle disabled
+        title="Generate a coordinated palette, type scale, control sizes, surfaces and shadows. Applied token edits stay in place.">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2.1 0 3.9-2.5 5.3-5M14 8c1.2-1.4 2.5-2 4-2h3m-4-4 4 4-4 4"/></svg>
+        Shuffle theme
+      </button>
+      <button class="td-action" type="button" data-export disabled>Export CSS</button>
+    </div>
+  </div>
+  <div class="td-notice" data-boot-status role="status"></div>
+  <noscript><p class="td-notice">Enable JavaScript to generate themes and edit variables.</p></noscript>
+
+  <fieldset class="td-mobile td-segment">
+    <legend class="td-sr">Workspace panel</legend>
+    {['Library','Preview','Inspector'].map(panel => <label><input name="designer-panel" type="radio" value={panel.toLowerCase()} checked={panel === 'Preview'}/><span>{panel}</span></label>)}
+  </fieldset>
+
+  <div class="td-grid">
+    <section class="td-panel td-library" aria-labelledby="td-library-title">
+      <div class="td-head"><h2 id="td-library-title">Token library</h2><span class="td-count" data-total></span></div>
+      <div class="td-filters">
+        <label class="td-search">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.6"/><path d="m16 16 5 5"/></svg>
+          <input type="search" aria-label="Search tokens" placeholder="Search tokens…" data-search autocomplete="off" />
+        </label>
+        <select data-group aria-label="Token group"><option value="">All groups</option></select>
+        <label class="td-pinned"><input data-only-edits type="checkbox" /> Edited only <span data-edit-count>0</span></label>
+      </div>
+      <div class="td-results" data-results aria-label="Matching tokens"></div>
+      <div class="td-pagination">
+        <button type="button" aria-label="Previous token page" data-prev disabled>‹</button>
+        <output data-results-count aria-live="polite"></output>
+        <button type="button" aria-label="Next token page" data-next disabled>›</button>
+      </div>
+    </section>
+
+    <section class="td-panel td-preview" aria-labelledby="td-preview-title">
+      <div class="td-head">
+        <h2 id="td-preview-title">Live preview</h2>
+        <fieldset class="td-segment td-layout">
+          <legend class="td-sr">Preview layout</legend>
+          <label><input type="radio" name="designer-layout" value="showcase" checked /><span>Showcase</span></label>
+          <label><input type="radio" name="designer-layout" value="website" /><span>Website</span></label>
+        </fieldset>
+        <select class="td-framework" data-framework aria-label="Preview and export framework">
+          <option value="bootstrap">Bootstrap 6</option><option value="strapcn">strapcn</option>
+        </select>
+        <span class="td-lite" data-lite hidden>strapcn Lite</span>
+      </div>
+      <iframe data-theme-frame title="Live theme on the component showcase" src="/theme-designer/preview/bootstrap/"></iframe>
+      <div class="td-readings">
+        {['primary','secondary','body'].map(role => <div><span class="td-letter" data-sample={role}>Aa</span><span>{role === 'body' ? 'Body text' : role === 'primary' ? 'Primary' : 'Secondary'}<strong data-reading={role}>—</strong></span></div>)}
+      </div>
+    </section>
+
+    <section class="td-panel td-inspector" aria-labelledby="td-inspector-title">
+      <div class="td-head"><h2 id="td-inspector-title">Inspector</h2><span class="td-pin-state" data-pin-state></span></div>
+      <div class="td-edit-body">
+        <p class="td-group-label" data-selected-group></p>
+        <h3 data-token-name>--bs-primary-base</h3>
+        <label class="td-label">Apply to<select data-edit-mode><option value="both">Both modes</option><option value="light">Light only</option><option value="dark">Dark only</option></select></label>
+        <label class="td-label" for="td-value">CSS value</label>
+        <div class="td-value-line"><textarea id="td-value" rows="3" data-value autocomplete="off" spellcheck="false"></textarea>
+          <input type="color" aria-label="Choose token color" data-picker hidden /></div>
+        <div class="td-edit-actions"><button class="td-action td-apply" type="button" data-apply>Apply value</button>
+          <button class="td-text-action" type="button" data-clear disabled>Revert edit</button>
+          <button class="td-text-action" type="button" data-reset-token hidden>Reset token</button></div>
+        <p class="td-feedback" data-feedback role="status"></p>
+        <details class="td-details"><summary>Bootstrap definition</summary>
+          <p>Example value</p><code data-default></code>
+          <p>Override selectors</p><code data-selectors></code>
+          <div class="td-references">
+            <a href="/guide/theming/">Theming guide</a>
+            <a href="https://getbootstrap.com/docs/6.0/getting-started/css-variables/">Bootstrap CSS variables</a>
+          </div>
+        </details>
+        <p class="td-note" data-token-note>Applied edits stay when you shuffle.</p>
+      </div>
+    </section>
+  </div>
+
+  <dialog class="td-export" aria-labelledby="td-export-title">
+    <div class="td-head"><h2 id="td-export-title">Export theme</h2><form method="dialog"><button class="td-icon" type="submit" aria-label="Close export">×</button></form></div>
+    <div class="td-dialog-body"><p data-export-help></p>
+      <label for="td-source" class="td-sr">Theme CSS</label><textarea id="td-source" data-css readonly spellcheck="false"></textarea>
+      <div class="td-actions"><a class="td-action" data-download download>Download CSS</a><button class="td-action td-shuffle" type="button" data-copy>Copy CSS</button></div>
+      <p class="td-feedback" role="status" data-copy-status></p>
+    </div>
+  </dialog>
+</strapcn-theme-designer>
+
+<script>
+  import './designer.js';
+</script>

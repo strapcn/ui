@@ -1,0 +1,95 @@
+{
+  "name": "datepicker",
+  "type": "component",
+  "title": "Datepicker",
+  "description": "Select dates with the calendar included in strapcn.",
+  "categories": ["forms"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/datepicker",
+    "order": 18
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 620,
+        "align": "center"
+      }
+    },
+    {
+      "id": "range-picker",
+      "title": "Range Picker",
+      "html": "examples/range-picker.html",
+      "js": "examples/range-picker.js",
+      "preview": {
+        "height": 620,
+        "align": "center"
+      }
+    },
+    {
+      "id": "input",
+      "title": "Input",
+      "html": "examples/input.html",
+      "preview": {
+        "height": 620,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "shadcn": "date-picker",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "controls",
+            "order": 170
+          }
+        ]
+      },
+      {
+        "file": "date-range.scss",
+        "emit": [
+          {
+            "phase": "states",
+            "order": 270,
+            "mixins": ["trigger"]
+          }
+        ]
+      },
+      "shared/calendar-combobox-focus"
+    ],
+    "plugins": [
+      {
+        "name": "Datepicker",
+        "selector": "[data-bs-toggle=\"datepicker\"][data-bs-inline=\"true\"], [data-bs-toggle=\"datepicker\"][data-bs-selected-dates]"
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "DateRange",
+        "selector": "[data-strapcn-date-range]"
+      },
+      {
+        "file": "datepicker-enhancements.js",
+        "export": "initializeDatepickerEnhancements"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "calendar selection and date ranges."
+  }
+}

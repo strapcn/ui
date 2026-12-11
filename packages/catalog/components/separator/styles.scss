@@ -1,0 +1,284 @@
+@mixin border-sizes {
+  &.border-2 {
+    height: 2px;
+  }
+  &.border-3 {
+    height: 4px;
+  }
+  &.border-4 {
+    height: 6px;
+  }
+  &.border-5 {
+    height: 8px;
+  }
+}
+
+@mixin color-variants {
+  &.primary {
+    background-color: var(--bs-primary-base);
+  }
+  &.secondary {
+    background-color: var(--bs-secondary-base);
+  }
+  &.success {
+    background-color: var(--bs-success-base);
+  }
+  &.info {
+    background-color: var(--bs-info-base);
+  }
+  &.warning {
+    background-color: var(--bs-warning-base);
+  }
+  &.danger {
+    background-color: var(--bs-danger-base);
+  }
+  &.dark {
+    background-color: var(--bs-black);
+  }
+  &.light {
+    background-color: var(--bs-white);
+  }
+}
+
+@mixin divider-label-color-variants {
+  &.primary::before,
+  &.primary::after {
+    background-color: var(--bs-primary-base);
+  }
+  &.secondary::before,
+  &.secondary::after {
+    background-color: var(--bs-secondary-base);
+  }
+  &.success::before,
+  &.success::after {
+    background-color: var(--bs-success-base);
+  }
+  &.info::before,
+  &.info::after {
+    background-color: var(--bs-info-base);
+  }
+  &.warning::before,
+  &.warning::after {
+    background-color: var(--bs-warning-base);
+  }
+  &.danger::before,
+  &.danger::after {
+    background-color: var(--bs-danger-base);
+  }
+  &.dark::before,
+  &.dark::after {
+    background-color: var(--bs-black);
+  }
+  &.light::before,
+  &.light::after {
+    background-color: var(--bs-white);
+  }
+}
+
+@mixin divider-label-base {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 8px 0;
+  text-align: center;
+
+  &::before,
+  &::after {
+    flex-grow: 1;
+    height: 1px;
+    margin: 0 10px;
+    content: '';
+  }
+
+  span {
+    padding: 0 10px;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+}
+
+@mixin vertical-border-sizes {
+  &.border-2 {
+    width: 2px;
+  }
+  &.border-3 {
+    width: 4px;
+  }
+  &.border-4 {
+    width: 6px;
+  }
+  &.border-5 {
+    width: 8px;
+  }
+}
+
+@mixin vertical-divider-label-base {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin: 0 8px;
+  text-align: center;
+
+  &::before,
+  &::after {
+    flex-grow: 1;
+    width: 1px;
+    margin: 10px 0;
+    content: '';
+  }
+
+  span {
+    padding: 10px 0;
+    font-size: 1rem;
+    font-weight: 700;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+}
+
+@mixin base {
+  @layer custom {
+    /* ==========================================================================
+   Dividers
+   ========================================================================== */
+
+    // Basic divider styles
+    .divider {
+      width: 100%;
+      height: 1px;
+      margin: 8px 0;
+      background-color: var(--bs-border-color);
+
+      @include border-sizes();
+      @include color-variants();
+    }
+
+    // Dotted divider
+    .divider-dotted {
+      width: 100%;
+      height: 1px;
+      margin: 8px 0;
+      border-top: 2px dotted var(--bs-bg-body);
+
+      @include border-sizes();
+      @include color-variants();
+    }
+
+    // Dashed divider
+    .divider-dashed {
+      width: 100%;
+      height: 1px;
+      margin: 8px 0;
+      border-top: 2px dashed var(--bs-bg-body);
+
+      @include border-sizes();
+      @include color-variants();
+    }
+
+    // Separator styles
+    .divider-label {
+      @include divider-label-base();
+      &::before,
+      &::after {
+        background-color: var(--bs-border-color);
+      }
+
+      @include divider-label-color-variants();
+    }
+
+    // Dotted separator
+    .divider-label-dotted {
+      @include divider-label-base();
+      &::before,
+      &::after {
+        border-top: 1px dotted var(--bs-bg-body);
+      }
+
+      @include divider-label-color-variants();
+    }
+
+    // Dashed separator
+    .divider-label-dashed {
+      @include divider-label-base();
+      &::before,
+      &::after {
+        border-top: 1px dashed var(--bs-bg-body);
+      }
+
+      @include divider-label-color-variants();
+    }
+
+    /* ==========================================================================
+   Vertical Dividers
+   ========================================================================== */
+
+    // Basic vertical divider styles
+    .divider-vertical {
+      align-self: stretch;
+      width: 1px;
+      margin: 0 8px;
+      background-color: var(--bs-border-color);
+
+      @include vertical-border-sizes();
+      @include color-variants();
+    }
+
+    // Dotted vertical divider
+    .divider-vertical-dotted {
+      width: 1px;
+      height: 100%;
+      margin: 0 8px;
+      border-left: 2px dotted var(--bs-bg-body);
+
+      @include vertical-border-sizes();
+      @include color-variants();
+    }
+
+    // Dashed vertical divider
+    .divider-vertical-dashed {
+      width: 1px;
+      height: 100%;
+      margin: 0 8px;
+      border-left: 2px dashed var(--bs-bg-body);
+
+      @include vertical-border-sizes();
+      @include color-variants();
+    }
+
+    // Vertical separator styles
+    .divider-vertical-label {
+      @include vertical-divider-label-base();
+      &::before,
+      &::after {
+        background-color: var(--bs-border-color);
+      }
+
+      @include divider-label-color-variants();
+    }
+
+    // Dotted vertical separator
+    .divider-vertical-label-dotted {
+      @include vertical-divider-label-base();
+      &::before,
+      &::after {
+        border-left: 1px dotted var(--bs-bg-body);
+      }
+
+      @include divider-label-color-variants();
+    }
+
+    // Dashed vertical separator
+    .divider-vertical-label-dashed {
+      @include vertical-divider-label-base();
+      &::before,
+      &::after {
+        border-left: 1px dashed var(--bs-bg-body);
+      }
+
+      @include divider-label-color-variants();
+    }
+  }
+}

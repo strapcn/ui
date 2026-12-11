@@ -1,0 +1,43 @@
+---
+title: 'Team'
+description: 'Introduce people with roles and social links.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+## Overview
+
+A team section gives a product a human scale. Use it to show who answers support, who writes the release notes and who decides what ships next.
+
+The examples move from a fixed portrait grid to a carousel and a compact roster. All three use the same names, roles and avatars, so you can pick one layout without rewriting the content. Profile links open a labeled preview destination; swap in real profile pages before shipping.
+
+## Examples
+
+### Portrait cards with profile links
+
+<Example name="team" id="portrait-cards-with-profile-links" />
+
+### Carousel with previous and next controls
+
+<Example name="team" id="carousel-with-previous-and-next-controls" />
+
+### Compact roster list
+
+<Example name="team" id="compact-roster-list" />
+
+## Usage
+
+The carousel uses a native scroll-snap track with responsive card widths and manual navigation. Give each instance a unique ID and update its control targets when copying it twice on a page.
+
+For the fixed layouts, replace the portrait placeholder with the same crop for every person so the row reads as one set.
+
+## Accessibility
+
+- Each card names the person in a heading and the role in a paragraph, so the reading order stays understandable without the portrait.
+- The carousel buttons are real `button` elements with the labels `Previous team members` and `Next team members`; the icon inside is decorative.
+- The scroll region has an accessible name and supports its buttons, keyboard scrolling and touch gestures.
+- Profile links carry an `aria-label` that includes the person's name, because the visible text alone would repeat across the grid.
+- Avatars and portraits describe who is pictured, while the adjacent heading carries the name that assistive technology reads first.
+- The roster keeps a hairline divider between rows; it is presentational and does not replace the heading that identifies each person.

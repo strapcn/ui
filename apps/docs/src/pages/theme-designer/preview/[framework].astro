@@ -1,0 +1,35 @@
+---
+import ShowcaseGrid from '../../../components/showcase/ShowcaseGrid.astro';
+import catalog from '../../../data/catalog.json';
+import { pageTitle } from '../../../site.mjs';
+
+export function getStaticPaths() {
+  return ['bootstrap', 'strapcn'].map((framework) => ({ params: { framework } }));
+}
+
+const { framework } = Astro.params;
+const bundle = framework === 'strapcn'
+  ? `/cdn/${catalog.version}/${catalog.editions.full.stem}.min`
+  : '/theme-designer/bootstrap';
+---
+
+<!doctype html>
+<html lang="en" class="showcase-preview" data-framework={framework} data-bs-theme="light" data-embed="true">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{pageTitle('Theme preview')}</title>
+    <link rel="stylesheet" href="/theme-designer/remixicon.css" />
+    <link id="framework-css" rel="stylesheet" href={bundle + '.css'} />
+    <link rel="stylesheet" href="/showcase/showcase.css" />
+    <link rel="stylesheet" href="/showcase/theme-preview.css" />
+  </head>
+  <body data-pagefind-ignore="all">
+    <main class="showcase-stage" aria-label="Component showcase">
+      <ShowcaseGrid />
+    </main>
+    <script is:inline defer type={framework === 'bootstrap' ? 'module' : undefined} src={bundle + '.js'}></script>
+    <script is:inline src="/showcase/showcase.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+---
+title: 'Progress'
+description: 'Expose a measured value as well as a colored bar.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A `.progress` region needs a label and numeric range; `.progress-bar` supplies the visual width. Update the visible description, `aria-valuenow` and width together when real work changes.
+
+Do not animate an invented percentage while waiting on an unknown task. This example is a static manifest-completion illustration, not an upload or background job.
+
+## Basic
+
+<Example name="progress" id="basic" />
+
+## Values
+
+Keep the numeric value and the bar width in step. A zero value still needs the same range and label so assistive technology can report it.
+
+<Example name="progress" id="values" />
+
+## Label
+
+Put the label and the current value on one line above the bar. The bar keeps the full range so the value can be read even when the width is zero.
+
+<Example name="progress" id="label" />
+
+## Controlled
+
+Bind the bar to a real control. Move the range and the status, `aria-valuenow` and width update together.
+
+<Example name="progress" id="controlled" />
+
+## RTL
+
+Progress fills from the inline start. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="progress" id="rtl" />
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## File upload list
+
+Keep a small bar beside each file and repeat the status as text. The row label names the file, so the bar does not need to repeat it.
+
+<Example name="progress" id="file-upload-list" />

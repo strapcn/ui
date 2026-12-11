@@ -1,0 +1,55 @@
+{
+  "name": "questionnaire",
+  "type": "component",
+  "title": "Questionnaire",
+  "description": "Collect answers through an accessible sequence of questions.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/questionnaire",
+    "order": 95
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "js": "examples/reference.js",
+      "preview": {
+        "height": 680,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "details",
+            "order": 760
+          }
+        ]
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "Questionnaire",
+        "selector": "[data-strapcn-questionnaire]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "an accessible question sequence."
+  }
+}

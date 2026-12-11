@@ -1,0 +1,107 @@
+{
+  "name": "dialog",
+  "type": "component",
+  "title": "Dialog",
+  "description": "Open a focused task in a native modal dialog with a header, body and footer.",
+  "categories": ["overlays"],
+  "requirements": ["strapcn base CSS", "strapcn base JavaScript"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/components/dialog",
+    "preview": "/previews/components/dialog.html",
+    "previewHeight": 460,
+    "order": 6
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "js": "examples/select-on-open.js",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "custom-close-button",
+      "title": "Custom Close Button",
+      "html": "examples/custom-close-button.html",
+      "js": "examples/select-on-open.js",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "no-close-button",
+      "title": "No Close Button",
+      "html": "examples/no-close-button.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "sticky-footer",
+      "title": "Sticky Footer",
+      "html": "examples/sticky-footer.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "scrollable-content",
+      "title": "Scrollable Content",
+      "html": "examples/scrollable-content.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "dialog",
+    "bootstrap": ["dialog"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "states",
+            "order": 310,
+            "mixins": ["base", "surface"]
+          }
+        ]
+      }
+    ],
+    "plugins": ["Dialog"],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "export": "initializeModalFocus"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "a native modal with a header, body and footer."
+  }
+}

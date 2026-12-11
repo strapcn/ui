@@ -1,0 +1,13 @@
+.button-group-compose {
+  flex-wrap: nowrap;
+  max-width: 100%;
+}
+.button-group-compose > .btn-group:last-child {
+  width: 14.625rem;
+  min-width: 0;
+}
+.button-group-voice {
+  align-self: center;
+  margin-inline: 0 0.25rem;
+  color: var(--bs-fg-2);
+}

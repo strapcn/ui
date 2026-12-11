@@ -1,0 +1,54 @@
+{
+  "name": "nav-overflow",
+  "type": "component",
+  "title": "Nav overflow",
+  "description": "Move overflowing native navigation items into a More menu.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/nav-overflow",
+    "order": 53
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "preview": {
+        "height": 320,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/nav", "components/menu"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 490
+          }
+        ]
+      }
+    ],
+    "plugins": [
+      {
+        "name": "NavOverflow",
+        "selector": "[data-bs-toggle=\"nav-overflow\"]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "overflow items moved into a More menu."
+  }
+}

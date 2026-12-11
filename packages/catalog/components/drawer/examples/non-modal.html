@@ -1,0 +1,32 @@
+<div class="d-flex flex-column align-items-start gap-3" style="width: min(100%, 24rem)">
+  <button
+    class="btn-outline theme-secondary"
+    type="button"
+    data-bs-toggle="drawer"
+    data-bs-target="#drawer-nonmodal"
+    data-bs-backdrop="false"
+    data-bs-scroll="true"
+  >
+    Non modal
+  </button>
+  <label class="form-field" for="drawer-page-check" style="max-width: calc(50vw - 2rem)">
+    <input class="check" id="drawer-page-check" type="checkbox" />
+    <span class="form-label">Page remains interactive</span>
+  </label>
+</div>
+<dialog
+  class="drawer drawer-end"
+  id="drawer-nonmodal"
+  style="--bs-drawer-width: min(18rem, 50vw)"
+  aria-labelledby="drawer-nonmodal-title"
+>
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="drawer-nonmodal-title">Non modal drawer</h2>
+    <p class="drawer-description">The rest of the page can still be used.</p>
+    <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close non modal drawer"></button>
+  </div>
+  <div class="drawer-body"><p class="mb-0">Try the checkbox beside the trigger while this panel is open.</p></div>
+  <div class="drawer-footer">
+    <button class="btn-solid theme-primary" type="button" data-bs-dismiss="drawer">Close</button>
+  </div>
+</dialog>

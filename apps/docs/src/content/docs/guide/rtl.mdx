@@ -1,0 +1,45 @@
+---
+title: RTL
+description: Use strapcn in right-to-left documents.
+---
+
+import EditionInstall from '../../../components/catalog/EditionInstall.astro';
+
+strapcn is built with logical properties, so most components follow the document direction automatically.
+
+## Document setup
+
+Set `dir="rtl"` on `<html>` and load the RTL stylesheet for your edition.
+
+<EditionInstall edition="full" rtl />
+
+Lite uses `strapcn.lite.rtl.min.css` and Components uses `strapcn.components.rtl.min.css`. Each edition shares one script between directions.
+
+## What follows the direction
+
+- Navigation, breadcrumbs, pagination and menus use logical start/end values.
+- Dialogs, drawers, sheets and sidebars use logical edges.
+- Form labels, help text, input groups and validation messages align to the start edge.
+- Tables, lists, cards and chat bubbles keep their reading order.
+- Icons marked `aria-hidden` stay decorative; directional icons can be flipped locally.
+
+## Custom CSS
+
+Use logical properties in your own rules:
+
+```css
+.panel {
+  padding-inline: 1rem;
+  border-inline-start: 1px solid var(--bs-border-color);
+  margin-inline-start: 1.5rem;
+}
+```
+
+Prefer `margin-inline`, `padding-inline`, `inset-inline`, `border-inline-start` and `text-align: start` over physical `left`/`right` values.
+
+## Testing
+
+- Switch the preview language in the RTL examples.
+- Check focus order, not just the visual order.
+- Verify that menus and drawers open on the correct edge.
+- Keep numbers, code and file paths left-to-right inside the RTL flow.

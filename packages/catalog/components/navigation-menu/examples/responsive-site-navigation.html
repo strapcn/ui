@@ -1,0 +1,38 @@
+<div class="contains-inline">
+  <nav class="navbar sm:navbar-expand bg-1" aria-label="Parcel desk site">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/guide/introduction/">Parcel desk</a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="drawer"
+        data-bs-target="#site-nav-drawer"
+        aria-controls="site-nav-drawer"
+        aria-label="Open site navigation"
+      >
+        Menu
+      </button>
+      <dialog class="drawer drawer-end" id="site-nav-drawer" aria-labelledby="site-nav-title">
+        <div class="drawer-header">
+          <h2 class="drawer-title fs-lg" id="site-nav-title">Site navigation</h2>
+          <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close site navigation"></button>
+        </div>
+        <div class="drawer-body">
+          <div class="navbar-nav nav">
+            <a class="nav-link active" href="/guide/introduction/" aria-current="page">Guide</a>
+            <a class="nav-link" href="/components/">Forms</a>
+            <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+              Resources<span class="nav-caret" aria-hidden="true"></span>
+            </button>
+            <div class="menu" id="site-resources-menu">
+              <a class="menu-item" href="/components/table/">Tables</a>
+              <a class="menu-item" href="/components/nav/">Navigation patterns</a>
+              <a class="menu-item" href="/guide/introduction/">Shadcn UI guide</a>
+            </div>
+            <a class="nav-link" href="/guide/introduction/">Approach</a>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </nav>
+</div>

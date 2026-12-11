@@ -1,0 +1,67 @@
+---
+title: 'Checkbox'
+description: 'Represent an independent yes-or-no choice with a native checkbox.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use `.check` on the actual checkbox input. Space toggles it while focused; clicking its label does the same. The control keeps a real checked value, an indeterminate state and native form submission.
+
+Give each checkbox a useful `name` and `value`; an unchecked box contributes no form entry. The indeterminate visual state is set through JavaScript and is not a third submitted value.
+
+## Checked State
+
+A checkbox can be unchecked, checked, or disabled with supporting text. The visible box is drawn by the input, so the states remain available to assistive technology.
+
+<Example name="checkbox" id="checked-state" />
+
+## Invalid State
+
+Set `aria-invalid="true"` on the checkbox and mark the field with `data-invalid`. The border and label use the destructive colour without replacing the native error semantics.
+
+<Example name="checkbox" id="invalid-state" />
+
+## Basic
+
+Pair the checkbox with `.form-field` for consistent label spacing and hit area.
+
+<Example name="checkbox" id="basic" />
+
+## Description
+
+Use `.form-field-content` when the label has supporting text. The description stays connected to the control through the label.
+
+<Example name="checkbox" id="description" />
+
+## Disabled
+
+The native `disabled` attribute removes the control from submission and stops changes.
+
+<Example name="checkbox" id="disabled" />
+
+## Group
+
+Use one field label and independent checkboxes for a small multiple-choice group. Each input keeps its own name so multiple values can be submitted.
+
+<Example name="checkbox" id="group" />
+
+## Table
+
+Use a checkbox in each row and a select-all checkbox in the header. The example keeps the real checked values and updates the indeterminate state; the selected rows stay readable.
+
+<Example name="checkbox" id="table" />
+
+## RTL
+
+Checkbox spacing and the check indicator use logical placement. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="checkbox" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Form submission
+
+The native inputs submit their values with the enclosing form, and reset restores the initial state. An unchecked box contributes no entry.
+
+<Example name="checkbox" id="form-submission" />

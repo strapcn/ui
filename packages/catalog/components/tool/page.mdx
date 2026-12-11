@@ -1,0 +1,98 @@
+---
+title: 'Tool'
+description: 'Show a tool call the agent makes, from input to output.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Tool is a tool call the agent makes, such as running a command or reading a file. The line follows the call from input to output, including errors and calls that wait for approval.
+
+Tool is built with [Trace](/components/trace) and [Code Block](/components/code-block). A call with output is a collapsible row; a call without output stays a plain line.
+
+## Usage
+
+Put the command or action in the title and the output in a small code block inside the content. The block scrolls, so long output does not widen the row.
+
+<Example name="tool" id="usage" />
+
+An empty output is still output. Show a short line such as “No changes” rather than an empty block.
+
+## States
+
+Map each tool part's state to a `data-status` and a title. A tool is a plain `.strapcn-trace-line` while it runs, and a `details` row once its output arrives.
+
+<Example name="tool" id="states" />
+
+| Tool part state                                           | `data-status`               | Title                             |
+| --------------------------------------------------------- | --------------------------- | --------------------------------- |
+| `input-streaming`, `input-available`                      | `"running"` while streaming | Running …                         |
+| `input-streaming`, `input-available` after the chat stops | `"error"`                   | Failed to run …                   |
+| `approval-requested`                                      | —                           | Not a line; ask outside the trace |
+| `approval-responded`, approved                            | `"running"`                 | Running …                         |
+| `approval-responded`, not approved                        | none                        | Denied …                          |
+| `output-available`                                        | none                        | Ran …                             |
+| `output-error`                                            | `"error"`                   | Failed to run …                   |
+| `output-denied`                                           | none                        | Denied …                          |
+
+A tool that runs on the client stays `input-available` after the chat stops until the application supplies its output. Treat it as waiting, not failed.
+
+## Output in a Drawer
+
+For long output, make the whole line a drawer trigger and show the output in a drawer. The drawer owns focus, Escape and the return to the trigger.
+
+<Example name="tool" id="output-in-a-drawer" />
+
+## Approval
+
+A pending approval is a question for the person, not a step the agent took. Put it outside the trace as an [Item](/components/item) with two real buttons.
+
+<Example name="tool" id="approval" />
+
+The two buttons are the two answers the application sends. Wire them to the tool approval response; this static example does not submit anything. Once the person answers, the call returns to being a line in the trace.
+
+## AI SDK
+
+- Render each tool part as a row in the same trace.
+- A part with output is a `details` row; a part without output is a plain line.
+- Set the title from the state: “Running …”, “Ran …”, “Failed to run …”, “Denied …”.
+- Put the input, output or error in the content. Use a small code block for command output.
+- For `approval-requested`, render an Item outside the trace and wait for the answer.
+- Pass the approval response back to the chat so the conversation continues.
+
+## Accessibility
+
+- A call with output is a native `details` element; a call without output is plain text and not a tab stop.
+- The title says what the tool did, such as “Ran pnpm test”, not only the command name.
+- The output is a focusable `pre`, so keyboard users can scroll it.
+- Error and denied states are written in the title as well as shown with color.
+- The approval uses two named buttons, not a link that looks like a button. Each label repeats the command so several requests stay distinguishable.
+- The drawer has a title, a named close button, and returns focus to the row when it closes.
+- The running shimmer stops under reduced motion and forced colors.
+
+## Composition
+
+```text
+Tool
+└── Trace
+    ├── details.strapcn-trace-entry
+    │   ├── summary.strapcn-trace-trigger
+    │   │   └── TraceLine
+    │   └── TraceContent
+    │       └── CodeBlock
+    ├── TraceLine (running, denied or no output)
+    └── button.strapcn-trace-trigger → Drawer
+```
+
+| Part                         | Contract                                                        |
+| ---------------------------- | --------------------------------------------------------------- |
+| `.strapcn-trace`             | The sequence of tool calls.                                     |
+| `.strapcn-trace-entry`       | Native `details` for a call with output.                        |
+| `.strapcn-trace-trigger`     | A `summary`, a link or a drawer trigger that wraps the line.    |
+| `.strapcn-trace-line`        | One call. `data-status` accepts `running` and `error`.          |
+| `.strapcn-trace-title`       | The action and command, in the tense that matches the state.    |
+| `.strapcn-trace-description` | A duration or exit count after the title.                       |
+| `.strapcn-trace-content`     | The input, output or error for the call.                        |
+| `.strapcn-item`              | The approval question, outside the trace, with its own actions. |
+
+For the full line contract, see [Trace](/components/trace). For output options, see [Code Block](/components/code-block).

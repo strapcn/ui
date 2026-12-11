@@ -1,0 +1,114 @@
+{
+  "name": "carousel",
+  "type": "component",
+  "title": "Carousel",
+  "description": "Move through related panels with the rebuilt native carousel.",
+  "categories": ["data-display"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/carousel",
+    "order": 41
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "js": "examples/basic.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "multiple",
+      "title": "Multiple",
+      "html": "examples/multiple.html",
+      "css": "examples/multiple.css",
+      "js": "examples/multiple.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "spacing",
+      "title": "Spacing",
+      "html": "examples/spacing.html",
+      "js": "examples/spacing.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "events",
+      "title": "Events",
+      "html": "examples/events.html",
+      "js": "examples/events.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "autoplay",
+      "title": "Autoplay",
+      "html": "examples/autoplay.html",
+      "js": "examples/autoplay.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "carousel",
+    "bootstrap": ["carousel"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 610
+          }
+        ]
+      }
+    ],
+    "plugins": [
+      {
+        "name": "Carousel",
+        "selector": ".carousel"
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "export": "initializeCarouselDrag",
+        "selector": ".carousel"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "scroll-snapped slide panels."
+  }
+}

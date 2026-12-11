@@ -1,0 +1,17 @@
+.button-group-compose {
+  flex-wrap: nowrap;
+  max-width: 100%;
+}
+.button-group-compose > .btn-group:last-child {
+  width: 14.825rem;
+  min-width: 0;
+}
+.button-group-voice {
+  align-self: center;
+  margin-inline: 0 0.25rem;
+  color: var(--bs-fg-2);
+}
+.button-group-voice[aria-pressed='true'] {
+  color: light-dark(#c2410c, #ffedd5);
+  background: light-dark(#ffedd5, #9a3412);
+}

@@ -1,0 +1,59 @@
+---
+title: 'Alert dialog'
+description: 'Confirm a consequential action with a named native dialog.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+An alert dialog interrupts the current task to request a decision. Use a native `dialog` with `role="alertdialog"`, a static backdrop, a title, a consequence, and clear actions.
+
+Load the strapcn JavaScript bundle and use `data-bs-toggle="dialog"` with `data-bs-target` on the trigger. On the dialog, `data-bs-backdrop="static"` prevents an outside click from dismissing the decision. Use `data-bs-dismiss="dialog"` on cancel and confirmation controls; attach any real confirmation action in your application.
+
+Alert dialogs share the dialog's frosted backdrop: `--bs-dialog-backdrop-bg` sets the tint and `--bs-dialog-backdrop-blur` sets the blur (4px by default).
+
+<Example name="alert-dialog" id="reference" />
+
+## Basic
+
+Give the visitor a safe way to cancel and a specific confirmation action.
+
+<Example name="alert-dialog" id="basic" />
+
+## Small
+
+Add `.alert-dialog-sm` to use the compact dialog and equal-width actions.
+
+<Example name="alert-dialog" id="small" />
+
+## Media
+
+An `.alert-dialog-media` element can add a visual cue without replacing the title.
+
+<Example name="alert-dialog" id="media" />
+
+## Small with Media
+
+Media can also sit above the content in a compact dialog.
+
+<Example name="alert-dialog" id="small-with-media" />
+
+## Destructive
+
+Use a danger action to emphasize an irreversible result. Application code supplies the actual action and the appropriate settings destination.
+
+<Example name="alert-dialog" id="destructive" />
+
+## RTL
+
+Switch the language to check the default and compact dialogs in both directions.
+
+<Example name="alert-dialog" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Accessibility
+
+- Name the dialog with `aria-labelledby` and connect its description with `aria-describedby`.
+- Place initial focus on an appropriate safe control and return focus to the trigger after closing.
+- Let Escape cancel the decision. Provide a non-color cue for destructive actions.

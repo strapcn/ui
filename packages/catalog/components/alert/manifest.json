@@ -1,0 +1,84 @@
+{
+  "name": "alert",
+  "type": "component",
+  "title": "Alert",
+  "description": "Show a short status with a title, description and optional action or dismissal.",
+  "categories": ["feedback"],
+  "requirements": ["strapcn base CSS", "strapcn base JavaScript for dismissible alerts"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/components/alert",
+    "previewHeight": 470,
+    "order": 1
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html"
+    },
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html"
+    },
+    {
+      "id": "destructive",
+      "title": "Destructive",
+      "html": "examples/destructive.html"
+    },
+    {
+      "id": "action",
+      "title": "Action",
+      "html": "examples/action.html"
+    },
+    {
+      "id": "custom-colors",
+      "title": "Custom Colors",
+      "html": "examples/custom-colors.html",
+      "css": "examples/custom-colors.css"
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js"
+    },
+    {
+      "id": "bootstrap-dismissal",
+      "title": "Bootstrap dismissal",
+      "html": "examples/bootstrap-dismissal.html"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "alert",
+    "bootstrap": ["alert"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 540
+          },
+          {
+            "phase": "overrides",
+            "order": 780,
+            "mixins": ["appearance"]
+          }
+        ]
+      }
+    ],
+    "plugins": ["Alert"]
+  },
+  "overview": {
+    "summary": "status messages with actions and dismissal."
+  }
+}

@@ -1,0 +1,83 @@
+---
+title: 'Drawer'
+description: 'Open a native side panel with keyboard and focus containment.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Drawer uses an actual `dialog` with `.drawer` and a logical placement such as `.drawer-end`. Give it a title, named close control and a real trigger.
+
+Sheet and Drawer share one native panel shell in strapcn: edge-to-edge, square outer edges and the same light scrim. This is a deliberate local choice; use Dialog when a floating rounded card is needed.
+
+The modal top layer owns its backdrop and focus. Test Escape, Tab/Shift+Tab and focus return. An animated drawer keeps its `open` attribute until the exit transition ends, so wait for `hidden.bs.drawer` or `await drawer.hide()` before reading the closed state. Keep long content scrollable inside `.drawer-body`; a high z-index is not a replacement for the native drawer behavior. The old Offcanvas API is now Drawer.
+
+## Basic
+
+Adjust the activity goal in steps of ten. Submit keeps your choice until you reload the example. Cancel and Escape discard the change.
+
+<Example name="drawer" id="basic" />
+
+## Responsive Dialog
+
+The same profile fields open in a bottom panel on narrow screens and in a centered dialog at 768px. Resizing keeps the current input values and focus.
+
+<Example name="drawer" id="responsive-dialog" />
+
+## Route details
+
+<Example name="drawer" id="route" />
+
+## Custom Sizes
+
+Set `--bs-drawer-width` on a side drawer or `--bs-drawer-height` on a vertical drawer. Keep the inline value on the `<dialog>` so the animation and placement tokens stay consistent.
+
+<Example name="drawer" id="custom-sizes" />
+
+## Styling
+
+Add `.drawer-translucent` for a blurred surface, or `.drawer-sheet` for a flush bottom sheet capped at `--bs-drawer-sheet-width`.
+
+<Example name="drawer" id="styling" />
+
+## Position
+
+Use `.drawer-top`, `.drawer-end`, `.drawer-bottom` or `.drawer-start` to choose the edge. The start and end classes follow the writing direction.
+
+<Example name="drawer" id="position" />
+
+## Swipe Handle
+
+Place `.drawer-handle` inside `.drawer-header`. On touch devices the panel follows a drag from the header in its closing direction. A short drag returns the panel to its open position. Pull farther to dismiss it.
+
+<Example name="drawer" id="swipe-handle" />
+
+## Non Modal
+
+Set `data-bs-backdrop="false"` and `data-bs-scroll="true"` on the trigger to leave the page interactive. Use this sparingly: focus is still moved into the drawer.
+
+<Example name="drawer" id="non-modal" />
+
+## Scrollable content
+
+Keep the body as the scroll container so the header and footer stay in view. `.drawer-body` already scrolls when its content grows.
+
+<Example name="drawer" id="scrollable-content" />
+
+## RTL
+
+Placement classes use logical edges, so `.drawer-start` and `.drawer-end` follow the writing direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="drawer" id="rtl" />
+
+## Snap points and nested drawers
+
+The native drawer does not implement snap-point physics or stacking a second drawer over an open one. For a compact peek that expands, size the drawer with `--bs-drawer-height` and keep the body scrollable. For step-by-step content that must stay on screen together, use a [Dialog](/components/dialog) or a page instead of nesting drawers.
+
+## Accessibility
+
+- Connect each drawer to a unique title with `aria-labelledby`.
+- Name the close button and make it a real button.
+- Keep the primary action in the footer and do not hide the cancel control.
+- Test Tab and Shift+Tab containment, Escape and focus return.
+- Do not nest a sheet inside another sheet or a dialog.

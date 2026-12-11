@@ -1,0 +1,55 @@
+{
+  "name": "queue",
+  "type": "component",
+  "title": "Queue",
+  "description": "Show the agent’s todo list, split into what is left and what is done.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/queue",
+    "order": 81
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "usage",
+      "title": "Usage",
+      "html": "examples/usage.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "descriptions",
+      "title": "Descriptions",
+      "html": "examples/descriptions.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "progress",
+      "title": "Progress",
+      "html": "examples/progress.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "requires": ["components/trace"]
+  },
+  "overview": {
+    "summary": "pending work and delivery state."
+  }
+}

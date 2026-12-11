@@ -1,0 +1,75 @@
+---
+title: 'Field'
+description: 'Group a control, label and help using the native field layout.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+`.form-field` keeps label, control and supporting text together. Connect help with `aria-describedby`; a visual wrapper does not establish that relationship itself.
+
+Use `.form-field-content` when a checkbox or radio has several lines of supporting content. Keep each control's ID unique, including repeated rows.
+
+Validation belongs to the control, while the field controls its layout.
+
+## Anatomy
+
+A field contains a label, one control and optional help. The field wrapper is layout only; the native control still owns its value and validity.
+
+<Example name="field" id="anatomy" />
+
+## Input and textarea
+
+Keep the same label and description rhythm when the control changes. The textarea keeps its own height and resize behavior.
+
+<Example name="field" id="input-and-textarea" />
+
+## Select
+
+Use a native select for a closed list. Use [Combobox](/components/combobox) when the list needs search.
+
+<Example name="field" id="select" />
+
+## Fieldset
+
+A fieldset and legend group related controls into one question. The description can follow the legend.
+
+<Example name="field" id="fieldset" />
+
+## Checkbox, radio and switch
+
+The horizontal field layout puts the control beside its label. Use `.form-field-content` for a title and description.
+
+<Example name="field" id="checkbox-radio-and-switch" />
+
+## Choice Card
+
+Wrap the horizontal field in `.form-field-card` for a card-style choice. The checked card gets the selected background and border.
+
+<Example name="field" id="choice-card" />
+
+## Field Group
+
+Lay out related fields with the grid utilities. Each field keeps its own label and description.
+
+<Example name="field" id="field-group" />
+
+## RTL
+
+Field spacing and grids use logical placement. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="field" id="rtl" />
+
+## Validation and Errors
+
+Set `aria-invalid="true"` and connect the error text. Native validity and the visual state stay aligned.
+
+<Example name="field" id="validation-and-errors" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Form submission
+
+Validation belongs to the control, while the field controls its layout.
+
+<Example name="field" id="form-submission" />

@@ -1,0 +1,77 @@
+<div>
+  <div
+    class="nav nav-pills strapcn-tabs-list"
+    role="tablist"
+    aria-label="Release information"
+    data-strapcn-tab-activation="manual"
+  >
+    <button
+      class="nav-link active"
+      type="button"
+      id="tab-release-summary"
+      role="tab"
+      data-bs-toggle="tab"
+      data-bs-target="#tab-release-summary-panel"
+      aria-controls="tab-release-summary-panel"
+      aria-selected="true"
+    >
+      Summary
+    </button>
+    <button
+      class="nav-link"
+      type="button"
+      id="tab-release-unavailable"
+      role="tab"
+      data-bs-toggle="tab"
+      data-bs-target="#tab-release-unavailable-panel"
+      aria-controls="tab-release-unavailable-panel"
+      aria-selected="false"
+      tabindex="-1"
+      disabled
+    >
+      Unavailable
+    </button>
+    <button
+      class="nav-link"
+      type="button"
+      id="tab-release-notes"
+      role="tab"
+      data-bs-toggle="tab"
+      data-bs-target="#tab-release-notes-panel"
+      aria-controls="tab-release-notes-panel"
+      aria-selected="false"
+      tabindex="-1"
+    >
+      Notes
+    </button>
+  </div>
+  <div class="tab-content mt-3">
+    <section
+      class="tab-pane active show"
+      id="tab-release-summary-panel"
+      role="tabpanel"
+      aria-labelledby="tab-release-summary"
+      tabindex="0"
+    >
+      The release is ready for review.
+    </section>
+    <section
+      class="tab-pane"
+      id="tab-release-unavailable-panel"
+      role="tabpanel"
+      aria-labelledby="tab-release-unavailable"
+      tabindex="0"
+    >
+      This section is unavailable.
+    </section>
+    <section
+      class="tab-pane"
+      id="tab-release-notes-panel"
+      role="tabpanel"
+      aria-labelledby="tab-release-notes"
+      tabindex="0"
+    >
+      The notes describe the latest changes.
+    </section>
+  </div>
+</div>

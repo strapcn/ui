@@ -1,0 +1,100 @@
+<div class="login-block login-block--03 signup-block signup-block--03">
+  <div class="login-shell login-stack">
+    <a class="login-brand" href="/blocks/" aria-label="strapcn blocks">
+      <span class="login-brand-mark" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M7 2h10M5 6h14"></path>
+          <rect x="3" y="10" width="18" height="12" rx="2"></rect>
+        </svg>
+      </span>
+      <span>Acme Inc.</span>
+    </a>
+    <section class="card login-card">
+      <header class="login-card-header login-card-header--center">
+        <h1 id="signup-heading" class="login-card-title">Create your account</h1>
+        <p>Enter your email below to create your account</p>
+      </header>
+      <div class="login-card-content">
+        <form class="login-form" data-signup-preview-form aria-labelledby="signup-heading" method="post">
+          <div class="login-field-group">
+            <div class="login-field">
+              <label for="signup-name">Full Name</label>
+              <input
+                name="name"
+                class="form-control login-input"
+                id="signup-name"
+                type="text"
+                placeholder="John Doe"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <div class="login-field">
+              <label for="signup-email">Email</label>
+              <input
+                name="email"
+                class="form-control login-input"
+                id="signup-email"
+                type="email"
+                placeholder="m@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <div class="login-field">
+              <div class="signup-password-pair">
+                <div class="login-field">
+                  <label for="signup-password">Password</label>
+                  <input
+                    name="password"
+                    class="form-control login-input"
+                    id="signup-password"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    aria-describedby="signup-password-description"
+                    required
+                  />
+                </div>
+                <div class="login-field">
+                  <label for="signup-confirm-password">Confirm Password</label>
+                  <input
+                    name="password_confirmation"
+                    class="form-control login-input"
+                    id="signup-confirm-password"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="8"
+                    aria-describedby="signup-password-description"
+                    required
+                  />
+                </div>
+              </div>
+              <p class="signup-field-description" id="signup-password-description">
+                Must be at least 8 characters long.
+              </p>
+            </div>
+            <div class="login-field">
+              <button class="btn-solid theme-primary login-button" type="submit">Create Account</button>
+              <p class="login-description">
+                Already have an account? <a href="/previews/blocks/login-03.html">Sign in</a>
+              </p>
+            </div>
+          </div>
+          <p class="login-status" role="status" hidden></p>
+        </form>
+      </div>
+    </section>
+    <p class="login-terms">
+      By clicking continue, you agree to our
+      <a href="/blocks/#terms-of-service">Terms of Service</a> and <a href="/blocks/#privacy-policy">Privacy Policy</a>.
+    </p>
+  </div>
+</div>

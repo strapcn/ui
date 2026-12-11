@@ -1,0 +1,204 @@
+---
+import { pageTitle, site as siteConfig } from '../../site.mjs';
+
+const { head, entry } = Astro.locals.starlightRoute;
+const data = entry.data;
+const site = Astro.site ?? new URL(siteConfig.url);
+const siteHost = new URL(siteConfig.url).host;
+const path = Astro.url.pathname;
+const canonicalUrl = new URL(path, site).href;
+const ogImage = new URL(siteConfig.ogImage, site).href;
+const siteDescription = siteConfig.description;
+const title = data.title?.trim() || siteConfig.name;
+
+const isHome = path === '/';
+const documentTitle = pageTitle(isHome ? undefined : title);
+const isNotFound = entry.id === '404' || path === '/404' || path === '/404/';
+const isComponent = path.startsWith('/components');
+const isComponentDetail = isComponent && path !== '/components/';
+const isBlock = path.startsWith('/blocks');
+const isBlockDetail = isBlock && path !== '/blocks/';
+const isGuide = path.startsWith('/guide');
+const isResource = path.startsWith('/resources');
+
+const clean = (value) => value.replace(/\s+/g, ' ').trim();
+const baseDescription = clean(data.description || siteDescription);
+
+let suffix = `Learn how to use ${siteConfig.name} with Bootstrap 6.`;
+if (isHome) {
+  suffix = 'Start with the guide and browse the catalog.';
+} else if (isComponentDetail) {
+  suffix = `Copy the markup and CDN assets from ${siteConfig.name}.`;
+} else if (isBlockDetail) {
+  suffix = `Copy the block markup and CDN assets from ${siteConfig.name}.`;
+} else if (isGuide) {
+  suffix = `Read the full guide on ${siteConfig.name} for Bootstrap 6.`;
+} else if (isResource) {
+  suffix = `Read the documentation, license and project details on ${siteConfig.name} for Bootstrap 6.`;
+}
+
+let description = baseDescription;
+if (description.length < 120) description = `${description} ${suffix}`;
+if (description.length < 120) {
+  description = `${description} Learn more at ${siteHost}.`;
+}
+if (description.length < 120) {
+  description = `${description} Browse components, blocks and guides at ${siteHost}.`;
+}
+if (description.length > 160) {
+  const cut = description.slice(0, 157);
+  description = `${cut.slice(0, cut.lastIndexOf(' '))}...`;
+}
+
+const keywords = [
+  title,
+  siteConfig.name,
+  'Bootstrap 6',
+  'shadcn',
+  isComponent ? 'Bootstrap components' : isBlock ? 'Bootstrap blocks' : 'Bootstrap docs',
+  'CDN',
+  'MIT license'
+]
+  .filter(Boolean)
+  .join(', ');
+
+const author = siteConfig.author;
+const publisher = siteConfig.publisher;
+const ogImageAlt = siteConfig.ogImageAlt;
+
+const headTags = head.map((tag) => {
+  const attrs = tag.attrs ?? {};
+  if (tag.tag === 'meta' && attrs.name === 'description') {
+    return { ...tag, attrs: { ...attrs, content: description } };
+  }
+  if (tag.tag === 'meta' && attrs.property === 'og:title') {
+    return { ...tag, attrs: { ...attrs, content: documentTitle } };
+  }
+  if (tag.tag === 'meta' && attrs.property === 'og:description') {
+    return { ...tag, attrs: { ...attrs, content: description } };
+  }
+  if (tag.tag === 'meta' && attrs.name === 'robots' && isNotFound) {
+    const content = String(attrs.content ?? '').includes('nofollow')
+      ? 'noindex, nofollow'
+      : 'noindex, follow';
+    return { ...tag, attrs: { ...attrs, content } };
+  }
+  return tag;
+});
+
+const hasDescription = headTags.some(
+  (tag) => tag.tag === 'meta' && tag.attrs?.name === 'description'
+);
+const hasOgDescription = headTags.some(
+  (tag) => tag.tag === 'meta' && tag.attrs?.property === 'og:description'
+);
+
+const organizationId = new URL('/#organization', site).href;
+const websiteId = new URL('/#website', site).href;
+const authorId = new URL('/#author', site).href;
+const publisherId =
+  siteConfig.publisher === siteConfig.author ? authorId : new URL('/#publisher', site).href;
+const pageId = `${canonicalUrl}#article`;
+const pageType = isComponentDetail || isBlockDetail || isGuide ? 'TechArticle' : 'WebPage';
+
+const breadcrumbItems = [{ name: 'Home', item: site.href }];
+if (isComponentDetail) {
+  breadcrumbItems.push({ name: 'Components', item: new URL('/components/', site).href });
+} else if (isBlockDetail) {
+  breadcrumbItems.push({ name: 'Blocks', item: new URL('/blocks/', site).href });
+}
+if (!isHome) breadcrumbItems.push({ name: title, item: canonicalUrl });
+
+const breadcrumbList = breadcrumbItems.map((item, index) => ({
+  '@type': 'ListItem',
+  position: index + 1,
+  name: item.name,
+  item: item.item
+}));
+
+const graph = [
+  {
+    '@type': 'Person',
+    '@id': authorId,
+    name: author
+  },
+  ...(publisherId === authorId
+    ? []
+    : [
+        {
+          '@type': 'Person',
+          '@id': publisherId,
+          name: publisher
+        }
+      ]),
+  {
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: siteConfig.name,
+    url: site.href,
+    logo: new URL('/favicon.svg', site).href,
+    sameAs: siteConfig.repository ? [siteConfig.repository] : undefined
+  },
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: site.href,
+    name: siteConfig.name,
+    description: siteDescription,
+    publisher: { '@id': organizationId },
+    inLanguage: siteConfig.locale
+  },
+  {
+    '@type': pageType,
+    '@id': pageId,
+    headline: title,
+    name: title,
+    description,
+    url: canonicalUrl,
+    mainEntityOfPage: canonicalUrl,
+    image: ogImage,
+    author: { '@id': authorId },
+    publisher: { '@id': publisherId },
+    isPartOf: { '@id': websiteId },
+    inLanguage: siteConfig.locale,
+    keywords
+  },
+  ...(isHome || isNotFound
+    ? []
+    : [
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonicalUrl}#breadcrumb`,
+          itemListElement: breadcrumbList
+        }
+      ])
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graph
+}).replace(/</g, '\\u003c');
+---
+
+{
+  headTags.map(({ tag: Tag, attrs, content }) =>
+    Tag === 'title' ? <title>{documentTitle}</title> : <Tag {...attrs} set:html={content} />
+  )
+}
+{!hasDescription && <meta name="description" content={description} />}
+{!hasOgDescription && <meta property="og:description" content={description} />}
+<meta name="author" content={author} />
+<meta name="publisher" content={publisher} />
+<meta name="keywords" content={keywords} />
+<meta name="application-name" content={siteConfig.name} />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta name="twitter:title" content={documentTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={ogImageAlt} />
+<script type="application/ld+json" set:html={jsonLd} />

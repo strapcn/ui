@@ -1,0 +1,57 @@
+---
+title: 'Alert'
+description: 'Show a meaningful status with optional native dismissal.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use an alert to present a short status in context. Include an icon when it helps identify the message; communicate the meaning in text as well as color.
+
+Put `.alert-title` and `.alert-description` inside `.alert`. Contextual Bootstrap `.theme-*` variants remain available, while `.alert-action` positions an optional action. The strapcn JavaScript bundle is needed only for the `data-bs-dismiss="alert"` dismissal behavior.
+
+<Example name="alert" id="reference" />
+
+## Basic
+
+Combine an icon with a title and supporting description.
+
+<Example name="alert" id="basic" />
+
+## Destructive
+
+Use `.theme-danger` for an error that requires attention.
+
+<Example name="alert" id="destructive" />
+
+## Action
+
+Place a small action in `.alert-action`. Connect it to a real application action when using this pattern.
+
+<Example name="alert" id="action" />
+
+## Custom Colors
+
+Use the Bootstrap theme classes or your own CSS for a contextual notice.
+
+<Example name="alert" id="custom-colors" />
+
+## RTL
+
+The icon and any action follow the reading direction. Switch languages to preview Arabic, Hebrew, and English.
+
+<Example name="alert" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Bootstrap dismissal
+
+Bootstrap also supports dismissible alerts. This removes the notice; applications can restore focus or persist dismissal when appropriate.
+
+<Example name="alert" id="bootstrap-dismissal" />
+
+## Accessibility
+
+- Use `role="status"` for routine updates and reserve `role="alert"` for messages that need immediate attention.
+- Hide decorative icons from assistive technology.
+- Make any action and dismissal controls keyboard accessible and clearly named.

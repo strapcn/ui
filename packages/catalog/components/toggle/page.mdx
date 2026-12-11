@@ -1,0 +1,27 @@
+---
+title: 'Toggle'
+description: 'Use a button’s native pressed state for an on/off action.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Bootstrap's Button data API toggles `aria-pressed` on a real button. Use it for an action that has a persistent on/off state; use a checkbox or switch when the control submits a form value.
+
+## Basic
+
+The button keeps its native label and exposes its pressed state. Store the state in your application when it needs to persist.
+
+<Example name="toggle" id="basic" />
+
+## Icon
+
+An icon-only toggle needs an accessible name. `aria-pressed` still describes the state.
+
+<Example name="toggle" id="icon" />
+
+## Accessibility
+
+- Use `aria-pressed` only for controls that have an on/off state.
+- Keep the focus ring visible and give every icon-only button an accessible name.
+- A pressed style is not a substitute for a form control that submits a value.

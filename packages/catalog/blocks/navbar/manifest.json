@@ -1,0 +1,58 @@
+{
+  "name": "navbar",
+  "type": "block",
+  "title": "Navbar",
+  "description": "Give a marketing site a compact header with links and search.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "header-with-search-and-menu",
+      "title": "Header with search and menu",
+      "html": "examples/header-with-search-and-menu.html",
+      "preview": {
+        "height": 360,
+        "align": "start",
+        "demo": "marketing-forms"
+      }
+    },
+    {
+      "id": "header-with-a-primary-action",
+      "title": "Header with a primary action",
+      "html": "examples/header-with-a-primary-action.html",
+      "preview": {
+        "height": 360,
+        "align": "start"
+      }
+    },
+    {
+      "id": "slim-documentation-header",
+      "title": "Slim documentation header",
+      "html": "examples/slim-documentation-header.html",
+      "preview": {
+        "height": 360,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/navbar",
+    "order": 54
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "requires": ["components/navbar", "components/menu", "components/input", "components/button"],
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "marketing and documentation headers.",
+    "order": 41
+  }
+}

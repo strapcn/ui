@@ -1,0 +1,75 @@
+<div style="width: 100%; max-width: 32rem">
+  <div class="chat-bubble mb-4"><div class="chat-bubble-content">Why does bun install fail in CI?</div></div>
+  <div class="strapcn-trace">
+    <details class="strapcn-trace-entry" open>
+      <summary class="strapcn-trace-trigger">
+        <span class="strapcn-trace-line"
+          ><i class="ri-brain-line strapcn-trace-icon" aria-hidden="true"></i
+          ><span class="strapcn-trace-title">Thought for 5s</span></span
+        ><i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="strapcn-trace-content">The frozen install fails when the lockfile and manifest disagree.</div>
+    </details>
+    <div class="strapcn-trace-line">
+      <i class="ri-terminal-box-line strapcn-trace-icon" aria-hidden="true"></i
+      ><span class="strapcn-trace-title">Ran bun --version</span>
+    </div>
+    <a class="strapcn-trace-trigger" href="#link"
+      ><span class="strapcn-trace-line"
+        ><i class="ri-git-branch-line strapcn-trace-icon" aria-hidden="true"></i
+        ><span class="strapcn-trace-title">Ran git diff --stat HEAD~1 -- package.json bun.lock</span
+        ><i class="ri-arrow-right-s-line strapcn-trace-icon" aria-hidden="true"></i></span
+    ></a>
+    <details class="strapcn-trace-entry" open>
+      <summary class="strapcn-trace-trigger">
+        <span class="strapcn-trace-line"
+          ><i class="ri-file-list-3-line strapcn-trace-icon" aria-hidden="true"></i
+          ><span class="strapcn-trace-title">Lockfile diff</span></span
+        ><i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="strapcn-trace-content">
+        <section class="strapcn-code-block" style="max-width: 32rem" data-strapcn-code-block data-size="sm">
+          <pre class="strapcn-code-block-content" tabindex="0" aria-label="Lockfile diff"><code> package.json | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)</code></pre>
+        </section>
+      </div>
+    </details>
+    <div class="strapcn-trace-line" data-status="error">
+      <i class="ri-close-circle-line strapcn-trace-icon" aria-hidden="true"></i
+      ><span class="strapcn-trace-title">Failed to run bun install --frozen-lockfile</span>
+    </div>
+    <details class="strapcn-trace-entry" open>
+      <summary class="strapcn-trace-trigger">
+        <span class="strapcn-trace-line"
+          ><i class="ri-global-line strapcn-trace-icon" aria-hidden="true"></i
+          ><span class="strapcn-trace-title">Used 2 sources</span></span
+        ><i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
+      </summary>
+      <div class="strapcn-trace-content">
+        <div class="strapcn-trace">
+          <a class="strapcn-trace-trigger" href="https://bun.com/docs/install/lockfile" target="_blank" rel="noreferrer"
+            ><span class="strapcn-trace-line"
+              ><i class="ri-file-text-line strapcn-trace-icon" aria-hidden="true"></i
+              ><span class="strapcn-trace-title"
+                >Bun lockfile <span class="visually-hidden">(opens in a new tab)</span></span
+              ></span
+            ></a
+          ><a class="strapcn-trace-trigger" href="https://bun.com/docs/install/ci" target="_blank" rel="noreferrer"
+            ><span class="strapcn-trace-line"
+              ><i class="ri-file-text-line strapcn-trace-icon" aria-hidden="true"></i
+              ><span class="strapcn-trace-title"
+                >Install in CI <span class="visually-hidden">(opens in a new tab)</span></span
+              ></span
+            ></a
+          >
+        </div>
+      </div>
+    </details>
+  </div>
+  <div class="chat-bubble mt-4">
+    <div class="chat-bubble-content">
+      The last commit bumped a version in package.json without updating bun.lock, so the frozen install fails. Run bun
+      install locally and commit the lockfile.
+    </div>
+  </div>
+</div>

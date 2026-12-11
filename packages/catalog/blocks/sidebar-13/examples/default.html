@@ -1,0 +1,153 @@
+<svg
+  aria-hidden="true"
+  style="position: absolute; width: 0; height: 0; overflow: hidden"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <symbol id="settings-bell" viewBox="0 0 24 24">
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"></path>
+  </symbol>
+  <symbol id="settings-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path></symbol>
+  <symbol id="settings-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Zm6 10v-6h6v6"></path></symbol>
+  <symbol id="settings-brush" viewBox="0 0 24 24">
+    <path d="M14 4 5 13l6 6 9-9a4 4 0 0 0-6-6ZM5 13c-2 1-2 4-1 6-2 0-2 2-2 3 4 0 8-1 9-3"></path>
+  </symbol>
+  <symbol id="settings-message" viewBox="0 0 24 24">
+    <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5Z"></path>
+  </symbol>
+  <symbol id="settings-globe" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M2 12h20M12 2c3 3 4 7 4 10s-1 7-4 10c-3-3-4-7-4-10s1-7 4-10Z"></path>
+  </symbol>
+  <symbol id="settings-keyboard" viewBox="0 0 24 24">
+    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+    <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"></path>
+  </symbol>
+  <symbol id="settings-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"></path></symbol>
+  <symbol id="settings-video" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="13" height="14" rx="2"></rect>
+    <path d="m16 10 5-3v10l-5-3"></path>
+  </symbol>
+  <symbol id="settings-link" viewBox="0 0 24 24">
+    <path
+      d="M10 13a5 5 0 0 0 7.1.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.1-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"
+    ></path>
+  </symbol>
+  <symbol id="settings-lock" viewBox="0 0 24 24">
+    <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+    <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+  </symbol>
+  <symbol id="settings-settings" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="3"></circle>
+    <path
+      d="m19.4 15 .7 1.2-2 3.4-1.5-.2-1.2.7-.6 1.4h-4l-.6-1.4-1.2-.7-1.5.2-2-3.4.7-1.2v-1.4l-.7-1.2 2-3.4 1.5.2 1.2-.7.6-1.4h4l.6 1.4 1.2.7 1.5-.2 2 3.4-.7 1.2Z"
+    ></path>
+  </symbol>
+</svg>
+<div class="settings-preview" data-settings-preview>
+  <button class="settings-open" type="button" data-settings-open>Open Dialog</button>
+  <dialog
+    class="settings-dialog"
+    aria-labelledby="settings-title"
+    aria-describedby="settings-description"
+    data-settings-dialog
+  >
+    <h1 class="settings-sr" id="settings-title">Settings</h1>
+    <p class="settings-sr" id="settings-description">Choose a section to view its settings.</p>
+    <button class="settings-close" type="button" aria-label="Close" data-settings-close>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+    <nav class="settings-sidebar" aria-label="Settings sections">
+      <a class="settings-link" href="?section=notifications" data-settings-link data-settings-label="Notifications"
+        ><svg aria-hidden="true"><use href="#settings-bell"></use></svg>Notifications</a
+      ><a class="settings-link" href="?section=navigation" data-settings-link data-settings-label="Navigation"
+        ><svg aria-hidden="true"><use href="#settings-menu"></use></svg>Navigation</a
+      ><a class="settings-link" href="?section=home" data-settings-link data-settings-label="Home"
+        ><svg aria-hidden="true"><use href="#settings-home"></use></svg>Home</a
+      ><a class="settings-link" href="?section=appearance" data-settings-link data-settings-label="Appearance"
+        ><svg aria-hidden="true"><use href="#settings-brush"></use></svg>Appearance</a
+      ><a
+        class="settings-link is-active"
+        href="?section=messages-media"
+        data-settings-link
+        data-settings-label="Messages &amp; media"
+        aria-current="page"
+        ><svg aria-hidden="true"><use href="#settings-message"></use></svg>Messages &amp; media</a
+      ><a
+        class="settings-link"
+        href="?section=language-region"
+        data-settings-link
+        data-settings-label="Language &amp; region"
+        ><svg aria-hidden="true"><use href="#settings-globe"></use></svg>Language &amp; region</a
+      ><a class="settings-link" href="?section=accessibility" data-settings-link data-settings-label="Accessibility"
+        ><svg aria-hidden="true"><use href="#settings-keyboard"></use></svg>Accessibility</a
+      ><a class="settings-link" href="?section=mark-as-read" data-settings-link data-settings-label="Mark as read"
+        ><svg aria-hidden="true"><use href="#settings-check"></use></svg>Mark as read</a
+      ><a class="settings-link" href="?section=audio-video" data-settings-link data-settings-label="Audio &amp; video"
+        ><svg aria-hidden="true"><use href="#settings-video"></use></svg>Audio &amp; video</a
+      ><a
+        class="settings-link"
+        href="?section=connected-accounts"
+        data-settings-link
+        data-settings-label="Connected accounts"
+        ><svg aria-hidden="true"><use href="#settings-link"></use></svg>Connected accounts</a
+      ><a
+        class="settings-link"
+        href="?section=privacy-visibility"
+        data-settings-link
+        data-settings-label="Privacy &amp; visibility"
+        ><svg aria-hidden="true"><use href="#settings-lock"></use></svg>Privacy &amp; visibility</a
+      ><a class="settings-link" href="?section=advanced" data-settings-link data-settings-label="Advanced"
+        ><svg aria-hidden="true"><use href="#settings-settings"></use></svg>Advanced</a
+      >
+    </nav>
+    <main class="settings-main">
+      <header class="settings-header">
+        <nav aria-label="Breadcrumb">
+          <span class="settings-parent">Settings</span><span class="settings-parent">›</span
+          ><span aria-current="page" data-settings-current>Messages & media</span>
+        </nav>
+        <label class="settings-mobile-label"
+          >Section
+          <select data-settings-select>
+            <option value="notifications">Notifications</option>
+            <option value="navigation">Navigation</option>
+            <option value="home">Home</option>
+            <option value="appearance">Appearance</option>
+            <option value="messages-media" selected>Messages &amp; media</option>
+            <option value="language-region">Language &amp; region</option>
+            <option value="accessibility">Accessibility</option>
+            <option value="mark-as-read">Mark as read</option>
+            <option value="audio-video">Audio &amp; video</option>
+            <option value="connected-accounts">Connected accounts</option>
+            <option value="privacy-visibility">Privacy &amp; visibility</option>
+            <option value="advanced">Advanced</option>
+          </select></label
+        >
+      </header>
+      <section class="settings-content" aria-label="Settings example">
+        <div aria-hidden="true"></div>
+        <div aria-hidden="true"></div>
+        <div aria-hidden="true"></div>
+        <div aria-hidden="true"></div>
+        <div aria-hidden="true"></div>
+        <div aria-hidden="true"></div>
+        <div aria-hidden="true"></div>
+        <div aria-hidden="true"></div>
+        <div aria-hidden="true"></div>
+        <div aria-hidden="true"></div>
+      </section>
+    </main>
+  </dialog>
+</div>

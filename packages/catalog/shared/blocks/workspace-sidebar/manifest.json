@@ -1,0 +1,4 @@
+{
+  "styles": ["workspace-sidebar/styles.css"],
+  "behavior": "workspace-sidebar/behavior.js"
+}

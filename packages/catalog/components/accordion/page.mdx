@@ -1,0 +1,61 @@
+---
+title: 'Accordion'
+description: 'Group disclosures with native details and summary.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use `.accordion` around named `details.accordion-item` elements. The shared `name` permits one open item in browsers supporting exclusive details. Summary is the keyboard trigger; Enter or Space opens it without an Accordion JavaScript class.
+
+Keep the question in summary and the answer in `.accordion-body`. Avoid placing another interactive control inside summary. This v6 treatment rebuilds the older Collapse-based pattern.
+
+Use `.accordion-header` on each summary and `.accordion-body` for its content. The `name` attribute controls native exclusive groups; omit it for independently expandable items. Opening and closing animate in supporting browsers, with reduced-motion and no-JavaScript fallbacks.
+
+<Example name="accordion" id="reference" />
+
+## Basic
+
+Use a common `name` for mutually exclusive disclosures.
+
+<Example name="accordion" id="basic" />
+
+## Multiple
+
+Omit `name` when visitors may keep more than one section open.
+
+<Example name="accordion" id="multiple" />
+
+## Disabled
+
+Use `aria-disabled="true"` on a button that should remain discoverable by keyboard. The strapcn JavaScript bundle prevents keyboard and click activation while the heading is disabled. Custom event handlers should also check the disabled state before running actions. Explain why the content is unavailable nearby.
+
+For browser-enforced disabling without JavaScript, use the native `disabled` attribute instead. A natively disabled button is skipped by Tab.
+
+<Example name="accordion" id="disabled" />
+
+## Borders
+
+Add `.accordion-bordered` to frame the group and keep dividers between items.
+
+<Example name="accordion" id="borders" />
+
+## Card
+
+Put an accordion inside a card when the questions need an introduction.
+
+<Example name="accordion" id="card" />
+
+## RTL
+
+The accordion uses logical alignment. Switch the language to compare directions; see the [RTL guide](/guide/rtl/) for setup.
+
+<Example name="accordion" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Accessibility
+
+- Keep the heading text inside `summary`, without another interactive control inside it.
+- Use distinct `name` values for unrelated exclusive groups.
+- Explain why a disabled section cannot be opened.

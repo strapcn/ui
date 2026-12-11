@@ -1,0 +1,47 @@
+---
+title: 'Card'
+description: 'Compose a bounded surface with ordinary semantic content.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A `.card` provides a surface; `.card-header`, `.card-body` and `.card-footer` supply inner spacing. Choose the heading level from the surrounding page rather than the card's visual size.
+
+Cards have no implicit click action or JavaScript API. Use a real link or button and keep competing actions clearly separated. A `.card-action` in the header sits beside the title and description. The footer has its own surface and border.
+
+This sign-in form is a visual preview. Its actions explain that an application must supply authentication; no credentials are sent by the demo.
+
+## Basic
+
+<Example name="card" id="basic" />
+
+## Composition
+
+Keep the header, body and footer as separate regions. The action sits in the header, beside the title and description, without becoming the card title.
+
+<Example name="card" id="composition" />
+
+## Size
+
+The default card uses 1rem spacing. Add `.card-sm` for compact sections and a smaller title.
+
+<Example name="card" id="size" />
+
+## Spacing
+
+Set `--card-spacing` on the card to adjust its padding, section gaps and header, body and footer insets.
+
+<Example name="card" id="spacing" />
+
+## Image
+
+Place an image as the first child with `.card-image`. The card clips it to the rounded surface; keep the image decorative or give it real alternative text.
+
+<Example name="card" id="image" />
+
+## RTL
+
+Card sections and the header action follow the document direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="card" id="rtl" />

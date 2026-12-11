@@ -1,0 +1,39 @@
+<div class="card mx-auto" style="width: min(100%, 30rem)">
+  <div class="card-body">
+    <h3 class="card-title">What should we build?</h3>
+    <p class="card-description">The agent can read your code, run commands and make changes. Press send to start.</p>
+    <form class="mt-4" aria-label="Start a new thread">
+      <div class="form-field">
+        <label class="visually-hidden" for="chat-empty-message">Message</label>
+        <div class="input-group flex-column align-items-stretch">
+          <textarea
+            class="form-control"
+            id="chat-empty-message"
+            name="message"
+            rows="3"
+            placeholder="Ask the agent to change your code..."
+          ></textarea>
+          <div class="input-group-text justify-content-between gap-2">
+            <span class="small fg-3">Press send to start</span>
+            <button class="btn-solid theme-primary btn-icon btn-sm" type="submit" aria-label="Send message">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m5 12 7-7 7 7"></path>
+                <path d="M12 19V5"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

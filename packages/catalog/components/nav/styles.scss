@@ -1,0 +1,82 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  // Shadcn parity — navigation and disclosure components.
+  // Values follow shadcn/ui: 32px menu rows at 14px/500 with 6px radii, a
+  // 256px muted sidebar, 36px menubar and grouped buttons with shared borders.
+  @layer custom {
+    /* Navigation rows */
+    .nav {
+      --nav-gap: 0.125rem;
+      --nav-link-gap: 0.5rem;
+      --nav-link-padding-x: 0.5rem;
+      --nav-link-padding-y: 0.25rem;
+      --nav-link-color: var(--bs-fg-2);
+      --nav-link-hover-color: var(--bs-fg-1);
+      --nav-link-hover-bg: var(--bs-bg-1);
+      --nav-link-active-color: var(--bs-fg-body);
+      --nav-link-active-bg: var(--bs-bg-1);
+    }
+
+    .nav-link {
+      min-height: 2rem;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.25rem;
+      border-radius: 0.375rem;
+    }
+
+    :is(.nav-link.active, .nav-link:active) {
+      font-weight: 500;
+    }
+
+    .nav.flex-column .nav-link,
+    .nav-pills-vertical .nav-link {
+      justify-content: flex-start;
+      width: 100%;
+      text-align: start;
+    }
+
+    [data-strapcn-navigation-menu] .navbar-nav {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    [data-strapcn-navigation-menu] .navbar-nav > .nav-link {
+      width: auto;
+      min-height: 2.25rem;
+      padding-inline: 0.375rem;
+      border-radius: 0.625rem;
+    }
+  }
+}
+
+@mixin pills {
+  @layer custom {
+    /* Pills behave like a shadcn tabs list: muted rail, raised active tab. */
+    .nav-pills {
+      gap: 0.125rem;
+      padding: 0.25rem;
+      background-color: var(--bs-bg-1);
+      border-radius: 0.625rem;
+    }
+
+    .nav-pills .nav-link {
+      padding-inline: 0.625rem;
+      border-radius: 0.375rem;
+    }
+
+    .nav-pills .nav-link:not(.active):hover {
+      background-color: color-mix(in oklab, var(--bs-bg-body) 55%, transparent);
+    }
+
+    :is(.nav-pills .nav-link.active, .nav-pills .show > .nav-link) {
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-body);
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 5%);
+    }
+
+    /* Compact tablists mirror the current shadcn default without restyling nav links. */
+  }
+}

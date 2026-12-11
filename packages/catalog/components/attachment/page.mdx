@@ -1,0 +1,73 @@
+---
+title: 'Attachment'
+description: 'Show a file or image with its state and independent actions.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Attachments display a file's media, name, metadata, and optional actions. Use them in a composer, message, or upload list. Connect the actions and upload state to your application's own files.
+
+<Example name="attachment" id="reference" />
+
+## Image
+
+Use vertical orientation for image tiles. A full-card link can open the image while a separate action remains available above it.
+
+<Example name="attachment" id="image" />
+
+## States
+
+Use `data-state` for the file's actual lifecycle. The samples below illustrate appearance only; no upload is running.
+
+<Example name="attachment" id="states" />
+
+## Sizes
+
+Use `data-size="sm"` or `data-size="xs"` for denser lists.
+
+<Example name="attachment" id="sizes" />
+
+## Group
+
+`.chat-attachment-group` creates a horizontally scrollable row. Give a presentational group a label and `tabindex="0"` so it can be scrolled with a keyboard.
+
+<Example name="attachment" id="group" />
+
+## Trigger
+
+An attachment trigger can open a dialog while the actions remain independently focusable. This example uses Bootstrap's native Dialog data API.
+
+<Example name="attachment" id="trigger" />
+
+## RTL
+
+Use `dir` and `lang` for the content's language. The media and action positions follow the reading direction.
+
+<Example name="attachment" id="rtl" />
+
+## Accessibility
+
+- Describe status in text, including errors and progress, rather than relying on color.
+- Give icon-only actions a name that identifies the file, and provide a name for full-card triggers.
+- A trigger sits behind the action buttons; both remain reachable with a keyboard.
+- Supply alternative text for meaningful images, or an empty `alt` when adjacent text already describes the image.
+- Respect reduced-motion preferences when showing upload or processing animation.
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Markup reference
+
+| Class or attribute                                       | Purpose                                                        |
+| -------------------------------------------------------- | -------------------------------------------------------------- |
+| `.chat-attachment`                                       | The card containing media, text, and actions.                  |
+| `.chat-attachment-media`, `.chat-attachment-content`     | Present an image or icon alongside the title and description.  |
+| `.chat-attachment-title`, `.chat-attachment-description` | Provide the file name and its metadata or status.              |
+| `.chat-attachment-actions`, `.chat-attachment-action`    | Keep buttons above an optional full-card trigger.              |
+| `.chat-attachment-trigger`                               | Make the card a link or a button that opens a dialog.          |
+| `.chat-attachment-group`                                 | Lay out a horizontally scrolling, snapping row.                |
+| `data-orientation="vertical"`                            | Stack media over the text.                                     |
+| `data-size="sm"` or `data-size="xs"`                     | Use a compact size.                                            |
+| `data-state`                                             | Reflect `idle`, `uploading`, `processing`, `error`, or `done`. |
+
+The component's classes style the states; they do not upload files, compute progress, or remove records. Connect those operations to your application. The remove controls in the examples remove only their local preview cards.

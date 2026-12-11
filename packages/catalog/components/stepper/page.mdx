@@ -1,0 +1,13 @@
+---
+title: 'Stepper'
+description: 'Show workflow position with the native CSS-only Stepper.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+`.stepper` and `.stepper-item` draw an ordered workflow. `.active` marks reached steps visually; `aria-current="step"` identifies the current one. Keep completed/current text explicit.
+
+There is no `StrapCN.Stepper` JavaScript class in this alpha. An application owns step transitions, validation and persistence. This static example marks Label as current without pretending Next advances a form.
+
+<Example name="stepper" id="basic" />

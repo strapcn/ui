@@ -1,0 +1,60 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import catalog from '../../data/catalog.json';
+
+interface Props {
+  edition: 'full' | 'components' | 'lite';
+  rtl?: boolean;
+  showCatalog?: boolean;
+}
+
+const { edition, rtl = false, showCatalog = false } = Astro.props;
+const profile = catalog.editions[edition];
+const css = profile.stem + (rtl ? '.rtl.min.css' : '.min.css');
+const js = profile.stem + '.min.js';
+const cssSize = rtl ? profile.rtlCss.gzip : profile.css.gzip;
+const mirror = '/cdn/' + catalog.version;
+const included = new Set(profile.items);
+const groups = [
+  { title: 'Components', collection: 'components', items: catalog.components },
+  { title: 'Blocks', collection: 'blocks', items: catalog.blocks }
+]
+  .map(group => ({ ...group, items: group.items.filter(item => included.has(group.collection + '/' + item.name)) }))
+  .filter(group => group.items.length);
+const snippet = `<link rel="stylesheet" href="${catalog.baseUrl}/${css}"
+  integrity="${catalog.integrity[css]}" crossorigin="anonymous" />
+<script defer src="${catalog.baseUrl}/${js}"
+  integrity="${catalog.integrity[js]}" crossorigin="anonymous"></script>`;
+---
+
+<Code code={snippet} lang="html" />
+<p>
+  The compressed stylesheet is {(cssSize / 1024).toFixed(1)} KiB and the script is
+  {(profile.js.gzip / 1024).toFixed(1)} KiB with gzip.
+  <a href={`${mirror}/${css}`} download={css}>Download CSS</a> ·
+  <a href={`${mirror}/${js}`} download={js}>Download JS</a> ·
+  <a href={`${mirror}/editions.json`}>Bundle manifest</a>
+</p>
+
+{showCatalog && (
+  <details class="edition-contents">
+    <summary>Included {groups.map(group => `${group.title.toLowerCase()} (${group.items.length})`).join(' and ')}</summary>
+    {groups.map(group => (
+      <section aria-label={group.title}>
+        <p><strong>{group.title}</strong></p>
+        <ul>
+          {group.items.map(item => <li><a href={`/${group.collection}/${item.name}/`}>{item.title}</a></li>)}
+        </ul>
+      </section>
+    ))}
+  </details>
+)}
+
+<style>
+  .edition-contents ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    gap: 0.25rem 1.5rem;
+  }
+  .edition-contents li { margin-block: 0; }
+</style>

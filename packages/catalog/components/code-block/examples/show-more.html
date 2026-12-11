@@ -1,0 +1,40 @@
+<section class="strapcn-code-block" style="max-width: 32rem" id="code-show-more-block" data-strapcn-code-block>
+  <div class="strapcn-code-block-header">
+    <span class="strapcn-code-block-title">components/chat.tsx</span>
+  </div>
+  <pre
+    class="strapcn-code-block-content is-collapsed"
+    id="code-block-show-more"
+    style="--strapcn-code-block-collapsed-height: 7rem"
+    tabindex="0"
+    aria-label="Chat component"
+  ><code>"use client"
+import * as React from "react"
+import { useChat } from "@ai-sdk/react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+
+export function Chat() {
+  const [input, setInput] = React.useState("")
+  const { messages, sendMessage, status } = useChat()
+
+  return (
+    &lt;div className="flex flex-col gap-4"&gt;
+      {messages.map((message) =&gt; (
+        &lt;div key={message.id}&gt;{message.parts.map((part, index) =&gt; part.type === "text" ? &lt;p key={index}&gt;{part.text}&lt;/p&gt; : null)}&lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  )
+}</code></pre>
+  <div class="strapcn-code-block-footer">
+    <button
+      class="btn-text btn-xs"
+      type="button"
+      data-strapcn-show-more
+      aria-expanded="false"
+      aria-controls="code-block-show-more"
+    >
+      <span data-strapcn-show-more-label>Show more</span>
+    </button>
+  </div>
+</section>

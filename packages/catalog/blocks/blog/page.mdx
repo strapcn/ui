@@ -1,0 +1,42 @@
+---
+title: 'Blog'
+description: 'Show a featured story, recent posts and a newsletter signup.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Blog blocks give a marketing site a place to show recent writing. They work best with one featured story, a short list of follow-up posts and a single action that leads to the full index.
+
+The examples use Acme's sample content and send every article link to a labeled local destination. Replace the headlines, dates and images with your own when you adapt a block.
+
+## Examples
+
+### Featured story with recent posts
+
+<Example name="blog" id="featured-story-with-recent-posts" />
+
+### Article grid with categories
+
+<Example name="blog" id="article-grid-with-categories" />
+
+### Newsletter signup
+
+<Example name="blog" id="newsletter-signup" />
+
+## Composition
+
+A featured block works well at the top of a blog index: one image, one clear headline and a short list beside it. Below that, a three-column grid handles the archive without repeating the featured layout.
+
+Keep metadata quiet. A category pill, a date and a reading time are enough. When a card needs an action, use a text link inside the card rather than a second button in the same section.
+
+The newsletter card is optional. Place it after the article grid so readers see the writing before the ask, and keep the form to a single field.
+
+## Accessibility
+
+- Give every image descriptive alternative text, or an empty `alt` when the image is purely decorative.
+- Keep article titles as real links so keyboard and screen reader users can open them from the heading.
+- Label newsletter inputs with a visible `<label>` and mark optional notes as plain text, not placeholder-only hints.
+- Status messages use `role="status"` and stay in the document so the result is announced after submission.
+- Keep the reading order of the featured card before the recent list, and avoid hiding dates behind icons alone.

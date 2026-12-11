@@ -1,0 +1,70 @@
+---
+title: 'Popover'
+description: 'Show contextual information or an interactive panel beside its trigger.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use an interactive popover for a small task that benefits from staying beside its trigger. strapcn positions a real non-modal dialog with Floating UI, while the browser's popover top layer keeps it above surrounding content. The example edits local fields only; it does not save the dimensions.
+
+## Basic
+
+Give the panel a title and a short description. The trigger names the surface with `data-bs-target`, and the surface carries an accessible name.
+
+<Example name="popover" id="basic" />
+
+## Align
+
+Use a start or end placement to align the panel with the trigger edge. The center placement stays on the default axis.
+
+<Example name="popover" id="align" />
+
+## With Form
+
+Use `data-bs-toggle="interactive-popover"` and connect the trigger to an authored surface with `data-bs-target`. Give that surface `popover="manual"`, the `.popover.popover-interactive` classes, and an accessible name. Focus moves to its first control when it opens. Escape closes it and returns focus to the trigger; clicking or tabbing elsewhere also closes it without stealing focus from the next destination.
+
+<Example name="popover" id="with-form" />
+
+The default placement is `bottom`; `data-bs-placement` also accepts Floating UI placements such as `top`, `right-start`, or `bottom-end`. The panel flips and shifts to stay in the viewport. It does not trap focus: use a [Dialog](/components/dialog) for a modal task that must block the rest of the page.
+
+## RTL
+
+Content direction and placement follow the `dir` attribute. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="popover" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Sides
+
+`data-bs-placement` accepts `top`, `right`, `bottom` and `left`. The panel flips and shifts to stay in the viewport.
+
+<Example name="popover" id="sides" />
+
+## In dialog
+
+A popover can open from inside a dialog. Keep the popover non-modal; the dialog still owns the modal focus trap, and closing the dialog closes its popover.
+
+<Example name="popover" id="in-dialog" />
+
+## Text-only popovers
+
+Bootstrap's `data-bs-toggle="popover"` API remains available for short, noninteractive explanations. Its generated content uses tooltip semantics, so do not put focusable controls inside it.
+
+<Example name="popover" id="text-only-popovers" />
+
+## JavaScript and lifecycle
+
+Both forms are initialized by `StrapCN.init(root)`, including when the root is the trigger itself. For a panel inserted later, initialize its trigger after both trigger and surface have entered the document:
+
+```js
+const trigger = document.querySelector('[data-bs-toggle="interactive-popover"]');
+const popover = StrapCN.InteractivePopover.getOrCreateInstance(trigger);
+popover.show();
+popover.hide();
+// Before permanently removing the trigger or panel:
+popover.dispose();
+```
+
+`show.bs.interactive-popover` and `hide.bs.interactive-popover` are cancelable. `shown.bs.interactive-popover` fires after positioning and focus, and `hidden.bs.interactive-popover` fires after closing. Each event exposes the panel as `event.relatedTarget`. The component restores its attributes and removes its listeners on disposal.

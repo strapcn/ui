@@ -1,0 +1,5 @@
+.subscription-alert {
+  color: light-dark(lab(31.2288% 30.2627 40.0378), lab(98.6252% -0.635922 8.42309));
+  background: light-dark(lab(98.6252% -0.635922 8.42309), lab(15.8111% 20.9107 23.3752));
+  border-color: light-dark(lab(91.7203% -0.505269 49.9084), lab(31.2288% 30.2627 40.0378));
+}

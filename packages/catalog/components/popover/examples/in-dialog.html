@@ -1,0 +1,36 @@
+<button class="btn-outline theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#popover-dialog-host">
+  Open dialog
+</button>
+<dialog
+  class="dialog"
+  id="popover-dialog-host"
+  aria-labelledby="popover-dialog-title"
+  aria-describedby="popover-dialog-description"
+>
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="popover-dialog-title">Popover example</h2>
+    <p class="dialog-description" id="popover-dialog-description">Open the popover from the button below.</p>
+    <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close popover dialog"></button>
+  </div>
+  <div class="dialog-body">
+    <button
+      class="btn-outline theme-secondary"
+      type="button"
+      data-bs-toggle="interactive-popover"
+      data-bs-target="#popover-in-dialog"
+      data-bs-placement="bottom-start"
+    >
+      Open popover
+    </button>
+    <div
+      class="popover popover-interactive"
+      id="popover-in-dialog"
+      popover="manual"
+      role="dialog"
+      aria-labelledby="popover-in-dialog-title"
+    >
+      <h3 class="popover-header" id="popover-in-dialog-title">Popover in dialog</h3>
+      <div class="popover-body">This popover appears while the dialog is open.</div>
+    </div>
+  </div>
+</dialog>

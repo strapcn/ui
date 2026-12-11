@@ -1,0 +1,34 @@
+FROM node:24-bookworm-slim AS build
+COPY --from=oven/bun:1.4.5 /usr/local/bin/bun /usr/local/bin/bun
+WORKDIR /app
+
+# Keep the dependency layer reusable when only catalog or docs sources change.
+COPY package.json bun.lock ./
+COPY apps/docs/package.json apps/docs/
+COPY packages/catalog/package.json packages/catalog/
+COPY packages/strapcn/package.json packages/strapcn/
+RUN bun install --frozen-lockfile
+
+COPY apps/docs/ apps/docs/
+COPY packages/ packages/
+COPY examples/plain-html/ examples/plain-html/
+COPY releases/history.json releases/
+COPY scripts/check-links.mjs scripts/verify-integrity.mjs scripts/
+COPY docker/write-bunny-warmup-list.mjs docker/
+COPY LICENSE README.md THIRD_PARTY_NOTICES.md ./
+
+ENV NODE_ENV=production ASTRO_TELEMETRY_DISABLED=1
+RUN bun run build \
+    && bun run verify:integrity \
+    && bun run verify:links \
+    && test -s apps/docs/dist/pagefind/pagefind-entry.json \
+    && test -s apps/docs/dist/sitemap-index.xml \
+    && test -s apps/docs/dist/404.html \
+    && node docker/write-bunny-warmup-list.mjs \
+    && rm apps/docs/dist/_headers apps/docs/dist/_redirects
+
+FROM nginxinc/nginx-unprivileged:stable-alpine
+COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/apps/docs/dist/ /srv/strapcn/
+RUN nginx -t
+EXPOSE 8080

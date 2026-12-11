@@ -1,0 +1,48 @@
+{
+  "name": "navbar",
+  "type": "component",
+  "title": "Navbar",
+  "description": "Combine native navbar layout with a responsive Drawer.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/navbar",
+    "order": 25
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "preview": {
+        "height": 420
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "requires": ["components/nav", "components/drawer"],
+    "bootstrap": ["navbar"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 480
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "responsive navbar with a drawer panel."
+  }
+}

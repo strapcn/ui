@@ -1,0 +1,43 @@
+<div id="nav-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="nav-rtl-language">Preview language</label>
+    <select class="form-control" id="nav-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div class="contains-inline">
+    <nav
+      class="navbar sm:navbar-expand bg-1"
+      data-strapcn-navigation-menu
+      aria-label="التنقل في الموقع"
+      data-rtl-aria="nav"
+      dir="rtl"
+      lang="ar"
+    >
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/guide/introduction/" data-rtl-text="brand">ستراب سي إن</a>
+        <div class="navbar-nav nav">
+          <button class="nav-link" type="button" data-bs-toggle="menu" data-bs-reference="parent" aria-expanded="false">
+            <span data-rtl-text="start">البدء</span><span class="nav-caret" aria-hidden="true"></span>
+          </button>
+          <div class="menu" id="nav-rtl-start" dir="rtl" lang="ar" style="min-width: min(14rem, calc(100vw - 2rem))">
+            <a class="menu-item" href="/guide/introduction/" data-rtl-text="intro">مقدمة</a>
+            <a class="menu-item" href="/guide/installation/" data-rtl-text="install">التثبيت</a>
+            <a class="menu-item" href="/guide/introduction/" data-rtl-text="type">الطباعة</a>
+          </div>
+          <button class="nav-link" type="button" data-bs-toggle="menu" data-bs-reference="parent" aria-expanded="false">
+            <span data-rtl-text="components">المكوّنات</span><span class="nav-caret" aria-hidden="true"></span>
+          </button>
+          <div class="menu" id="nav-rtl-components" dir="rtl" lang="ar" style="min-width: 14rem">
+            <a class="menu-item" href="/components/alert-dialog/" data-rtl-text="dialogs">الحوارات</a>
+            <a class="menu-item" href="/components/tooltip/" data-rtl-text="tooltips">التلميحات</a>
+            <a class="menu-item" href="/components/tab/" data-rtl-text="tabs">علامات التبويب</a>
+          </div>
+          <a class="nav-link" href="/guide/introduction/" data-rtl-text="docs">التوثيق</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+</div>

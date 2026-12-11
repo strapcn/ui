@@ -1,0 +1,103 @@
+{
+  "name": "breadcrumb",
+  "type": "component",
+  "title": "Breadcrumb",
+  "description": "Show the current page within a hierarchy of links.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/breadcrumb",
+    "order": 21
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "js": "examples/reference.js",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "custom-separator",
+      "title": "Custom separator",
+      "html": "examples/custom-separator.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "dropdown",
+      "title": "Dropdown",
+      "html": "examples/dropdown.html",
+      "js": "examples/dropdown.js",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "collapsed",
+      "title": "Collapsed",
+      "html": "examples/collapsed.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "link-component",
+      "title": "Link component",
+      "html": "examples/link-component.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "css": "examples/rtl.css",
+      "js": "examples/rtl.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "breadcrumb",
+    "bootstrap": ["breadcrumb"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 440
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "page hierarchy links."
+  }
+}

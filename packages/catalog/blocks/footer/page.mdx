@@ -1,0 +1,38 @@
+---
+title: 'Footer'
+description: 'Close the page with navigation, a newsletter and legal links.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A footer closes the page with the links people expect to find: product pages, company pages, support and legal terms. Keep the columns short, the type quiet and the newsletter form optional.
+
+The examples use Acme's sample content. Newsletters and legal links point to labeled local destinations that you can replace with your own pages and mailing service.
+
+## Examples
+
+### Footer with newsletter and four columns
+
+<Example name="footer" id="footer-with-newsletter-and-four-columns" />
+
+### Compact footer with contact details
+
+<Example name="footer" id="compact-footer-with-contact-details" />
+
+## Composition
+
+Start with the brand blurb and newsletter, then let the four link columns carry the rest. Keeping the columns to four items each makes the footer easy to scan and easy to maintain.
+
+The rule above the legal row separates navigation from policy links. Leave the legal row on one line when space allows and let it wrap naturally on narrow screens.
+
+If the footer sits under a dark hero, keep it on `bg-body` or `mk-section-alt` rather than matching the hero. A quiet surface reads as a close, not another promotion.
+
+## Accessibility
+
+- Use real headings for column titles so the footer appears in the document outline.
+- Keep link text meaningful out of context: "Pricing" and "Privacy" rather than "Learn more".
+- Label the newsletter input with a visible `<label>` and announce the demo result through `role="status"`.
+- Use `mailto:` and `tel:` links so the address is actionable, and allow long addresses to wrap with `text-break`.
+- Preserve a visible focus ring on links and buttons; do not remove outlines to flatten the design.

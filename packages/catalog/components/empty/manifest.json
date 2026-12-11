@@ -1,0 +1,94 @@
+{
+  "name": "empty",
+  "type": "component",
+  "title": "Empty",
+  "description": "Explain an empty result and offer a useful next step.",
+  "categories": ["data-display"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/empty",
+    "order": 43
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "outline",
+      "title": "Outline",
+      "html": "examples/outline.html",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "background",
+      "title": "Background",
+      "html": "examples/background.html",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "inputgroup",
+      "title": "InputGroup",
+      "html": "examples/inputgroup.html",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "in-card",
+      "title": "In card",
+      "html": "examples/in-card.html",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "shadcn": "empty",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 680
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "empty states with a clear next step."
+  }
+}

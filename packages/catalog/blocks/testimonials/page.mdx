@@ -1,0 +1,47 @@
+---
+title: 'Testimonials'
+description: 'Build trust with customer quotes and ratings.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+## Overview
+
+Testimonials work when they sound like the person who said them. Use a short quote, a real name, a role and the company, and skip the stock praise that could belong to any product.
+
+The examples below keep the type small and the borders thin, so the words carry the section. Replace the quotes with feedback you have permission to publish, and check that every name and company is cleared for the page.
+
+## Examples
+
+### Three quote cards
+
+<Example name="testimonials" id="three-quote-cards" />
+
+### Featured customer story
+
+<Example name="testimonials" id="featured-customer-story" />
+
+### Centered quote with rating
+
+<Example name="testimonials" id="centered-quote-with-rating" />
+
+## Composition
+
+All three examples use the same pieces in different proportions: a quote, an attribution, and one quiet line of supporting evidence.
+
+- The grid works when you have three short quotes of similar length. Keep `h-100` and `mt-auto` on the card so the attributions line up.
+- The featured story gives one customer more room and adds a metric row. Use it when a single quote carries the argument for the page.
+- The centered quote suits a closing section. Keep it to two lines and add the rating only when the number is real.
+- Put the company in the attribution line rather than in a separate badge. It reads as one sentence and survives translation better.
+- Keep quotes in quotation marks and leave the text unedited apart from trimming the opening and closing sentence.
+
+## Accessibility
+
+- Each quote is a `<blockquote>` with the attribution in `<figcaption>`, so assistive technology announces the connection between the words and the speaker.
+- The rating has a text alternative on its container; the individual stars stay hidden from the reading order.
+- Attribution text is `14px` or larger, and the muted color meets contrast on `.mk-section-alt` in both color modes.
+- Do not rely on the avatar alone to identify a person. The name is always present as text.
+- Quotes are marked up as paragraphs, so screen reader users can skip between them without leaving the section.
+- If a testimonial links to a full case study, give the link a name that mentions the customer.

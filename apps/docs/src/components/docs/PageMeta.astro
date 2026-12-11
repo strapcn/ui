@@ -1,0 +1,86 @@
+---
+import { existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import EditLink from 'virtual:starlight/components/EditLink';
+import LastUpdated from 'virtual:starlight/components/LastUpdated';
+import { editionNames } from '../../../../../packages/catalog/catalog.mjs';
+import catalog from '../../data/catalog.json';
+import { site } from '../../site.mjs';
+import PageMetaBadges from './PageMetaBadges.astro';
+
+const pathname = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
+const [section, slug] = pathname.split('/');
+const item =
+  section === 'components' || section === 'blocks'
+    ? catalog[section].find(({ name }) => name === slug)
+    : undefined;
+const exampleEditions = item?.examples.map(({ edition }) => edition);
+const pageEdition = editionNames.findLast((edition) => exampleEditions?.includes(edition)) ?? item?.edition;
+type BadgeCopy = { label: string; description: string };
+
+const editionBadges: Record<string, BadgeCopy> = {
+  full: { label: 'Full', description: 'Includes all examples on this page and the complete strapcn library.' },
+  components: {
+    label: 'Components',
+    description: 'Includes all examples on this page, with Bootstrap, shadcn-style components and marketing blocks.'
+  },
+  lite: { label: 'Lite', description: 'Includes all examples on this page in the bundle for websites and landing pages.' }
+};
+const sourceBadges = [
+  { id: 'bootstrap', label: 'Bootstrap', description: 'This page documents a Bootstrap component, control or utility.' },
+  { id: 'shadcn', label: 'shadcn', description: 'This component is strapcn’s counterpart to a shadcn/ui component.' }
+];
+const categoryBadges: Record<string, BadgeCopy> = {
+  components: { label: 'Component', description: 'Browse the strapcn component catalog.' },
+  blocks: { label: 'Block', description: 'Browse ready-to-use layouts and sections.' },
+  guide: { label: 'Guide', description: 'Learn how to install, use and customize strapcn.' },
+  resources: { label: 'Resource', description: 'Find project information and contributor resources.' }
+};
+const categoryBadge = categoryBadges[section] ?? { label: 'Page', description: 'A page in the strapcn documentation.' };
+const badges = pageEdition
+  ? [
+      ...editionNames
+        .slice(editionNames.indexOf(pageEdition))
+        .reverse()
+        .map((id) => ({ id, ...editionBadges[id], href: `/guide/cdn/#${id}` })),
+      ...sourceBadges.filter(({ id }) => item?.sources?.includes(id))
+    ]
+  : [{ id: section, ...categoryBadge }];
+const repository = site.repository;
+
+let repoRoot = process.cwd();
+while (!existsSync(join(repoRoot, 'packages/catalog')) && dirname(repoRoot) !== repoRoot) {
+  repoRoot = dirname(repoRoot);
+}
+
+let viewUrl;
+
+if (repository && (section === 'components' || section === 'blocks') && slug) {
+  const itemPath = `packages/catalog/${section}/${slug}`;
+  const hasPage = existsSync(join(repoRoot, itemPath, 'page.mdx'));
+  const viewPath = hasPage ? `${itemPath}/page.mdx` : itemPath;
+  viewUrl = hasPage ? `${repository}/blob/main/${viewPath}` : `${repository}/tree/main/${viewPath}`;
+} else if (repository) {
+  const base = `apps/docs/src/content/docs/${section}/${slug ?? 'index'}`;
+  const source = [`${base}.md`, `${base}.mdx`].find((path) => existsSync(join(repoRoot, path))) ?? `${base}.md`;
+  viewUrl = `${repository}/blob/main/${source}`;
+}
+---
+
+<div class="docs-page-meta">
+  <PageMetaBadges {badges} />
+  <LastUpdated />
+  {viewUrl && (
+    <span class="docs-page-meta-links">
+      <EditLink />
+      <a href={viewUrl} rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12 .5a11.5 11.5 0 0 0-3.64 22.42c.58.1.79-.25.79-.56v-2.18c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.68 5.4-5.24 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"
+          ></path>
+        </svg>
+        <span>View</span>
+      </a>
+    </span>
+  )}
+</div>

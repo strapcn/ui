@@ -1,0 +1,90 @@
+---
+title: 'Context menu'
+description: 'Open a native menu at the pointer or from the keyboard.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A context menu offers actions for one specific area without moving the primary navigation. strapcn positions an existing Bootstrap `.menu` at the pointer, clamps it to the viewport and keeps the first item focused. Right-click is the familiar entry point; Shift+F10 and the Menu key provide the same menu for keyboard users.
+
+Attach `data-bs-toggle="context-menu"` and point `data-bs-target` at the menu. The trigger area should be focusable so the keyboard shortcut can reach it.
+
+## Basic
+
+<Example name="context-menu" id="a-route-area-with-a-context-menu" />
+
+The menu is shown through Bootstrap `Menu` when it is available, so its normal styling and submenu behavior stay intact. strapcn adds fixed positioning, focus transfer, viewport edge clamping and dismissal on Escape, an outside pointer press, scroll or resize. Use `StrapCN.ContextMenu.getOrCreateInstance(trigger)` when you need the instance explicitly.
+
+## Submenu
+
+A submenu groups secondary actions. Arrow keys open it; the nested menu keeps the same styling.
+
+<Example name="context-menu" id="submenu" />
+
+## Groups
+
+Use `.menu-header` for a group label and `.menu-divider` between groups. Keep each group short enough to scan.
+
+<Example name="context-menu" id="groups" />
+
+## Icons
+
+Add `.menu-item-icon` before the label. Keep the label as the accessible name.
+
+<Example name="context-menu" id="icons" />
+
+## Checkboxes
+
+Use `.selected` and `aria-checked`. Set `data-bs-auto-close="outside"` on the trigger area so selecting an item keeps the menu open; one outside click closes it.
+
+<Example name="context-menu" id="checkboxes" />
+
+## Radio
+
+A radio group uses the same selected styling. Toggle one value across the items and keep the menu open for comparison.
+
+<Example name="context-menu" id="radio" />
+
+## Destructive
+
+Mark a destructive action with `.menu-item.danger` and keep it below a divider.
+
+<Example name="context-menu" id="destructive" />
+
+## RTL
+
+Set `dir` on the menu so item order and the submenu chevron follow the language. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="context-menu" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Position
+
+The menu opens at the pointer, not against a fixed side of the trigger. It is clamped to the viewport with 8px of padding, so a right-click near an edge still shows the full menu. `Shift+F10` opens it at the bottom edge of the focused area.
+
+## Events and lifecycle
+
+`show.bs.context-menu` fires before the menu opens and is cancelable. `hide.bs.context-menu` fires before dismissal, and `hidden.bs.context-menu` follows it. Both events target the trigger element, with the menu element available as `event.relatedTarget`.
+
+```js
+const trigger = document.querySelector('[data-bs-toggle="context-menu"]');
+trigger.addEventListener('hide.bs.context-menu', () => {
+  // Persist or restore local state before the menu closes.
+});
+```
+
+The component guesses nothing about the menu contents. Use real buttons or links for actions. Bootstrap's default automatic dismissal closes the menu after an action; a canceled `hide.bs.context-menu` event keeps it open.
+
+## Accessibility
+
+Use a visible label or `aria-label` to describe the area that owns the menu. Keep menu items short and avoid duplicating the same action under different names. The trigger receives `aria-controls` and `aria-expanded`, and the first focusable item receives focus when the menu opens.
+
+Right-click is never the only route: document the Shift+F10 / Menu key shortcut and keep the area reachable with Tab. Do not attach the component to the whole page if only one region needs the actions.
+
+## Related
+
+- [Menu](/components/menu) for the underlying native menu behavior
+- [Command](/components/command) when the user should search a larger action list
+- [List group](/components/list-group) for persistent rows of actions

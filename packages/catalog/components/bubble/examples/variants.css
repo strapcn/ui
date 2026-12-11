@@ -1,0 +1,14 @@
+.bubble-ghost-copy p {
+  margin: 0;
+}
+.bubble-ghost-copy p + p {
+  margin-top: 1rem;
+}
+.bubble-ghost-copy code {
+  padding: 0.125rem 0.25rem;
+  color: inherit;
+  border-radius: 0.125rem;
+  background: var(--bs-bg-1);
+  border: 0;
+  font-size: 0.9em;
+}

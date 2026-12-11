@@ -1,0 +1,49 @@
+---
+title: 'Aspect ratio'
+description: 'Constrain media to a chosen width-to-height ratio.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Aspect ratios reserve a predictable shape for images, video, or other content as the available width changes. Bootstrap's ratio utilities use the native `aspect-ratio` property and need no JavaScript.
+
+<Example name="aspect-ratio" id="reference" />
+
+## Usage
+
+Set a width on the ratio container. Position a full-size image or video inside it and choose `object-fit: cover` when cropping is appropriate. The ratio applies to the container, not to the underlying file.
+
+| Utility       | Width to height               |
+| ------------- | ----------------------------- |
+| `.ratio-1x1`  | 1:1                           |
+| `.ratio-4x3`  | 4:3                           |
+| `.ratio-16x9` | 16:9                          |
+| `.ratio-21x9` | 21:9                          |
+| `.ratio-auto` | The element's intrinsic ratio |
+
+For another proportion, override `--bs-ratio` with a CSS ratio such as `9 / 16`. The rendered examples use no JavaScript; only the RTL language selector needs a script.
+
+## Square
+
+Use `.ratio-1x1` when the width and height should remain equal.
+
+<Example name="aspect-ratio" id="square" />
+
+## Portrait
+
+For a custom ratio, override `--bs-ratio` on an existing ratio utility. This example uses nine units of width for sixteen units of height.
+
+<Example name="aspect-ratio" id="portrait" />
+
+## RTL
+
+Ratio utilities work in either direction. The caption below follows the selected language; see the [RTL guide](/guide/rtl/) for document setup.
+
+<Example name="aspect-ratio" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Bootstrap ratios
+
+Bootstrap also provides `.ratio-4x3`, `.ratio-21x9`, and `.ratio-auto`. The [Bootstrap aspect ratio utility guide](https://getbootstrap.com/docs/6.0/utilities/aspect-ratio/) covers those options.

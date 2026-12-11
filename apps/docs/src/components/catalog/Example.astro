@@ -1,0 +1,179 @@
+---
+import { Code } from '@astrojs/starlight/components';
+import catalog from '../../data/catalog.json';
+import marketing from '../../data/marketing.json';
+const details = import.meta.glob('../../data/items/*/*.json', {import:'default'});
+
+interface Props {
+  name: string;
+  id: string;
+  controls?: boolean;
+}
+
+const { name, id, controls = false } = Astro.props;
+const collections = Astro.url.pathname.includes('/blocks/')
+  ? [...catalog.blocks, ...catalog.components]
+  : [...catalog.components, ...catalog.blocks];
+const candidates = collections.filter((entry) => entry.name === name);
+const item =
+  candidates.find((entry) => entry.examples?.some((example) => example.id === id)) ?? candidates[0];
+const loadItem = item && details['../../data/items/' + item.type + 's/' + name + '.json'];
+const examples = loadItem && await loadItem() as {id:string, title:string, preview:string, previewHeight:number|null, html:string, css:string, js:string}[];
+const example = examples?.find(entry => entry.id === id);
+
+if (!item || !example) {
+  throw new Error(`Unknown catalog example: ${name}/${id}`);
+}
+
+const itemId = item.type + 's/' + name;
+const previewId = itemId + '/' + id;
+const liteCss = marketing.items.includes(itemId) ? `/cdn/${catalog.version}/${marketing.cssFile}` : '';
+const liteJs = (marketing.scripts as Record<string, string | undefined>)[previewId];
+const fixedHeight = example.previewHeight ?? null;
+const showControls = item.type === 'block' || controls;
+const panels = [
+  { id: 'html', label: 'HTML', language: 'html', code: example.html },
+  ...(example.css ? [{ id: 'css', label: 'CSS', language: 'css', code: example.css }] : []),
+  ...(example.js ? [{ id: 'js', label: 'JavaScript', language: 'js', code: example.js }] : []),
+  ...(liteCss ? [{ id: 'lite-css', label: 'Lite CSS', source: liteCss }] : []),
+  ...(liteJs ? [{ id: 'lite-js', label: 'Lite JS', language: 'js', code: liteJs }] : [])
+];
+const peek = example.html.split('\n').slice(0, 7).join('\n');
+---
+
+<section class="docs-example" data-example data-example-id={previewId} data-example-kind={item.type}>
+  <div
+    class="docs-example__preview"
+    data-example-preview
+    data-preview-id={previewId}
+    data-preview-fixed={fixedHeight ? 'true' : undefined}
+  >
+    {showControls && (
+      <div class="docs-example__preview-bar">
+        <div class="docs-example__preview-meta">
+        <span class="docs-example__preview-label">Preview</span>
+      </div>
+      <div class="docs-example__preview-toolbar" role="toolbar" aria-label="Preview size">
+        <button class="docs-preview-button" type="button" data-preview-size="mobile" aria-label="Mobile preview" title="Mobile">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <rect x="7" y="2" width="10" height="20" rx="2"></rect>
+            <path d="M11 18h2"></path>
+          </svg>
+        </button>
+        <button class="docs-preview-button" type="button" data-preview-size="tablet" aria-label="Tablet preview" title="Tablet">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+            <path d="M11 18h2"></path>
+          </svg>
+        </button>
+        <button class="docs-preview-button" type="button" data-preview-size="desktop" aria-label="Desktop preview" title="Desktop">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="M8 12h8"></path>
+          </svg>
+        </button>
+        <span class="docs-preview-separator" aria-hidden="true"></span>
+        <button class="docs-preview-button" type="button" data-preview-full aria-label="Open full-width preview" aria-expanded="false" title="Full-width preview">
+          <svg class="docs-preview-expand-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"></path>
+          </svg>
+          <svg class="docs-preview-collapse-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M8 3v3a2 2 0 0 1-2 2H3M16 3v3a2 2 0 0 0 2 2h3M8 21v-3a2 2 0 0 0-2-2H3M16 21v-3a2 2 0 0 1 2-2h3"></path>
+          </svg>
+        </button>
+        <button class="docs-preview-button" type="button" data-preview-refresh aria-label="Refresh preview" title="Refresh">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.6-6.4"></path>
+            <path d="M21 3v6h-6"></path>
+          </svg>
+        </button>
+        <a class="docs-preview-open" href={example.preview} target="_blank" rel="noopener noreferrer" aria-label="Open preview in a new tab">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M15 3h6v6"></path>
+            <path d="M10 14 21 3"></path>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          </svg>
+          <span>Open in New Tab</span>
+        </a>
+        <button class="docs-preview-button" type="button" data-preview-close aria-label="Close full-width preview" title="Close preview" hidden>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    )}
+    <div class="docs-example__canvas" data-preview-canvas>
+      <iframe
+        title={`${item.title} ${example.title} preview`}
+        src={example.preview}
+        loading="lazy"
+        data-preview-iframe
+        style={fixedHeight ? `height: ${fixedHeight}px` : undefined}
+      ></iframe>
+    </div>
+  </div>
+
+  <div class="docs-example__code" data-example-code>
+    <div class="docs-example__code-peek" data-code-peek>
+      <Code code={peek} lang="html" />
+      <div class="docs-example__code-fade"></div>
+      <button class="docs-example__code-toggle" type="button" data-code-toggle aria-expanded="false">View Code</button>
+    </div>
+
+    <div class="docs-example__code-full" data-code-full hidden>
+      <div class="docs-example__toolbar">
+        <div class="docs-example__tabs" role="tablist" aria-label={`${item.title} ${example.title} code`}>
+          {
+            panels.map((panel, index) => (
+              <button
+                class="docs-example__tab"
+                type="button"
+                role="tab"
+                data-code-tab={panel.id}
+                aria-selected={index === 0 ? 'true' : 'false'}
+                aria-controls={`code-${name}-${id}-${panel.id}`}
+              >
+                {panel.label}
+              </button>
+            ))
+          }
+        </div>
+        <button class="docs-example__copy" type="button" aria-label="Copy code" data-copy-example>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+            <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+          </svg>
+          <span>Copy</span>
+        </button>
+      </div>
+      {
+        panels.map((panel, index) => (
+          <div
+            class="docs-example__panel"
+            data-code-panel={panel.id}
+            id={`code-${name}-${id}-${panel.id}`}
+            role="tabpanel"
+            hidden={index !== 0}
+          >
+            {'source' in panel ? (
+              <div class="docs-example__asset">
+                <p>Add this stylesheet once after Lite. <a href={panel.source} download>Download CSS</a></p>
+                <pre><code data-code-source={panel.source}>Loading CSS…</code></pre>
+              </div>
+            ) : (
+              <>
+                <Code code={panel.code} lang={panel.language} />
+                <code hidden data-raw-code>{panel.code}</code>
+              </>
+            )}
+          </div>
+        ))
+      }
+      <div class="docs-example__code-footer">
+        <button class="docs-example__code-toggle" type="button" data-code-close>Hide Code</button>
+      </div>
+    </div>
+  </div>
+</section>

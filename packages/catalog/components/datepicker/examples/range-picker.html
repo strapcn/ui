@@ -1,0 +1,44 @@
+<form id="form-date-range">
+  <div
+    data-strapcn-date-range
+    data-strapcn-range-stack
+    data-strapcn-range-stay-open
+    data-strapcn-range-selected-label="selected"
+    data-strapcn-range-separator=" - "
+  >
+    <p class="form-label" id="date-range-label">Date range</p>
+    <button
+      class="btn-outline theme-secondary strapcn-date-range-trigger"
+      id="date-range-trigger"
+      type="button"
+      data-bs-toggle="datepicker"
+      data-bs-selection-mode="multiple-ranged"
+      data-bs-display-months-count="2"
+      data-bs-first-weekday="0"
+      data-bs-placement="auto"
+      data-strapcn-calendar
+      data-strapcn-calendar-caption="static"
+      aria-labelledby="date-range-label date-range-value"
+    >
+      <svg
+        aria-hidden="true"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <path d="M16 2v4M8 2v4M3 10h18" />
+      </svg>
+      <span id="date-range-value" data-bs-datepicker-display data-bs-datepicker-end-placeholder="Choose an end date"
+        >Choose a date range</span
+      >
+    </button>
+    <input type="hidden" name="start_date" data-strapcn-range-start />
+    <input type="hidden" name="end_date" data-strapcn-range-end />
+  </div>
+</form>

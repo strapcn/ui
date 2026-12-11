@@ -1,0 +1,74 @@
+{
+  "name": "progress",
+  "type": "component",
+  "title": "Progress",
+  "description": "Expose a measured value as a labeled progress bar.",
+  "categories": ["feedback"],
+  "requirements": ["strapcn base CSS"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "bootstrap": true,
+    "docs": "/components/progress",
+    "previewHeight": 420,
+    "order": 8
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html"
+    },
+    {
+      "id": "values",
+      "title": "Values",
+      "html": "examples/values.html"
+    },
+    {
+      "id": "label",
+      "title": "Label",
+      "html": "examples/label.html",
+      "css": "examples/label.css"
+    },
+    {
+      "id": "controlled",
+      "title": "Controlled",
+      "html": "examples/controlled.html",
+      "js": "examples/controlled.js"
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js"
+    },
+    {
+      "id": "file-upload-list",
+      "title": "File upload list",
+      "html": "examples/file-upload-list.html"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "shadcn": "progress",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 580
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "labeled measured values."
+  }
+}

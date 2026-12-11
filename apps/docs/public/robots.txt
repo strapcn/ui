@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://strapcn.com/sitemap-index.xml

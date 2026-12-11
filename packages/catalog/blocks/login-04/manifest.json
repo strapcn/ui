@@ -1,0 +1,42 @@
+{
+  "name": "login-04",
+  "type": "block",
+  "title": "Login 04",
+  "description": "A split card pairing an email and password form with an image and three social sign-in options.",
+  "categories": ["authentication"],
+  "requirements": ["strapcn Full CSS", "strapcn Full JavaScript"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/login-04",
+    "preview": "/previews/blocks/login-04.html",
+    "previewHeight": 640,
+    "order": 4
+  },
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "html": "examples/default.html",
+      "preview": {
+        "legacyPath": true,
+        "align": "center",
+        "height": 640,
+        "demo": "authentication"
+      }
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "family": "login",
+    "legacyAssets": true
+  },
+  "overview": {
+    "summary": "a login card with an image.",
+    "order": 4
+  }
+}

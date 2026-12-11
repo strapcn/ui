@@ -1,0 +1,54 @@
+---
+title: 'Checkpoint'
+description: 'Mark a turn you can return to and restore it.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A checkpoint marks a point in the conversation you can return to. It composes the [Marker](/components/marker) separator with a [Button](/components/button). Restore keeps that turn and drops every message after it.
+
+## Basic
+
+Put the checkpoint after the turn it belongs to. The label names the saved state, and the Restore button says what will happen.
+
+<Example name="checkpoint" id="basic" />
+
+## After a turn
+
+A checkpoint follows the reply it saves. The conversation above it stays in place; restoring the checkpoint removes the turns below it.
+
+<Example name="checkpoint" id="after-a-turn" />
+
+## Restore confirmation
+
+Restoring removes later messages, so ask before the thread changes. Open a native dialog from the checkpoint button and keep the warning in the dialog description.
+
+<Example name="checkpoint" id="restore-confirmation" />
+
+## Accessibility
+
+- The marker label names the saved state; the Restore button repeats that label in its accessible name, so several checkpoints stay distinguishable.
+- Restore is a real button, not a styled span. It keeps the browser's focus and activation behavior.
+- A confirmation dialog uses `aria-labelledby` and `aria-describedby` for its title and warning, and moves focus into the dialog when it opens.
+- The bookmark icon is decorative and hidden with `aria-hidden="true"`.
+- Do not announce a restored thread only through color. Update the visible conversation and move focus to the last remaining turn.
+
+## Composition
+
+```text
+Checkpoint
+└── Marker (data-variant="separator")
+    ├── Marker icon (decorative)
+    ├── Label
+    └── Restore button
+```
+
+| Part                | Contract                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------ |
+| `.chat-marker`      | A marker row. `data-variant="separator"` adds the lines around the checkpoint label.             |
+| `.chat-marker-icon` | Decorative icon slot, hidden from assistive technology.                                          |
+| `.btn-outline`      | The Restore action with `theme-secondary` and `btn-xs`.                                          |
+| `dialog.dialog`     | Optional confirmation surface. Use `.dialog-header`, `.dialog-description` and `.dialog-footer`. |
+
+A checkpoint is application data. The UI does not restore a thread by itself; the application replaces the message list with the turns up to and including the checkpoint.

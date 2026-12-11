@@ -1,0 +1,204 @@
+@mixin base {
+  .chart-card {
+    --chart-standard: var(--bs-primary-bg);
+    --chart-fragile: color-mix(in oklab, var(--bs-primary-bg) 62%, var(--bs-bg-body));
+    --chart-series-color: var(--chart-standard);
+    max-width: 40rem;
+  }
+
+  .chart-card[data-chart-selected='fragile'] {
+    --chart-series-color: var(--chart-fragile);
+  }
+
+  .chart-card .chart-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .chart-series {
+    display: flex;
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.625rem;
+  }
+
+  .chart-series button {
+    display: grid;
+    gap: 0.125rem;
+    min-width: 5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+    color: var(--bs-fg-2);
+    text-align: start;
+    background: transparent;
+    border: 0;
+  }
+
+  .chart-series button:first-child {
+    border-inline-end: 1px solid var(--bs-border-color);
+    border-start-start-radius: 0.625rem;
+    border-end-start-radius: 0.625rem;
+  }
+
+  .chart-series button:last-child {
+    border-start-end-radius: 0.625rem;
+    border-end-end-radius: 0.625rem;
+  }
+
+  .chart-series button:is(:hover, [aria-pressed='true']) {
+    color: var(--bs-fg-body);
+    background: var(--bs-bg-1);
+  }
+
+  .chart-series strong {
+    font-size: 1rem;
+    color: var(--bs-fg-body);
+  }
+
+  .chart-plot {
+    position: relative;
+  }
+
+  .chart-bars {
+    display: flex;
+    gap: 0.375rem;
+    height: clamp(9rem, 32vw, 13rem);
+    background-image: linear-gradient(to top, transparent calc(100% - 1px), var(--bs-border-color) 0);
+    background-size: 100% 25%;
+    border-block-end: 1px solid var(--bs-border-color);
+  }
+
+  .chart-point {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+    padding: 0 0.25rem;
+    color: var(--bs-fg-2);
+    background: transparent;
+    border: 0;
+    border-radius: 0.375rem 0.375rem 0 0;
+  }
+
+  .chart-point[data-active] {
+    background: color-mix(in oklab, var(--bs-fg-body) 5%, transparent);
+  }
+
+  .chart-point:focus-visible,
+  .chart-series button:focus-visible {
+    z-index: 1;
+    outline: 2px solid var(--shadcn-ring);
+    outline-offset: -2px;
+  }
+
+  .chart-bar {
+    width: min(100%, 4rem);
+    height: var(--chart-value);
+    background: var(--chart-series-color);
+    border-radius: var(--bs-radius-3) var(--bs-radius-3) 0 0;
+  }
+
+  .chart-bar-label {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    padding-top: 0.25rem;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .chart-tooltip {
+    position: absolute;
+    z-index: 2;
+    min-width: 8rem;
+    max-width: 100%;
+    padding: 0.375rem 0.625rem;
+    font-size: 0.75rem;
+    color: var(--bs-fg-body);
+    background: var(--bs-bg-body);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.5rem;
+    box-shadow: var(--overlay-shadow-md);
+  }
+
+  .chart-tooltip-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--bs-fg-2);
+  }
+
+  .chart-tooltip .chart-swatch {
+    width: 0.5rem;
+    height: 0.5rem;
+    margin: 0;
+    background: var(--chart-series-color);
+  }
+
+  .chart-tooltip-row strong {
+    color: var(--bs-fg-body);
+  }
+
+  .chart-series[hidden],
+  .chart-tooltip[hidden] {
+    display: none;
+  }
+
+  .chart-donut {
+    width: 7rem;
+    aspect-ratio: 1;
+    background: conic-gradient(
+      var(--bs-primary-bg) 0 62%,
+      color-mix(in oklab, var(--bs-primary-bg) 55%, var(--bs-bg-body)) 62% 100%
+    );
+    border-radius: 50%;
+    -webkit-mask: radial-gradient(circle, transparent 54%, #000 55%);
+    mask: radial-gradient(circle, transparent 54%, #000 55%);
+  }
+
+  .chart-swatch {
+    display: inline-block;
+    width: 0.75rem;
+    height: 0.75rem;
+    margin-inline-end: 0.5rem;
+    border-radius: 2px;
+  }
+
+  .chart-swatch-standard {
+    background-color: var(--bs-primary-bg);
+  }
+
+  .chart-swatch-fragile {
+    background-color: color-mix(in oklab, var(--bs-primary-bg) 55%, var(--bs-bg-body));
+  }
+
+  .chart-line {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 320 / 60;
+    overflow: visible;
+  }
+
+  .chart-grid {
+    stroke: var(--bs-border-color);
+    stroke-width: 1;
+  }
+
+  .chart-line-path {
+    fill: none;
+    stroke: var(--bs-primary-bg);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .chart-dot {
+    fill: var(--bs-primary-bg);
+  }
+}

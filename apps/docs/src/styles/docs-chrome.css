@@ -1,0 +1,686 @@
+@import './docs-tokens.css';
+
+:root {
+  --docs-topbar-height: 60px;
+  --sl-nav-height: 60px;
+  --sl-sidebar-width: 14.375rem;
+  --sl-content-width: 50rem;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+header.header,
+html[data-has-sidebar] header.header {
+  padding: 0;
+  background: var(--docs-bg);
+  border-bottom: 1px solid var(--docs-border);
+}
+
+/* Block pages have no right-hand TOC. Give the main column the old docs
+   width instead of leaving the removed TOC space empty. */
+.main-frame[data-wide-content] {
+  --sl-content-width: 72rem;
+}
+
+.docs-topbar {
+  height: 100%;
+  background: var(--docs-bg);
+}
+
+.docs-topbar-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 280px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  max-width: 1440px;
+  height: 100%;
+  padding-inline: 24px;
+  margin-inline: auto;
+}
+
+.docs-topbar-start {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  min-width: 0;
+}
+
+.docs-topbar-brand .site-title {
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--docs-fg);
+}
+
+.docs-topbar-brand .site-title img {
+  width: 30px;
+  height: 30px;
+}
+
+.docs-topbar-links {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.docs-topbar-links a {
+  font-size: 14px;
+  color: var(--docs-fg-muted);
+  text-decoration: none;
+}
+
+.docs-topbar-links a:hover,
+.docs-topbar-links a[aria-current='page'] {
+  color: var(--docs-fg);
+}
+
+.docs-topbar-links a[aria-current='page'] {
+  font-weight: 600;
+}
+
+.docs-topbar-search {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 280px;
+  justify-self: center;
+}
+
+.docs-topbar-search site-search {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.docs-topbar-search site-search > button {
+  display: flex;
+  gap: 0;
+  align-items: center;
+  width: 100%;
+  height: 32px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--docs-fg-muted);
+  text-align: start;
+  cursor: pointer;
+  background: var(--docs-bg);
+  border: 1px solid var(--docs-border);
+  border-radius: 10px;
+  box-shadow: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.docs-topbar-search site-search > button:hover {
+  color: var(--docs-fg);
+  border-color: var(--docs-border-strong);
+}
+
+.docs-topbar-search site-search > button:focus-visible {
+  border-color: var(--docs-fg);
+  outline: 0;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--docs-fg) 12%, transparent);
+}
+
+.docs-topbar-search site-search > button svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: 10px;
+}
+
+.docs-topbar-search site-search > button span {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 8px;
+  font-size: 0;
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.docs-topbar-search site-search > button span::after {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  content: 'Search docs...';
+}
+
+.docs-topbar-search site-search > button > kbd {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  margin-inline: auto 6px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--docs-fg-muted);
+  background: var(--docs-bg-muted);
+  border: 0;
+  border-radius: 6px;
+}
+
+.docs-topbar-search site-search > button > kbd > kbd {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.docs-topbar-actions {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  justify-self: end;
+}
+
+.docs-social {
+  display: flex;
+  align-items: center;
+}
+
+.docs-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--docs-fg-muted);
+  text-decoration: none;
+  border-radius: var(--docs-radius);
+}
+
+.docs-social a:hover {
+  color: var(--docs-fg);
+  background: var(--docs-accent);
+}
+
+.docs-social a svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* The navigation toggle aligns with the other topbar controls. */
+.docs-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--docs-fg-muted);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--docs-radius);
+}
+
+.docs-menu-toggle:hover,
+.docs-menu-toggle:focus-visible {
+  color: var(--docs-fg);
+  background: var(--docs-accent);
+}
+
+.docs-menu-toggle:focus-visible {
+  outline: 2px solid var(--docs-fg);
+  outline-offset: -2px;
+}
+
+.docs-menu-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.docs-menu-close {
+  display: none;
+}
+
+.docs-menu-toggle[aria-expanded='true'] .docs-menu-open {
+  display: none;
+}
+
+.docs-menu-toggle[aria-expanded='true'] .docs-menu-close {
+  display: block;
+}
+
+.docs-version {
+  position: relative;
+}
+
+.docs-version summary {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 5px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--docs-fg-muted);
+  cursor: pointer;
+  background: transparent;
+  border-radius: var(--docs-radius);
+  list-style: none;
+}
+
+.docs-version summary::-webkit-details-marker {
+  display: none;
+}
+
+.docs-version summary:hover,
+.docs-version[open] summary {
+  color: var(--docs-fg);
+  background: var(--docs-accent);
+}
+
+.docs-version summary svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.12s ease;
+}
+
+.docs-version[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.docs-version-beta {
+  padding: 0 5px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--docs-fg-muted);
+  border: 1px solid var(--docs-border);
+  border-radius: 999px;
+}
+
+.docs-version-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 6px);
+  z-index: 1040;
+  min-width: 208px;
+  padding: 4px;
+  color: var(--docs-fg);
+  background: var(--docs-menu-bg);
+  border: 1px solid var(--docs-border);
+  border-radius: 10px;
+  box-shadow: var(--docs-menu-shadow);
+}
+
+.docs-menu-label,
+.docs-menu-current,
+.docs-menu-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  border-radius: 8px;
+}
+
+.docs-menu-label {
+  padding-block: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--docs-fg-muted);
+}
+
+.docs-menu-current {
+  min-height: 28px;
+  font-weight: 600;
+  color: var(--docs-fg);
+}
+
+.docs-menu-note {
+  display: block;
+  padding: 0 6px 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--docs-fg-muted);
+}
+
+.docs-menu-item {
+  min-height: 28px;
+  color: var(--docs-fg);
+  text-decoration: none;
+}
+
+.docs-menu-item:hover,
+.docs-menu-item:focus-visible {
+  background: var(--docs-accent);
+}
+
+.docs-theme {
+  position: relative;
+}
+
+.docs-theme-picker {
+  position: relative;
+}
+
+.docs-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--docs-fg-muted);
+  cursor: pointer;
+  background: transparent;
+  border-radius: var(--docs-radius);
+  list-style: none;
+}
+
+.docs-theme-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.docs-theme-toggle:hover,
+.docs-theme-picker[open] .docs-theme-toggle {
+  color: var(--docs-fg);
+  background: var(--docs-accent);
+}
+
+.docs-theme-icon {
+  display: none;
+  font-size: 16px;
+}
+
+.docs-theme-picker[data-theme-current='light'] [data-theme-icon='light'],
+.docs-theme-picker[data-theme-current='dark'] [data-theme-icon='dark'],
+.docs-theme-picker[data-theme-current='auto'] [data-theme-icon='auto'] {
+  display: block;
+}
+
+.docs-theme-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 6px);
+  z-index: 1041;
+  min-width: 168px;
+  padding: 4px;
+  color: var(--docs-fg);
+  background: var(--docs-menu-bg);
+  border: 1px solid var(--docs-border);
+  border-radius: 10px;
+  box-shadow: var(--docs-menu-shadow);
+}
+
+.mobile-preferences .docs-theme-menu {
+  inset-block-start: auto;
+  inset-block-end: calc(100% + 6px);
+}
+
+.docs-theme-option {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  min-height: 28px;
+  padding: 4px 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--docs-fg);
+  text-align: start;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+}
+
+.docs-theme-option:hover,
+.docs-theme-option:focus-visible {
+  background: var(--docs-accent);
+}
+
+.docs-theme-option > i:first-child {
+  font-size: 16px;
+  color: var(--docs-fg-muted);
+}
+
+.docs-theme-check {
+  margin-inline-start: auto;
+  font-size: 16px;
+  opacity: 0;
+}
+
+.docs-theme-option[aria-checked='true'] .docs-theme-check {
+  opacity: 1;
+}
+
+.docs-footer {
+  padding: 48px 0;
+  color: var(--docs-fg-muted);
+  border-top: 1px solid var(--docs-border);
+}
+
+.docs-footer-inner {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 32px;
+  max-width: 1440px;
+  padding-inline: 24px;
+  margin-inline: auto;
+}
+
+.docs-footer-about {
+  max-width: 280px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.docs-footer-brand {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--docs-fg);
+  text-decoration: none;
+}
+
+.docs-footer-brand img {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.docs-footer-about p {
+  margin: 0 0 8px;
+}
+
+.docs-footer-beta {
+  display: inline-block;
+  padding: 0 5px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--docs-fg-muted);
+  border: 1px solid var(--docs-border);
+  border-radius: 999px;
+  vertical-align: 1px;
+}
+
+.docs-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.docs-footer a:hover {
+  color: var(--docs-fg);
+  text-decoration: underline;
+}
+
+.docs-footer-column h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--docs-fg);
+}
+
+.docs-footer-column ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.docs-footer-column li {
+  margin-bottom: 7px;
+  font-size: 14px;
+}
+
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .docs-topbar-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 17vw) minmax(0, 1fr);
+    gap: 8px;
+    padding-inline: 16px;
+  }
+
+  .docs-topbar-start {
+    gap: 12px;
+  }
+
+  .docs-topbar-links {
+    gap: 8px;
+  }
+}
+
+/* Keep the primary links available when the documentation sidebar docks. */
+@media (min-width: 50rem) and (max-width: 1023.98px) {
+  .docs-topbar-inner {
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    gap: 12px;
+    padding-inline: 16px;
+  }
+
+  .docs-topbar-start,
+  .docs-topbar-links {
+    gap: 10px;
+  }
+}
+
+.docs-mobile-links {
+  display: none;
+}
+
+@media (width < 50rem) {
+  .docs-topbar-links,
+  .docs-social,
+  .docs-version {
+    display: none;
+  }
+
+  .docs-topbar-inner {
+    --docs-mobile-control: 44px;
+    grid-template-columns: minmax(0, 1fr) var(--docs-mobile-control) max-content;
+    gap: 4px;
+    padding-inline: 12px;
+  }
+
+  .docs-topbar-actions {
+    gap: 4px;
+  }
+
+  .docs-topbar-search site-search > button,
+  .docs-theme-toggle,
+  .docs-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--docs-mobile-control);
+    height: var(--docs-mobile-control);
+  }
+
+  .docs-topbar-search site-search > button {
+    padding: 0;
+    background: transparent;
+    border-color: transparent;
+    border-radius: var(--docs-radius);
+  }
+
+  .docs-topbar-search site-search > button svg {
+    width: 18px;
+    height: 18px;
+    margin-inline-start: 0;
+  }
+
+  .docs-theme-icon {
+    font-size: 18px;
+  }
+
+  .docs-topbar-search site-search > button span,
+  .docs-topbar-search site-search > button kbd {
+    display: none;
+  }
+
+  .docs-mobile-links {
+    display: grid;
+    gap: 2px;
+  }
+
+  .sidebar-pane[data-docked] .docs-mobile-links {
+    padding-block-end: 0.75rem;
+    border-block-end: 1px solid var(--docs-border);
+  }
+
+  .sidebar .docs-mobile-links a {
+    min-height: 44px;
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .docs-footer-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .docs-footer-about {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Docs page titles use the Bootstrap 6 heading scale. */
+html:not([data-has-hero]) main h1 {
+  font-size: var(--sl-text-h1);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+/* Sidebar group labels are quieter than their child links. */
+.sidebar .group-label .large {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--docs-fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}

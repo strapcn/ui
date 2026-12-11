@@ -1,0 +1,76 @@
+{
+  "name": "sheet",
+  "type": "component",
+  "title": "Sheet",
+  "description": "Open a side panel with the native Drawer and a complete footer.",
+  "categories": ["overlays"],
+  "requirements": ["strapcn base CSS", "strapcn base JavaScript"],
+  "meta": {
+    "docs": "/components/sheet",
+    "order": 36
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      },
+      "js": "examples/basic.js"
+    },
+    {
+      "id": "filters",
+      "title": "Filters",
+      "html": "examples/filters.html",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    },
+    {
+      "id": "side",
+      "title": "Side",
+      "html": "examples/side.html",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    },
+    {
+      "id": "no-close-button",
+      "title": "No Close Button",
+      "html": "examples/no-close-button.html",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "requires": ["components/drawer"],
+    "shadcn": "sheet"
+  },
+  "overview": {
+    "summary": "edge panels built on the Drawer."
+  }
+}

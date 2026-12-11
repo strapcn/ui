@@ -1,0 +1,51 @@
+---
+title: 'Scroll area'
+description: 'Bound a region with native overflow, a focus target and quiet scrollbars.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A scroll area is a region with its own scroll position inside a larger page. There is no custom scroll-area widget; use native overflow, a fixed maximum size and a keyboard-focusable container. Then style the scrollbar quietly so it does not compete with the content.
+
+The documentation itself uses thin, themed scrollbars with a Firefox fallback. The same approach works for a notes panel, a long menu or a compact table wrapper.
+
+## Vertical
+
+The region has a name, a visible focus treatment and enough text to scroll. Tab into it, then use Arrow keys, Page Up/Page Down, Home and End. Its max height keeps the surrounding card stable.
+
+<Example name="scroll-area" id="vertical" />
+
+## Horizontal
+
+A horizontal strip needs `overflow-x: auto` and cards that do not shrink. Keep the region focusable and scrollable by keyboard.
+
+<Example name="scroll-area" id="horizontal" />
+
+## RTL
+
+A horizontal scroll region takes the writing direction of its container. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="scroll-area" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Sizing and nesting
+
+Set a `max-height` or `max-width`, not both a fixed height and `overflow: hidden`. Let the content define the scroll range. Keep the scrollbar gutter stable so the text does not shift when the scrollbar appears.
+
+Avoid nesting scroll areas inside one another; the wheel and keyboard can become ambiguous. If a table needs horizontal scrolling, wrap the table rather than the whole page.
+
+## Accessibility
+
+- Make the region focusable with `tabindex="0"` only when it can actually scroll.
+- Give it `role="region"` and an accessible name.
+- Keep a visible `:focus-visible` outline; do not remove it without an equivalent.
+- Do not trap the wheel or intercept Arrow keys; native scrolling is the feature.
+- Check that all content is reachable by keyboard and that the last item is not clipped.
+
+## Related
+
+- [Bootstrap overflow utilities](https://getbootstrap.com/docs/6.0/utilities/overflow/)
+- [Sidebar](/components/sidebar)
+- [Tables](/components/table/)

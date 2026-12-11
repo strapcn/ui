@@ -1,0 +1,41 @@
+---
+title: CDN and self-hosting
+description: Choose a StrapCN edition and copy its versioned CSS and JavaScript.
+---
+
+import EditionInstall from '../../../components/catalog/EditionInstall.astro';
+import catalog from '../../../data/catalog.json';
+
+Choose one pair for the whole page. Every edition includes its Bootstrap foundation. Snippets use the npm version and integrity hashes of this build. The local CDN mirror also works before publication to npm.
+
+The edition badges below each component or block title show which bundles include all the examples on that page.
+
+## Full
+
+Use Full for every component and block, including AI, complete sidebar layouts, login and signup. Existing `dist/blocks/` URLs remain available for previously copied pages.
+
+<EditionInstall edition="full" showCatalog />
+
+## Components
+
+Use Components for the complete Bootstrap stack, all supported shadcn/ui equivalents, and the marketing blocks. This includes Command, Sidebar, Calendar and Data Table.
+
+<EditionInstall edition="components" showCatalog />
+
+## Lite
+
+Use Lite for public websites and landing pages. It includes responsive utilities, navigation, overlays, basic tables, and form controls.
+
+<EditionInstall edition="lite" showCatalog />
+
+### Use marketing blocks with Lite
+
+On a [marketing block page](/blocks/hero/), select **View Code** to copy the HTML and **Lite CSS**. Add the CSS after the Lite stylesheet once per site. It covers all 16 marketing blocks and their icons. For the [Team carousel](/blocks/team/), also copy the **Lite JS** tab and load it after the markup.
+
+For self-hosting, the same copyable assets are available as `dist/blocks/marketing.css` and `dist/blocks/team.js` in the full ZIP.
+
+## Self-hosting
+
+Download the <a href={catalog.bundle}>full ZIP</a> and copy its `dist/` directory to your server. Reference your chosen files at that location. Use the matching RTL CSS for a right-to-left page. Each edition shares its JS between directions.
+
+The archive includes component and block markup. Replace sample destinations and images with your own and connect forms to your own endpoints. Preview-only confirmations run in the documentation. Versioned files are suitable for immutable caching. Revalidate the HTML that references them.

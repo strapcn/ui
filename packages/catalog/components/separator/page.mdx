@@ -1,0 +1,64 @@
+---
+title: 'Separator'
+description: 'Divide content with native rules, .vr and explicit roles.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A separator is a structural line between groups. Use a native `<hr>` for a horizontal break, `.vr` for a vertical rule inside a flex row, or `.divider` when a project-styled line is appropriate. The line is visual; the grouping in the markup is what assistive technology follows.
+
+Do not use a separator as the only way to create space. Start with margins and padding, then add a line when it clarifies a boundary.
+
+## Horizontal
+
+A native `<hr>` separates a heading block from the content below it. Keep the rule in the reading order and let the headings carry the structure.
+
+<Example name="separator" id="horizontal" />
+
+## Vertical
+
+The vertical rule needs a flex parent with a height. Keep `role="separator"` and `aria-orientation="vertical"` when a `div` is used as the line.
+
+<Example name="separator" id="vertical" />
+
+## Menu
+
+Use a vertical rule between short columns in a toolbar or settings strip. Each column keeps its own heading and description.
+
+<Example name="separator" id="menu" />
+
+## List
+
+In a definition list, a horizontal rule between rows clarifies the boundary without adding a heading to every row.
+
+<Example name="separator" id="list" />
+
+## RTL
+
+Separators take the writing direction of their surroundings. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="separator" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Spacing guidance
+
+Use `my-5` between ordinary sections and `my-7` before a major change of subject. Inside an inline toolbar, keep the row's `gap-3` and add `.vr` only when the groups would otherwise blur together. A vertical rule with no height has nothing to draw.
+
+Borders are another honest separator. A `border-top` or `border-start` on an existing surface avoids an extra empty element; do not add a second line just to repeat a decorative divider.
+
+## Accessibility
+
+- Native `<hr>` already maps to a separator; keep it in the reading order.
+- Add `role="separator"` and `aria-orientation` when a `div` is used as a line.
+- Mark purely decorative project lines with `aria-hidden="true"`.
+- Never make a separator focusable or clickable.
+- Keep enough contrast for the line while letting content remain the strongest signal.
+
+## Related
+
+- [Bootstrap divide utilities](https://getbootstrap.com/docs/6.0/utilities/divide/)
+- [Bootstrap vertical rule](https://getbootstrap.com/docs/6.0/helpers/vertical-rule/)
+- [Bootstrap border utilities](https://getbootstrap.com/docs/6.0/utilities/border/)
+- [Bootstrap space utilities](https://getbootstrap.com/docs/6.0/utilities/space/)

@@ -1,0 +1,66 @@
+---
+title: 'Chat'
+description: 'The thread, with message scrolling that keeps your place.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Chat is the thread of a conversation with the agent. Each turn is a [Message](/components/message) inside a [Message scroller](/components/message-scroller), and the field that starts the next turn is a [Prompt input](/components/prompt-input). The person's message marks the reading position; the application appends the reply beneath it.
+
+## Thread
+
+The transcript keeps its own scroll position, so a long reply does not move earlier turns away. Give the viewport a name and make it focusable, and use `role="log"` for content that grows.
+
+<Example name="chat" id="thread" />
+
+## Empty thread
+
+Before the first turn, the same region can hold a short explanation and the prompt field. Do not fill the space with invented messages. The form submits the first message; it does not send while the person is still typing.
+
+<Example name="chat" id="empty-thread" />
+
+## A turn with a tool call
+
+A turn can contain more than the reply. Put the agent's steps in a trace and keep the answer in a ghost bubble so the text stays readable. The trace rows use native disclosure; no message content is invented while a step is still running.
+
+<Example name="chat" id="a-turn-with-a-tool-call" />
+
+## Scrolling
+
+A live thread follows new content only while the reader stays at the live edge. Mark the person's turn with `data-scroll-anchor="true"` and a stable `data-message-id`; the reply grows below it. When the reader scrolls away, stop following and show a labeled jump-to-latest control. The application adds messages to the log and sets `aria-busy` while a reply is still streaming.
+
+The static thread example can still be scrolled with the browser because the viewport is a native scroll container. To opt into the bundled behavior, add `data-bs-message-scroller` to the root, `data-bs-auto-follow="true"` for follow mode, and a `.message-scroller-latest` button marked `data-message-scroller-latest` for the jump control. The runtime adds the follow, anchor and restore behavior described on [Message scroller](/components/message-scroller).
+
+## Accessibility
+
+- Give the viewport `role="region"` and an accessible name, and keep it focusable so keyboard users can scroll the transcript.
+- Use `role="log"` with `aria-live="polite"` and `aria-relevant="additions"` for turns that arrive while the page is open.
+- Announce the end of a reply once, in a separate status region; do not announce every streamed character.
+- Keep sender names and timestamps as text in `.chat-message-header`; avatar initials alone do not identify a person.
+- Make each footer action a real button. Toggle buttons such as "Good response" need `aria-pressed` so their state is announced.
+- Do not pull the viewport back while the person is selecting text or has scrolled away from the live edge.
+
+## Composition
+
+```text
+Chat
+├─ Message scroller
+│  ├─ viewport (role="region", tabindex="0")
+│  └─ content (role="log")
+├─ Message (one per turn)
+│  └─ Bubble
+└─ Prompt input
+```
+
+| Part             | Markup                                     | Purpose                                                          |
+| ---------------- | ------------------------------------------ | ---------------------------------------------------------------- |
+| Thread container | `.message-scroller`                        | Constrains the transcript and owns the jump control.             |
+| Scroll viewport  | `.message-scroller-viewport`               | Scrolls natively and receives keyboard focus.                    |
+| Transcript       | `.message-scroller-content`                | Holds the turns in reading order.                                |
+| Turn             | `.chat-message`                            | Aligns the avatar and message content; `data-align="end"` sends. |
+| Person's turn    | `data-scroll-anchor="true"`                | Marks the reading position for a new reply.                      |
+| Reply surface    | `.chat-bubble` with `data-variant="ghost"` | Keeps long agent text unframed and readable.                     |
+| Empty state      | `.card` with a heading and prompt form     | Explains the feature before the first turn.                      |
+
+The chat itself needs no script. Following the live edge, restoring a saved view and the jump control belong to the message scroller runtime. The prompt field is a normal form and submits to your application.

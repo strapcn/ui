@@ -1,0 +1,135 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* Tables */
+    .table th,
+    .table td {
+      padding: 0.5rem;
+      font-size: 0.875rem;
+      border-color: var(--bs-border-color);
+    }
+
+    .table thead th {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--bs-fg-body);
+      text-transform: none;
+      letter-spacing: 0;
+      background: transparent;
+    }
+
+    .table tbody tr {
+      transition: background-color 0.12s ease;
+    }
+
+    .table tbody tr:hover {
+      background-color: color-mix(in oklab, var(--bs-bg-1) 50%, transparent);
+    }
+  }
+}
+
+@mixin example {
+  /* stylelint-disable selector-max-type -- component examples use native table elements */
+
+  /* Tables inside previews are components, not prose reference tables. */
+  .table,
+  .table {
+    width: 100%;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    border-collapse: collapse;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .table :is(th, td),
+  .table :is(th, td) {
+    padding: 0.5rem;
+    border: 0;
+    border-bottom: 1px solid var(--bs-border-color);
+    border-radius: 0;
+  }
+
+  .table thead th,
+  .table thead th {
+    white-space: nowrap;
+  }
+
+  .table thead th,
+  .table thead th {
+    height: 2.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--bs-fg-body);
+    text-transform: none;
+    letter-spacing: 0;
+    background: transparent;
+  }
+
+  .table tbody th,
+  .table tbody th {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--bs-fg-body);
+    text-transform: none;
+    letter-spacing: 0;
+    background: transparent;
+  }
+
+  .table tbody tr,
+  .table tbody tr {
+    border-bottom: 1px solid var(--bs-border-color);
+    transition: background-color 0.12s ease;
+  }
+
+  .table tbody tr:last-child,
+  .table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .table tbody tr:last-child :is(th, td),
+  .table tbody tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+
+  .table tbody tr:hover,
+  .table tbody tr:hover {
+    background-color: color-mix(in oklab, var(--bs-bg-1) 50%, transparent);
+  }
+
+  .table tbody tr:hover > :is(th, td),
+  .table tbody tr:hover > :is(th, td) {
+    background-color: color-mix(in oklab, var(--bs-bg-1) 50%, transparent);
+  }
+
+  .table tfoot tr,
+  .table tfoot tr {
+    background: color-mix(in oklab, var(--bs-bg-1) 50%, transparent);
+    border-top: 0;
+  }
+
+  .table tfoot :is(th, td),
+  .table tfoot :is(th, td) {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--bs-fg-body);
+    text-transform: none;
+    letter-spacing: 0;
+    background: transparent;
+    border-top: 1px solid var(--bs-border-color);
+    border-bottom: 0;
+  }
+
+  .table caption,
+  .table caption {
+    padding-block: 0.5rem 0;
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--bs-fg-2);
+    text-align: center;
+    caption-side: bottom;
+  }
+  /* stylelint-enable selector-max-type */
+}

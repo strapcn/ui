@@ -1,0 +1,55 @@
+---
+title: 'Suggestion'
+description: 'A short prompt you can send to the agent in one click.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Suggestion is a prompt the person can send without typing. Each suggestion is a regular button whose label is the prompt. Put a row of them above the [prompt input](/components/prompt-input), or in an empty state, so the first action is obvious.
+
+## Basic
+
+Use short, concrete prompts that name the change the person wants. The row wraps on narrow screens so every label stays readable; an outline button keeps the suggestions secondary to the composer.
+
+<Example name="suggestion" id="basic" />
+
+## Scrolling
+
+When the row must stay on one line, make the row a focusable scroll container and keep each button from shrinking. The labels remain full prompts, and the container can be scrolled with a keyboard, a trackpad or a touch screen.
+
+<Example name="suggestion" id="scrolling" />
+
+## With prompt input
+
+Place the suggestions directly above the field. Activating one sends its label as the message, or fills the field and leaves the send action to the person. In both cases the button has the full prompt as its accessible name.
+
+<Example name="suggestion" id="with-prompt-input" />
+
+## Accessibility
+
+- Use the prompt itself as the button label. Do not shorten it to an icon or a generic word such as "Try" that hides what will be sent.
+- Use `type="button"` when the suggestions sit inside the prompt form. A suggestion must not accidentally submit the form.
+- If a suggestion fills the field instead of sending, move focus to the textarea and keep the field's value visible.
+- If the agent is busy and suggestions cannot be sent, disable the row and explain why in text. Do not rely on opacity alone.
+- The scrolling row needs `tabindex="0"` and an accessible name. Keyboard users must be able to scroll it without a pointer.
+- Keep the wrapped row as the default on small screens. Horizontal scrolling is appropriate only when the labels still have a readable single-line width.
+
+## Composition
+
+```text
+Suggestions
+├─ Row
+├─ Suggestion button
+└─ Suggestion button
+```
+
+| Part        | Markup                                       | Purpose                                                    |
+| ----------- | -------------------------------------------- | ---------------------------------------------------------- |
+| Row         | `.d-flex.flex-wrap.gap-2`                    | Wraps the buttons and keeps even spacing.                  |
+| Scrolling   | `.d-flex.gap-2` with `overflow-x: auto`      | Keeps a single line when the available width is limited.   |
+| Suggestion  | `.btn-outline.theme-secondary.btn-sm`        | Shows the full prompt as the button label.                 |
+| Fixed width | `.flex-shrink-0` inside the scrolling row    | Stops labels from collapsing to a few characters.          |
+| Placement   | Above the prompt form, or in an empty thread | Makes the first action visible without covering the field. |
+
+Each button is a real control. Connect its label to the application's send or fill action; the page does not simulate a send.

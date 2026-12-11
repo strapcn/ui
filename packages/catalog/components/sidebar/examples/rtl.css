@@ -1,0 +1,34 @@
+.sidebar-chevron {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.sidebar-section[open] .sidebar-chevron {
+  transform: rotate(225deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-chevron {
+    transition: none;
+  }
+}
+
+@media (max-width: 575.98px) {
+  #sidebar-rtl {
+    flex-direction: column;
+  }
+
+  #sidebar-rtl .app-sidebar {
+    width: 100%;
+    max-width: none;
+  }
+
+  #sidebar-rtl .flex-grow-1 {
+    padding: 1.5rem;
+  }
+}

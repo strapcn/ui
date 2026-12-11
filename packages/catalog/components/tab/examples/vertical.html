@@ -1,0 +1,77 @@
+<div class="d-flex align-items-start gap-3">
+  <div
+    class="nav nav-pills strapcn-tabs-list"
+    role="tablist"
+    aria-label="Profile preferences"
+    aria-orientation="vertical"
+    data-strapcn-tab-activation="manual"
+  >
+    <button
+      class="nav-link active"
+      type="button"
+      id="tab-profile-account"
+      role="tab"
+      data-bs-toggle="tab"
+      data-bs-target="#tab-profile-account-panel"
+      aria-controls="tab-profile-account-panel"
+      aria-selected="true"
+    >
+      Account
+    </button>
+    <button
+      class="nav-link"
+      type="button"
+      id="tab-profile-password"
+      role="tab"
+      data-bs-toggle="tab"
+      data-bs-target="#tab-profile-password-panel"
+      aria-controls="tab-profile-password-panel"
+      aria-selected="false"
+      tabindex="-1"
+    >
+      Password
+    </button>
+    <button
+      class="nav-link"
+      type="button"
+      id="tab-profile-notifications"
+      role="tab"
+      data-bs-toggle="tab"
+      data-bs-target="#tab-profile-notifications-panel"
+      aria-controls="tab-profile-notifications-panel"
+      aria-selected="false"
+      tabindex="-1"
+    >
+      Notifications
+    </button>
+  </div>
+  <div class="tab-content">
+    <section
+      class="tab-pane active show"
+      id="tab-profile-account-panel"
+      role="tabpanel"
+      aria-labelledby="tab-profile-account"
+      tabindex="0"
+    >
+      Review your account details.
+    </section>
+    <section
+      class="tab-pane"
+      id="tab-profile-password-panel"
+      role="tabpanel"
+      aria-labelledby="tab-profile-password"
+      tabindex="0"
+    >
+      Manage your password.
+    </section>
+    <section
+      class="tab-pane"
+      id="tab-profile-notifications-panel"
+      role="tabpanel"
+      aria-labelledby="tab-profile-notifications"
+      tabindex="0"
+    >
+      Choose which updates to receive.
+    </section>
+  </div>
+</div>

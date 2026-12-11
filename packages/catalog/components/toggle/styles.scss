@@ -1,0 +1,16 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ==========================================================================
+       Toggle
+       ========================================================================== */
+
+    :is(.btn-outline, .btn-text, .btn-solid)[aria-pressed='true'] {
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-1);
+      border-color: var(--bs-border-color);
+      box-shadow: none;
+    }
+  }
+}

@@ -1,0 +1,42 @@
+---
+title: 'Marker'
+description: 'Add a conversation status, system note or labeled divider.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A marker is a compact row for information between messages. Choose the semantics from the content: use `role="status"` for a meaningful update, a real link for navigation, or ordinary text for a date label.
+
+## Basic
+
+Keep decorative icons hidden and let the text carry the message. The `border` variant separates rows with a bottom border; the `separator` variant adds decorative lines around its label.
+
+<Example name="marker" id="basic" />
+
+## Shimmer
+
+A shimmer can show that a short status is still active. Keep the text present, and remove the motion when the reader prefers reduced motion.
+
+<Example name="marker" id="shimmer" />
+
+## Links and Buttons
+
+Use a real anchor when the marker navigates and a real button when it performs an action. Keep the marker's text as the accessible name and the chevron decorative.
+
+<Example name="marker" id="links-and-buttons" />
+
+## RTL
+
+Icon and text order follow the writing direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="marker" id="rtl" />
+## Accessibility
+
+The `border` variant separates rows with a bottom border. The `separator` variant adds decorative lines around its label. Do not give a text-bearing divider `role="separator"`: its visible text is useful content, and separator semantics can hide that text from assistive technology. Mark decorative icons `aria-hidden="true"`.
+
+Use `role="status"` only for a live update that should be announced. A plain date label or a static system note does not need a live region.
+
+Related: [Message](/components/message), [Spinner](/components/spinner), [Separator](/components/separator).
+
+The examples below are strapcn additions that are not part of the shadcn example set.

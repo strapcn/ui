@@ -1,0 +1,13 @@
+---
+title: 'Navbar'
+description: 'Combine native navbar layout with a responsive Drawer.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+The `.contains-inline` wrapper establishes the query context for this responsive navbar. `.sm:navbar-expand` expands its contents when that context is wide enough; the button opens a native Drawer in the compact state.
+
+Give every repeated navbar its own drawer and title IDs. Test open-panel resizing, close/focus return and translated links. Do not rebuild a navbar's mobile panel using unrelated `.show` handlers.
+
+<Example name="navbar" id="reference" />

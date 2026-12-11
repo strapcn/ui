@@ -1,0 +1,4 @@
+.route-context-area {
+  border: 1px dashed var(--bs-border-color);
+  border-radius: 8px;
+}

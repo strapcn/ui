@@ -1,0 +1,91 @@
+{
+  "name": "field",
+  "type": "component",
+  "title": "Field",
+  "description": "Group a control, label and help using the native field layout.",
+  "categories": ["forms"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/field",
+    "order": 11
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "anatomy",
+      "title": "Anatomy",
+      "html": "examples/anatomy.html"
+    },
+    {
+      "id": "input-and-textarea",
+      "title": "Input and textarea",
+      "html": "examples/input-and-textarea.html"
+    },
+    {
+      "id": "select",
+      "title": "Select",
+      "html": "examples/select.html"
+    },
+    {
+      "id": "fieldset",
+      "title": "Fieldset",
+      "html": "examples/fieldset.html"
+    },
+    {
+      "id": "checkbox-radio-and-switch",
+      "title": "Checkbox, radio and switch",
+      "html": "examples/checkbox-radio-and-switch.html"
+    },
+    {
+      "id": "choice-card",
+      "title": "Choice Card",
+      "html": "examples/choice-card.html"
+    },
+    {
+      "id": "field-group",
+      "title": "Field Group",
+      "html": "examples/field-group.html"
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js"
+    },
+    {
+      "id": "validation-and-errors",
+      "title": "Validation and Errors",
+      "html": "examples/validation-and-errors.html"
+    },
+    {
+      "id": "form-submission",
+      "title": "Form submission",
+      "html": "examples/form-submission.html"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "field",
+    "bootstrap": ["forms/form-field", "forms/form-text"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "controls",
+            "order": 80
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "labels, help text and validation messages."
+  }
+}

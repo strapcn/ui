@@ -1,0 +1,44 @@
+{
+  "name": "list-group",
+  "type": "component",
+  "title": "List group",
+  "description": "Present related rows with clear link or action semantics.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/list-group",
+    "order": 23
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "bootstrap": ["list-group"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 460
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "related rows and links."
+  }
+}

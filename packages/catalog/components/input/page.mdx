@@ -1,0 +1,85 @@
+---
+title: 'Form control'
+description: 'Style text inputs, textareas and native selects without changing their native values.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Apply `.form-control` to text inputs, textareas or a native `select`. Use appropriate types, autocomplete and visible labels. `readonly` permits reading/copying and still submits a named value; `disabled` prevents interaction and excludes it.
+
+The browser checks native constraints before submission. Styling is not server validation. Avoid a fixed height on a textarea when users need to resize it.
+
+## Basic
+
+Use the native input type that matches the value. The label remains the accessible name.
+
+<Example name="input" id="basic" />
+
+## Text input
+
+Pair the control with a visible label and connect supplementary text with `aria-describedby`.
+
+<Example name="input" id="text-input" />
+
+## Field description
+
+Use `.form-field` for the label, control and supporting text. The description is associated with `aria-describedby` when it changes how the value is used.
+
+<Example name="input" id="field-description" />
+
+## Invalid
+
+Set `aria-invalid="true"` and connect the error text. Native validation and the visual error stay aligned.
+
+<Example name="input" id="invalid" />
+
+## Disabled
+
+The native `disabled` attribute prevents editing and excludes the control from submission. The label stays visible.
+
+<Example name="input" id="disabled" />
+
+## File
+
+A file input keeps the browser's picker and file list. Do not replace it with a hidden input for normal uploads.
+
+<Example name="input" id="file" />
+
+## Textarea
+
+Textareas share the form-control surface but keep their own height and resize behavior.
+
+<Example name="input" id="textarea" />
+
+## Native select
+
+Use `.form-control` on a native `select`. It preserves the platform's keyboard, touch and form submission behavior. Use [Combobox](/components/combobox) when users need searchable choices.
+
+<Example name="input" id="native-select" />
+
+## Select groups
+
+Use native `optgroup` elements to label related choices. The select still submits one value.
+
+<Example name="input" id="select-groups" />
+
+## Native select states
+
+A disabled native select is excluded from submission; `aria-invalid` shows the destructive border and ring.
+
+<Example name="input" id="native-select-states" />
+
+## RTL
+
+Labels, select controls and descriptions use logical placement. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="input" id="rtl" />
+
+The examples below are strapcn additions that are not part of the shadcn example set.
+
+## Form submission
+
+The browser checks the email format and required fields before submission. The submitted values stay native.
+
+<Example name="input" id="form-submission" />
