@@ -214,9 +214,26 @@ try {
     const popup = page.locator('#button-group-popover');
     await popup.waitFor();
     await popup.evaluate(async (el) => Promise.allSettled(el.getAnimations().map((a) => a.finished)));
-    const box = await popup.boundingBox();
-    assert.deepEqual([box.width, box.height], [288, 165]);
-    assert.equal((await popup.locator('textarea').boundingBox()).height, 64);
+    // CI uses a wider fallback font. Each extra line must grow the panel by its own line height.
+    for (const spacing of ['normal', '1px']) {
+      const size = await popup.evaluate((el, spacing) => {
+        const paragraphs = [...el.querySelectorAll('p')];
+        for (const p of paragraphs) p.style.letterSpacing = spacing;
+        return {
+          width: el.offsetWidth,
+          height: el.offsetHeight,
+          text: paragraphs.map((p) => p.offsetHeight),
+          textarea: el.querySelector('textarea').offsetHeight,
+          fits: el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth
+        };
+      }, spacing);
+      const [intro, note] = size.text;
+      assert.ok([20, 40].includes(intro) && [21, 42].includes(note));
+      assert.deepEqual(
+        [size.width, size.height, size.textarea, size.fits],
+        [288, 165 + (intro - 20) + (note - 21), 64, true]
+      );
+    }
     await page.keyboard.press('Escape');
     await popup.waitFor({ state: 'hidden' });
     assert.ok(await open.evaluate((el) => el.matches(':focus')));
@@ -391,6 +408,13 @@ try {
       assert.ok(Math.abs(box.y - button.y - button.height - 4) < 1);
       assert.equal(box.height, height);
       assert.ok(await menu.evaluate((el) => el.scrollHeight <= el.clientHeight));
+      if (id === 'button-group/dropdown-menu') {
+        await page.addStyleTag({ content: '#button-group-follow .menu-item { letter-spacing: 1px }' });
+        assert.equal((await menu.boundingBox()).height, height);
+        assert.ok(
+          await menu.evaluate((el) => [...el.querySelectorAll('button')].every((b) => b.scrollWidth <= b.clientWidth))
+        );
+      }
       const more = menu.locator('.submenu > .menu-item');
       if (await more.count()) {
         await more.hover();

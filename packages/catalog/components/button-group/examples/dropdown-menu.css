@@ -6,7 +6,8 @@
 }
 #button-group-follow .menu {
   gap: 0;
-  width: 11rem;
+  width: max-content;
+  min-width: min(11rem, calc(100vw - 2rem));
   max-width: calc(100vw - 2rem);
   border: 0;
   border-radius: 0.625rem;
