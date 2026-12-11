@@ -80,6 +80,13 @@
       color: var(--bs-fg-body);
     }
 
+    // Bootstrap's button data API is also available in Lite.
+    :is(.btn-outline, .btn-text, .btn-solid)[aria-pressed='true'] {
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-1);
+      border-color: var(--bs-border-color);
+    }
+
     :is(.btn-outline, .btn-text):hover {
       color: var(--bs-fg-body);
     }
@@ -124,6 +131,11 @@
       font-size: 0.8rem;
       line-height: 1.4rem;
       border-radius: 0.5rem;
+    }
+
+    a:is(.btn-solid, .btn-outline, .btn-text).btn-sm {
+      line-height: calc(20 / 14);
+      border-radius: var(--shadcn-control-radius);
     }
 
     :is(.btn-solid, .btn-outline, .btn-text).btn-lg {

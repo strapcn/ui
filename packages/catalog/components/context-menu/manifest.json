@@ -76,6 +76,33 @@
       }
     },
     {
+      "id": "basic",
+      "title": "Simple actions",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 380,
+        "align": "center"
+      }
+    },
+    {
+      "id": "shortcuts",
+      "title": "Shortcuts",
+      "html": "examples/shortcuts.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "sides",
+      "title": "Sides",
+      "html": "examples/sides.html",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
       "id": "rtl",
       "title": "RTL",
       "html": "examples/rtl.html",

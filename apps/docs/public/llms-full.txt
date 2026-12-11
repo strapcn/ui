@@ -2729,7 +2729,7 @@ Store the state in your application when it needs to persist.
 
 # Toggle group
 
-Join pressed-state buttons with native radios or checkboxes.
+Group toolbar actions and form choices.
 
 URL: https://strapcn.com/components/toggle-group/
 

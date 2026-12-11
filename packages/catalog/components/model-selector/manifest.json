@@ -38,7 +38,7 @@
   ],
   "runtime": {
     "edition": "full",
-    "requires": ["components/command"]
+    "requires": ["components/command", "components/prompt-input"]
   },
   "overview": {
     "summary": "choose the model and effort.",

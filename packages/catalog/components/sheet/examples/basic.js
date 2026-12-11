@@ -1,4 +1,4 @@
-document.getElementById('profile-sheet').addEventListener('shown.bs.drawer', (event) => {
+document.getElementById('profile-sheet').addEventListener('show.bs.drawer', (event) => {
   const field = event.currentTarget.querySelector('input[autofocus]');
-  if (document.activeElement === field) field.select();
+  field.setSelectionRange(field.value.length, field.value.length);
 });

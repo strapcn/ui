@@ -16,6 +16,7 @@
       "title": "Brand, groups and a compact drawer",
       "html": "examples/brand-groups-and-a-compact-drawer.html",
       "css": "examples/brand-groups-and-a-compact-drawer.css",
+      "js": "examples/brand-groups-and-a-compact-drawer.js",
       "preview": {
         "height": 640,
         "align": "start"

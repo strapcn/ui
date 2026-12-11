@@ -32,6 +32,14 @@
       inset: -8px -12px;
     }
 
+    .form-field > .switch:first-child:not(:only-child) input {
+      inset-inline-start: 0;
+    }
+
+    .form-field > .switch:last-child:not(:only-child) input {
+      inset-inline-end: 0;
+    }
+
     .switch:has(input:disabled) {
       opacity: 0.5;
     }

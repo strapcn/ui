@@ -1,25 +1,16 @@
-<button
-  class="btn-outline theme-secondary justify-content-between"
-  id="date-button"
-  type="button"
-  data-bs-toggle="datepicker"
-  data-bs-first-weekday="0"
-  data-strapcn-calendar
-  data-strapcn-calendar-caption="static"
-  style="width: 13.25rem; font-weight: 400"
->
-  <span data-bs-datepicker-display>Choose a date</span>
-  <svg
-    aria-hidden="true"
-    width="16"
-    height="16"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
+<div class="form-field" style="width: min(11rem, 100%)">
+  <label for="date-button" id="date-button-label">Date</label>
+  <button
+    class="btn-outline theme-secondary justify-content-start"
+    id="date-button"
+    type="button"
+    data-bs-toggle="datepicker"
+    data-bs-first-weekday="0"
+    data-strapcn-calendar
+    data-strapcn-calendar-caption="static"
+    aria-labelledby="date-button-label date-button-value"
+    style="width: 100%; font-weight: 400"
   >
-    <path d="m6 9 6 6 6-6" />
-  </svg>
-</button>
+    <span id="date-button-value" data-bs-datepicker-display>Pick a date</span>
+  </button>
+</div>

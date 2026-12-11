@@ -4,13 +4,19 @@
   "title": "Datepicker",
   "description": "Select dates with the calendar included in strapcn.",
   "categories": ["forms"],
-  "requirements": ["strapcn base CSS"],
+  "requirements": ["strapcn base CSS", "strapcn base JavaScript"],
   "meta": {
     "docs": "/components/datepicker",
     "order": 18
   },
   "page": "page.mdx",
   "examples": [
+    {
+      "id": "reference",
+      "title": "Date Picker",
+      "html": "examples/reference.html",
+      "preview": { "height": 620, "align": "center" }
+    },
     {
       "id": "basic",
       "title": "Basic",

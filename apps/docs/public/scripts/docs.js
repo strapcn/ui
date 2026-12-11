@@ -167,6 +167,27 @@
 
     if (!window.__strapcnPreviewHeightListener) {
       window.__strapcnPreviewHeightListener = true;
+      // A click in the guide never reaches the menu's document inside the iframe.
+      document.addEventListener(
+        'pointerdown',
+        () => {
+          const frame = document.activeElement;
+          if (!frame?.matches('iframe[data-preview-iframe]')) return;
+          const doc = frame.contentDocument;
+          const api = doc?.defaultView?.StrapCN;
+          if (!api) return;
+          for (const trigger of doc.querySelectorAll('[data-bs-toggle="menu"][aria-expanded="true"]')) {
+            api.Menu?.getInstance(trigger)?.hide();
+          }
+          for (const trigger of doc.querySelectorAll('[data-bs-toggle="context-menu"][aria-expanded="true"]')) {
+            api.ContextMenu?.getInstance(trigger)?.hide();
+          }
+          for (const select of doc.querySelectorAll('[data-strapcn-select]')) {
+            api.Select?.getInstance(select)?.hide({ restoreFocus: false });
+          }
+        },
+        true
+      );
       window.addEventListener('message', (event) => {
         if (event.data?.type !== 'strapcn:preview-height') return;
         const preview = document.querySelector(`[data-preview-id="${CSS.escape(event.data.id)}"]`);

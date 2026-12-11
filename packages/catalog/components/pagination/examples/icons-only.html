@@ -1,0 +1,52 @@
+<div class="d-flex flex-wrap align-items-center justify-content-center gap-5" id="rows-pager">
+  <label class="d-flex gap-3 align-items-center"
+    >Rows per page
+    <select class="form-control" style="width: 5rem">
+      <option>10</option>
+      <option selected>25</option>
+      <option>50</option>
+    </select></label
+  >
+  <nav aria-label="Row pages">
+    <ul class="pagination">
+      <li class="page-item">
+        <button class="page-link" type="button" aria-label="Go to previous page" data-previous>
+          <svg
+            data-directional
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m15 18-6-6 6-6"></path></svg
+          ><span class="d-none sm:d-inline">Previous</span>
+        </button>
+      </li>
+      <li class="page-item">
+        <button class="page-link" type="button" aria-label="Go to next page" data-next>
+          <span class="d-none sm:d-inline">Next</span
+          ><svg
+            data-directional
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</div>
+<p id="rows-results" role="status" class="small fg-2 text-center mt-3 mb-0">Rows 26–50 of 128</p>

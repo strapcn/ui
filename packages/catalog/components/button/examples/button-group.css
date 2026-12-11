@@ -6,7 +6,11 @@
     display: inline-flex;
   }
 }
-#button-group-example .menu {
+#button-message-actions .menu-divider {
+  margin-block: 0.25rem;
+}
+#button-message-actions .menu {
+  gap: 0;
   width: 10rem;
   max-width: calc(100vw - 2rem);
   border: 0;
@@ -16,11 +20,11 @@
     0 4px 6px -1px rgb(0 0 0 / 10%),
     0 2px 4px -2px rgb(0 0 0 / 10%);
 }
-#button-group-example .submenu > .menu {
+#button-message-actions .submenu > .menu {
   width: max-content;
   min-width: 6rem;
 }
-#button-group-example .menu-item {
+#button-message-actions .menu-item {
   display: flex;
   align-items: center;
   gap: 0.375rem;
@@ -29,29 +33,29 @@
   line-height: 1.25rem;
   border-radius: 0.5rem;
 }
-#button-group-example .menu-item > svg {
+#button-message-actions .menu-item > svg {
   flex: none;
   width: 1rem;
   height: 1rem;
 }
-#button-group-example .menu-item[role='menuitemradio'] {
+#button-message-actions .menu-item[role='menuitemradio'] {
   position: relative;
   padding-inline-end: 2rem;
 }
-#button-group-example .menu-item[role='menuitemradio'] > svg {
+#button-message-actions .menu-item[role='menuitemradio'] > svg {
   position: absolute;
   inset-inline-end: 0.5rem;
 }
-#button-group-example .menu-item[role='menuitemradio'][aria-checked='false'] > svg {
+#button-message-actions .menu-item[role='menuitemradio'][aria-checked='false'] > svg {
   visibility: hidden;
 }
-#button-group-example .menu-item:is(:hover, :focus) {
+#button-message-actions .menu-item:is(:hover, :focus) {
   background: light-dark(#f5f5f5, #404040);
 }
-#button-group-example .menu-item[data-variant='destructive'] {
+#button-message-actions .menu-item[data-variant='destructive'] {
   color: light-dark(oklch(57.7% 0.245 27.325), oklch(70.4% 0.191 22.216));
 }
-#button-group-example .menu-item[data-variant='destructive']:is(:hover, :focus) {
+#button-message-actions .menu-item[data-variant='destructive']:is(:hover, :focus) {
   background: light-dark(
     color-mix(in oklab, oklch(57.7% 0.245 27.325) 10%, transparent),
     color-mix(in oklab, oklch(70.4% 0.191 22.216) 20%, transparent)

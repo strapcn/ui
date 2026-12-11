@@ -24,6 +24,7 @@
       "id": "scrolling",
       "title": "Scrolling",
       "html": "examples/scrolling.html",
+      "js": "examples/scrolling.js",
       "preview": {
         "height": 600,
         "align": "center"
@@ -33,6 +34,7 @@
       "id": "with-prompt-input",
       "title": "With prompt input",
       "html": "examples/with-prompt-input.html",
+      "js": "examples/with-prompt-input.js",
       "preview": {
         "height": 600,
         "align": "center"
@@ -47,7 +49,8 @@
   ],
   "runtime": {
     "edition": "full",
-    "requires": ["components/button"]
+    "requires": ["components/button", "components/prompt-input"],
+    "styles": [{ "file": "styles.scss", "emit": [{ "phase": "details", "order": 795 }] }]
   },
   "overview": {
     "summary": "starter prompts as buttons."

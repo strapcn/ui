@@ -1,14 +1,60 @@
 ---
 title: 'Toggle group'
-description: 'Join pressed-state buttons with native radios or checkboxes.'
+description: 'Group toolbar actions and form choices.'
 editUrl: false
 ---
 
 import Example from '../../../components/catalog/Example.astro';
 
-A toggle group is a row of adjacent buttons with one selection model. Single selection uses native radios; multiple selection uses native checkboxes. Style each option as a button with `.btn-group.toggle-group` and `.btn-check` so the pressed state is real, focusable and submitted.
+Use pressed buttons for toolbar actions. For values submitted with a form, use native radios or checkboxes with `.btn-check`. Each example preserves the selection when focus moves.
 
-Do not imitate selection with an `.active` class alone. The native input keeps the state, the label is the visible target and the group shares one `name`.
+## Formatting
+
+Use the arrow keys to move focus. Space or Enter toggles just the focused style. The group takes one stop in the Tab order.
+
+<Example name="toggle-group" id="reference" />
+
+## Outline
+
+In a single-selection group, pressing a different option releases the previous one. Use a native radio group below when a selection is required.
+
+<Example name="toggle-group" id="outline" />
+
+## Size
+
+Set the same size on every button in a group. These groups maintain separate selections.
+
+<Example name="toggle-group" id="size" />
+
+## Spacing
+
+The spacing utility keeps an even gap between separate controls as they wrap.
+
+<Example name="toggle-group" id="spacing" />
+
+## Vertical
+
+In the vertical toolbar, Up and Down move focus. Bold and italic start selected.
+
+<Example name="toggle-group" id="vertical" />
+
+## Disabled
+
+Set the native disabled attribute on every unavailable action.
+
+<Example name="toggle-group" id="disabled" />
+
+## Custom
+
+Choose a weight to see its numeric value. Press the same button again to clear it.
+
+<Example name="toggle-group" id="custom" />
+
+## RTL
+
+The horizontal arrow keys follow the layout when you switch between Arabic, Hebrew and English.
+
+<Example name="toggle-group" id="rtl" />
 
 ## Single selection
 

@@ -60,6 +60,8 @@
     const text = translations[language.value];
     panel.lang = language.value;
     panel.dir = language.value === 'en' ? 'ltr' : 'rtl';
+    root.dir = panel.dir;
+    root.lang = language.value;
     root.querySelectorAll('[data-goal-text]').forEach((element) => {
       element.textContent = text[element.dataset.goalText];
     });

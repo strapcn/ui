@@ -88,7 +88,7 @@ License: MIT
 - Separator: Divide content with native rules, .vr and explicit roles. — https://strapcn.com/components/separator/
 - Sidebar: Compose an application sidebar from nav, details and a Drawer. — https://strapcn.com/components/sidebar/
 - Toggle: Use a button's native pressed state for an on/off action. — https://strapcn.com/components/toggle/
-- Toggle group: Join pressed-state buttons with native radios or checkboxes. — https://strapcn.com/components/toggle-group/
+- Toggle group: Group toolbar actions and form choices. — https://strapcn.com/components/toggle-group/
 - Toggler: Toggle one native attribute with an explicit application state adapter. — https://strapcn.com/components/toggler/
 - Chain of Thought: Show a summary line that expands into the steps an agent took. — https://strapcn.com/components/chain-of-thought/
 - Chat: The thread, with message scrolling that keeps your place. — https://strapcn.com/components/chat/

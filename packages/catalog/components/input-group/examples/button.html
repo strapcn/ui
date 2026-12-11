@@ -2,7 +2,27 @@
   <label for="group-button">Invite code</label>
   <div class="input-group">
     <input class="form-control" id="group-button" type="text" value="COLLECT-24" />
-    <button class="btn-outline theme-secondary input-group-action" type="button" data-copy-invite>Copy</button>
+    <button
+      class="btn-text theme-secondary btn-icon btn-xs input-group-action"
+      type="button"
+      data-copy-invite
+      aria-label="Copy"
+    >
+      <svg
+        class="size-4"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+        <path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"></path>
+      </svg>
+    </button>
   </div>
   <p class="form-text mb-0" id="group-button-status" role="status"></p>
 </div>

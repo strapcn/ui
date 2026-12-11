@@ -251,8 +251,12 @@ async function verify() {
     const submenu = dialog.locator('.submenu > .menu.show');
     const subtrigger = dialog.locator('.submenu > button');
     assert.equal(await submenu.count(), 1);
-    assert.ok(await page.evaluate(() => window.menuRegressionFrames.callbacks.length > 0));
-    assert.equal(await submenu.evaluate((el) => el.contains(document.activeElement)), true);
+    // The direction-aware handler focuses synchronously. Keep any deferred
+    // work frozen until after dismissal to catch focus stealing on replay.
+    assert.equal(await subtrigger.getAttribute('aria-expanded'), 'true');
+    // Narrow menus insert a Back action above the first command.
+    const firstAction = submenu.locator('.menu-item:visible:not(:disabled)').first();
+    assert.ok(await firstAction.evaluate((item) => item === document.activeElement));
     await page.keyboard.press('Escape');
     assert.equal(await trigger.getAttribute('aria-expanded'), 'true');
     assert.equal(await subtrigger.getAttribute('aria-expanded'), 'false');
@@ -297,15 +301,14 @@ async function verify() {
       window.requestAnimationFrame = (callback) => window.menuRegressionFrames.callbacks.push(callback);
     });
     await page.keyboard.press('ArrowRight');
-    assert.equal(await page.locator('.submenu > .menu.show').count(), 1);
-    assert.ok(await page.evaluate(() => window.menuRegressionFrames.callbacks.length > 0));
-    assert.equal(
-      await page.locator('.submenu > .menu.show').evaluate((el) => el.contains(document.activeElement)),
-      true
-    );
+    const submenu = page.locator('.submenu > .menu.show');
+    const subtrigger = page.locator('.submenu > button');
+    assert.equal(await submenu.count(), 1);
+    assert.equal(await subtrigger.getAttribute('aria-expanded'), 'true');
+    const firstAction = submenu.locator('.menu-item:visible:not(:disabled)').first();
+    assert.ok(await firstAction.evaluate((item) => item === document.activeElement));
     await page.keyboard.press('Escape');
     assert.equal(await area.getAttribute('aria-expanded'), 'true');
-    const subtrigger = page.locator('.submenu > button');
     assert.equal(await subtrigger.getAttribute('aria-expanded'), 'false');
     assert.equal(await subtrigger.evaluate((el) => el === document.activeElement), true);
     await page.evaluate(() => {
@@ -313,6 +316,7 @@ async function verify() {
       window.requestAnimationFrame = original;
       for (const callback of callbacks) callback(performance.now());
     });
+    await page.evaluate(() => new Promise(requestAnimationFrame));
     assert.equal(await area.getAttribute('aria-expanded'), 'true');
     assert.equal(await subtrigger.getAttribute('aria-expanded'), 'false');
     assert.equal(await subtrigger.evaluate((el) => el === document.activeElement), true);

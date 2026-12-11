@@ -79,7 +79,7 @@ class ManualTabs extends BaseComponent {
     event.preventDefault();
     event.stopPropagation();
     this._setRoving(next);
-    next.focus({ preventScroll: true });
+    next.focus();
   }
 }
 

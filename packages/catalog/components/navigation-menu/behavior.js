@@ -16,6 +16,17 @@ export function initializeNavigationMenu(nav) {
     );
   const openTrigger = () => list.querySelector(triggerSelector + '[aria-expanded="true"]');
   const close = (trigger) => Menu.getInstance(trigger)?.hide();
+  const onEscape = (event) => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    const trigger = openTrigger();
+    if (!trigger || list.contains(event.target)) return;
+    event.preventDefault();
+    window.clearTimeout(timer);
+    close(trigger);
+    trigger.focus({ preventScroll: true });
+  };
+  list.addEventListener('show.bs.menu', () => document.addEventListener('keydown', onEscape));
+  list.addEventListener('hide.bs.menu', () => document.removeEventListener('keydown', onEscape));
   const show = (trigger) => {
     const current = openTrigger();
     if (current && current !== trigger) close(current);
@@ -81,5 +92,11 @@ export function initializeNavigationMenu(nav) {
     next.focus({ preventScroll: true });
   });
 
-  list.addEventListener('click', () => window.clearTimeout(timer));
+  list.addEventListener('click', (event) => {
+    window.clearTimeout(timer);
+    const trigger = event.target.closest(triggerSelector);
+    if (trigger && !event.detail && trigger === openTrigger()) {
+      trigger.nextElementSibling.querySelector('.menu-item:not(:disabled, .disabled, [aria-disabled="true"])')?.focus();
+    }
+  });
 }

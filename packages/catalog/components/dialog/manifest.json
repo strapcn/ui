@@ -23,7 +23,7 @@
       "id": "basic",
       "title": "Basic",
       "html": "examples/basic.html",
-      "js": "examples/select-on-open.js",
+      "js": "examples/caret-on-open.js",
       "preview": {
         "height": 420,
         "align": "center"
@@ -33,7 +33,7 @@
       "id": "custom-close-button",
       "title": "Custom Close Button",
       "html": "examples/custom-close-button.html",
-      "js": "examples/select-on-open.js",
+      "js": "examples/caret-on-open.js",
       "preview": {
         "height": 420,
         "align": "center"

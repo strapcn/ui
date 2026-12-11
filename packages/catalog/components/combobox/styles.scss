@@ -175,6 +175,21 @@
       padding-inline: 0.625rem 0.375rem;
     }
 
+    .strapcn-combobox-field {
+      width: min(100%, 14.825rem);
+    }
+
+    @media (width < 48rem) {
+      .strapcn-combobox-field {
+        width: min(100%, 16.25rem);
+      }
+
+      .strapcn-combobox:not([data-strapcn-combobox-chips]) > .combobox-input {
+        font-size: 1rem;
+        line-height: 1.5rem;
+      }
+    }
+
     .strapcn-combobox > .combobox-addon {
       display: inline-flex;
       flex: 0 0 1rem;

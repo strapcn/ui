@@ -22,7 +22,7 @@ When the row must stay on one line, make the row a focusable scroll container an
 
 ## With prompt input
 
-Place the suggestions directly above the field. Activating one sends its label as the message, or fills the field and leaves the send action to the person. In both cases the button has the full prompt as its accessible name.
+Place the suggestions directly above the field. Activating a suggestion fills the editable field and moves focus there. The person can change the text before choosing Send.
 
 <Example name="suggestion" id="with-prompt-input" />
 
@@ -48,7 +48,7 @@ Suggestions
 | ----------- | -------------------------------------------- | ---------------------------------------------------------- |
 | Row         | `.d-flex.flex-wrap.gap-2`                    | Wraps the buttons and keeps even spacing.                  |
 | Scrolling   | `.d-flex.gap-2` with `overflow-x: auto`      | Keeps a single line when the available width is limited.   |
-| Suggestion  | `.btn-outline.theme-secondary.btn-sm`        | Shows the full prompt as the button label.                 |
+| Suggestion  | `.btn-outline.btn-sm.strapcn-suggestion`     | Shows the full prompt as the button label.                 |
 | Fixed width | `.flex-shrink-0` inside the scrolling row    | Stops labels from collapsing to a few characters.          |
 | Placement   | Above the prompt form, or in an empty thread | Makes the first action visible without covering the field. |
 

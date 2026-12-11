@@ -17,8 +17,9 @@ body {
   grid-template-columns: minmax(0, 1fr);
   place-items: center;
   min-height: 100%;
+  padding-inline: clamp(0.5rem, (100vw - 16.25rem) / 2, 2rem);
 }
-:where(.preview-stage--center > :not(dialog)) {
+:where(.preview-stage--center > :not(dialog, .menu)) {
   min-inline-size: 0;
   max-inline-size: 100%;
 }
@@ -92,7 +93,16 @@ export function previewHtml(item, example, { version, coverage, demoScripts }) {
     <script>${themeScript}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />${
+      example.id === 'rtl'
+        ? `
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      [lang="ar"] { font-family: 'Noto Sans Arabic', 'Geist', system-ui, sans-serif; }
+      [lang="he"] { font-family: 'Noto Sans Hebrew', 'Geist', system-ui, sans-serif; }
+    </style>`
+        : ''
+    }
     <link rel="stylesheet" href="/cdn/${version}/${stem}.min.css" />${exampleCss}
     <link rel="stylesheet" href="/previews/preview.css" />
   </head>

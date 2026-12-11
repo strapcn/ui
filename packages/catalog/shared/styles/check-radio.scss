@@ -57,6 +57,15 @@
       content: '';
     }
 
+    // Extend the target towards its label without creating horizontal scroll at a page edge.
+    .form-field > :is(.check, .radio):first-child:not(:only-child)::after {
+      inset-inline-start: 0;
+    }
+
+    .form-field > :is(.check, .radio):last-child:not(:only-child)::after {
+      inset-inline-end: 0;
+    }
+
     :is(.check, .radio)[aria-invalid='true'] {
       border-color: light-dark(var(--bs-danger-fg), color-mix(in oklab, var(--bs-danger-fg) 50%, transparent));
       box-shadow: 0 0 0 3px

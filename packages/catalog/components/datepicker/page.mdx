@@ -14,6 +14,8 @@ The alpha.2 calendar opens in the browser top layer, so a popup near the edge is
 
 Manual entry accepts ISO dates and the picker's locale format. A named input submits an ISO date while its visible text stays localized; invalid or unavailable input clears the selection and blocks submission. Text entry alone is not proof that a calendar date was selected. Validate format and selection on the server.
 
+<Example name="datepicker" id="reference" />
+
 ## Basic
 
 For a calendar-only choice, attach the picker to a button and place the changing date in a `data-bs-datepicker-display` element. Read its value with `getSelectedDates()` when submitting your form. `data-strapcn-calendar` shortens weekday labels without changing their accessible names; `data-strapcn-calendar-caption="static"` shows the current month and year as a live caption. Omit the caption attribute to keep the month and year picker buttons.
@@ -22,12 +24,14 @@ For a calendar-only choice, attach the picker to a button and place the changing
 
 ## Range Picker
 
-A range picker keeps two completed dates in native form fields. Choose the first day and then the last; Escape cancels an unfinished choice and restores the previous range. The example shows two months side by side on wide screens and stacks them on narrow screens.
+A range picker keeps two completed dates in native form fields. Choose the first day and then the last. Escape cancels an unfinished choice and restores the previous range. The example shows two months side by side on wide screens. On narrow screens the months stack and scroll inside the panel so the trigger stays reachable.
 
 <Example name="datepicker" id="range-picker" />
 
 Use `data-strapcn-date-range` around a Datepicker and its `data-strapcn-range-start` and `data-strapcn-range-end` inputs. Give each input a distinct `name`; their values are ISO dates. The adapter updates both fields after a completed range and restores the initial range on form reset. Set `data-strapcn-range-stack` to keep two months visible in a vertical layout on smaller screens, and `data-strapcn-range-stay-open` to keep the calendar open after a completed selection. Localize the selected-day announcement with `data-strapcn-range-selected-label`. After changing the Datepicker programmatically with `setSelectedDates()`, call `StrapCN.DateRange.getOrCreateInstance(wrapper).update()` to synchronize the fields. Validate allowed dates and required ranges on the server.
 
 ## Input
+
+Type a date or use the calendar button. The field displays a localized date and submits the selected day in ISO format. The button opens the calendar without interrupting keyboard entry in the field.
 
 <Example name="datepicker" id="input" />

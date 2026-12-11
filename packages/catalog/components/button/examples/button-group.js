@@ -1,4 +1,4 @@
-const root = document.querySelector('#button-group-example');
+const root = document.querySelector('#button-message-actions');
 const trigger = root.querySelector('[data-bs-toggle="menu"]');
 const menu = root.querySelector('.menu');
 let keyboardOpen = false;
@@ -31,27 +31,11 @@ window.addEventListener(
 );
 window.addEventListener(
   'keydown',
-  (event) => {
+  () => {
     interactionVersion += 1;
-    const submenuTrigger = event.target.closest?.('.submenu > .menu-item');
-    if (!submenuTrigger || !root.contains(submenuTrigger)) return;
-    const enterKey = getComputedStyle(root).direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
-    if ([enterKey, 'Enter', ' '].includes(event.key) && !event.isComposing) {
-      event.preventDefault();
-      event.stopPropagation();
-      // Open and focus in the same task so a rapid next arrow key cannot act
-      // on the parent menu while Bootstrap waits for an animation frame.
-      if (submenuTrigger.getAttribute('aria-expanded') !== 'true') submenuTrigger.click();
-      submenuTrigger.nextElementSibling?.querySelector('[role="menuitemradio"]')?.focus();
-    }
   },
   { capture: true }
 );
-root.addEventListener('keydown', (event) => {
-  if (event.key !== 'Tab' || !event.target.closest('.menu')) return;
-  trigger.focus({ preventScroll: true });
-  StrapCN.Menu.getInstance(trigger)?.hide();
-});
 root.addEventListener('pointerover', (event) => {
   const item = event.target.closest('.menu-item');
   if (item && event.pointerType !== 'touch' && !item.contains(event.relatedTarget)) item.focus({ preventScroll: true });

@@ -6,7 +6,11 @@
     display: inline-flex;
   }
 }
+#button-group-example .menu-divider {
+  margin-block: 0.25rem;
+}
 #button-group-example .menu {
+  gap: 0;
   width: 10rem;
   max-width: calc(100vw - 2rem);
   border: 0;

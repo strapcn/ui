@@ -1,12 +1,14 @@
 <form class="mx-auto" style="width: min(100%, 32rem)" aria-label="Message the agent">
-  <div class="d-flex flex-wrap gap-2 mb-2">
-    <button class="btn-outline theme-secondary btn-sm" type="button">Add a dark mode toggle</button>
-    <button class="btn-outline theme-secondary btn-sm" type="button">Fix the failing build</button>
-    <button class="btn-outline theme-secondary btn-sm" type="button">Write tests for the form</button>
+  <div class="d-flex flex-wrap gap-3 mb-2">
+    <button class="btn-outline theme-secondary btn-sm strapcn-suggestion" type="button">Add a dark mode toggle</button>
+    <button class="btn-outline theme-secondary btn-sm strapcn-suggestion" type="button">Fix the failing build</button>
+    <button class="btn-outline theme-secondary btn-sm strapcn-suggestion" type="button">
+      Write tests for the form
+    </button>
   </div>
   <div class="form-field">
     <label class="visually-hidden" for="suggestion-prompt">Message</label>
-    <div class="input-group flex-column align-items-stretch">
+    <div class="input-group strapcn-prompt flex-column align-items-stretch">
       <textarea
         class="form-control"
         id="suggestion-prompt"
@@ -15,7 +17,7 @@
         placeholder="Or describe your own change..."
       ></textarea>
       <div class="input-group-text justify-content-end">
-        <button class="btn-solid theme-primary btn-icon btn-sm" type="submit" aria-label="Send message">
+        <button class="btn-solid theme-primary btn-icon rounded-pill" type="submit" aria-label="Send message">
           <svg
             width="16"
             height="16"

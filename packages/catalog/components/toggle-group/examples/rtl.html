@@ -1,0 +1,45 @@
+<div id="view-languages">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-5" dir="ltr" lang="en">
+    <label for="view-language">Preview language</label>
+    <select id="view-language" class="form-control" style="width: 9rem" disabled>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+  <div dir="rtl" lang="ar" data-content>
+    <div
+      class="d-flex flex-wrap justify-content-center gap-3"
+      role="group"
+      aria-label="View"
+      data-toggle-group="single"
+    >
+      <button
+        type="button"
+        class="btn-outline theme-secondary strapcn-toggle active"
+        data-bs-toggle="button"
+        aria-pressed="true"
+      >
+        <span data-label="0">قائمة</span>
+      </button>
+      <button
+        type="button"
+        class="btn-outline theme-secondary strapcn-toggle"
+        data-bs-toggle="button"
+        aria-pressed="false"
+        tabindex="-1"
+      >
+        <span data-label="1">شبكة</span>
+      </button>
+      <button
+        type="button"
+        class="btn-outline theme-secondary strapcn-toggle"
+        data-bs-toggle="button"
+        aria-pressed="false"
+        tabindex="-1"
+      >
+        <span data-label="2">بطاقات</span>
+      </button>
+    </div>
+  </div>
+</div>

@@ -137,6 +137,8 @@ try {
       if (example === 'dialog/basic') {
         check('panel radius', await panel.evaluate((e) => getComputedStyle(e).borderRadius), '14px');
         const name = panel.locator('input[autofocus]');
+        check('initial name caret', await name.evaluate((e) => e.selectionStart === e.value.length), true);
+        await name.press('ControlOrMeta+a');
         for (const mode of ['light', 'dark']) await checkProfileSelection(name, mode);
         await panel.locator('.dialog-footer button').last().focus();
         await page.keyboard.press('Tab');
@@ -242,7 +244,7 @@ try {
   check('designer gap', gap > 0, true);
   await page.setViewportSize({ width: 1080, height: 800 });
   for (const [example, selector, width, height] of [
-    ['button/with-icon', 'button', 0, 28],
+    ['button/with-icon', 'button', 0, 32],
     ['otp-input/invalid', '.otp', 224, 32],
     ['otp-input/form', '.otp', 304, 48],
     ['otp-input/disabled', '.otp', 208, 32],
@@ -257,10 +259,18 @@ try {
     if (width) check(example + ' width', box.width, width);
     check(example + ' height', box.height, height);
     if (example === 'button/with-icon') {
-      const inset = await control.evaluate(
-        (button) => button.querySelector('svg').getBoundingClientRect().left - button.getBoundingClientRect().left
-      );
-      check('New Branch icon inset including border', inset, 11);
+      const buttons = page.locator('button');
+      check('Both labeled icon buttons', await buttons.count(), 2);
+      for (const [i, label] of ['New Branch', 'Fork'].entries()) {
+        const button = buttons.nth(i);
+        const rect = await button.boundingBox();
+        const svg = await button.locator('svg').boundingBox();
+        check(label + ' height', rect.height, 32);
+        check(label + ' icon width', svg.width, 16);
+        check(label + ' icon height', svg.height, 16);
+        check(label + ' icon inset including border', i ? rect.x + rect.width - svg.x - svg.width : svg.x - rect.x, 9);
+        check(label + ' gap', await button.evaluate((el) => getComputedStyle(el).gap), '6px');
+      }
     }
     if (example === 'toggle/basic') {
       await control.press('Space');
@@ -315,6 +325,7 @@ try {
     }
   }
   const profile = await open('dialog/basic');
+  await profile.locator('input').first().press('ControlOrMeta+a');
   check(
     'profile text selected',
     await profile
@@ -747,6 +758,10 @@ try {
       await panel.waitFor();
       const input = panel.locator('input[autofocus]');
       await input.and(page.locator(':focus')).waitFor({ state: 'attached' });
+      if (id !== 'responsive-editor') {
+        check(id + ' initial caret', await input.evaluate((e) => e.selectionStart === e.value.length), true);
+        await input.press('ControlOrMeta+a');
+      }
       if (await input.evaluate((el) => el.readOnly)) {
         check(
           id + ' read-only selection',

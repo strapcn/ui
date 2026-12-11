@@ -25,6 +25,34 @@
       "id": "disabled",
       "title": "Disabled",
       "html": "examples/disabled.html"
+    },
+    {
+      "id": "line",
+      "title": "Line",
+      "html": "examples/line.html",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "icons",
+      "title": "Icons",
+      "html": "examples/icons.html",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 350,
+        "align": "center"
+      }
     }
   ],
   "files": [

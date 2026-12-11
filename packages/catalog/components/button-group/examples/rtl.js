@@ -1,9 +1,6 @@
 const root = document.querySelector('#button-group-rtl-example');
 const language = root.querySelector('#button-group-rtl-language');
 const controls = root.querySelector('[data-rtl-controls]');
-controls.querySelector('[data-bs-toggle="menu"]').addEventListener('shown.bs.menu', () => {
-  controls.querySelector('.menu > .menu-item').focus();
-});
 controls.addEventListener('pointerover', (event) => {
   const item = event.target.closest('.menu-item');
   if (item && event.pointerType !== 'touch' && !item.contains(event.relatedTarget)) item.focus({ preventScroll: true });

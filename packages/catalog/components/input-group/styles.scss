@@ -67,6 +67,21 @@
       background-color: light-dark(#e5e5e5, #2a2a2a);
     }
 
+    .input-group > .input-group-action.btn-icon.btn-xs {
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      padding: 0;
+      margin-block: 0;
+      margin-inline: 0 3px;
+      color: var(--bs-fg-2);
+      border-radius: 0.4375rem;
+    }
+
+    .input-group > .input-group-action.btn-text:not(:hover) {
+      background: transparent;
+    }
+
     .input-group.flex-column > .input-group-text {
       padding: 0.75rem 0.625rem;
       border-block-start: 1px solid var(--bs-border-color);

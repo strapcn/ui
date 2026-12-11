@@ -162,7 +162,15 @@
   @layer custom {
     @media (max-width: 767.98px) {
       [data-strapcn-range-stack] [data-vc='grid'] {
-        flex-direction: column;
+        flex-flow: column nowrap;
+      }
+
+      [data-strapcn-range-stack][data-vc='calendar'] {
+        // Scroll the arrows with the first month so they can't cover dates.
+        // The positioner supplies an inline maximum for the entire viewport.
+        max-block-size: calc(50dvh - 2rem) !important;
+        overflow-y: auto;
+        overscroll-behavior: contain;
       }
     }
   }

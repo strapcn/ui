@@ -1,7 +1,11 @@
 #button-group-follow [data-bs-toggle='menu'] {
   padding-inline-start: 0.5rem;
 }
+#button-group-follow .menu-divider {
+  margin-block: 0.25rem;
+}
 #button-group-follow .menu {
+  gap: 0;
   width: 11rem;
   max-width: calc(100vw - 2rem);
   border: 0;

@@ -8,7 +8,7 @@ import Example from '../../../components/catalog/Example.astro';
 
 An editable Combobox lets people type to narrow a set of known choices. Use `data-strapcn-combobox-empty` on the input wrapper with a `data-combobox-trigger` button for the chevron, followed by a `.menu`. The bundled JavaScript opens the list from either the input or the chevron. With chips or a standalone popup trigger, use `data-bs-toggle="combobox"` as shown below.
 
-`data-bs-name` creates a hidden input for the chosen value. `data-bs-offset="0,6"` places the list 6px from the control. Use the arrow keys to highlight an option, Enter to select it and Escape to close the list.
+`data-bs-name` creates a hidden input for the chosen value. `data-bs-offset="0,6"` places the list 6px from the control. Use the arrow keys to highlight an option, Enter to select it and Escape to close the list. In a single-value editor with a chevron, pressing Escape with the list already closed clears the selected value.
 
 ## Basic
 
@@ -18,7 +18,7 @@ A simple combobox with a list of frameworks.
 
 ## Multiple
 
-A combobox with multiple selection using `data-bs-multiple` and chips.
+Use `data-bs-multiple` and `data-strapcn-combobox-chips` for multiple selections. Chips and submitted values follow selection order. Tab enters the text field. At the start of the field, press Left in LTR or Right in RTL to move backward through the chips and return to the field. Delete removes the focused chip. Backspace in an empty field removes the last chip.
 
 <Example name="combobox" id="multiple" />
 

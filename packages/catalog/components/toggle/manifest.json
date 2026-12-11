@@ -23,6 +23,52 @@
         "height": 240,
         "align": "center"
       }
+    },
+    {
+      "id": "outline",
+      "title": "Outline",
+      "html": "examples/outline.html",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "with-text",
+      "title": "With text",
+      "html": "examples/with-text.html",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "size",
+      "title": "Size",
+      "html": "examples/size.html",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "disabled",
+      "title": "Disabled",
+      "html": "examples/disabled.html",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
     }
   ],
   "files": [

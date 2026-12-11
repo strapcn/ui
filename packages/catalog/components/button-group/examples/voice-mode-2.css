@@ -1,17 +1,22 @@
-.button-group-compose {
+.button-group-pill {
   flex-wrap: nowrap;
   max-width: 100%;
 }
-.button-group-compose > .btn-group:last-child {
+.button-group-pill > .btn-group:last-child {
   width: 14.825rem;
   min-width: 0;
 }
-.button-group-voice {
+.button-group-pill .input-group > input.form-control {
   align-self: center;
-  margin-inline: 0 0.25rem;
+  height: 2rem;
+  padding-inline-end: 0.375rem;
+}
+.button-group-pill .button-group-voice.btn-xs {
+  align-self: center;
+  margin-inline: 0 0.2rem;
   color: var(--bs-fg-2);
 }
-.button-group-voice[aria-pressed='true'] {
+.button-group-pill .button-group-voice[aria-pressed='true'] {
   color: light-dark(#c2410c, #ffedd5);
   background: light-dark(#ffedd5, #9a3412);
 }

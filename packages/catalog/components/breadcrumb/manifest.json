@@ -15,7 +15,6 @@
       "id": "reference",
       "title": "Reference",
       "html": "examples/reference.html",
-      "js": "examples/reference.js",
       "preview": {
         "height": 288,
         "align": "center"
@@ -43,7 +42,6 @@
       "id": "dropdown",
       "title": "Dropdown",
       "html": "examples/dropdown.html",
-      "js": "examples/dropdown.js",
       "preview": {
         "height": 288,
         "align": "center"
@@ -84,6 +82,7 @@
   "runtime": {
     "edition": "lite",
     "shadcn": "breadcrumb",
+    "requires": ["components/menu"],
     "bootstrap": ["breadcrumb"],
     "styles": [
       {

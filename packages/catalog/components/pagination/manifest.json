@@ -16,6 +16,36 @@
       "title": "Reference",
       "html": "examples/reference.html",
       "js": "examples/reference.js"
+    },
+    {
+      "id": "simple",
+      "title": "Simple",
+      "html": "examples/simple.html",
+      "js": "examples/simple.js",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "icons-only",
+      "title": "Icons only",
+      "html": "examples/icons-only.html",
+      "js": "examples/icons-only.js",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
     }
   ],
   "files": [

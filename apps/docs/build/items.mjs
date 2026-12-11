@@ -2,6 +2,16 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { minimumEdition } from '../../../packages/catalog/catalog.mjs';
 
+// Consumers can paste several examples as ordinary scripts in the same document.
+function componentScript(source) {
+  if (!source || source.startsWith('(() => {')) return source;
+  const body = source
+    .split(/\r?\n/)
+    .map((line) => line && '  ' + line)
+    .join('\n');
+  return `(() => {\n${body}\n})();`;
+}
+
 export async function docsItems(catalog) {
   const items = [];
   for (const { id, dir, edition, manifest } of catalog.values()) {
@@ -13,7 +23,7 @@ export async function docsItems(catalog) {
         edition: minimumEdition(catalog, [id, ...(e.requires ?? [])]),
         html: await read(e.html),
         css: await read(e.css),
-        js: await read(e.js),
+        js: manifest.type === 'component' ? componentScript(await read(e.js)) : await read(e.js),
         preview: '/previews/' + id + (e.preview?.legacyPath ? '' : '/' + e.id) + '.html',
         previewHeight: e.preview?.height ?? null,
         previewAlign: e.preview?.align ?? 'start',

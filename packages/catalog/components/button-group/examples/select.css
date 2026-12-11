@@ -1,3 +1,7 @@
+#button-group-payment {
+  min-width: 0;
+  max-width: 100%;
+}
 .button-group-payment {
   flex-wrap: nowrap;
   width: 18.9625rem;

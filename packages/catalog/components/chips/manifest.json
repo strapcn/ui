@@ -15,6 +15,7 @@
       "id": "standalone-chips",
       "title": "Standalone chips",
       "html": "examples/standalone-chips.html",
+      "js": "examples/standalone-chips.js",
       "preview": {
         "height": 420,
         "align": "center"

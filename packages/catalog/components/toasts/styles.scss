@@ -20,7 +20,9 @@
     --bs-toast-header-border-color: transparent;
 
     gap: 0.25rem;
-    width: 384px;
+    width: min(100%, var(--bs-toast-max-width));
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding: 1rem;
     line-height: 1.25rem;
   }

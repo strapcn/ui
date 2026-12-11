@@ -84,6 +84,33 @@
       }
     },
     {
+      "id": "checkboxes-icons",
+      "title": "Checkboxes with icons",
+      "html": "examples/checkboxes-icons.html",
+      "preview": {
+        "height": 390,
+        "align": "center"
+      }
+    },
+    {
+      "id": "radio-icons",
+      "title": "Radio items with icons",
+      "html": "examples/radio-icons.html",
+      "preview": {
+        "height": 390,
+        "align": "center"
+      }
+    },
+    {
+      "id": "complex",
+      "title": "Complex menu",
+      "html": "examples/complex.html",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    },
+    {
       "id": "rtl",
       "title": "RTL",
       "html": "examples/rtl.html",

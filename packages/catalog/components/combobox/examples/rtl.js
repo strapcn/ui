@@ -58,13 +58,8 @@ const render = () => {
   menu.querySelectorAll('[data-rtl-value]').forEach((item) => {
     item.textContent = text[item.dataset.rtlValue];
   });
-  const values =
-    StrapCN.Combobox.getInstance(control)?.getValues() ||
-    [...menu.querySelectorAll('.menu-item.selected')].map((item) => item.dataset.bsValue);
-  control.querySelectorAll('.chip').forEach((chip, index) => {
-    const labelText = text[values[index]] || '';
-    if (chip.firstElementChild && labelText) chip.firstElementChild.textContent = labelText;
-  });
+  // Refresh the visible chip, its accessible name and the dismiss control together.
+  StrapCN.Combobox.getInstance(control)?.update();
 };
 language.addEventListener('change', render);
 render();

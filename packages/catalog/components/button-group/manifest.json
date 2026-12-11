@@ -97,7 +97,7 @@
       "css": "examples/dropdown-menu.css",
       "js": "examples/dropdown-menu.js",
       "preview": {
-        "height": 440,
+        "height": 504,
         "align": "center"
       }
     },

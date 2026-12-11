@@ -17,8 +17,27 @@ Add `.strapcn-tabs-list` to `.nav.nav-pills` for the compact strapcn treatment. 
 Set `aria-orientation="vertical"` on the compact tablist. Up and Down move focus in manual mode. For right-to-left layouts, horizontal arrow directions follow the reading direction. Keep the active panel reachable by keyboard when it has no focusable content.
 
 <Example name="tab" id="vertical" />
+
 ## Disabled
 
 Use the native `disabled` attribute for an unavailable tab. Keyboard navigation skips it; provide another way to explain why the action is unavailable if that information matters.
 
 <Example name="tab" id="disabled" />
+
+## Line
+
+Add `.strapcn-tabs-line` to mark the selected tab with an underline. The focus ring follows the keyboard separately.
+
+<Example name="tab" id="line" />
+
+## Icons
+
+Use a visible label with each icon. Preview and Code display two views of the same content.
+
+<Example name="tab" id="icons" />
+
+## RTL
+
+Change the reading direction, then use the horizontal arrows to move between tabs. The selected panel is preserved.
+
+<Example name="tab" id="rtl" />

@@ -52,6 +52,24 @@ Mark a destructive action with `.menu-item.danger` and keep it below a divider.
 
 <Example name="context-menu" id="destructive" />
 
+## Simple actions
+
+Right-click or press Shift+F10. Keyboard navigation skips the disabled action.
+
+<Example name="context-menu" id="basic" />
+
+## Shortcuts
+
+Shortcut labels are hints. Connect the buttons and keystrokes to the same application commands.
+
+<Example name="context-menu" id="shortcuts" />
+
+## Sides
+
+Set `data-strapcn-side` to open on a chosen side of the pointer. The panel stays within the available viewport.
+
+<Example name="context-menu" id="sides" />
+
 ## RTL
 
 Set `dir` on the menu so item order and the submenu chevron follow the language. Switch languages to check Arabic, Hebrew and English.
@@ -62,7 +80,7 @@ The examples below are strapcn additions that are not part of the shadcn example
 
 ## Position
 
-The menu opens at the pointer, not against a fixed side of the trigger. It is clamped to the viewport with 8px of padding, so a right-click near an edge still shows the full menu. `Shift+F10` opens it at the bottom edge of the focused area.
+The default position is the pointer. Set `data-strapcn-side` to `top`, `right`, `bottom` or `left` for directional placement. It is clamped to the viewport with 8px of padding, so a right-click near an edge still shows the full menu. `Shift+F10` opens it at the bottom edge of the focused area.
 
 ## Events and lifecycle
 

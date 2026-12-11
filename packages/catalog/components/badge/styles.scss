@@ -3,11 +3,10 @@
 @mixin base {
   @layer custom {
     .badge {
-      --bs-badge-border-radius: 999px;
-      --bs-badge-font-size: 0.75rem;
-      --bs-badge-font-weight: 500;
-      --bs-badge-padding-x: 0.5rem;
-      --bs-badge-padding-y: 0.125rem;
+      --badge-font-size: var(--bs-badge-font-size, 0.75rem);
+      --badge-font-weight: var(--bs-badge-font-weight, 500);
+      --badge-padding-x: var(--bs-badge-padding-x, 0.5rem);
+      --badge-padding-y: var(--bs-badge-padding-y, 0.125rem);
     }
   }
 }

@@ -53,6 +53,7 @@
     @media (max-width: 767.98px) {
       :is(input.form-control, textarea.form-control, .form-select) {
         font-size: 1rem;
+        line-height: 1.5rem;
       }
     }
   }

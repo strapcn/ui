@@ -264,6 +264,11 @@ class ContextMenu extends BaseComponent {
     // enters, and a scaled rect would let the clamped menu overhang the edge.
     const width = this._target.offsetWidth;
     const height = this._target.offsetHeight;
+    const side = this._element.dataset.strapcnSide;
+    if (side === 'top') y -= height;
+    if (side === 'left') x -= width;
+    if (side === 'top' || side === 'bottom') x -= width / 2;
+    if (side === 'left' || side === 'right') y -= height / 2;
     const maxLeft = Math.max(VIEWPORT_PADDING, window.innerWidth - width - VIEWPORT_PADDING);
     const maxTop = Math.max(VIEWPORT_PADDING, window.innerHeight - height - VIEWPORT_PADDING);
     this._target.style.left = `${Math.min(Math.max(x, VIEWPORT_PADDING), maxLeft)}px`;

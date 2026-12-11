@@ -6,11 +6,25 @@
        Toggle
        ========================================================================== */
 
-    :is(.btn-outline, .btn-text, .btn-solid)[aria-pressed='true'] {
-      color: var(--bs-fg-body);
+    :is(.btn-outline, .btn-text).strapcn-toggle[aria-pressed][data-bs-toggle='button'] {
+      gap: 0.25rem;
+      translate: none;
+    }
+
+    .strapcn-toggle.btn-outline[aria-pressed='false']:not(:hover) {
+      background-color: transparent;
+    }
+
+    .strapcn-toggle[aria-pressed]:is(:hover, :active):not(:disabled) {
       background-color: var(--bs-bg-1);
-      border-color: var(--bs-border-color);
-      box-shadow: none;
+    }
+
+    .strapcn-toggle.btn-text[aria-pressed] {
+      border-width: 0;
+    }
+
+    .strapcn-toggle[aria-pressed='true'] > [data-fill-on-press] {
+      fill: currentColor;
     }
   }
 }

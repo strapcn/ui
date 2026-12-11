@@ -2,6 +2,11 @@
 
 @mixin base {
   @layer custom {
+    .strapcn-code-tabs.nav-pills,
+    .strapcn-code-tabs .nav-link {
+      border-radius: 1.125rem;
+    }
+
     .strapcn-code-block {
       position: relative;
       display: flex;

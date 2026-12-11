@@ -37,7 +37,16 @@
   justify-content: center;
   max-width: 100%;
 }
+@media (max-width: 20rem) {
+  .button-rtl-controls {
+    padding-inline: 0;
+  }
+}
+#button-group-rtl-example .menu-divider {
+  margin-block: 0.25rem;
+}
 #button-group-rtl-example .menu {
+  gap: 0;
   width: 10rem;
   max-width: calc(100vw - 2rem);
   border: 0;

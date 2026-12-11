@@ -41,14 +41,16 @@
     const text = translations[language.value];
     dialog.querySelector('.btn-close').setAttribute('aria-label', text.close);
     dialog.dir = text.dir;
+    root.dir = dialog.dir;
+    root.lang = language.value;
     dialog.lang = language.value;
     root.querySelectorAll('[data-rtl-text]').forEach((element) => {
       element.textContent = text[element.dataset.rtlText];
     });
   });
-  dialog.addEventListener('shown.bs.dialog', () => {
+  dialog.addEventListener('show.bs.dialog', () => {
     const name = dialog.querySelector('input[autofocus]');
-    if (document.activeElement === name) name.select();
+    name.setSelectionRange(name.value.length, name.value.length);
   });
   language.disabled = false;
 })();

@@ -1,7 +1,7 @@
 <form class="mx-auto" style="width: min(100%, 32rem)" aria-label="Message the agent with attachments">
   <div class="form-field">
     <label class="visually-hidden" for="prompt-attachment">Message</label>
-    <div class="input-group flex-column align-items-stretch">
+    <div class="input-group strapcn-prompt flex-column align-items-stretch">
       <div class="d-flex flex-wrap gap-2 p-2" role="group" aria-label="Attached files">
         <div class="chat-attachment" data-size="xs">
           <div class="chat-attachment-media" aria-hidden="true">
@@ -78,7 +78,7 @@
         class="form-control"
         id="prompt-attachment"
         name="message"
-        rows="3"
+        rows="2"
         placeholder="Add a note about these files..."
       ></textarea>
       <div class="input-group-text flex-column align-items-stretch gap-2">
@@ -96,7 +96,7 @@
         </p>
         <div class="d-flex justify-content-end">
           <button
-            class="btn-solid theme-primary btn-icon btn-sm"
+            class="btn-solid theme-primary btn-icon rounded-pill"
             type="submit"
             aria-label="Send message with attachments"
           >

@@ -106,18 +106,44 @@
     }
 
     .strapcn-tabs-list .nav-link.active {
+      --tab-shadow: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
       color: var(--bs-fg-body);
       background: light-dark(#fff, oklab(100% 0 0 / 0.045));
       border-color: light-dark(transparent, rgb(255 255 255 / 15%));
-      box-shadow:
-        0 1px 3px 0 rgb(0 0 0 / 10%),
-        0 1px 2px -1px rgb(0 0 0 / 10%);
+      box-shadow: var(--tab-shadow);
+    }
+
+    .nav-pills.strapcn-tabs-line {
+      gap: 0.25rem;
+      background: transparent;
+      // The list scrolls horizontally. Rounded clipping cuts off the outer indicators.
+      border-radius: 0;
+    }
+
+    .strapcn-tabs-line .nav-link.active {
+      --tab-shadow: 0 0 transparent;
+      position: relative;
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+
+      &::after {
+        position: absolute;
+        inset-inline: 0;
+        bottom: -5px;
+        height: 2px;
+        content: '';
+        background: currentColor;
+      }
     }
 
     .strapcn-tabs-list .nav-link:focus-visible {
       border-color: var(--shadcn-ring);
       outline: 1px solid var(--shadcn-ring);
-      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+      outline-offset: 0;
+      box-shadow:
+        0 0 0 3px var(--bs-focus-ring-color),
+        var(--tab-shadow, 0 0 transparent);
     }
 
     .strapcn-tabs-list .nav-link:disabled {
@@ -127,8 +153,14 @@
 
     .nav-pills.strapcn-tabs-list[aria-orientation='vertical'] {
       flex-direction: column;
+      flex-shrink: 0;
       align-items: stretch;
       min-height: 0;
+    }
+
+    .strapcn-tabs-list[aria-orientation='vertical'] + .tab-content {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .strapcn-tabs-list[aria-orientation='vertical'] .nav-link {

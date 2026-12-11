@@ -19,7 +19,19 @@
 }
 
 @media (max-width: 767.98px) {
-  .app-sidebar {
+  .app-sidebar.d-flex {
+    display: none !important;
+  }
+
+  [aria-controls='compact-sidebar'] {
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+  }
+}
+
+@media (min-width: 768px) {
+  [aria-controls='compact-sidebar'] {
     display: none;
   }
 }

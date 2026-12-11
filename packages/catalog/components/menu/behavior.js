@@ -6,15 +6,33 @@ const configuredMenus = new WeakSet();
 const configuredDocuments = new WeakSet();
 const itemSelector = ':scope > .menu-item, :scope > .submenu > .menu-item, :scope > .menu-back > .menu-item';
 
-function focusOpenedSubmenu(event) {
-  if (!event.defaultPrevented) return;
-  const trigger = event.target.closest?.('.submenu > .menu-item[aria-expanded="true"]');
-  if (!trigger || !configuredMenus.has(trigger.closest('.menu'))) return;
-  const openKey = trigger.ownerDocument.documentElement.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
-  if (![openKey, 'Enter', ' '].includes(event.key)) return;
-  const submenu = trigger.parentElement.querySelector(':scope > .menu.show');
-  // Bootstrap otherwise delays submenu focus until the next animation frame.
-  if (submenu) getAvailableItems(submenu)[0]?.focus({ preventScroll: true });
+// Bootstrap reads the document direction. An embedded menu can override it.
+// Handle the horizontal keys before the delegated document handler does.
+function navigateSubmenu(event) {
+  const { target, key } = event;
+  if (event.defaultPrevented || event.isComposing || event.altKey || event.metaKey || event.ctrlKey) return;
+  if (!target.matches?.('.menu-item') || !target.closest('.submenu')) return;
+  const menu = target.closest('.menu');
+  if (!configuredMenus.has(menu)) return;
+  const rtl = getComputedStyle(menu).direction === 'rtl';
+  const trigger = target.matches('.submenu > .menu-item');
+  const open = trigger && target.getAttribute('aria-expanded') === 'true';
+  const enter = trigger && [rtl ? 'ArrowLeft' : 'ArrowRight', 'Enter', ' '].includes(key);
+  const back = key === (rtl ? 'ArrowRight' : 'ArrowLeft');
+  if (!enter && !back && !(open && key === 'Escape')) return;
+  const parent = open ? target : menu.closest('.submenu')?.querySelector(':scope > .menu-item');
+  // A top-level "back" arrow may still belong to the surrounding menubar.
+  if (back && !parent && rtl === (menu.ownerDocument.documentElement.dir === 'rtl')) return;
+  event.preventDefault();
+  event.stopPropagation();
+  if (enter) {
+    if (!open) target.click();
+    const child = target.nextElementSibling;
+    if (child?.matches('.menu.show')) getAvailableItems(child)[0]?.focus({ preventScroll: true });
+  } else {
+    parent?.click();
+    parent?.focus({ preventScroll: true });
+  }
 }
 
 export function configureMenuRoles(trigger, menu) {
@@ -49,7 +67,7 @@ export function configureMenuRoles(trigger, menu) {
   configuredMenus.add(menu);
   if (!configuredDocuments.has(menu.ownerDocument)) {
     configuredDocuments.add(menu.ownerDocument);
-    menu.ownerDocument.addEventListener('keydown', focusOpenedSubmenu, true);
+    menu.ownerDocument.defaultView.addEventListener('keydown', navigateSubmenu, true);
   }
   menu.addEventListener('focusin', (event) => {
     const back = event.target.closest('.menu-back > .menu-item');

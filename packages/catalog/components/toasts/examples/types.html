@@ -1,10 +1,10 @@
 <div class="d-flex flex-wrap gap-2">
   <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-success">Show success</button>
-  <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-error">Show error</button>
+  <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-types-error">Show error</button>
   <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-info">Show info</button>
   <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-warning">Show warning</button>
 </div>
-<div aria-live="polite" class="d-grid gap-2 mt-3">
+<div aria-live="polite" class="d-flex flex-column gap-2 mt-3">
   <div class="toast" data-bs-autohide="false" id="toast-success">
     <div class="toast-header">
       <span class="toast-icon" style="color: var(--bs-success-fg)" aria-hidden="true"
@@ -25,7 +25,7 @@
     </div>
     <div class="toast-body">Your changes are now live.</div>
   </div>
-  <div class="toast" data-bs-autohide="false" id="toast-error">
+  <div class="toast" data-bs-autohide="false" id="toast-types-error">
     <div class="toast-header">
       <span class="toast-icon" style="color: var(--bs-danger-fg)" aria-hidden="true"
         ><svg

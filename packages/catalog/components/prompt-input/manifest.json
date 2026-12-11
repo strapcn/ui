@@ -47,7 +47,8 @@
   ],
   "runtime": {
     "edition": "full",
-    "requires": ["components/input", "components/attachment"]
+    "requires": ["components/input", "components/attachment"],
+    "styles": [{ "file": "styles.scss", "emit": [{ "phase": "details", "order": 785 }] }]
   },
   "overview": {
     "summary": "the message field, attachments and send.",
