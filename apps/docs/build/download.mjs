@@ -45,17 +45,6 @@ export async function fullDownload(items, { distDir, rootDir, publicDir, version
     put(file, await readFile(path.join(rootDir, file)));
   }
 
-  const fixtureDir = path.join(rootDir, 'examples/plain-html');
-  for (const relative of await walkFiles(fixtureDir)) {
-    const contents = await readFile(path.join(fixtureDir, relative));
-    put(
-      'examples/plain-html/' + relative,
-      relative === 'index.html'
-        ? contents.toString().replaceAll('../../packages/strapcn/dist/', '../../dist/')
-        : contents
-    );
-  }
-
   // Keep the sample media paths usable when the archive is served from its root.
   const imagesDir = path.join(publicDir, 'assets/images');
   for (const relative of await walkFiles(imagesDir))
@@ -63,7 +52,7 @@ export async function fullDownload(items, { distDir, rootDir, publicDir, version
 
   put(
     'README-BUNDLE.md',
-    `# strapcn ${version} full bundle\n\n- \`dist/\` compiled CSS and JavaScript\n- \`components/\` component examples and notes\n- \`blocks/\` block examples and notes\n- \`examples/plain-html/\` no-build fixture\n\nLicense: MIT.\n`
+    `# strapcn ${version} full bundle\n\n- \`dist/\` compiled CSS and JavaScript\n- \`components/\` component examples and notes\n- \`blocks/\` block examples and notes\n\nLicense: MIT.\n`
   );
 
   return zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });

@@ -63,12 +63,13 @@ for (const block of copyableBlocks) {
   assert.ok(coverage.editions.components.items.includes(block), block + ' must be available in Components');
 }
 assert.ok(!read('strapcn.lite.min.js').includes('data-team-carousel'), 'Lite includes Team carousel JavaScript');
-const starter = await zip.file('examples/plain-html/index.html').async('string');
-assert.ok(
-  starter.includes('../../dist/strapcn.min.css') &&
-    starter.includes('../../dist/strapcn.min.js') &&
-    !starter.includes('cdn.jsdelivr.net')
-);
+const [dialog] = JSON.parse(readFileSync('apps/docs/src/data/items/components/dialog.json', 'utf8'));
+assert.ok(dialog.html.includes('data-bs-toggle="dialog"'));
+for (const ext of ['html', 'js']) {
+  const file = 'components/dialog/examples/' + dialog.id + '.' + ext;
+  assert.ok(dialog[ext], file);
+  assert.equal(await zip.file(file).async('string'), dialog[ext], file + ' ZIP mismatch');
+}
 assert.ok(zip.file('assets/images/avatars/avatar1.png'));
 for (const [name, profile] of Object.entries(coverage.editions)) {
   const css = read(profile.stem + '.min.css').toString();

@@ -24,7 +24,6 @@ The docs run at the URL Astro prints.
 apps/docs              Astro + Starlight documentation
 packages/catalog       Component and block source
 packages/strapcn       Published npm package
-examples/plain-html    No-build usage fixture
 ```
 
 ## Rules

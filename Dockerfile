@@ -11,7 +11,6 @@ RUN bun install --frozen-lockfile
 
 COPY apps/docs/ apps/docs/
 COPY packages/ packages/
-COPY examples/plain-html/ examples/plain-html/
 COPY releases/history.json releases/
 COPY scripts/check-links.mjs scripts/verify-integrity.mjs scripts/
 COPY docker/write-bunny-warmup-list.mjs docker/

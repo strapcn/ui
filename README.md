@@ -18,7 +18,6 @@ The product is **CDN-first and copy-paste**:
 apps/docs                 Astro + Starlight documentation and download generation
 packages/catalog          Component and block manifests, examples, styles and behaviors
 packages/strapcn          Published npm package and built assets
-examples/plain-html       No-build usage fixture
 ```
 
 One release offers Full (`strapcn.min.*`), Components (`strapcn.components.min.*`), and Lite (`strapcn.lite.min.*`). Use one matching CSS/JS pair. If you use marketing blocks with Lite, copy the [optional block styles and scripts](https://strapcn.com/guide/cdn/#use-marketing-blocks-with-lite). The generated `dist/editions.json` lists the minimum edition for each example and the compressed sizes of each pair.
