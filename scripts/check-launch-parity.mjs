@@ -208,6 +208,8 @@ try {
   await allow.click();
   await alert.waitFor({ state: 'hidden' });
   await page.setViewportSize({ width: 1440, height: 960 });
+  // The showcase updates its column count in the window resize handler.
+  await page.locator('html[data-columns="4"]').waitFor({ state: 'attached' });
   for (const [selector, height] of [
     ['.sc-nav', 224],
     ['.sc-stat', 98],
@@ -224,11 +226,12 @@ try {
   const composer = page.locator('.sc-chat textarea');
   check('editable chat', await composer.count(), 1);
   if (await composer.count()) {
+    const sent = page.locator('.sc-thread').getByText('A local message', { exact: true });
     await composer.fill('A local message');
     await page.getByRole('button', { name: 'Send', exact: true }).click();
-    check('sent message', await page.getByText('A local message', { exact: true }).isVisible(), true);
+    await sent.waitFor({ state: 'visible' });
     await page.getByRole('button', { name: 'Start a new chat' }).click();
-    check('reset chat', await page.getByText('A local message', { exact: true }).isVisible(), false);
+    await sent.waitFor({ state: 'detached' });
   }
   await page.goto(origin + '/theme-designer/preview/strapcn/');
   check('designer cards', await page.locator('article.sc-card:visible').count(), 19);
