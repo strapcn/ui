@@ -10,7 +10,7 @@ const labels = {
     current: 'Breadcrumb',
     documentation: 'Documentation',
     themes: 'Themes',
-    github: 'GitHub'
+    strapcn: 'StrapCN'
   },
   ar: {
     dir: 'rtl',
@@ -20,7 +20,7 @@ const labels = {
     current: 'مسار التنقل',
     documentation: 'التوثيق',
     themes: 'السمات',
-    github: 'جيت هاب'
+    strapcn: 'ستراب سي إن'
   },
   he: {
     dir: 'rtl',
@@ -30,7 +30,7 @@ const labels = {
     current: 'פירורי לחם',
     documentation: 'תיעוד',
     themes: 'ערכות נושא',
-    github: 'גיטהאב'
+    strapcn: 'סטראפ סי אן'
   }
 };
 language.addEventListener('change', () => {

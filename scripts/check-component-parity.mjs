@@ -45,6 +45,20 @@ async function copied(ids, edition, wrap = (html) => html) {
 }
 
 try {
+  await test('Breadcrumb menu links stay named when switching languages', async () => {
+    await preview('breadcrumb/rtl');
+    for (const lang of ['en', 'he', 'ar']) {
+      await page.locator('#breadcrumb-rtl-language').selectOption(lang);
+      const nav = page.locator('[data-rtl-nav]');
+      assert.equal(await nav.getAttribute('dir'), lang === 'en' ? 'ltr' : 'rtl');
+      await nav.getByRole('button').click();
+      const link = page.locator('[data-rtl-menu] a[href="https://strapcn.com/"]');
+      await link.waitFor({ state: 'visible' });
+      assert.match(await link.innerText(), /\p{L}/u);
+      await page.keyboard.press('Escape');
+      await link.waitFor({ state: 'hidden' });
+    }
+  });
   await test('Right-click menus close on a pointer press in the parent guide', async () => {
     await page.goto(origin + '/components/context-menu/');
     const frame = page.locator('iframe[src*="/context-menu/basic.html"]');
