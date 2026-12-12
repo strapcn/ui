@@ -12,6 +12,8 @@ Model selector is a pair of controls: one chooses the model the agent runs, the 
 
 Place the two selects in the composer toolbar, next to the send button. Keep a stable width for each trigger and let the toolbar wrap at narrow widths so neither value is cut down to an unreadable fragment.
 
+The preview keeps your message on this page. The copied form uses `method="post"`. Set its `action` to your message endpoint before use, or handle `submit` and call `event.preventDefault()` before reading `new FormData(event.currentTarget)`.
+
 <Example name="model-selector" id="in-a-prompt-input" />
 
 ## Model and effort

@@ -1,4 +1,4 @@
-<div id="menubar-rtl-example">
+<div id="menubar-rtl-example" style="max-width: 100%; min-width: 0">
   <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
     <label for="menubar-rtl-language">Preview language</label>
     <select class="form-control" id="menubar-rtl-language" style="width: 12rem; max-width: 100%" disabled>
@@ -32,6 +32,35 @@
       <div class="menu" id="menubar-rtl-edit" dir="rtl" lang="ar" style="min-width: 12rem">
         <button class="menu-item" type="button" data-rtl-text="undo">تراجع</button>
         <button class="menu-item" type="button" data-rtl-text="redo">إعادة</button>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button
+        type="button"
+        class="btn-outline theme-secondary"
+        data-bs-toggle="menu"
+        aria-expanded="false"
+        data-rtl-text="view"
+      >
+        عرض
+      </button>
+      <div class="menu" dir="rtl" lang="ar">
+        <button type="button" class="menu-item" data-rtl-text="zoom">تكبير</button>
+      </div>
+    </div>
+    <div class="btn-group">
+      <button
+        type="button"
+        class="btn-outline theme-secondary"
+        data-bs-toggle="menu"
+        aria-expanded="false"
+        data-rtl-text="profiles"
+      >
+        الملفات الشخصية
+      </button>
+      <div class="menu" dir="rtl" lang="ar">
+        <button type="button" class="menu-item" data-rtl-text="personal">شخصي</button
+        ><button type="button" class="menu-item" data-rtl-text="work">العمل</button>
       </div>
     </div>
   </div>

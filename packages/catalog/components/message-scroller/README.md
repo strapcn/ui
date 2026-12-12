@@ -11,6 +11,16 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 ## Examples
 
 - `reference`
+- `anchoring-turns`
+- `group-chat`
+- `keeping-context-visible`
+- `following-the-live-edge`
+- `opening-saved-threads`
+- `loading-earlier-messages`
+- `animating-new-messages`
+- `jumping-to-messages`
+- `tracking-the-readers-position`
+- `reading-scroll-state`
 
 ## Requirements
 

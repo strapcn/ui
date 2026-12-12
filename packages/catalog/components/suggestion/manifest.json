@@ -37,7 +37,8 @@
       "js": "examples/with-prompt-input.js",
       "preview": {
         "height": 600,
-        "align": "center"
+        "align": "center",
+        "demo": "message"
       }
     }
   ],
@@ -50,7 +51,17 @@
   "runtime": {
     "edition": "full",
     "requires": ["components/button", "components/prompt-input"],
-    "styles": [{ "file": "styles.scss", "emit": [{ "phase": "details", "order": 795 }] }]
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "details",
+            "order": 795
+          }
+        ]
+      }
+    ]
   },
   "overview": {
     "summary": "starter prompts as buttons."

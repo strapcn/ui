@@ -21,6 +21,43 @@
       }
     },
     {
+      "id": "avatar",
+      "title": "Avatar",
+      "html": "examples/avatar.html",
+      "preview": {
+        "height": 340,
+        "align": "center"
+      }
+    },
+    {
+      "id": "group",
+      "title": "Group",
+      "html": "examples/group.html",
+      "preview": {
+        "height": 340,
+        "align": "center"
+      }
+    },
+    {
+      "id": "header-and-footer",
+      "title": "Header and footer",
+      "html": "examples/header-and-footer.html",
+      "preview": {
+        "height": 340,
+        "align": "center"
+      }
+    },
+    {
+      "id": "attachment",
+      "title": "Attachment",
+      "html": "examples/attachment.html",
+      "requires": ["components/attachment"],
+      "preview": {
+        "height": 340,
+        "align": "center"
+      }
+    },
+    {
       "id": "actions",
       "title": "Actions",
       "html": "examples/actions.html",

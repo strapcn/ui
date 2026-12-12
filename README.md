@@ -6,7 +6,7 @@ The product is **CDN-first and copy-paste**:
 
 - No npm install for consumers.
 - No Node.js or build step in the consuming project.
-- CSS and JavaScript are published to npm as `strapcn` and served by jsDelivr.
+- Copy the versioned CSS and JavaScript from the [CDN guide](https://strapcn.com/guide/cdn/) or self-host the files from the full ZIP.
 - Components and blocks are copied into plain HTML, PHP, CMS or static pages.
 - No wrapper class is required.
 
@@ -16,13 +16,23 @@ The product is **CDN-first and copy-paste**:
 
 ```text
 apps/docs                 Astro + Starlight documentation and download generation
+examples/admin            Standalone Bootstrap admin template and demo data
+examples/website          Multi-page studio website, images and shared layouts
 packages/catalog          Component and block manifests, examples, styles and behaviors
-packages/strapcn          Published npm package and built assets
+packages/strapcn          Package source and built assets
 ```
 
 One release offers Full (`strapcn.min.*`), Components (`strapcn.components.min.*`), and Lite (`strapcn.lite.min.*`). Use one matching CSS/JS pair. If you use marketing blocks with Lite, copy the [optional block styles and scripts](https://strapcn.com/guide/cdn/#use-marketing-blocks-with-lite). The generated `dist/editions.json` lists the minimum edition for each example and the compressed sizes of each pair.
 
 The docs publish `/llms.txt` and `/llms-full.txt` for machine-readable discovery.
+
+## Admin template
+
+[Preview the dashboard](https://strapcn.com/admin/) or [download the standalone ZIP](https://strapcn.com/downloads/strapcn-admin.zip). Open the extracted `index.html` to explore the dashboard, tables, chats, auth screens and theme settings. See [the example guide](examples/admin/README.md) for source files and demo limitations.
+
+## Website template
+
+[Preview Forma](https://strapcn.com/website/) or [download the website ZIP](https://strapcn.com/downloads/strapcn-website.zip). Open `index.html` for a 15-page studio site built with strapcn Lite. It includes a filterable portfolio, services, journal and email draft form. See the [website guide](examples/website/README.md) to customize it.
 
 ## Development
 

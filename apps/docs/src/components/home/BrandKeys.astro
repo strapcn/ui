@@ -1,0 +1,81 @@
+---
+import logo from '../../assets/logo.svg';
+---
+
+<div class="brand-keys" role="img" aria-label="Bootstrap plus shadcn-inspired design equals strapcn">
+  <span class="bootstrap">
+    <!-- Bootstrap Icons, https://icons.getbootstrap.com/icons/bootstrap-fill/ -->
+    <svg class="mark" viewBox="0 0 16 16" fill="currentColor" focusable="false">
+          <path d="M6.375 7.125V4.658h1.78c.973 0 1.542.457 1.542 1.237 0 .802-.604 1.23-1.764 1.23zm0 3.762h1.898c1.184 0 1.81-.48 1.81-1.377 0-.885-.65-1.348-1.886-1.348H6.375z" />
+          <path d="M4.002 0a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4V4a4 4 0 0 0-4-4zm1.06 12V3.545h3.399c1.587 0 2.543.809 2.543 2.11 0 .884-.65 1.675-1.483 1.816v.1c1.143.117 1.904.931 1.904 2.033 0 1.488-1.084 2.396-2.888 2.396z" />
+        </svg>
+  </span>
+  <svg class="operator" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 2v12"/></svg>
+  <span class="shadcn">
+    <!-- shadcn/ui, https://github.com/shadcn-ui/ui/blob/main/apps/v4/components/icons.tsx -->
+    <svg class="mark" viewBox="0 0 256 256" fill="none" focusable="false">
+          <path d="M208 128 128 208M192 40 40 192" stroke="currentColor" stroke-width="32" stroke-linecap="round" />
+        </svg>
+  </span>
+  <svg class="operator" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h12m-12 5h12"/></svg>
+  <span class="result"><img src={logo.src} alt="" width="28" height="28" /></span>
+</div>
+
+<style>
+  .brand-keys {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+  }
+  .operator {
+    width: .85rem;
+    height: .85rem;
+    fill: none;
+    stroke: var(--docs-fg-muted);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+  }
+  span {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 2.85rem;
+    border-radius: .85rem;
+    background: linear-gradient(#fff, #f5f5f6);
+    border: 1px solid #dadade;
+    color: #131316;
+    box-shadow: inset 0 -2px 0 1px #fff, 0 3px 0 #dedee2, 0 4px 0 #c7c7ce, 0 8px 12px -6px #10102645;
+  }
+  .bootstrap {
+    color: #7432f6;
+  }
+  .mark, img {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .result {
+    background: linear-gradient(#2c2c32,#0a0a0a);
+    border-color: #131316;
+    box-shadow: inset 0 1px 0 1px #ffffff1a, 0 3px 0 #333338, 0 4px 0 #09090b, 0 8px 16px -6px #10102670;
+  }
+  :global(html[data-theme='dark']) .result {
+    border-color: #53535d;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    span {
+      animation: keypress .48s ease .3s;
+      transition: transform .18s;
+    }
+    .shadcn { animation-delay: .55s; }
+    .result { animation-delay: .85s; }
+    span:hover { transform: translateY(-3px); }
+    @keyframes keypress {
+      45% { transform: translateY(3px) scale(.96); }
+      75% { transform: translateY(-2px); }
+    }
+  }
+  @media (max-width: 560px) {
+    span { width: 2.45rem; height: 2.3rem; border-radius: .68rem; }
+    .mark, img { width: 1.42rem; height: 1.42rem; }
+  }
+</style>

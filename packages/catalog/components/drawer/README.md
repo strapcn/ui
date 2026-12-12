@@ -25,6 +25,8 @@ Use `data-bs-toggle="drawer"` and `data-bs-target` on the trigger. Close control
 ## Examples
 
 - `basic`
+- `responsive-dialog`
+- `route`
 - `custom-sizes`
 - `styling`
 - `position`

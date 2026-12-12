@@ -11,6 +11,7 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 ## Examples
 
 - `a-chart-card-with-a-summary-table`
+- `rtl`
 
 ## Requirements
 

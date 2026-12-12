@@ -24,9 +24,14 @@ Add `data-strapcn-calendar` for compact weekday labels and `data-strapcn-calenda
 
 ## Examples
 
+- `reference`
 - `basic`
 - `range-picker`
 - `input`
+- `date-of-birth`
+- `time-picker`
+- `natural-language-picker`
+- `rtl`
 
 ## Requirements
 

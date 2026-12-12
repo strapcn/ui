@@ -1,14 +1,16 @@
 <form id="form-datepicker" style="width: min(12rem, 100%)">
   <div class="form-field">
     <label for="date-collection">Subscription Date</label>
-    <div class="input-group">
+    <div class="input-group" id="date-collection-group">
       <input
         class="form-control"
         id="date-collection"
+        data-bs-locale="en-US"
         name="day"
         data-bs-toggle="datepicker"
         data-bs-first-weekday="0"
         data-bs-show-on-focus="false"
+        data-bs-position-element="#date-collection-group"
         data-bs-toggle-element="#date-collection-trigger"
         data-bs-selected-dates='["2025-06-01"]'
         data-bs-date-format='{"month":"long","day":"2-digit","year":"numeric"}'
@@ -43,6 +45,8 @@
         </svg>
       </button>
     </div>
-    <p class="visually-hidden" id="date-help">Type a date or use the calendar. The form submits an ISO date.</p>
+    <p class="visually-hidden" id="date-help">
+      Type an ISO date or a date like June 15, 2026. The form submits an ISO date.
+    </p>
   </div>
 </form>

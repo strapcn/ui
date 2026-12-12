@@ -1,0 +1,43 @@
+---
+import desktop from '../../assets/website-desktop-light.webp';
+import phone from '../../assets/website-phone-light.webp';
+import darkDesktop from '../../assets/website-desktop-dark.webp';
+import darkPhone from '../../assets/website-phone-dark.webp';
+---
+
+<a href="/website/" class="website-preview" aria-label="Open the Forma website demo">
+  {[desktop, darkDesktop, phone, darkPhone].map((image, i) =>
+    <img class:list={[i < 2 ? 'desktop' : 'phone', i % 2 ? 'dark' : 'light']} width={image.width} height={image.height}
+      loading="lazy" decoding="async" src={image.src} alt={i<2 ? 'Forma website with a featured hillside home' : 'Project gallery on mobile'} />
+  )}
+</a>
+
+<style>
+  .website-preview {
+    display: block;
+    position: relative;
+    padding: 0 8% 5% 0;
+    isolation: isolate;
+  }
+  .website-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: 1px solid var(--docs-border);
+    border-radius: clamp(8px, 1vw, 16px);
+    box-shadow: 0 15px 30px -16px rgb(39 29 19 / 28%);
+  }
+  .website-preview .phone {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 21%;
+    border: clamp(2px, .32vw, 5px) solid #242422;
+    border-radius: 12% / 6%;
+    box-shadow: 0 8px 18px #18140f29;
+  }
+  .website-preview .dark,
+  :global(html[data-theme="dark"]) .website-preview .light { display: none; }
+  :global(html[data-theme="dark"]) .website-preview .dark { display: block; }
+</style>

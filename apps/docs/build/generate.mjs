@@ -5,6 +5,8 @@ import { iconDirectory } from '../../../packages/strapcn/build/icons.mjs';
 import { readCatalog } from '../../../packages/catalog/catalog.mjs';
 import { materializeReleases } from './releases.mjs';
 import { fullDownload } from './download.mjs';
+import { buildAdmin } from './admin.mjs';
+import { buildWebsite } from './website.mjs';
 import { docsItems, indexItem } from './items.mjs';
 import { writeChanged, prune } from './files.mjs';
 import { previewHtml, previewCss } from './previews.mjs';
@@ -28,7 +30,7 @@ if (coverage.version !== version) throw new Error('Rebuild assets before generat
 const integrity = await json(path.join(distDir, 'integrity.json'));
 const readAsset = async (file) => (await readFile(path.join(distDir, file), 'utf8')).trimEnd();
 const { items: copyableBlocks, css: copyCss, scripts: copyScripts } = coverage.marketingCopy;
-const baseUrl = 'https://cdn.jsdelivr.net/npm/strapcn@' + version + '/dist';
+const baseUrl = `${site.url}/cdn/${version}`;
 const demoDir = path.join(here, 'demos');
 const demoScripts = Object.fromEntries(
   await Promise.all(
@@ -129,6 +131,8 @@ await output(
   'User-agent: *\nAllow: /\n\nSitemap: ' + site.url + '/sitemap-index.xml\n'
 );
 await writeLlms(items, options);
+await buildAdmin(options);
+await buildWebsite(options);
 const dev = process.argv.includes('--dev');
 await materializeReleases({
   ...options,

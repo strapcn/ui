@@ -148,56 +148,53 @@ try {
   assert.equal(await home.getAttribute('href'), '/');
   assert.equal(await docsLink.getAttribute('href'), '/guide/introduction/');
 
-  const gallery = await (await fetch(origin + '/showcase/')).text();
-  async function checkGallery() {
+  async function checkDashboard() {
     await frame.locator('#designer-theme').waitFor({ state: 'attached' });
-    const cards = frame.locator('article.sc-card');
-    const actual = await cards.evaluateAll((elements, gallery) => {
-      const reference = new DOMParser().parseFromString(gallery, 'text/html').querySelectorAll('article.sc-card');
-      const label = (el) => el.getAttribute('aria-label') ?? el.querySelector('.sc-card-title')?.textContent.trim();
-      const width = document.documentElement.clientWidth;
+    await frame.getByRole('heading', { name: 'Dashboard', exact: true }).waitFor();
+    assert.ok(await editor.getByRole('radio', { name: 'Admin', exact: true }).isChecked());
+    assert.equal(await frame.locator('[href*="/showcase/"], [src*="/showcase/"]').count(), 0);
+    assert.equal(await frame.locator('.metric').count(), 4);
+    assert.equal(await frame.locator('.bar[role=img]').count(), 12);
+    assert.equal(await frame.locator('.recent li').count(), 5);
+    const bounds = await frame.locator('html').evaluate((html) => {
+      const width = html.clientWidth;
+      const cards = Array.from(html.querySelectorAll('.metrics .card, .visuals .card'));
       return {
-        expected: Array.from(reference, label),
-        visible: elements
-          .filter((el) => {
-            const box = el.getBoundingClientRect();
-            return box.width > 0 && box.height > 0 && box.left >= -1 && box.right <= width + 1;
-          })
-          .map(label),
         width,
-        scrollWidth: document.documentElement.scrollWidth
+        scrollWidth: html.scrollWidth,
+        gap: parseFloat(getComputedStyle(html.querySelector('.metrics')).columnGap),
+        cardPadding: parseFloat(getComputedStyle(cards[0]).paddingLeft),
+        buttonPadding: parseFloat(getComputedStyle(html.querySelector('[data-report]')).paddingLeft),
+        visible: cards.filter((card) => {
+          const rect = card.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0 && rect.left >= -1 && rect.right <= width + 1;
+        }).length
       };
-    }, gallery);
-    assert.equal(actual.expected.length, 19);
-    assert.deepEqual(actual.visible, actual.expected, 'All showcase cards should fit the preview');
-    assert.ok(actual.scrollWidth <= actual.width + 1, 'Horizontal overflow at ' + actual.width + 'px');
-    assert.ok(await frame.locator('.sc-stat').last().isVisible());
-    const last = cards.last();
-    await last.scrollIntoViewIfNeeded();
-    assert.ok(
-      await last.evaluate((el) => {
-        const rect = el.getBoundingClientRect();
-        return rect.top < innerHeight && rect.bottom > 0;
-      })
-    );
+    });
+    assert.equal(bounds.visible, 6, JSON.stringify(bounds));
+    assert.ok(bounds.scrollWidth <= bounds.width + 1, JSON.stringify(bounds));
+    assert.ok(bounds.gap > 0 && bounds.cardPadding > 0 && bounds.buttonPadding > 0, JSON.stringify(bounds));
+    await frame.locator('.recent li').last().scrollIntoViewIfNeeded();
   }
 
   async function checkControls() {
-    const checkbox = frame.getByRole('checkbox', { name: 'Example checkbox' });
-    await checkbox.uncheck();
-    assert.equal(await checkbox.isChecked(), false);
-    await checkbox.check();
-    await frame.getByRole('button', { name: 'Alert Dialog' }).click();
-    const dialog = frame.locator('#showcase-alert[open]');
-    await dialog.getByRole('button', { name: 'Allow', exact: true }).click();
-    await dialog.waitFor({ state: 'hidden' });
-    const actions = frame.getByRole('button', { name: 'Open quick actions' });
-    await actions.click();
-    const item = frame.getByText('Mute Conversation', { exact: true });
-    await item.waitFor();
-    await page.keyboard.press('Escape');
-    await item.waitFor({ state: 'hidden' });
-    assert.ok(await frame.locator('[data-showcase-qr] svg').isVisible());
+    await frame.locator('.segments a[href="#analytics"]').click();
+    await frame.getByRole('heading', { name: 'Conversion' }).waitFor();
+    await frame.locator('.segments a[href="#dashboard"]').click();
+    await frame.locator('.recent').waitFor();
+    await frame.getByRole('button', { name: 'Open theme settings' }).click();
+    const sheet = frame.locator('.theme-sheet[open]');
+    assert.ok(await sheet.locator('[value=dark]').isChecked());
+    await sheet.locator('[value=light]').check();
+    assert.ok(await editor.getByRole('radio', { name: 'Light' }).isChecked());
+    await mode('Dark');
+    assert.ok(await sheet.locator('[value=dark]').isChecked());
+    await sheet.locator('[value=rtl]').check();
+    await frame.locator('html[dir=rtl][data-bs-theme=dark]').waitFor({ state: 'attached' });
+    await sheet.locator('[value=ltr]').check();
+    await sheet.getByRole('button', { name: 'Close' }).click();
+    assert.equal(await page.evaluate(() => localStorage.getItem('strapcn-admin-v1')), null);
+    assert.ok(await frame.locator('.team img').evaluate((img) => img.naturalWidth > 0));
   }
 
   async function checkWorkspaceBounds() {
@@ -257,10 +254,18 @@ try {
     assert.equal(panels.length, 3);
     assert.ok(frame.width >= panels[1].width - 1);
     if (viewport.height === 1200) assert.ok(frame.height > 900);
-    await checkGallery();
+    await checkDashboard();
   }
   assert.equal(await preset.inputValue(), 'tide');
-  await previewColor('.sc-controls .sc-btn-dark', 'rgb(18, 52, 86)');
+  await previewColor('[data-report]', 'rgb(18, 52, 86)');
+  await previewColor('.bar > div', 'rgb(18, 52, 86)');
+  // Presets inherit framework spacing. Shuffled themes supply their own.
+  for (const target of ['strapcn', 'bootstrap']) {
+    await editor.getByLabel('Preview and export framework').selectOption(target);
+    await frame.locator('html[data-framework="' + target + '"] #designer-theme').waitFor({ state: 'attached' });
+    await checkDashboard();
+    await previewColor('[data-report]', 'rgb(18, 52, 86)');
+  }
   const secondaryRow = editor.getByRole('button', { name: secondary, exact: true });
   const applyValue = editor.getByRole('button', { name: 'Apply value' });
   const revert = editor.getByRole('button', { name: 'Revert edit' });
@@ -338,20 +343,23 @@ try {
   await edit('--bs-ratio', '3 / 2');
   await edit('--bs-spacer-5', '23px');
   await mode('Dark');
-  await previewColor('.sc-controls .sc-btn-dark', 'rgb(161, 60, 89)');
-  assert.equal(await frame.locator('.sc-controls').evaluate((el) => getComputedStyle(el).borderTopLeftRadius), '21px');
+  await previewColor('[data-report]', 'rgb(161, 60, 89)');
+  assert.equal(await frame.locator('.chart').evaluate((el) => getComputedStyle(el).borderTopLeftRadius), '21px');
   assert.match(
     await frame
-      .locator('.sc-card-title')
+      .locator('.chart h2')
       .first()
       .evaluate((el) => getComputedStyle(el).fontFamily),
     /Georgia/
   );
   await checkControls();
-  const goal = frame.getByLabel('Goal Name', { exact: true });
-  await goal.fill('Design team');
+  await frame.locator('.rail a[href="#tasks"]').click();
+  const filter = frame.locator('#filter');
+  await filter.fill('Design team');
   await editor.getByRole('button', { name: 'Shuffle theme' }).click();
-  assert.equal(await goal.inputValue(), 'Design team');
+  assert.equal(await filter.inputValue(), 'Design team');
+  await frame.locator('.rail a[href="#dashboard"]').click();
+  await frame.locator('.chart').waitFor();
   const shuffled = await frame.locator('#designer-theme').textContent();
   const generated = await preset.locator('option:checked').innerText();
   assert.equal(await preset.inputValue(), 'generated');
@@ -394,10 +402,9 @@ try {
   const native = await exported('bootstrap');
   for (const name of native.match(/--[\w-]+/g)) assert.ok(known.has(name), name);
   const compatible = await exported('strapcn');
-  await checkGallery();
+  await checkDashboard();
   await checkControls();
-  await previewColor('.sc-controls .sc-btn-dark', 'rgb(161, 60, 89)');
-  await frame.locator('.sc-currency .strapcn-select-trigger').waitFor();
+  await previewColor('[data-report]', 'rgb(161, 60, 89)');
   const layout = (label) => editor.locator('.td-layout label').filter({ hasText: label }).click();
   const website = frame.locator('html[data-framework="lite"] #designer-theme');
   await layout('Website');
@@ -443,9 +450,9 @@ try {
     );
   }
   await page.setViewportSize({ width: 1440, height: 960 });
-  await layout('Showcase');
+  await layout('Admin');
   await frame.locator('html[data-framework="strapcn"] #designer-theme').waitFor({ state: 'attached' });
-  await checkGallery();
+  await checkDashboard();
   const fixture = await context.newPage();
   const bootstrap = '/theme-designer/bootstrap.css';
   for (const path of [
@@ -502,7 +509,7 @@ try {
     assert.equal(await text.inputValue(), '23px');
     assert.equal(await editor.getAttribute('data-panel'), 'inspector');
     await editor.locator('.td-mobile label').filter({ hasText: 'Preview' }).click();
-    await checkGallery();
+    await checkDashboard();
     assert.equal((await checkWorkspaceBounds()).panels.length, 1);
   }
   await editor.locator('.td-mobile label').filter({ hasText: 'Inspector' }).click();
@@ -511,7 +518,7 @@ try {
   assert.deepEqual(errors, []);
   console.log(
     known.size +
-      ' Bootstrap tokens, 256 generated palettes, five style profiles in both modes, scoped resets, full showcase and Lite website previews, exports, draft migration, undo/redo and responsive layouts passed.'
+      ' Bootstrap tokens, 256 generated palettes, five style profiles in both modes, scoped resets, interactive admin and Lite website previews, exports, draft migration, undo/redo and responsive layouts passed.'
   );
 } finally {
   await browser?.close();

@@ -6,7 +6,7 @@ editUrl: false
 
 import Example from '../../../components/catalog/Example.astro';
 
-A calendar keeps the month grid visible instead of opening it from a text field. strapcn builds this surface from the existing Datepicker: a non-input container carries `data-bs-toggle="datepicker"` and `data-bs-inline="true"`, and a hidden input holds the submitted value.
+Use `data-bs-toggle="datepicker"` and `data-bs-inline="true"` to mount a calendar automatically. When you need dynamic options such as a date limit, initialize the picker in JavaScript with `inline: true`. Add `data-strapcn-calendar` and initialize `CalendarPresentation` after creating the picker. Otherwise automatic setup can create an instance before your options are available. Give the hidden input a name to include the selected date in a form.
 
 Use an inline calendar in a booking panel, filter bar or narrow screen where a popup would be clipped. Use the [Datepicker](/components/datepicker) popup when the field should stay compact.
 
@@ -40,11 +40,33 @@ Set `dir="rtl"` and a matching locale on the calendar. Switch languages to check
 
 <Example name="calendar" id="rtl" />
 
-The examples below are strapcn additions that are not part of the shadcn example set.
+## Presets
+
+Choose a relative date with a button or select a day in the calendar. Calculate the day in local time to avoid a date shift near midnight.
+
+<Example name="calendar" id="presets" />
+
+## Date and time picker
+
+Combine the inline calendar with a labeled native time field. Submit the calendar date and local time as separate values.
+
+<Example name="calendar" id="date-and-time-picker" />
+
+## Custom cell size
+
+Scope your CSS to this calendar so larger targets do not change the rest of the date pickers on the page. The cells shrink to fit narrow screens.
+
+<Example name="calendar" id="custom-cell-size" />
+
+## Week numbers
+
+Copy the CSS and JavaScript to add ISO week labels beside the grid. Each week starts on Monday. The script recalculates the labels when the month changes. The hidden field still submits the selected date.
+
+<Example name="calendar" id="week-numbers" />
 
 ## Limits
 
-The inline surface is a date grid. Presets, a time picker, week numbers, custom cell sizes and per-date booking rules are not part of the native calendar; add an explicit control outside the grid or handle availability in the application. A vertical list or a text field is a better fit when the content is not a date.
+Presets and time fields are separate controls. The calendar grid uses Gregorian dates. Changing the locale affects the language and formatting, but does not provide a Jalali or Hijri calendar. Apply any booking rules on the server as well.
 
 ## Anatomy and states
 

@@ -4,12 +4,13 @@ const nav = root.querySelector('.navbar');
 const menus = root.querySelectorAll('.menu');
 const translations = {
   en: {
+    withIcon: 'With icon',
     dir: 'ltr',
     brand: 'Strap CN',
     start: 'Getting started',
     intro: 'Introduction',
     install: 'Installation',
-    type: 'Typography',
+    type: 'Label',
     components: 'Components',
     dialogs: 'Dialogs',
     tooltips: 'Tooltips',
@@ -18,12 +19,13 @@ const translations = {
     nav: 'Site navigation'
   },
   ar: {
+    withIcon: 'مع أيقونة',
     dir: 'rtl',
     brand: 'ستراب سي إن',
     start: 'البدء',
     intro: 'مقدمة',
     install: 'التثبيت',
-    type: 'الطباعة',
+    type: 'التسميات',
     components: 'المكوّنات',
     dialogs: 'الحوارات',
     tooltips: 'التلميحات',
@@ -32,12 +34,13 @@ const translations = {
     nav: 'التنقل في الموقع'
   },
   he: {
+    withIcon: 'עם סמל',
     dir: 'rtl',
     brand: 'סטראפ CN',
     start: 'תחילת עבודה',
     intro: 'מבוא',
     install: 'התקנה',
-    type: 'טיפוגרפיה',
+    type: 'תווית',
     components: 'רכיבים',
     dialogs: 'דיאלוגים',
     tooltips: 'תיאורי כלים',

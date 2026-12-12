@@ -23,6 +23,7 @@ Use `.strapcn-item-media` for an avatar or thumbnail, `.strapcn-item-group` for 
 - `basic`
 - `variant`
 - `size`
+- `header`
 - `group`
 - `link`
 - `dropdown`

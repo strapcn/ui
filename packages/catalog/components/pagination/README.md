@@ -23,6 +23,9 @@ Keep pagination in a labelled `<nav>` and mark the current page with `aria-curre
 ## Examples
 
 - `reference`
+- `simple`
+- `icons-only`
+- `rtl`
 
 ## Requirements
 

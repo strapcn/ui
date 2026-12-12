@@ -29,7 +29,7 @@ function start(root, catalog) {
     base = {};
   const past = [],
     future = [];
-  const preview = livePreview(root);
+  const preview = livePreview(root, setMode);
   const preset = get('preset'),
     framework = get('framework'),
     scope = get('edit-mode');
@@ -108,10 +108,15 @@ function start(root, catalog) {
     framework.hidden = website;
     framework.value = target;
     get('lite').hidden = !website;
-    const layout = website ? 'website' : 'showcase';
+    const layout = website ? 'website' : 'admin';
     root.querySelector('[name="designer-layout"][value="' + layout + '"]').checked = true;
     preview.update({ css, mode, target: website ? 'lite' : target });
     save();
+  }
+  function setMode(next) {
+    if (mode === next || !modes.includes(next)) return;
+    mode = next;
+    refresh();
   }
   function refresh() {
     theme.edits ??= {};
@@ -194,10 +199,7 @@ function start(root, catalog) {
       website = control.value === 'website';
       renderPreview();
     }
-    if (control.name === 'designer-mode') {
-      mode = control.value;
-      refresh();
-    }
+    if (control.name === 'designer-mode') setMode(control.value);
   });
   preset.addEventListener('change', () => {
     if (preset.value !== 'generated') commit(fromPreset(preset.value));

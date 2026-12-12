@@ -10,9 +10,87 @@ A questionnaire guides someone through a small set of questions. Each step uses 
 
 <Example name="questionnaire" id="reference" />
 
+## Multiple selection
+
+Give checkboxes the same name. Use `getAll("context")` to collect every selection. The step requires at least one choice.
+
+<Example name="questionnaire" id="multiple-selection" />
+
+## Freeform answer
+
+Type a different source or pick a preset. Use the same name for the text input and both radios so only the current answer is submitted.
+
+<Example name="questionnaire" id="freeform-answer" />
+
+## Explicit skip
+
+Skip clears an optional answer. Use Previous to compare that with going back, which preserves the answer.
+
+<Example name="questionnaire" id="explicit-skip" />
+
+## Shortcuts
+
+Focus a choice and press 1 or 2. The number shortcuts apply while the questionnaire has focus. Keep normal Tab and arrow key behavior.
+
+<Example name="questionnaire" id="shortcuts" />
+
+## Custom validation
+
+Enter a project ID such as UI-124. Set the custom validity message as the person edits and clear it when the input becomes valid.
+
+<Example name="questionnaire" id="custom-validation" />
+
+## Controlled
+
+Use `goTo(0)` to revisit an answer without resetting it. Use `next()` for forward navigation that must validate the current step.
+
+<Example name="questionnaire" id="controlled" />
+
+## Resume
+
+This example starts on the second question with a saved answer. Restore valid values before calling `goTo` and avoid moving focus when the page loads.
+
+<Example name="questionnaire" id="resume" />
+
+## Conditional items
+
+Select Meeting notes to show a follow-up. Use a normal date field for the follow-up. The `data-strapcn-questionnaire-input` attribute is reserved for alternative answers and would clear the radio selection. Disable the field while hidden so stale values stay out of validation and form data.
+
+<Example name="questionnaire" id="conditional-items" />
+
+## Navigation state
+
+Use the change event’s zero-based `index` to show what the current step edits. A failed validation leaves the current step unchanged.
+
+<Example name="questionnaire" id="navigation-state" />
+
+## Custom progress
+
+Set the progress maximum to the number of questions and add one to the zero-based step index.
+
+<Example name="questionnaire" id="custom-progress" />
+
+## Animated items
+
+Animate the incoming fieldset only. Leave focus with the questionnaire and respect reduced motion.
+
+<Example name="questionnaire" id="animated-items" />
+
+## Card
+
+Use a card body for a short standalone question. The legend names the question and each label names one answer.
+
+<Example name="questionnaire" id="card" />
+
+## Dialog
+
+Use a short sequence in a dialog and keep the close button outside the form. Escape dismisses the dialog without submitting.
+
+<Example name="questionnaire" id="dialog" />
+
 ## Composition and forms
 
-Place `data-strapcn-questionnaire` on a form, one `data-strapcn-question` on each fieldset, and the four navigation attributes on real buttons. Add `data-strapcn-required` when a step must have an answer. Give each question a legend, associate its description using `aria-describedby`, and give its error element an ID and `data-strapcn-questionnaire-error`. A text answer needs its own accessible name. Choice inputs with the same `name` use standard radio or checkbox form semantics.
+Place `data-strapcn-questionnaire` on a form, one `data-strapcn-question` on each fieldset, and the relevant navigation attributes on real buttons. A single question needs only the submit button. Add `data-strapcn-required` when a step must have an answer. Give each question a legend, associate its description using `aria-describedby`, and give its error element an ID and `data-strapcn-questionnaire-error`. A text answer needs its own accessible name. Choice inputs with the same `name` use standard radio or checkbox form semantics.
 
 A single-choice question may include one `data-strapcn-questionnaire-input` with the same name as its radios. Typing a value clears the selected radio; choosing a radio clears the text. For checkboxes, freeform text can accompany the checked values. Empty freeform fields do not add an empty value to `FormData` while the component is active. Use `FormData.get()` for a single answer and `getAll()` for multiple answers.
 

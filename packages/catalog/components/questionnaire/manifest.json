@@ -20,6 +20,138 @@
         "height": 680,
         "align": "center"
       }
+    },
+    {
+      "id": "multiple-selection",
+      "title": "Multiple selection",
+      "html": "examples/multiple-selection.html",
+      "js": "examples/multiple-selection.js",
+      "preview": {
+        "height": 410,
+        "align": "center"
+      }
+    },
+    {
+      "id": "freeform-answer",
+      "title": "Freeform answer",
+      "html": "examples/freeform-answer.html",
+      "js": "examples/freeform-answer.js",
+      "preview": {
+        "height": 410,
+        "align": "center"
+      }
+    },
+    {
+      "id": "explicit-skip",
+      "title": "Explicit skip",
+      "html": "examples/explicit-skip.html",
+      "js": "examples/explicit-skip.js",
+      "preview": {
+        "height": 410,
+        "align": "center"
+      }
+    },
+    {
+      "id": "shortcuts",
+      "title": "Shortcuts",
+      "html": "examples/shortcuts.html",
+      "js": "examples/shortcuts.js",
+      "preview": {
+        "height": 410,
+        "align": "center"
+      }
+    },
+    {
+      "id": "custom-validation",
+      "title": "Custom validation",
+      "html": "examples/custom-validation.html",
+      "js": "examples/custom-validation.js",
+      "preview": {
+        "height": 410,
+        "align": "center"
+      }
+    },
+    {
+      "id": "controlled",
+      "title": "Controlled",
+      "html": "examples/controlled.html",
+      "js": "examples/controlled.js",
+      "preview": {
+        "height": 410,
+        "align": "center"
+      }
+    },
+    {
+      "id": "resume",
+      "title": "Resume",
+      "html": "examples/resume.html",
+      "js": "examples/resume.js",
+      "preview": {
+        "height": 410,
+        "align": "center"
+      }
+    },
+    {
+      "id": "conditional-items",
+      "title": "Conditional items",
+      "html": "examples/conditional-items.html",
+      "js": "examples/conditional-items.js",
+      "preview": {
+        "height": 410,
+        "align": "center"
+      }
+    },
+    {
+      "id": "navigation-state",
+      "title": "Navigation state",
+      "html": "examples/navigation-state.html",
+      "js": "examples/navigation-state.js",
+      "preview": {
+        "height": 410,
+        "align": "center"
+      }
+    },
+    {
+      "id": "custom-progress",
+      "title": "Custom progress",
+      "html": "examples/custom-progress.html",
+      "js": "examples/custom-progress.js",
+      "preview": {
+        "height": 410,
+        "align": "center"
+      }
+    },
+    {
+      "id": "animated-items",
+      "title": "Animated items",
+      "html": "examples/animated-items.html",
+      "js": "examples/animated-items.js",
+      "preview": {
+        "height": 410,
+        "align": "center"
+      }
+    },
+    {
+      "id": "card",
+      "title": "Card",
+      "html": "examples/card.html",
+      "js": "examples/card.js",
+      "requires": ["components/card"],
+      "preview": {
+        "height": 410,
+        "align": "center"
+      }
+    },
+    {
+      "id": "dialog",
+      "title": "Dialog",
+      "html": "examples/dialog.html",
+      "js": "examples/dialog.js",
+      "requires": ["components/dialog"],
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
     }
   ],
   "files": [

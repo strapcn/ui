@@ -1,12 +1,18 @@
 <div class="contains-inline">
   <nav class="navbar sm:navbar-expand bg-1" data-strapcn-navigation-menu aria-label="Product documentation">
     <div class="container-fluid">
-      <a class="navbar-brand" href="/guide/introduction/">Strap CN</a>
       <div class="navbar-nav nav">
-        <button class="nav-link" type="button" data-bs-toggle="menu" data-bs-reference="parent" aria-expanded="false">
+        <button
+          class="nav-link"
+          type="button"
+          data-bs-toggle="menu"
+          data-bs-placement="bottom-start"
+          data-bs-offset="0,8"
+          aria-expanded="false"
+        >
           Getting started<span class="nav-caret" aria-hidden="true"></span>
         </button>
-        <div class="menu" id="nav-getting-started" style="min-width: min(20rem, calc(100vw - 2rem))">
+        <div class="menu" id="nav-getting-started" style="min-width: min(24.5rem, calc(100vw - 2rem))">
           <a class="menu-item" href="/guide/introduction/">
             <span class="menu-item-content">
               <span>Introduction</span>
@@ -16,17 +22,24 @@
           <a class="menu-item" href="/guide/installation/">
             <span class="menu-item-content">
               <span>Installation</span>
-              <span class="menu-item-description">Install dependencies and structure your app.</span>
+              <span class="menu-item-description">Add StrapCN to a plain HTML page.</span>
             </span>
           </a>
-          <a class="menu-item" href="/guide/introduction/">
+          <a class="menu-item" href="/components/label/">
             <span class="menu-item-content">
-              <span>Typography</span>
-              <span class="menu-item-description">Styles for headings, paragraphs and lists.</span>
+              <span>Label</span>
+              <span class="menu-item-description">Give each control an accessible name.</span>
             </span>
           </a>
         </div>
-        <button class="nav-link" type="button" data-bs-toggle="menu" data-bs-reference="parent" aria-expanded="false">
+        <button
+          class="nav-link"
+          type="button"
+          data-bs-toggle="menu"
+          data-bs-placement="bottom-start"
+          data-bs-offset="0,8"
+          aria-expanded="false"
+        >
           Components<span class="nav-caret" aria-hidden="true"></span>
         </button>
         <div class="menu" id="nav-components" style="min-width: min(30rem, calc(100vw - 2rem))">
@@ -64,7 +77,49 @@
             </span>
           </a>
         </div>
-        <a class="nav-link" href="/guide/introduction/">Documentation</a>
+        <button
+          class="nav-link"
+          type="button"
+          data-bs-toggle="menu"
+          data-bs-placement="bottom-start"
+          data-bs-offset="0,8"
+          aria-expanded="false"
+        >
+          With Icon<span class="nav-caret" aria-hidden="true"></span>
+        </button>
+        <div class="menu">
+          <a class="menu-item" href="/components/alert-dialog/"
+            ><svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 3 2 21h20zM12 10v4m0 3v.2" /></svg
+            ><span>Dialogs</span></a
+          >
+          <a class="menu-item" href="/components/tab/"
+            ><svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M3 5h18v14H3zM3 10h18M9 5v5" /></svg
+            ><span>Tabs</span></a
+          >
+        </div>
+        <a class="nav-link" href="/guide/introduction/">Docs</a>
       </div>
     </div>
   </nav>

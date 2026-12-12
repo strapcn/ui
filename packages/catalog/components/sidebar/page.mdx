@@ -14,6 +14,8 @@ A sidebar should answer "where can I go?" not "what can I do here?". Keep page a
 
 The desktop sidebar shows two collapsible groups. The main content has a trigger that opens the same destinations in a start-edge drawer on narrow screens. Active state is a real `aria-current="page"`, not a decorative class.
 
+Copy the JavaScript to preserve keyboard focus across layout changes. If a focused link disappears, focus moves to the menu button. When the compact drawer closes on expansion, focus returns to the visible navigation.
+
 <Example name="sidebar" id="brand-groups-and-a-compact-drawer" />
 
 ## Badges

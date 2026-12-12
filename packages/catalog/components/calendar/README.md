@@ -23,6 +23,10 @@ Use an inline calendar in a booking panel, filter bar or narrow screen where a p
 - `month-and-year-selector`
 - `booked-dates`
 - `rtl`
+- `presets`
+- `date-and-time-picker`
+- `custom-cell-size`
+- `week-numbers`
 
 ## Requirements
 

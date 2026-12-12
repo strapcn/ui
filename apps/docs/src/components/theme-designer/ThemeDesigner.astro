@@ -74,7 +74,7 @@ const modes = ['Light', 'Dark'];
         <h2 id="td-preview-title">Live preview</h2>
         <fieldset class="td-segment td-layout">
           <legend class="td-sr">Preview layout</legend>
-          <label><input type="radio" name="designer-layout" value="showcase" checked /><span>Showcase</span></label>
+          <label><input type="radio" name="designer-layout" value="admin" checked /><span>Admin</span></label>
           <label><input type="radio" name="designer-layout" value="website" /><span>Website</span></label>
         </fieldset>
         <select class="td-framework" data-framework aria-label="Preview and export framework">
@@ -82,7 +82,7 @@ const modes = ['Light', 'Dark'];
         </select>
         <span class="td-lite" data-lite hidden>strapcn Lite</span>
       </div>
-      <iframe data-theme-frame title="Live theme on the component showcase" src="/theme-designer/preview/bootstrap/"></iframe>
+      <iframe data-theme-frame title="Live theme on the admin template" src="/theme-designer/preview/bootstrap/"></iframe>
       <div class="td-readings">
         {['primary','secondary','body'].map(role => <div><span class="td-letter" data-sample={role}>Aa</span><span>{role === 'body' ? 'Body text' : role === 'primary' ? 'Primary' : 'Secondary'}<strong data-reading={role}>—</strong></span></div>)}
       </div>

@@ -1,0 +1,34 @@
+<form
+  class="strapcn-questionnaire mx-auto"
+  id="survey-custom-validation"
+  data-strapcn-questionnaire
+  method="post"
+  style="width: min(100%, 25rem)"
+>
+  <fieldset class="strapcn-questionnaire-item" data-strapcn-question data-strapcn-required>
+    <legend class="strapcn-questionnaire-title">Which project?</legend>
+    <label class="form-field"
+      ><span>Project ID (UI-000)</span
+      ><input
+        type="text"
+        class="form-control"
+        data-strapcn-questionnaire-input
+        name="project"
+        required
+        pattern="UI-[0-9]{3}"
+        placeholder="UI-124"
+    /></label>
+    <p
+      class="strapcn-questionnaire-error"
+      id="survey-custom-validation-error-0"
+      data-strapcn-questionnaire-error
+      role="alert"
+      hidden
+    ></p>
+  </fieldset>
+  <div class="strapcn-questionnaire-actions">
+    <button type="submit" data-strapcn-questionnaire-submit class="btn-solid theme-primary">Review answers</button>
+  </div>
+
+  <output role="status" class="strapcn-questionnaire-description"></output>
+</form>

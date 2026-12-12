@@ -1,11 +1,13 @@
 <div class="form-field" style="max-width: 24rem">
   <label for="field-select-country">Country</label>
-  <select class="form-control" id="field-select-country">
-    <option value="">Select a country</option>
-    <option value="us">United States</option>
-    <option value="uk">United Kingdom</option>
-    <option value="ca">Canada</option>
-    <option value="au">Australia</option>
-  </select>
-  <p class="form-text">Select your country of residence.</p>
+  <div class="strapcn-select" data-strapcn-select>
+    <select class="form-control" id="field-select-country" name="country" aria-describedby="field-select-help">
+      <option value="">Select a country</option>
+      <option value="us">United States</option>
+      <option value="uk">United Kingdom</option>
+      <option value="ca">Canada</option>
+      <option value="au">Australia</option>
+    </select>
+  </div>
+  <p id="field-select-help" class="form-text">Select your country of residence.</p>
 </div>

@@ -18,6 +18,8 @@ Copy an example from `examples/`, or start with the basic markup:
 
 ## Examples
 
+- `slider`
+- `responsive-layout`
 - `anatomy`
 - `input-and-textarea`
 - `select`

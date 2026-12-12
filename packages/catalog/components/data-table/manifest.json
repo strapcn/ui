@@ -19,6 +19,16 @@
         "height": 760,
         "align": "start"
       }
+    },
+    {
+      "id": "rtl",
+      "title": "Arabic delivery queue",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 520,
+        "align": "center"
+      }
     }
   ],
   "files": [

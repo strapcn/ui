@@ -18,6 +18,11 @@ Store the state in your application when it needs to persist.
 
 - `basic`
 - `icon`
+- `outline`
+- `with-text`
+- `size`
+- `disabled`
+- `rtl`
 
 ## Requirements
 

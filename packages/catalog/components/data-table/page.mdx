@@ -32,6 +32,12 @@ For more rows than fit one screen, paginate with the [Pagination](/components/pa
 
 Keep the caption, headers and cells in the document direction. The table's scroll container and the sort markers follow the writing direction; verify the first column and the row header stay aligned when the table scrolls horizontally.
 
+## Arabic delivery queue
+
+Place `dir="rtl"` and `lang="ar"` on the table region. Keep identifiers in a left-to-right `bdi`. Filtering and sorting read the visible text, so the underlying row and its cells move together.
+
+<Example name="data-table" id="rtl" />
+
 ## Accessibility
 
 - Put `aria-sort="ascending"` or `"descending"` on the current column and `"none"` on the others.

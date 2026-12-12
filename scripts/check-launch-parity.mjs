@@ -236,12 +236,10 @@ try {
     await sent.waitFor({ state: 'detached' });
   }
   await page.goto(origin + '/theme-designer/preview/strapcn/');
-  check('designer cards', await page.locator('article.sc-card:visible').count(), 19);
-  const gap = await page
-    .locator('.sc-card')
-    .first()
-    .evaluate((el) => parseFloat(getComputedStyle(el).marginBottom));
-  check('designer gap', gap > 0, true);
+  check('designer dashboard metrics', await page.locator('.metrics .card:visible').count(), 4);
+  check('designer chart bars', await page.locator('.chart .bar:visible').count(), 12);
+  const gap = await page.locator('.metrics').evaluate((el) => parseFloat(getComputedStyle(el).columnGap));
+  check('designer metric gap', gap > 0, true);
   await page.setViewportSize({ width: 1080, height: 800 });
   for (const [example, selector, width, height] of [
     ['button/with-icon', 'button', 0, 32],
@@ -460,34 +458,18 @@ try {
     [1900, 19]
   ]) {
     await page.setViewportSize({ width, height: 960 });
-    await page.goto(origin + '/');
-    const frame = page.locator('[data-preview-id=home-showcase]');
-    await frame.scrollIntoViewIfNeeded();
-    const cards = frame.contentFrame().locator('.sc-card:visible');
+    await page.goto(origin + '/showcase/?embed=1');
+    const cards = page.locator('.sc-card:visible');
     await cards.first().waitFor();
     check('columns at ' + width, await cards.count(), count);
     check('full controls at ' + width, (await cards.first().boundingBox()).height, 316);
   }
-  const frame = page.locator('[data-preview-id=home-showcase]');
-  const pane = page.locator('.main-frame');
-  const preview = frame.contentFrame();
-  const trigger = preview.getByRole('button', { name: 'Alert Dialog', exact: true });
-  const popupDialog = preview.getByRole('alertdialog');
-  const overflow = () => pane.evaluate((el) => getComputedStyle(el).overflowY);
-  const scroll = () => pane.evaluate((el) => el.scrollTop);
-  const originalOverflow = await overflow();
-  await trigger.press('Enter');
-  await popupDialog.waitFor();
-  await popupDialog.hover();
-  const top = await scroll();
-  await page.mouse.wheel(0, 400);
-  await page.waitForTimeout(160);
-  check('embedded modal scroll lock', await scroll(), top);
-  check('homepage modal overflow', await overflow(), 'hidden');
-  await page.keyboard.press('Escape');
-  await popupDialog.waitFor({ state: 'hidden' });
-  await frame.and(page.locator('[data-showcase-modal]')).waitFor({ state: 'detached' });
-  check('homepage scroll restored', await overflow(), originalOverflow);
+  await page.goto(origin + '/');
+  check('homepage opens with admin', await page.locator('.home-hero #admin-template').count(), 1);
+  check('homepage gallery removed', await page.locator('iframe[src*="showcase"]').count(), 0);
+  await page.locator('.hero-screen').click();
+  await page.waitForURL('**/admin/');
+  check('preview opens the dashboard', await page.locator('.metric').count(), 4);
   for (const [example, height, padding] of [
     ['checkpoint/basic', 24, 10],
     ['bubble/reactions', 24, 10],
@@ -591,50 +573,28 @@ try {
     });
     check('focus clear of bottom fade ' + selector, unobscured, true);
   }
-  // A menu can fit inside the iframe but extend outside its visible area.
+  // Menus and the currency picker must fit at the edges of the standalone gallery.
   await page.setViewportSize({ width: 2048, height: 980 });
-  await page.goto(origin + '/');
-  const homeFrame = page.locator('[data-preview-id=home-showcase]');
-  await homeFrame.scrollIntoViewIfNeeded();
-  const ctx = homeFrame.contentFrame();
+  await page.goto(origin + '/showcase/');
   for (const [name, edge] of [
-    ['Account options', 'bottom'],
-    ['Open quick actions', 'top']
+    ['Account options', 'end'],
+    ['Open quick actions', 'start']
   ]) {
-    const opener = ctx.getByRole('button', { name });
-    await opener.waitFor();
-    await opener.evaluate((el, edge) => {
-      const iframe = window.frameElement,
-        pane = iframe.closest('.main-frame');
-      const rect = el.getBoundingClientRect(),
-        host = pane.getBoundingClientRect();
-      const target = edge === 'bottom' ? host.bottom - 80 : host.top + 45;
-      pane.scrollBy({ top: iframe.getBoundingClientRect().top + rect.top - target, behavior: 'instant' });
-    }, edge);
+    const opener = page.getByRole('button', { name });
+    await opener.evaluate((el, block) => el.scrollIntoView({ block, behavior: 'instant' }), edge);
     await opener.click();
-    const menu = ctx.getByRole('menu', { name });
+    const menu = page.getByRole('menu', { name });
     await menu.waitFor();
     await menu.evaluate((el) => Promise.allSettled(el.getAnimations().map((a) => a.finished)));
-    await page.waitForTimeout(120);
     const bounds = await menu.boundingBox();
-    const host = await page.locator('.main-frame').boundingBox();
-    check(
-      name + ' visible within scrolling page',
-      bounds.y >= host.y - 1 && bounds.y + bounds.height <= host.y + host.height + 1,
-      true
-    );
+    check(name + ' fits in the viewport', bounds.y >= -1 && bounds.y + bounds.height <= 981, true);
     await page.keyboard.press('Escape');
     await menu.waitFor({ state: 'hidden' });
   }
-  const currency = ctx.locator('.sc-currency .strapcn-select-trigger');
-  await currency.evaluate((el) => {
-    const frame = window.frameElement;
-    const pane = frame.closest('.main-frame');
-    const top = frame.getBoundingClientRect().top + el.getBoundingClientRect().top;
-    pane.scrollBy({ top: top - pane.getBoundingClientRect().bottom + 42, behavior: 'instant' });
-  });
+  const currency = page.locator('.sc-currency .strapcn-select-trigger');
+  await currency.evaluate((el) => el.scrollIntoView({ block: 'end', behavior: 'instant' }));
   await currency.press('ArrowDown');
-  const choices = ctx.getByRole('listbox');
+  const choices = page.getByRole('listbox');
   await choices.waitFor();
   await page.keyboard.press('End');
   await page.waitForTimeout(80);

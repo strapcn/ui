@@ -23,7 +23,7 @@ The docs run at the URL Astro prints.
 ```text
 apps/docs              Astro + Starlight documentation
 packages/catalog       Component and block source
-packages/strapcn       Published npm package
+packages/strapcn       Package source and compiled assets
 ```
 
 ## Rules

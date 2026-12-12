@@ -145,11 +145,7 @@
         listeners?.abort();
         listeners = new AbortController();
         const { signal } = listeners;
-        if (pane) {
-          frame.setAttribute('data-showcase-modal', '');
-          signal.addEventListener('abort', () => frame.removeAttribute('data-showcase-modal'));
-          window.addEventListener('pagehide', () => listeners.abort(), { signal });
-        }
+        window.addEventListener('pagehide', () => listeners.abort(), { signal });
         place();
         host.addEventListener('scroll', place, { capture: true, passive: true, signal });
         host.addEventListener('resize', place, { signal });
@@ -161,83 +157,5 @@
         if (!alert.open) listeners?.abort();
       });
     }
-  }
-
-  if (window.frameElement?.dataset.previewId !== 'home-showcase') return;
-  // Bootstrap positions against the iframe. Prefer the other side if the
-  // original placement would fall outside the visible part of the homepage.
-  const fitPopups = () => {
-    const frame = window.frameElement;
-    const pane = frame.closest('.main-frame');
-    if (!pane || !window.StrapCN?.Menu) return;
-    for (const trigger of document.querySelectorAll('[data-bs-toggle="menu"]')) {
-      const menu = trigger.nextElementSibling;
-      if (!menu?.matches('.menu')) continue;
-      window.StrapCN.Menu.getInstance(trigger)?.dispose();
-      window.StrapCN.Menu.getOrCreateInstance(trigger, {
-        floatingConfig(config) {
-          const parent = pane.getBoundingClientRect();
-          const offset = frame.getBoundingClientRect().top;
-          const button = trigger.getBoundingClientRect();
-          const above = offset + button.top - Math.max(0, parent.top);
-          const below = Math.min(parent.bottom, window.parent.innerHeight) - offset - button.bottom;
-          const needed = menu.offsetHeight + 4;
-          let placement = config.placement;
-          if (below < needed && above > below) placement = placement.replace('bottom', 'top');
-          if (above < needed && below > above) placement = placement.replace('top', 'bottom');
-          return { ...config, placement };
-        }
-      });
-    }
-
-    // The aligned listbox normally centers its selected option on the trigger.
-    // Clamp it to the part of the iframe the reader can actually see.
-    const currency = document.querySelector('.sc-currency');
-    currency?.addEventListener('shown.bs.strapcn-select', () => {
-      const popup = currency.querySelector('.strapcn-select-popup');
-      const fit = () => {
-        if (!popup.matches(':popover-open')) return;
-        const parent = pane.getBoundingClientRect();
-        const offset = frame.getBoundingClientRect().top;
-        const top = Math.max(0, parent.top) - offset + 4;
-        const bottom = Math.min(parent.bottom, window.parent.innerHeight) - offset - 4;
-        const y = popup.offsetTop;
-        const shift = Math.max(top - y, Math.min(0, bottom - y - popup.offsetHeight));
-        popup.style.translate = shift ? '0 ' + shift + 'px' : '';
-      };
-      requestAnimationFrame(fit);
-      window.addEventListener('resize', fit);
-      currency.addEventListener(
-        'hidden.bs.strapcn-select',
-        () => {
-          window.removeEventListener('resize', fit);
-          popup.style.translate = '';
-        },
-        { once: true }
-      );
-    });
-  };
-  document.addEventListener('DOMContentLoaded', fitPopups, { once: true });
-
-  const postHeight = () => {
-    window.parent.postMessage(
-      {
-        type: 'strapcn:preview-height',
-        id: 'home-showcase',
-        height: Math.ceil(document.body.scrollHeight)
-      },
-      window.location.origin
-    );
-  };
-
-  window.addEventListener('load', postHeight);
-  document.fonts?.ready.then(postHeight);
-  window.setTimeout(postHeight, 800);
-  window.setTimeout(postHeight, 1800);
-
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(postHeight).observe(document.body);
-  } else {
-    window.setTimeout(postHeight, 500);
   }
 })();

@@ -76,10 +76,56 @@ Labels, select controls and descriptions use logical placement. Switch languages
 
 <Example name="input" id="rtl" />
 
-The examples below are strapcn additions that are not part of the shadcn example set.
+## Field group
+
+Give related fields a shared layout and each field its own label. Reset returns the controls to their initial values.
+
+<Example name="input" id="field-group" />
+
+## Inline
+
+Place an action alongside the field. The script shows the query locally. Remove the handler and set the form action to your search endpoint to run a search.
+
+<Example name="input" id="inline" />
+
+## Grid
+
+Use a single column on small screens. Give each part of a name its own autocomplete token.
+
+<Example name="input" id="grid" />
+
+## Required
+
+Use the native `required` attribute for validation. Keep a visible explanation of the asterisk next to the field.
+
+<Example name="input" id="required" />
+
+## Badge
+
+Use a short badge to qualify a field. The label still names the value people should enter.
+
+<Example name="input" id="badge" />
+
+## Input group
+
+Put a fixed prefix in an [input group](/components/input-group/). The submitted value contains the host only. Add the protocol in your application.
+
+<Example name="input" id="input-group" />
+
+## Button group
+
+Use a [button group](/components/button-group/) for a connected action. This example echoes the query locally. Remove the handler and set your own search URL before publishing.
+
+<Example name="input" id="button-group" />
+
+## Textarea with button
+
+The browser validates the required message before the submit handler runs. Use Enter for line breaks and the button to submit.
+
+<Example name="input" id="textarea-button" />
 
 ## Form submission
 
-The browser checks the email format and required fields before submission. The submitted values stay native.
+Use `new FormData(form)` to read `contact` and `note`. The browser checks that the contact address is present and correctly formatted. Add a submit button and a POST endpoint when connecting the fields to your application.
 
 <Example name="input" id="form-submission" />

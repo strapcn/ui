@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Add strapcn CSS and JavaScript from jsDelivr.
+description: Add strapcn CSS and JavaScript from the StrapCN CDN or your own server.
 ---
 
 import catalog from '../../../data/catalog.json';
@@ -17,6 +17,12 @@ Full supplies every component and block. Choose [Components or Lite](/guide/cdn/
 No wrapper class is required. The component styles apply to their regular Bootstrap class names.
 
 strapcn includes its configured Bootstrap 6 foundation. Do not add a second Bootstrap CSS or JavaScript bundle alongside the matching strapcn pair.
+
+## Copy an example
+
+Choose **View Code** on a [component page](/components/). Copy the HTML into the body. If the example includes a CSS tab, load it after the StrapCN stylesheet. Copy any JavaScript into a script after the example or a second deferred file after StrapCN. The Copy button copies only the selected tab.
+
+When reusing an example, give each instance unique IDs. Update matching label, accessibility and toggle references and any selectors in the example script. Use [RTL styles](/guide/cdn/#self-hosting) for a right-to-left page.
 
 ## Blocks
 
@@ -38,6 +44,14 @@ LICENSE
 THIRD_PARTY_NOTICES.md
 ```
 
+## Admin template
+
+The [admin template](/guide/admin-template/) has its own [standalone ZIP](/downloads/strapcn-admin.zip). Extract it and open `index.html`. The archive includes the strapcn stylesheets, JavaScript, icons and font, so you can work offline.
+
+## Website template
+
+[Download the website ZIP](/downloads/strapcn-website.zip) and open `index.html`. The [website guide](/guide/website-template/) shows how to edit the pages, change the photos and set up the contact form.
+
 ## Integrity
 
 The installation guide uses an exact version and a `sha384` integrity hash. Copy the links from here instead of retyping the hash.
@@ -48,7 +62,7 @@ Use an exact version in production. Do not use `@latest`:
 
 <code>{catalog.baseUrl}/</code>
 
-npm versions and their jsDelivr URLs are immutable, so a pinned version will not change under you.
+During the beta, a build can change before a release is recorded. Update both tags and their integrity hashes together. To keep a specific build, self-host the files from its ZIP.
 
 ## Fonts
 

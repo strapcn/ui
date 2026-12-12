@@ -5,3 +5,6 @@ StrapCN.Datepicker.getOrCreateInstance(host, {
   dateMin: String(year - 100) + '-01-01',
   dateMax: String(year) + '-12-31'
 });
+
+host.setAttribute('data-strapcn-calendar', '');
+StrapCN.CalendarPresentation.getOrCreateInstance(host);

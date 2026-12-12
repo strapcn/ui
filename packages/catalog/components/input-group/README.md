@@ -25,6 +25,10 @@ Use `.input-group-text` for a fixed prefix or suffix and `.input-group-action` f
 - `spinner`
 - `textarea`
 - `rtl`
+- `block-start`
+- `block-end`
+- `dropdown`
+- `custom-input`
 - `form-submission`
 
 ## Requirements

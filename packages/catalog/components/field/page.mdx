@@ -10,8 +10,6 @@ import Example from '../../../components/catalog/Example.astro';
 
 Use `.form-field-content` when a checkbox or radio has several lines of supporting content. Keep each control's ID unique, including repeated rows.
 
-Validation belongs to the control, while the field controls its layout.
-
 ## Anatomy
 
 A field contains a label, one control and optional help. The field wrapper is layout only; the native control still owns its value and validity.
@@ -26,7 +24,7 @@ Keep the same label and description rhythm when the control changes. The textare
 
 ## Select
 
-Use a native select for a closed list. Use [Combobox](/components/combobox) when the list needs search.
+This [Select](/components/select/) enhances a native select for a fixed list. Keep the label, name and help text on the native control. Omit the wrapper for a [platform picker](/components/input/#native-select), or use [Combobox](/components/combobox/) for searchable choices.
 
 <Example name="field" id="select" />
 
@@ -54,6 +52,18 @@ Lay out related fields with the grid utilities. Each field keeps its own label a
 
 <Example name="field" id="field-group" />
 
+## Slider
+
+Connect a [range](/components/range/) to an output. Set the units on the label and update the displayed amount on keyboard and pointer input.
+
+<Example name="field" id="slider" />
+
+## Responsive layout
+
+Stack labels above their controls on phones and put them beside the controls on larger screens. Linked descriptions remain available in either layout.
+
+<Example name="field" id="responsive-layout" />
+
 ## RTL
 
 Field spacing and grids use logical placement. Switch languages to check Arabic, Hebrew and English.
@@ -66,10 +76,8 @@ Set `aria-invalid="true"` and connect the error text. Native validity and the vi
 
 <Example name="field" id="validation-and-errors" />
 
-The examples below are strapcn additions that are not part of the shadcn example set.
-
 ## Form submission
 
-Validation belongs to the control, while the field controls its layout.
+Set `name` and validation constraints on each control. Only successful named controls contribute to `FormData`. Use `form.reportValidity()` to display the first invalid field before sending the form.
 
 <Example name="field" id="form-submission" />

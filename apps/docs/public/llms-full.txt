@@ -42,6 +42,16 @@ Communicate the meaning in text as well as color, and use `role="status"` or `ro
 - strapcn base CSS
 - strapcn base JavaScript for dismissal
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `custom-colors.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+
 # Close button
 
 Name a close control and connect it to a dismissible component.
@@ -66,6 +76,14 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `reference.js`.
 
 # Avatar
 
@@ -112,6 +130,16 @@ Use `.avatar-sm` or `.avatar-lg` for size, `.avatar-badge` for a status marker, 
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `dropdown.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `dropdown.js`, `rtl.js`.
+
 # Sonner
 
 Stack native toast messages with success, error and action variants.
@@ -136,6 +164,14 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `success-error-and-action.js`.
 
 # Badge
 
@@ -173,6 +209,16 @@ Use `theme-primary`, `theme-secondary` or `theme-danger` for intent, and `badge-
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `custom-colors.css`, `rtl.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
 
 # Button
 
@@ -221,6 +267,16 @@ Use a native `<button>` for an action and an `<a>` when the destination is anoth
 
 - strapcn base CSS
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `size.css`, `button-group.css`, `rtl.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `button-group.js`, `rtl.js`.
+
 # Card
 
 Compose a bounded surface with a header, body, footer and optional actions.
@@ -262,6 +318,14 @@ Use `.card-sm` for a tighter card, `.card-action` for an action beside the heade
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `spacing.js`, `rtl.js`.
 
 # Dialog
 
@@ -313,6 +377,14 @@ The modal backdrop is frosted: `--bs-dialog-backdrop-bg` sets the tint and `--bs
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `custom-close-button.js`, `rtl.js`.
+
 # Kbd
 
 Present a keyboard key or shortcut with semantic markup.
@@ -345,6 +417,14 @@ Wrap related keys in `.strapcn-kbd-group`, keep the `+` separators decorative, a
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
 
 # Progress
 
@@ -389,6 +469,16 @@ Keep the visible label, `aria-valuenow` and the bar width in step. A zero value 
 
 - strapcn base CSS
 
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `label.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `controlled.js`, `rtl.js`.
+
 # Spinner
 
 Pair a native loading indicator with meaningful status text.
@@ -424,6 +514,14 @@ The spinner is decorative; the surrounding status region carries the message. Sc
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
 
 # Checkbox
 
@@ -464,6 +562,16 @@ Use a real checkbox input, give it a stable `name` and `value`, and pair it with
 
 - strapcn base CSS
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `table.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `table.js`, `rtl.js`.
+
 # Field
 
 Group a control, label and help using the native field layout.
@@ -490,6 +598,8 @@ Copy an example from `examples/`, or start with the basic markup:
 
 ## Examples
 
+- `slider`
+- `responsive-layout`
 - `anatomy`
 - `input-and-textarea`
 - `select`
@@ -504,6 +614,14 @@ Copy an example from `examples/`, or start with the basic markup:
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `slider.js`, `rtl.js`.
 
 # Form control
 
@@ -541,11 +659,27 @@ Use a real input, textarea or native `<select>` and keep its label, name, value,
 - `select-groups`
 - `native-select-states`
 - `rtl`
+- `field-group`
+- `inline`
+- `grid`
+- `required`
+- `badge`
+- `input-group`
+- `button-group`
+- `textarea-button`
 - `form-submission`
 
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`, `inline.js`, `button-group.js`, `textarea-button.js`.
 
 # Input group
 
@@ -580,11 +714,25 @@ Use `.input-group-text` for a fixed prefix or suffix and `.input-group-action` f
 - `spinner`
 - `textarea`
 - `rtl`
+- `block-start`
+- `block-end`
+- `dropdown`
+- `custom-input`
 - `form-submission`
 
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `button.css`, `textarea.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `button.js`, `textarea.js`, `rtl.js`, `custom-input.js`.
 
 # Label
 
@@ -618,6 +766,14 @@ Use a native `<label for="...">` tied to the control. Put optional help in `.for
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
 
 # Radio
 
@@ -661,6 +817,14 @@ Use real radio inputs with the same `name`, wrap related choices in a fieldset w
 
 - strapcn base CSS
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+
 # Switch
 
 Present an on/off choice using the native switch treatment.
@@ -699,6 +863,14 @@ Use a real checkbox with `role="switch"`, keep the label, and use `.switch-sm` f
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
 
 # Combobox
 
@@ -773,6 +945,14 @@ Search, arrow keys, Enter and Escape belong to the bundled Combobox.
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+
 # Datepicker
 
 Select dates with the calendar included in strapcn.
@@ -805,14 +985,27 @@ Add `data-strapcn-calendar` for compact weekday labels and `data-strapcn-calenda
 
 ## Examples
 
+- `reference`
 - `basic`
 - `range-picker`
 - `input`
+- `date-of-birth`
+- `time-picker`
+- `natural-language-picker`
+- `rtl`
 
 ## Requirements
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `input.js`, `date-of-birth.js`, `natural-language-picker.js`.
 
 # OTP input
 
@@ -861,6 +1054,16 @@ Add `data-bs-groups="[3,3]"` and `data-bs-separator="-"` for grouped slots, or `
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `form.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `controlled.js`, `form.js`, `rtl.js`.
 
 # Accordion
 
@@ -915,6 +1118,14 @@ Use a unique `id` per panel and keep the trigger, panel and `aria-controls` rela
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+
 # Password strength
 
 Show a native strength estimate without displaying the phrase.
@@ -958,6 +1169,14 @@ The default scorer is a heuristic, not breach detection or a guarantee of securi
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`.
+
 # Breadcrumb
 
 Show the current page within a hierarchy of links.
@@ -998,6 +1217,16 @@ Use `<nav>` with a label and mark the current page with `aria-current="page"`.
 
 - strapcn base CSS
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `rtl.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+
 # Range
 
 Use the enhanced native range wrapper with single or multiple thumbs.
@@ -1035,6 +1264,14 @@ After changing an input programmatically, call `Range.update()` or dispatch `inp
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `controlled.js`, `rtl.js`.
 
 # Collapse
 
@@ -1076,6 +1313,12 @@ Keep the trigger a button and the target a unique `.collapse` element.
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Select
 
@@ -1123,6 +1366,14 @@ Use `StrapCN.Select.getOrCreateInstance(wrapper)` for `show()`, `hide()`, `getVa
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `align-item-with-trigger.js`, `rtl.js`.
+
 # Chips
 
 Represent people, places, tags and values with chips, or collect them with the chips input.
@@ -1139,6 +1390,8 @@ Use `.chip` for static values, `.chip-dismiss` for removal and `data-bs-chips` f
 
 Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
 
+Copy the example JavaScript to register the `formdata` handler. Set `data-strapcn-name="tags"` on the chips wrapper and leave the editor unnamed. Each committed chip adds one `tags` entry to the form. Read them with `new FormData(form).getAll("tags")`. A draft stays out of the submitted values.
+
 ## Examples
 
 - `standalone-chips`
@@ -1149,6 +1402,14 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `standalone-chips.js`, `multiple-value-input.js`.
 
 # List group
 
@@ -1183,6 +1444,12 @@ Add `.list-group-item-action` only when the row is interactive, and use a real l
 
 - strapcn base CSS
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
 # Nav
 
 Compose ordinary navigation without pretending it switches panels.
@@ -1214,6 +1481,12 @@ Use a navigation label and meaningful destinations. Set `aria-current` only for 
 
 - strapcn base CSS
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
 # Navbar
 
 Combine native navbar layout with a responsive Drawer.
@@ -1243,6 +1516,14 @@ Give every repeated navbar its own drawer and title IDs, and test resizing, clos
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `reference.js`.
 
 # Pagination
 
@@ -1275,10 +1556,21 @@ Keep pagination in a labelled `<nav>` and mark the current page with `aria-curre
 ## Examples
 
 - `reference`
+- `simple`
+- `icons-only`
+- `rtl`
 
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `reference.js`, `simple.js`, `icons-only.js`, `rtl.js`.
 
 # Tab
 
@@ -1337,11 +1629,22 @@ Add `data-strapcn-tab-activation="manual"` to move focus with arrow keys without
 - `reference`
 - `vertical`
 - `disabled`
+- `line`
+- `icons`
+- `rtl`
 
 ## Requirements
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
 
 # Drawer
 
@@ -1376,6 +1679,8 @@ Use `data-bs-toggle="drawer"` and `data-bs-target` on the trigger. Close control
 ## Examples
 
 - `basic`
+- `responsive-dialog`
+- `route`
 - `custom-sizes`
 - `styling`
 - `position`
@@ -1388,6 +1693,16 @@ Use `data-bs-toggle="drawer"` and `data-bs-target` on the trigger. Close control
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `basic.css`, `responsive-dialog.css`, `rtl.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `responsive-dialog.js`, `rtl.js`.
 
 # Menu
 
@@ -1415,6 +1730,7 @@ Place the `.menu` immediately after its trigger. The bundled JavaScript adds act
 
 ## Examples
 
+- `reference`
 - `basic`
 - `submenu`
 - `shortcuts`
@@ -1423,6 +1739,9 @@ Place the `.menu` immediately after its trigger. The bundled JavaScript adds act
 - `radio-group`
 - `destructive`
 - `avatar`
+- `checkboxes-icons`
+- `radio-icons`
+- `complex`
 - `rtl`
 - `sides`
 - `in-dialog`
@@ -1431,6 +1750,14 @@ Place the `.menu` immediately after its trigger. The bundled JavaScript adds act
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`, `in-dialog.js`.
 
 # Popover
 
@@ -1487,6 +1814,16 @@ Bootstrap's `data-bs-toggle="popover"` API remains available for short, non-inte
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `with-form.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`, `in-dialog.js`.
+
 # Toasts
 
 Announce a brief result without moving keyboard focus.
@@ -1528,6 +1865,14 @@ Components and Full wire up `data-show-toast` triggers. You can also show a toas
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `action.js`, `promise.js`, `rtl.js`.
 
 # Tooltip
 
@@ -1574,6 +1919,14 @@ Keep the trigger named and focusable. The tooltip supplements the label and must
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`, `dynamic-initialization.js`.
 
 # Alert dialog
 
@@ -1629,6 +1982,14 @@ Add `.alert-dialog-sm` for a compact dialog with equal-width actions. Use `.aler
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+
 # Sheet
 
 Open a side panel with the native Drawer and a complete footer.
@@ -1665,6 +2026,7 @@ Use `.drawer-start` or `.drawer-end` for the logical side. Only the body should 
 ## Examples
 
 - `basic`
+- `filters`
 - `side`
 - `no-close-button`
 - `rtl`
@@ -1673,6 +2035,14 @@ Use `.drawer-start` or `.drawer-end` for the logical side. Only the body should 
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `rtl.js`.
 
 # Command
 
@@ -1726,6 +2096,16 @@ Every `[data-command-item]` is matched against its visible label plus optional `
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `rtl.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `inline.js`, `rtl.js`.
+
 # Hover card
 
 Reveal a richer preview without leaving the current page.
@@ -1771,6 +2151,14 @@ Listen for `show.bs.hover-card` and `hide.bs.hover-card` on the trigger; the car
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `preview-a-route-from-its-name.js`, `rtl.js`, `in-dialog.js`.
+
 # Context menu
 
 Open a native menu at the pointer or from the keyboard.
@@ -1806,12 +2194,25 @@ The menu opens at the pointer on right-click and at the trigger for Shift+F10 or
 - `checkboxes`
 - `radio`
 - `destructive`
+- `basic`
+- `shortcuts`
+- `sides`
 - `rtl`
 
 ## Requirements
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `a-route-area-with-a-context-menu.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
 
 # Calendar
 
@@ -1844,11 +2245,25 @@ Use an inline calendar in a booking panel, filter bar or narrow screen where a p
 - `month-and-year-selector`
 - `booked-dates`
 - `rtl`
+- `presets`
+- `date-and-time-picker`
+- `custom-cell-size`
+- `week-numbers`
 
 ## Requirements
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `custom-cell-size.css`, `week-numbers.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `range-calendar.js`, `month-and-year-selector.js`, `booked-dates.js`, `rtl.js`, `presets.js`, `week-numbers.js`.
 
 # Carousel
 
@@ -1916,6 +2331,16 @@ Keep manual controls available and avoid putting essential content only in a tim
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `multiple.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `multiple.js`, `spacing.js`, `events.js`, `autoplay.js`, `rtl.js`.
+
 # Data table
 
 Filter and sort a real table with accessible header controls.
@@ -1959,6 +2384,19 @@ Components and Full include local sorting and filtering. Copy the [complete exam
 
 Each sortable header updates its `aria-sort` state. The filter operates on the rows of its own table and the status region announces the visible row count. Call `StrapCN.init(root)` after inserting a new table into the page. Connect large or remote datasets to your own server-side sorting and pagination.
 
+## Examples
+
+- `filter-and-sort`
+- `rtl`
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+
 # Empty
 
 Explain an empty result and offer a useful next step.
@@ -1994,11 +2432,21 @@ Keep the title specific and offer one primary action. Add `.strapcn-empty-outlin
 - `background`
 - `inputgroup`
 - `rtl`
+- `avatar`
+- `avatar-group`
 - `in-card`
 
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
 
 # Item
 
@@ -2031,6 +2479,7 @@ Use `.strapcn-item-media` for an avatar or thumbnail, `.strapcn-item-group` for 
 - `basic`
 - `variant`
 - `size`
+- `header`
 - `group`
 - `link`
 - `dropdown`
@@ -2041,6 +2490,14 @@ Use `.strapcn-item-media` for an avatar or thumbnail, `.strapcn-item-group` for 
 
 - strapcn base CSS
 - strapcn base JavaScript for dropdowns
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
 
 # Resizable
 
@@ -2085,6 +2542,16 @@ Each change dispatches `resize.bs.resizable` with the current `event.percent`. A
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `handle.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `a-route-manifest-beside-its-preview.js`, `vertical.js`, `rtl.js`.
+
 # Scroll area
 
 Bound a region with native overflow, a focus target and quiet scrollbars.
@@ -2118,6 +2585,14 @@ The region needs a name and a visible focus treatment. Tab into it, then use Arr
 
 - Components or Full CSS
 
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+
 # Stepper
 
 Show workflow position with the native CSS-only Stepper.
@@ -2148,11 +2623,17 @@ There is no Stepper JavaScript class. The application owns step transitions, val
 
 ## Examples
 
-- `reference`
+- `basic`
 
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Table
 
@@ -2209,6 +2690,14 @@ Use a table for comparable rows, not page layout. Add a caption, column headers 
 
 - strapcn base CSS
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `actions.js`, `rtl.js`.
+
 # Aspect ratio
 
 Constrain media to a chosen width-to-height ratio.
@@ -2240,6 +2729,16 @@ Bootstrap's ratio utilities use the native `aspect-ratio` property and need no J
 
 - strapcn base CSS
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `reference.css`, `square.css`, `portrait.css`, `rtl.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+
 # Chart
 
 Summarize data with accessible CSS and SVG charts.
@@ -2259,10 +2758,17 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 ## Examples
 
 - `a-chart-card-with-a-summary-table`
+- `rtl`
 
 ## Requirements
 
 - Components or Full CSS
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Button group
 
@@ -2290,6 +2796,7 @@ For a split action, keep the primary action and the menu trigger as separate but
 
 ## Examples
 
+- `reference`
 - `orientation`
 - `size`
 - `voice-mode`
@@ -2308,6 +2815,16 @@ For a split action, keep the primary action and the menu trigger as separate but
 
 - strapcn base CSS
 - strapcn base JavaScript for menus, popovers and selects
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `reference.css`, `size.css`, `voice-mode.css`, `input.css`, `voice-mode-2.css`, `dropdown-menu.css`, `select.css`, `popover.css`, `rtl.css`, `group-text.css`, `bootstrap-features.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `reference.js`, `voice-mode-2.js`, `dropdown-menu.js`, `rtl.js`.
 
 # Code Block
 
@@ -2349,11 +2866,21 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - `syntax-highlighting`
 - `syntax-highlighting-2`
 - `syntax-highlighting-3`
+- `streaming`
+- `markdown`
 
 ## Requirements
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `streaming.js`.
 
 # Collapsible
 
@@ -2395,6 +2922,16 @@ Copy the HTML and any CSS and JavaScript shown with it. In the download, each ex
 
 Load the strapcn script for Bootstrap Collapse, tabs and the translation popover. Keep panel IDs unique, update each trigger’s `aria-controls` and `data-bs-target` together, and load example scripts after the markup.
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `reference.css`, `basic.css`, `settings-panel.css`, `file-tree.css`, `rtl.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `file-tree.js`, `rtl.js`.
+
 # Skeleton
 
 Reserve layout for loading content with Placeholder and a local shimmer.
@@ -2425,6 +2962,16 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `card.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
 
 # Menubar
 
@@ -2467,6 +3014,14 @@ The `.menubar` wrapper supplies the shared rail. The bundled JavaScript adds rol
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+
 # Nav overflow
 
 Move overflowing native navigation items into a More menu.
@@ -2500,6 +3055,12 @@ Native NavOverflow measures the available width and moves excess items into its 
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Navigation menu
 
@@ -2541,6 +3102,14 @@ Compose it from `.navbar`, `.nav`, `.nav-link`, native `.menu` and the responsiv
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `responsive-site-navigation.js`, `rtl.js`.
+
 # Placeholder
 
 Reserve space while representing loading as a real state.
@@ -2569,6 +3138,12 @@ Keep the live region present and describe what is loading. Placeholders are deco
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Scrollspy
 
@@ -2615,6 +3190,12 @@ Give the region a name and keyboard access, and keep its height bounded. Call `r
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
 # Separator
 
 Divide content with native rules, .vr and explicit roles.
@@ -2651,6 +3232,14 @@ Do not use a separator as the only way to create space. Start with margins and p
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
 
 # Sidebar
 
@@ -2695,6 +3284,16 @@ A sidebar should answer “where can I go?” not “what can I do here?”. Kee
 - strapcn base CSS
 - strapcn base JavaScript for the compact drawer
 
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `brand-groups-and-a-compact-drawer.css`, `badges.css`, `rtl.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `brand-groups-and-a-compact-drawer.js`, `rtl.js`.
+
 # Toggle
 
 Use a button's native pressed state for an on/off action.
@@ -2721,11 +3320,24 @@ Store the state in your application when it needs to persist.
 
 - `basic`
 - `icon`
+- `outline`
+- `with-text`
+- `size`
+- `disabled`
+- `rtl`
 
 ## Requirements
 
 - strapcn base CSS
 - strapcn base JavaScript
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
 
 # Toggle group
 
@@ -2758,12 +3370,30 @@ Do not imitate selection with an `.active` class alone. The native input keeps t
 
 ## Examples
 
+- `reference`
+- `outline`
+- `size`
+- `spacing`
+- `vertical`
+- `disabled`
+- `custom`
+- `rtl`
 - `single-selection`
 - `an-independent-pressed-button`
 
 ## Requirements
 
 - strapcn base CSS
+
+## Copying the examples
+
+Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `custom.css`, `an-independent-pressed-button.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `reference.js`, `outline.js`, `size.js`, `spacing.js`, `vertical.js`, `custom.js`, `rtl.js`, `single-selection.js`, `an-independent-pressed-button.js`.
 
 # Toggler
 
@@ -2803,6 +3433,16 @@ Mirror the attribute into `aria-pressed` in your application when the control ha
 - strapcn base CSS
 - strapcn base JavaScript
 
+## Copying the examples
+
+Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `reference.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `reference.js`.
+
 # Chain of Thought
 
 Show a summary line that expands into the steps an agent took.
@@ -2830,6 +3470,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
 
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
 # Chat
 
 The thread, with message scrolling that keeps your place.
@@ -2846,6 +3492,8 @@ Compose a thread from `.message-scroller`, `.chat-message`, `.chat-bubble` and a
 
 Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
 
+Replace the `/messages` POST action with your own endpoint. Only the docs preview intercepts submission.
+
 ## Examples
 
 - `thread`
@@ -2856,6 +3504,14 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Preview responses only run in the guide. Connect forms and application actions before publishing.
 
 # Checkpoint
 
@@ -2884,6 +3540,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
 
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
 # Confirmation
 
 Ask for approval before a tool call runs.
@@ -2910,6 +3572,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Context
 
@@ -2938,6 +3606,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
 
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
 # File Tree
 
 Show the files an agent changed as a folder tree.
@@ -2964,6 +3638,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Inline Citation
 
@@ -2992,6 +3672,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
 
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
 # Message
 
 One turn: the person's message and the agent's reply with its actions.
@@ -3011,6 +3697,10 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 ## Examples
 
 - `basic`
+- `avatar`
+- `group`
+- `header-and-footer`
+- `attachment`
 - `actions`
 - `markdown`
 
@@ -3018,6 +3708,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Model Selector
 
@@ -3035,6 +3731,8 @@ Use a menu-backed selector inside the prompt input and keep the chosen model vis
 
 Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
 
+Replace the `/messages` POST action with your own endpoint. Only the docs preview intercepts submission.
+
 ## Examples
 
 - `in-a-prompt-input`
@@ -3044,6 +3742,14 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Preview responses only run in the guide. Connect forms and application actions before publishing.
 
 # Plan
 
@@ -3072,6 +3778,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
 
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
 # Prompt Input
 
 A message field with attachments and a send button.
@@ -3088,6 +3800,8 @@ Use a labelled textarea, attachments and a real submit button inside a form.
 
 Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
 
+Replace the `/messages` POST action with your own endpoint. Only the docs preview intercepts submission. Keep `multipart/form-data` for uploads, include the attachments script, and validate files on the server.
+
 ## Examples
 
 - `basic`
@@ -3098,6 +3812,16 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `attachments.js`.
+
+Preview responses only run in the guide. Connect forms and application actions before publishing.
 
 # Queue
 
@@ -3126,6 +3850,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
 
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
 # Reasoning
 
 Show the agent’s thinking as a line that opens while it streams.
@@ -3152,6 +3882,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Sources
 
@@ -3180,6 +3916,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
 
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
 # Stack Trace
 
 Show a failed tool call and its stack frames.
@@ -3205,6 +3947,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Subagent
 
@@ -3233,6 +3981,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
 
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
 # Suggestion
 
 A short prompt you can send to the agent in one click.
@@ -3249,6 +4003,8 @@ Offer a short set of real prompt suggestions as buttons.
 
 Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
 
+Replace the `/messages` POST action with your own endpoint. Only the docs preview intercepts submission.
+
 ## Examples
 
 - `basic`
@@ -3259,6 +4015,16 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `scrolling.js`, `with-prompt-input.js`.
+
+Preview responses only run in the guide. Connect forms and application actions before publishing.
 
 # Task
 
@@ -3285,6 +4051,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Terminal
 
@@ -3313,6 +4085,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
 
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
 # Test Results
 
 Show a test run by the agent, with its suites and failures.
@@ -3339,6 +4117,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Tool
 
@@ -3367,6 +4151,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses menus, drawers or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Attachment
 
@@ -3398,6 +4188,16 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `trigger.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `trigger.js`, `rtl.js`.
 
 # Bubble
 
@@ -3433,6 +4233,16 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - strapcn base CSS
 - strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
 
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `variants.css`, `show-more-collapsible.css`, `read-on-jan-5-2026-at-4-32-pm.css`, `popover.css`, `rtl.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `read-on-jan-5-2026-at-4-32-pm.js`, `rtl.js`.
+
 # Marker
 
 Add a conversation status, system note or labeled divider.
@@ -3452,14 +4262,28 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 ## Examples
 
 - `basic`
+- `variants`
+- `status`
 - `shimmer`
 - `links-and-buttons`
+- `separator`
+- `border`
 - `rtl`
 
 ## Requirements
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `shimmer.css`, `links-and-buttons.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `status.js`, `links-and-buttons.js`, `rtl.js`.
 
 # Message scroller
 
@@ -3480,11 +4304,29 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 ## Examples
 
 - `reference`
+- `anchoring-turns`
+- `group-chat`
+- `keeping-context-visible`
+- `following-the-live-edge`
+- `opening-saved-threads`
+- `loading-earlier-messages`
+- `animating-new-messages`
+- `jumping-to-messages`
+- `tracking-the-readers-position`
+- `reading-scroll-state`
 
 ## Requirements
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `reference.js`, `anchoring-turns.js`, `group-chat.js`, `keeping-context-visible.js`, `following-the-live-edge.js`, `opening-saved-threads.js`, `loading-earlier-messages.js`, `animating-new-messages.js`, `jumping-to-messages.js`, `tracking-the-readers-position.js`, `reading-scroll-state.js`.
 
 # Questionnaire
 
@@ -3505,11 +4347,32 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 ## Examples
 
 - `reference`
+- `multiple-selection`
+- `freeform-answer`
+- `explicit-skip`
+- `shortcuts`
+- `custom-validation`
+- `controlled`
+- `resume`
+- `conditional-items`
+- `navigation-state`
+- `custom-progress`
+- `animated-items`
+- `card`
+- `dialog`
 
 ## Requirements
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `reference.js`, `multiple-selection.js`, `freeform-answer.js`, `explicit-skip.js`, `shortcuts.js`, `custom-validation.js`, `controlled.js`, `resume.js`, `conditional-items.js`, `navigation-state.js`, `custom-progress.js`, `animated-items.js`, `card.js`, `dialog.js`.
 
 # Trace
 
@@ -3551,6 +4414,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 - strapcn base CSS
 - strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+
+## Copying the examples
+
+Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
+
+Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # App Sidebar
 

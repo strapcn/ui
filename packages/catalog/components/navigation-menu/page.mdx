@@ -12,13 +12,15 @@ Keep it to a handful of destinations. A mega-menu or a deep tree belongs in a si
 
 ## Grouped links
 
-Add `data-strapcn-navigation-menu` to the navbar to open panels on pointer hover and move between top-level controls with Left and Right. Click, touch, Enter and Space also open a panel. The trigger is a button, and each destination is an anchor.
+Add `data-strapcn-navigation-menu` to the navbar to open panels on pointer hover and move between top-level controls with Left and Right. Click, touch, Enter and Space also open a panel. Use a button for each trigger and an anchor for each destination. With icon pairs decorative SVGs with visible link text. Keep the icons out of the accessibility tree with `aria-hidden="true"`.
 
 <Example name="navigation-menu" id="grouped-links" />
 
 ## Responsive site navigation
 
 `.sm:navbar-expand` turns the drawer into an inline row when its container is wide enough. In the compact state the button opens the same content as a modal drawer. The current page is the only link with `aria-current="page"`.
+
+Copy the JavaScript to preserve keyboard focus across layout changes. If a focused link disappears, focus moves to the menu button. When the compact drawer closes on expansion, focus returns to the visible navigation.
 
 <Example name="navigation-menu" id="responsive-site-navigation" />
 

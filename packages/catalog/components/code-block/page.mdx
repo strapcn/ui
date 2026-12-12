@@ -177,11 +177,19 @@ Render highlighted token spans on the server when possible. The browser receives
 
 ### Streaming
 
-When new output streams in, append lines or text nodes and keep the copy source in sync. Avoid replacing the whole content on every update; it moves the reader's scroll position.
+Append text nodes as each chunk arrives so the reader keeps their scroll position.
+
+Replay appends one line at a time as plain text. Copy reads the current contents, including lines that arrived after initialization.
+
+<Example name="code-block" id="streaming" />
 
 ### Markdown
 
 A Markdown renderer can route fenced code to this block. Keep inline code inline and render the fence as a real `pre` with a `code` child.
+
+This is the HTML output of a fenced example with a short inline snippet. Escape source text before inserting it into the code element.
+
+<Example name="code-block" id="markdown" />
 
 ## Accessibility
 

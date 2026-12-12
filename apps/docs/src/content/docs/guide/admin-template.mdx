@@ -1,0 +1,62 @@
+---
+title: Admin template
+description: Download and customize a responsive Bootstrap 6 dashboard with 26 pages, local sample data, light and dark themes, and RTL support.
+---
+
+import AdminPreview from '../../../components/home/AdminPreview.astro';
+
+The admin template brings 26 pages together in a single Bootstrap 6 app. It uses plain HTML, CSS and JavaScript. You can open it from your desktop or serve it from any static host.
+
+[Open the demo](/admin/) · [Download the standalone ZIP](/downloads/strapcn-admin.zip)
+
+<AdminPreview />
+
+## Run it locally
+
+1. Extract the ZIP and keep the `assets` folder next to `index.html`.
+2. Open `index.html` in your browser. The styles, scripts, icons and Inter font are included.
+3. Press **Ctrl+K** or **⌘K** to find a page. Use **Ctrl+B** or **⌘B** to toggle the sidebar.
+
+## Explore the demo
+
+| Page                                                       | Try it                                                                 |
+| ---------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [Dashboard](/admin/)                                       | Inspect monthly revenue, switch to Analytics or download a CSV report. |
+| [Tasks](/admin/#tasks)                                     | Filter by status and priority, select rows and export them.            |
+| [Users](/admin/#users)                                     | Edit a role or create a sample invitation.                             |
+| [Apps](/admin/#apps) and [Chats](/admin/#chats)            | Filter connections and try sending a local message.                    |
+| [Appearance](/admin/#settings/appearance)                  | Change the font or choose a light, dark or system theme.               |
+| [Sign in](/admin/#sign-in) and [Verification](/admin/#otp) | Use sample credentials and the demo code `123456`.                     |
+
+Use the gear button in the header to open **Theme Settings**. On desktop, try the inset, floating and standard sidebars or switch to a compact or full layout. On phones, use the menu button for navigation. You can switch [reading direction](/guide/rtl/) at any width.
+
+## Customize the files
+
+| To change                                     | Edit                        |
+| --------------------------------------------- | --------------------------- |
+| Navigation, search and routes                 | `app.js`                    |
+| Charts, sales and reports                     | `dashboard.js`              |
+| Table columns, rows and forms                 | `tables.js`                 |
+| Integrations, chat, sign-in and error screens | `workspace.js`              |
+| Settings and saved preferences                | `settings.js` and `core.js` |
+| Colors, spacing and responsive layouts        | `admin.css`                 |
+
+For example, to replace the sales chart, edit the monthly values in `dashboard.js` and reload the dashboard. The monthly CSV uses the same values.
+
+## Apply a custom theme
+
+Open [Theme Designer](/theme-designer/) and select **Admin** and **strapcn**. Try a preset, change a token and switch between light and dark. You can navigate to Tasks or Users to check forms and tables. Changes to sample records and layout in the preview stay separate from the standalone demo.
+
+Choose **Export CSS** and save the download as `custom.css` next to `index.html`. Add these links immediately after the `admin.css` stylesheet in `index.html`. The included `theme.css` connects the dashboard styles to your exported variables.
+
+```html
+<link rel="stylesheet" href="./theme.css" /> <link rel="stylesheet" href="./custom.css" />
+```
+
+## Connect your own data
+
+The demo stores sample records and preferences in your browser under the `strapcn-admin-v1` local storage key. **Reset** in Theme Settings restores the layout and theme. Remove the storage key and reload to restore all sample data.
+
+Sign-in, recovery, invitations, chat and integrations are local simulations. Connect your own services and enforce permissions on the server before using real accounts or customer data.
+
+The design is adapted from [Shadcn Admin](https://github.com/satnaing/shadcn-admin) by Sat Naing. The download includes the MIT license and third-party notices.

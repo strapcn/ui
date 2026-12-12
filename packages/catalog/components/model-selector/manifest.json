@@ -17,7 +17,8 @@
       "html": "examples/in-a-prompt-input.html",
       "preview": {
         "height": 600,
-        "align": "center"
+        "align": "center",
+        "demo": "message"
       }
     },
     {

@@ -12,6 +12,15 @@
   "page": "page.mdx",
   "examples": [
     {
+      "id": "reference",
+      "title": "Account actions",
+      "html": "examples/reference.html",
+      "preview": {
+        "height": 500,
+        "align": "center"
+      }
+    },
+    {
       "id": "basic",
       "title": "Basic",
       "html": "examples/basic.html",

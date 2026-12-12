@@ -42,8 +42,6 @@ Icons, shortcuts, separators and the search affordance use logical placement. Sw
 
 <Example name="command" id="rtl" />
 
-The examples below are strapcn additions that are not part of the shadcn example set.
-
 ## Markup contract
 
 Keep the search field marked with `data-command-input` and the scrollable results region marked with `.command-list`. A `.command-input-wrapper` around a `.command-input-group` adds the search icon and the inset field group. A `.command-input` used directly inside `.command` keeps the framed background and border but does not paint an icon. Every action is a real button with `data-command-item`. An optional `data-command-empty` element displays the no-results message. Wrap related actions in `data-command-group`, label them with `.command-group-label`, and divide them with `.command-separator`. The instance assigns the listbox roles, option roles and unique IDs if the page has not provided them.

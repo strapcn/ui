@@ -15,3 +15,6 @@
 
 /downloads/*
   Cache-Control: public, max-age=86400
+
+/cdn/*
+  Access-Control-Allow-Origin: *

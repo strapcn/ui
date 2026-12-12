@@ -26,7 +26,8 @@
       "html": "examples/empty-thread.html",
       "preview": {
         "height": 600,
-        "align": "center"
+        "align": "center",
+        "demo": "message"
       }
     },
     {

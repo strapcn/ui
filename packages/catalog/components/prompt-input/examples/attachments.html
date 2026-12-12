@@ -1,79 +1,15 @@
-<form class="mx-auto" style="width: min(100%, 32rem)" aria-label="Message the agent with attachments">
+<form
+  method="post"
+  enctype="multipart/form-data"
+  action="/messages"
+  class="mx-auto"
+  style="width: min(100%, 32rem)"
+  aria-label="Message the agent with attachments"
+>
   <div class="form-field">
     <label class="visually-hidden" for="prompt-attachment">Message</label>
     <div class="input-group strapcn-prompt flex-column align-items-stretch">
-      <div class="d-flex flex-wrap gap-2 p-2" role="group" aria-label="Attached files">
-        <div class="chat-attachment" data-size="xs">
-          <div class="chat-attachment-media" aria-hidden="true">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
-              <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
-            </svg>
-          </div>
-          <div class="chat-attachment-content">
-            <span class="chat-attachment-title">briefing-notes.pdf</span
-            ><span class="chat-attachment-description">PDF · 1.4 MB</span>
-          </div>
-          <button class="chat-attachment-action" type="button" aria-label="Remove briefing-notes.pdf">
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18M6 6l12 12"></path>
-            </svg>
-          </button>
-        </div>
-        <div class="chat-attachment" data-size="xs">
-          <div class="chat-attachment-media" aria-hidden="true">
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path>
-              <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
-            </svg>
-          </div>
-          <div class="chat-attachment-content">
-            <span class="chat-attachment-title">settings-header.png</span
-            ><span class="chat-attachment-description">PNG · 820 KB</span>
-          </div>
-          <button class="chat-attachment-action" type="button" aria-label="Remove settings-header.png">
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18M6 6l12 12"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
+      <div id="prompt-file-list" class="flex-wrap gap-2 p-2" role="group" aria-label="Attached files" hidden></div>
       <textarea
         class="form-control"
         id="prompt-attachment"
@@ -91,9 +27,7 @@
           multiple
           aria-describedby="prompt-files-help"
         />
-        <p class="form-text text-wrap" id="prompt-files-help">
-          Up to 5 MB per file. The application lists the selected files above and removes them from its own list.
-        </p>
+        <p class="form-text text-wrap" id="prompt-files-help" role="status">Up to 5 MB per file.</p>
         <div class="d-flex justify-content-end">
           <button
             class="btn-solid theme-primary btn-icon rounded-pill"

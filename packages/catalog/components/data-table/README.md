@@ -34,3 +34,8 @@ Components and Full include local sorting and filtering. Copy the [complete exam
 ```
 
 Each sortable header updates its `aria-sort` state. The filter operates on the rows of its own table and the status region announces the visible row count. Call `StrapCN.init(root)` after inserting a new table into the page. Connect large or remote datasets to your own server-side sorting and pagination.
+
+## Examples
+
+- `filter-and-sort`
+- `rtl`

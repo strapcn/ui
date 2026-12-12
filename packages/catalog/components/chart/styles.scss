@@ -3,6 +3,7 @@
     --chart-standard: var(--bs-primary-bg);
     --chart-fragile: color-mix(in oklab, var(--bs-primary-bg) 62%, var(--bs-bg-body));
     --chart-series-color: var(--chart-standard);
+    width: 100%;
     max-width: 40rem;
   }
 

@@ -102,6 +102,8 @@ const sources = [
   ['packages/strapcn/build', true],
   ['packages/strapcn', false],
   ['apps/docs/build', true],
+  ['examples/admin', true],
+  ['examples/website', true],
   ['.', false]
 ];
 for (const [base, recursive] of sources) {
@@ -111,9 +113,11 @@ for (const [base, recursive] of sources) {
       const rel = String(name).split(path.sep).join('/');
       if (!recursive && !['catalog.mjs', 'build.mjs', 'package.json'].includes(rel)) return;
       const featureFolder = /^packages\/catalog\/(components|blocks)$/.test(base) && /^[\w-]+$/.test(rel);
-      if (!/\.(?:js|mjs|scss|css|mdx?|json|html)$/.test(rel) && !(event === 'rename' && featureFolder)) return;
+      if (!/\.(?:js|mjs|scss|css|mdx?|json|html|webp)$/.test(rel) && !(event === 'rename' && featureFolder)) return;
       const docsOnly =
         base === 'apps/docs/build' ||
+        base === 'examples/admin' ||
+        base === 'examples/website' ||
         base === '.' ||
         (base.startsWith('packages/catalog/') && (/\.mdx?$/.test(rel) || /\/examples\/.*\.css$/.test(rel)));
       changed(!docsOnly);

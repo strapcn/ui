@@ -1,0 +1,57 @@
+<section
+  class="card"
+  lang="ar"
+  dir="rtl"
+  data-strapcn-data-table
+  aria-labelledby="orders-title"
+  style="width: min(100%, 32rem)"
+>
+  <div class="card-body">
+    <h2 id="orders-title" class="fs-lg">طلبات التوصيل</h2>
+    <label class="form-label" for="orders-filter">ابحث في الطلبات</label>
+    <input class="form-control mb-3" type="search" id="orders-filter" data-table-filter />
+    <div class="table-responsive">
+      <table class="table">
+        <caption class="visually-hidden">
+          طلبات التوصيل حسب الوجهة
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="none">
+              <button type="button" class="btn-text sort-button" data-sort="code">
+                الطلب <span aria-hidden="true" data-sort-indicator>↕</span>
+              </button>
+            </th>
+            <th scope="col" aria-sort="none">
+              <button type="button" class="btn-text sort-button" data-sort="city">
+                المدينة <span aria-hidden="true" data-sort-indicator>↕</span>
+              </button>
+            </th>
+            <th scope="col">الحالة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><bdi dir="ltr">P-205</bdi></th>
+            <td>عمّان</td>
+            <td>قيد التوصيل</td>
+          </tr>
+          <tr>
+            <th scope="row"><bdi dir="ltr">P-203</bdi></th>
+            <td>بيروت</td>
+            <td>تم التسليم</td>
+          </tr>
+          <tr>
+            <th scope="row"><bdi dir="ltr">P-204</bdi></th>
+            <td>الرياض</td>
+            <td>قيد الانتظار</td>
+          </tr>
+          <tr data-table-empty hidden>
+            <td colspan="3">لا توجد نتائج</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p role="status" class="form-text" id="orders-results">عدد النتائج ٣</p>
+  </div>
+</section>

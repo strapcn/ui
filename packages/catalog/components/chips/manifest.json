@@ -34,6 +34,7 @@
       "id": "multiple-value-input",
       "title": "Multiple-value input",
       "html": "examples/multiple-value-input.html",
+      "js": "examples/multiple-value-input.js",
       "preview": {
         "height": 420,
         "align": "center"

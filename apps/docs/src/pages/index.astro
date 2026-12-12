@@ -1,14 +1,15 @@
 ﻿---
 import catalog from '../data/catalog.json';
 import ThemePreview from '../components/home/ThemePreview.astro';
-import { pageTitle, site as siteConfig } from '../site.mjs';
+import WebsitePreview from '../components/home/WebsitePreview.astro';
+import { pageTitle } from '../site.mjs';
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 
 const features = [
   {
     icon: 'ri-links-line',
     title: 'CDN-first',
-    body: 'Two jsDelivr links. No npm install, no Node.js, no build step. Pin a version and copy the markup.',
+    body: 'Two CDN links. No npm install, no Node.js, no build step. Pin a version and copy the markup.',
     href: '/guide/cdn/',
     label: 'Read the CDN guide'
   },
@@ -72,7 +73,7 @@ const faqs = [
   {
     question: 'Do I need npm to use it?',
     answer:
-      'No. Add the stylesheet and script from jsDelivr, then copy the component or block markup. The npm package is there if you prefer to self-host the assets.'
+      'No. Add the matching CSS and JavaScript from our CDN, then copy the example code. You can also self-host the files from the ZIP.'
   },
   {
     question: 'Does it work with Bootstrap 6?',
@@ -85,26 +86,6 @@ const faqs = [
       'MIT. You can use it in commercial and personal projects, modify it, and redistribute it. Keep the copyright and license notice with substantial portions of the code.'
   }
 ];
-
-const hero = {
-  title: siteConfig.tagline,
-  tagline: 'Copy components and blocks into any HTML project. Add two CDN links and ship.',
-  image: {
-    html: '<a class="home-eyebrow" href="/guide/cdn/"><span class="home-eyebrow-dot" aria-hidden="true"></span>CDN-first<span class="home-eyebrow-sep" aria-hidden="true">&middot;</span>Bootstrap 6<span class="home-eyebrow-sep" aria-hidden="true">&middot;</span>MIT licensed<i class="ri-arrow-right-line" aria-hidden="true"></i></a>'
-  },
-  actions: [
-    {
-      text: 'Get started',
-      link: '/guide/installation/',
-      icon: 'right-arrow'
-    },
-    {
-      text: 'View components',
-      link: '/components/',
-      variant: 'secondary'
-    }
-  ]
-};
 ---
 
 <StarlightPage
@@ -113,20 +94,26 @@ const hero = {
     title: pageTitle(),
     description: 'shadcn-inspired components and blocks for Bootstrap 6. CDN-first, MIT licensed, no npm required.',
     template: 'splash',
-    hero
+    hero: {}
   }}
 >
   <div class="home-page">
-    <section class="home-showcase" aria-label="Component showcase">
-      <iframe
-        src="/showcase/?embed=1"
-        title="strapcn component showcase"
-        loading="lazy"
-        data-preview-id="home-showcase"
-        data-preview-iframe></iframe>
+    <section class="home-section home-section-muted" id="website-template" aria-labelledby="home-website-title">
+      <div class="home-container home-website">
+        <WebsitePreview />
+        <div class="home-install-copy">
+          <span class="home-eyebrow">Website template</span>
+          <h2 id="home-website-title">Meet Forma</h2>
+          <p>A 15-page studio website built with strapcn Lite and plain HTML. Explore six projects, read the journal and try the contact form.</p>
+          <div class="website-actions">
+            <a class="home-btn home-btn-solid home-btn-lg" href="/website/">Open demo<i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
+            <a class="home-btn home-btn-lg" href="/downloads/strapcn-website.zip" download><i class="ri-download-2-line" aria-hidden="true"></i>Download ZIP</a>
+            <a href="/guide/website-template/">Guide</a>
+          </div>
+        </div>
+      </div>
     </section>
-
-    <section class="home-section home-section-muted" aria-labelledby="home-designer-title">
+    <section class="home-section" aria-labelledby="home-designer-title">
       <div class="home-container home-install">
         <div class="home-install-copy">
           <span class="home-eyebrow">Theme designer</span>
@@ -218,7 +205,7 @@ const hero = {
         <div class="home-code-card">
           <div class="home-code-head">
             <span>HTML</span>
-            <span>jsDelivr &middot; v{catalog.version}</span>
+            <span>StrapCN CDN &middot; v{catalog.version}</span>
           </div>
           <pre><code><span class="home-code-tag">&lt;link</span> <span class="home-code-attr">rel</span>=<span class="home-code-string">"stylesheet"</span>
       <span class="home-code-attr">href</span>=<span class="home-code-string">"{catalog.baseUrl}/strapcn.min.css"</span><span class="home-code-tag">&gt;</span>

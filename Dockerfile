@@ -10,6 +10,8 @@ COPY packages/strapcn/package.json packages/strapcn/
 RUN bun install --frozen-lockfile
 
 COPY apps/docs/ apps/docs/
+COPY examples/admin/ examples/admin/
+COPY examples/website/ examples/website/
 COPY packages/ packages/
 COPY releases/history.json releases/
 COPY scripts/check-links.mjs scripts/verify-integrity.mjs scripts/

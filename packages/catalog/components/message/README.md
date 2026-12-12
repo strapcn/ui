@@ -11,6 +11,10 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 ## Examples
 
 - `basic`
+- `avatar`
+- `group`
+- `header-and-footer`
+- `attachment`
 - `actions`
 - `markdown`
 

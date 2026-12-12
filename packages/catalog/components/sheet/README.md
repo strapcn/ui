@@ -28,6 +28,7 @@ Use `.drawer-start` or `.drawer-end` for the logical side. Only the body should 
 ## Examples
 
 - `basic`
+- `filters`
 - `side`
 - `no-close-button`
 - `rtl`

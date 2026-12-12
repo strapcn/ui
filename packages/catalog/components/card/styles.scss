@@ -73,6 +73,7 @@
     }
 
     .card-action .btn-link {
+      --btn-border-radius: var(--shadcn-control-radius);
       min-height: 2rem;
       padding: 0 0.625rem;
       font-size: 0.875rem;

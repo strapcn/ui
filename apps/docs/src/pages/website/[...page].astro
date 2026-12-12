@@ -1,0 +1,12 @@
+---
+import { renderSite, routes } from '../../../../../examples/website/site.mjs';
+import { pageTitle } from '../../site.mjs';
+
+export function getStaticPaths() {
+  return routes.map((slug) => ({ params: { page: slug || undefined } }));
+}
+
+const html = renderSite(Astro.params.page || '', { base: '/website/', title: pageTitle });
+---
+
+<Fragment set:html={html} />

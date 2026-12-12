@@ -21,6 +21,25 @@
       }
     },
     {
+      "id": "variants",
+      "title": "Variants",
+      "html": "examples/variants.html",
+      "preview": {
+        "height": 280,
+        "align": "center"
+      }
+    },
+    {
+      "id": "status",
+      "title": "Status",
+      "html": "examples/status.html",
+      "js": "examples/status.js",
+      "preview": {
+        "height": 285,
+        "align": "center"
+      }
+    },
+    {
       "id": "shimmer",
       "title": "Shimmer",
       "html": "examples/shimmer.html",
@@ -38,6 +57,24 @@
       "js": "examples/links-and-buttons.js",
       "preview": {
         "height": 380,
+        "align": "center"
+      }
+    },
+    {
+      "id": "separator",
+      "title": "Separator",
+      "html": "examples/separator.html",
+      "preview": {
+        "height": 230,
+        "align": "center"
+      }
+    },
+    {
+      "id": "border",
+      "title": "Border",
+      "html": "examples/border.html",
+      "preview": {
+        "height": 230,
         "align": "center"
       }
     },

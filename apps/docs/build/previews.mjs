@@ -108,10 +108,10 @@ export function previewHtml(item, example, { version, coverage, demoScripts }) {
   </head>
   <body>
     <main class="${stageClass}">
-${indent(example.html, 6)}
+${example.html}
     </main>
     <script src="/cdn/${version}/${stem}.min.js"></script>
-    ${script ? `<script>\n${indent(script, 6)}\n    </script>` : ''}${autoHeight}
+    ${script ? `<script>\n${script}\n    </script>` : ''}${autoHeight}
   </body>
 </html>
 `;

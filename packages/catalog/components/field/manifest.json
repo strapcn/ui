@@ -24,7 +24,8 @@
     {
       "id": "select",
       "title": "Select",
-      "html": "examples/select.html"
+      "html": "examples/select.html",
+      "requires": ["components/select"]
     },
     {
       "id": "fieldset",
@@ -45,6 +46,18 @@
       "id": "field-group",
       "title": "Field Group",
       "html": "examples/field-group.html"
+    },
+    {
+      "id": "slider",
+      "title": "Slider",
+      "html": "examples/slider.html",
+      "js": "examples/slider.js",
+      "requires": ["components/range"]
+    },
+    {
+      "id": "responsive-layout",
+      "title": "Responsive layout",
+      "html": "examples/responsive-layout.html"
     },
     {
       "id": "rtl",

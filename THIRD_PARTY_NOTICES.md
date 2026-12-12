@@ -1,5 +1,9 @@
 # Third-party notices
 
+## Admin example
+
+The Bootstrap implementation in `examples/admin` adapts the design of [Shadcn Admin](https://github.com/satnaing/shadcn-admin), copyright 2024 Sat Naing. The [MIT license](examples/admin/LICENSE-shadcn-admin.txt) is included in the admin download. The archive also includes notices for Inter (SIL OFL 1.1), Lucide (ISC and MIT) and Remix Icon in its `assets` directory.
+
 ## Geist
 
 The docs load Geist from Google Fonts. Geist is distributed under the SIL Open Font License 1.1. [Upstream copyright and license](https://github.com/vercel/geist-font/blob/main/OFL.txt)

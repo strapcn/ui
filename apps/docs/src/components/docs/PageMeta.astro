@@ -71,7 +71,7 @@ if (repository && (section === 'components' || section === 'blocks') && slug) {
   <PageMetaBadges {badges} />
   <LastUpdated />
   {viewUrl && (
-    <span class="docs-page-meta-links">
+    <span class="docs-page-meta-links" data-pagefind-ignore>
       <EditLink />
       <a href={viewUrl} rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

@@ -39,6 +39,15 @@
       }
     },
     {
+      "id": "header",
+      "title": "Header",
+      "html": "examples/header.html",
+      "preview": {
+        "height": 350,
+        "align": "center"
+      }
+    },
+    {
       "id": "group",
       "title": "Group",
       "html": "examples/group.html",

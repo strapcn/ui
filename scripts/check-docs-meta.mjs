@@ -18,6 +18,8 @@ const pages = htmlFiles
     const route = relative(root, path).replaceAll('\\', '/');
     return (
       route !== 'index.html' &&
+      route !== 'admin/index.html' &&
+      !route.startsWith('website/') &&
       route !== 'theme-designer/index.html' &&
       !route.startsWith('theme-designer/preview/') &&
       !route.startsWith('404/') &&

@@ -43,6 +43,8 @@
   .menu {
     --bs-menu-min-width: 8rem;
     --bs-menu-gap: 0;
+    --menu-gap: var(--bs-menu-gap);
+    --menu-min-width: var(--bs-menu-min-width);
     --bs-menu-font-size: 0.875rem;
     --bs-menu-line-height: 1.25rem;
     --bs-menu-color: var(--bs-fg-body);

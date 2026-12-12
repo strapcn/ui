@@ -111,6 +111,8 @@ export default defineConfig({
           items: [
             { label: 'Introduction', slug: 'guide/introduction' },
             { label: 'Installation', slug: 'guide/installation' },
+            { label: 'Admin template', slug: 'guide/admin-template' },
+            { label: 'Website template', slug: 'guide/website-template' },
             { label: 'CDN and self-hosting', slug: 'guide/cdn' },
             { label: 'Theming', slug: 'guide/theming' },
             { label: 'Theme generator', link: '/theme-designer/' },

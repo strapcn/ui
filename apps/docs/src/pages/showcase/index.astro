@@ -44,11 +44,8 @@ const title = pageTitle('Component showcase');
         } catch {}
         document.documentElement.dataset.bsTheme = theme;
       })();
-      // The homepage iframe excludes the parent scrollbar. Keep the same
-      // responsive columns on both sides of the frame boundary.
-      const viewport = window.frameElement?.dataset.previewId === 'home-showcase' ? window.parent : window;
       const syncColumns = () => {
-        const width = viewport.innerWidth;
+        const width = window.innerWidth;
         const columns = width >= 1900 ? 5 : width >= 1400 ? 4 : width >= 1024 ? 3 : width >= 768 ? 2 : 1;
         document.documentElement.dataset.columns = String(columns);
       };

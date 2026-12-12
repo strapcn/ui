@@ -32,7 +32,7 @@ try {
   const opened = pane.and(page.locator(':popover-open'));
   const primaryLinks = pane.getByRole('navigation', { name: 'Main navigation' });
   const desktopLinks = header.getByRole('navigation', { name: 'Main navigation' });
-  const expectedLinks = ['Home', 'Docs', 'Components', 'Blocks', 'Designer'];
+  const expectedLinks = ['Home', 'Docs', 'Components', 'Blocks', 'Admin template', 'Website template', 'Designer'];
   const main = page.locator('.main-frame');
 
   for (const width of [320, 390, 768, 799]) {
@@ -59,6 +59,11 @@ try {
       await opened.waitFor({ state: 'visible' });
       await menu.and(page.locator('[aria-expanded=true]')).waitFor();
       assert.deepEqual(await primaryLinks.getByRole('link').allTextContents(), expectedLinks);
+      assert.equal(await primaryLinks.getByRole('link', { name: 'Admin template' }).getAttribute('href'), '/admin/');
+      assert.equal(
+        await primaryLinks.getByRole('link', { name: 'Website template' }).getAttribute('href'),
+        '/website/'
+      );
       assert.equal(await primaryLinks.getByRole('link', { name: 'Designer' }).getAttribute('href'), '/theme-designer/');
       await pane.getByRole('link', { name: 'Components', exact: true }).waitFor();
       assert.equal((await pane.getByRole('link', { name: 'Introduction', exact: true }).count()) > 0, route !== '/');
@@ -85,19 +90,75 @@ try {
   );
   await pane.getByRole('link', { name: 'Introduction', exact: true }).waitFor();
 
+  assert.equal(
+    await page.locator('.docs-footer').getByRole('link', { name: 'Admin template' }).getAttribute('href'),
+    '/admin/'
+  );
+  assert.equal(
+    await page.locator('.docs-footer').getByRole('link', { name: 'Website template' }).getAttribute('href'),
+    '/website/'
+  );
+  for (const width of [800, 880, 960, 992, 1024, 1101, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 844 });
+    const brand = header.locator('.docs-topbar-brand .site-title span');
+    assert.ok(await brand.evaluate((el) => el.scrollWidth <= el.clientWidth), width + 'px brand fits');
+    const navBox = await desktopLinks.boundingBox();
+    const searchBox = await search.boundingBox();
+    const actions = await header.locator('.docs-topbar-actions').boundingBox();
+    const gap = actions.x - searchBox.x - searchBox.width;
+    assert.ok(navBox.x + navBox.width < searchBox.x, width + 'px navigation clears search');
+    assert.ok(gap > 0 && gap <= 16, width + 'px search stays beside the action buttons');
+    assert.ok(actions.x + actions.width <= width, width + 'px actions fit');
+  }
+  await desktopLinks.getByRole('link', { name: 'Website template' }).click();
+  await page.waitForURL('**/website/');
+  await page.locator('#featured .carousel-item.active img').waitFor();
+  await page.goto(origin + '/');
+  await desktopLinks.getByRole('link', { name: 'Admin template' }).click();
+  await page.waitForURL('**/admin/');
+  await page.getByRole('heading', { name: 'Dashboard', exact: true }).waitFor();
+  assert.equal(await page.locator('.metric').count(), 4);
+
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(origin + '/');
+  const website = page.locator('#website-template');
+  assert.equal(await website.locator('a[download]').getAttribute('href'), '/downloads/strapcn-website.zip');
+  assert.equal(await website.getByRole('link', { name: 'Open demo' }).getAttribute('href'), '/website/');
+  await website.getByRole('link', { name: 'Guide' }).tap();
+  await page.waitForURL('**/guide/website-template/');
+  await page.getByRole('heading', { name: 'Website template', exact: true }).waitFor();
+  await page.goto(origin + '/');
+  const feature = page.locator('#admin-template');
+  assert.ok(await feature.evaluate((el) => el.getBoundingClientRect().top < innerHeight));
+  await feature.getByRole('radio', { name: 'Tide' }).tap();
+  await feature.locator('img[src*="tide-light"]').waitFor();
+  await feature.getByRole('button', { name: 'Dark preview' }).tap();
+  await feature.locator('img[src*="tide-dark"]').waitFor();
+  assert.equal(await feature.locator('a[download]').getAttribute('href'), '/downloads/strapcn-admin.zip');
+  assert.equal(await feature.getByRole('link', { name: 'Open demo' }).getAttribute('href'), '/admin/');
+  await feature.getByRole('link', { name: 'Guide' }).tap();
+  await page.waitForURL('**/guide/admin-template/');
+  await page.getByRole('heading', { name: 'Admin template', exact: true }).waitFor();
   await search.tap();
   const searchDialog = page.locator('site-search dialog[open]');
   await searchDialog.waitFor();
   await searchDialog.locator('.pagefind-ui__search-input').fill('Button');
   await searchDialog.locator('.pagefind-ui__result-link').first().waitFor();
+  await searchDialog.locator('.pagefind-ui__search-input').fill('Admin template');
+  await searchDialog.locator('.pagefind-ui__result-link[href*="/guide/admin-template/"]').first().waitFor();
+  await searchDialog.locator('.pagefind-ui__search-input').fill('Website template');
+  await searchDialog.locator('.pagefind-ui__result-link[href*="/guide/website-template/"]').first().waitFor();
   await page.keyboard.press('Escape');
   await searchDialog.waitFor({ state: 'hidden' });
 
+  const preview = page.locator('main .admin-preview');
+  assert.ok(await preview.locator('img.light').isVisible());
+  assert.ok(await preview.locator('img.dark').isHidden());
   await theme.tap();
   await header.getByRole('menuitemradio', { name: 'Dark' }).tap();
   await page.locator('html[data-theme=dark]').waitFor({ state: 'attached' });
+  assert.ok(await preview.locator('img.dark').isVisible());
+  assert.ok(await preview.locator('img.light').isHidden());
   await menu.tap();
   await opened.waitFor();
   await primaryLinks.getByRole('link', { name: 'Components', exact: true }).tap();

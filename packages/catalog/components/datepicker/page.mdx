@@ -12,7 +12,7 @@ Use `data-bs-toggle="datepicker"` on a text input. strapcn includes the native p
 
 The alpha.2 calendar opens in the browser top layer, so a popup near the edge is no longer clipped by a scrolling ancestor. Set `data-bs-placement="auto"` to let it flip above a field near the bottom of the viewport. Use `toggleElement` for a separate calendar button, or `showOnFocus: false` when typing should not open the popup.
 
-Manual entry accepts ISO dates and the picker's locale format. A named input submits an ISO date while its visible text stays localized; invalid or unavailable input clears the selection and blocks submission. Text entry alone is not proof that a calendar date was selected. Validate format and selection on the server.
+Manual entry accepts ISO dates (`YYYY-MM-DD`) and numeric dates matching the exact locale format. Month names require a parser, as shown in [Input](#input). A named input submits an ISO date. Calendar selections use the display format and typed dates can stay in ISO format. Invalid or unavailable input clears the selection and blocks submission. Text entry alone is not proof that a calendar date was selected. Validate format and selection on the server.
 
 <Example name="datepicker" id="reference" />
 
@@ -24,7 +24,7 @@ For a calendar-only choice, attach the picker to a button and place the changing
 
 ## Range Picker
 
-A range picker keeps two completed dates in native form fields. Choose the first day and then the last. Escape cancels an unfinished choice and restores the previous range. The example shows two months side by side on wide screens. On narrow screens the months stack and scroll inside the panel so the trigger stays reachable.
+Set `data-bs-selected-dates` on the trigger before loading the bundle. This initializes both hidden fields and the visible range from the same dates. Choose the first day and then the last. Escape cancels an unfinished choice and restores the previous range. The example shows two months side by side on wide screens. On narrow screens the months stack and scroll inside the panel so the trigger stays reachable.
 
 <Example name="datepicker" id="range-picker" />
 
@@ -32,6 +32,32 @@ Use `data-strapcn-date-range` around a Datepicker and its `data-strapcn-range-st
 
 ## Input
 
-Type a date or use the calendar button. The field displays a localized date and submits the selected day in ISO format. The button opens the calendar without interrupting keyboard entry in the field.
+Type `2026-06-15`, enter `June 15, 2026` or use the calendar button. Copy the JavaScript for English month names. It converts the entry to ISO before the picker validates the day. Change the parser and the locale together if you translate this example. A calendar selection displays the English month name. The example normalizes typed month names to ISO and submits the selected day in ISO format. The button opens the calendar without interrupting keyboard entry in the field.
+
+When pairing an input with a calendar button, point `data-bs-position-element` at the group. This keeps the popup aligned with both controls and places validation feedback below the group. Set `data-bs-toggle-element` to the button.
 
 <Example name="datepicker" id="input" />
+
+## Date of birth
+
+Use month and year controls to move across decades. This example accepts dates from January 1, 1900 through today in local time. The script sets the limits before initializing the calendar. Validate the date again on the server.
+
+<Example name="datepicker" id="date-of-birth" />
+
+## Time picker
+
+Use a separate time field for the local clock time. The date and time have distinct names. Ask for a time zone before converting the values to an instant.
+
+<Example name="datepicker" id="time-picker" />
+
+## Natural language picker
+
+This small parser recognizes only “today” and “tomorrow” in English. Select Apply to review the resolved date, then edit it in the calendar if needed.
+
+<Example name="datepicker" id="natural-language-picker" />
+
+## RTL
+
+Set the language and direction on the field, and pass the locale to the picker. Use the [RTL stylesheet](/guide/cdn/#self-hosting) for a full RTL page.
+
+<Example name="datepicker" id="rtl" />

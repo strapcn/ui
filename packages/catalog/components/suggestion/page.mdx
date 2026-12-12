@@ -24,6 +24,8 @@ When the row must stay on one line, make the row a focusable scroll container an
 
 Place the suggestions directly above the field. Activating a suggestion fills the editable field and moves focus there. The person can change the text before choosing Send.
 
+The preview keeps your message on this page. The copied form uses `method="post"`. Set its `action` to your message endpoint before use, or handle `submit` and call `event.preventDefault()` before reading `new FormData(event.currentTarget)`.
+
 <Example name="suggestion" id="with-prompt-input" />
 
 ## Accessibility

@@ -208,6 +208,25 @@
         "height": 560,
         "align": "center"
       }
+    },
+    {
+      "id": "streaming",
+      "title": "Streaming output",
+      "html": "examples/streaming.html",
+      "js": "examples/streaming.js",
+      "preview": {
+        "height": 340,
+        "align": "center"
+      }
+    },
+    {
+      "id": "markdown",
+      "title": "Rendered Markdown",
+      "html": "examples/markdown.html",
+      "preview": {
+        "height": 340,
+        "align": "center"
+      }
     }
   ],
   "files": [

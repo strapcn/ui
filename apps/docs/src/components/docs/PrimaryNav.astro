@@ -12,5 +12,7 @@ const path = Astro.url.pathname;
   <a href="/guide/introduction/" aria-current={path.startsWith('/guide') ? 'page' : undefined}>Docs</a>
   <a href="/components/" aria-current={path.startsWith('/components') ? 'page' : undefined}>Components</a>
   <a href="/blocks/" aria-current={path.startsWith('/blocks') ? 'page' : undefined}>Blocks</a>
+  <a href="/admin/" aria-label="Admin template">Admin<span> template</span></a>
+  <a href="/website/" aria-label="Website template">Website<span> template</span></a>
   <a href="/theme-designer/">Designer</a>
 </nav>

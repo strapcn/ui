@@ -18,6 +18,7 @@ Place the `.menu` immediately after its trigger. The bundled JavaScript adds act
 
 ## Examples
 
+- `reference`
 - `basic`
 - `submenu`
 - `shortcuts`
@@ -26,6 +27,9 @@ Place the `.menu` immediately after its trigger. The bundled JavaScript adds act
 - `radio-group`
 - `destructive`
 - `avatar`
+- `checkboxes-icons`
+- `radio-icons`
+- `complex`
 - `rtl`
 - `sides`
 - `in-dialog`

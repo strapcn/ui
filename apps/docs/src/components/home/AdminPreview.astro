@@ -1,0 +1,38 @@
+---
+import light from '../../assets/admin-light.png';
+import dark from '../../assets/admin-dark.png';
+---
+
+<a href="/admin/" class="admin-preview" aria-label="Open the StrapCN admin dashboard">
+  <img class="light" src={light.src} width={light.width} height={light.height} loading="lazy" decoding="async" alt="Dashboard with monthly revenue, recent sales and sidebar navigation" />
+  <img class="dark" src={dark.src} width={dark.width} height={dark.height} loading="lazy" decoding="async" alt="Dashboard with monthly revenue, recent sales and sidebar navigation" />
+</a>
+
+<style>
+  .admin-preview {
+    display: block;
+    padding: 8px;
+    background: var(--docs-bg-muted);
+    border: 1px solid var(--docs-border);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px -18px rgb(0 0 0 / 25%);
+  }
+  .admin-preview:is(:hover, :focus-visible) {
+    border-color: var(--docs-fg-muted);
+  }
+  .admin-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border: 1px solid var(--docs-border);
+    border-radius: 10px;
+  }
+  .admin-preview .dark,
+  :global(html[data-theme='dark']) .admin-preview .light {
+    display: none;
+  }
+  :global(html[data-theme='dark']) .admin-preview .dark {
+    display: block;
+  }
+</style>

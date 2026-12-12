@@ -18,6 +18,8 @@ The transcript keeps its own scroll position, so a long reply does not move earl
 
 Before the first turn, the same region can hold a short explanation and the prompt field. Do not fill the space with invented messages. The form submits the first message; it does not send while the person is still typing.
 
+The preview keeps your message on this page. The copied form uses `method="post"`. Set its `action` to your message endpoint before use, or handle `submit` and call `event.preventDefault()` before reading `new FormData(event.currentTarget)`.
+
 <Example name="chat" id="empty-thread" />
 
 ## A turn with a tool call

@@ -7,6 +7,8 @@ dist/
 .cache/
 
 # generated catalog output
+apps/docs/public/admin/
+apps/docs/public/website/
 apps/docs/public/previews/
 apps/docs/public/theme-designer/
 apps/docs/public/downloads/

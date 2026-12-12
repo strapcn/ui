@@ -14,7 +14,7 @@
       <i class="ri-terminal-box-line strapcn-trace-icon" aria-hidden="true"></i
       ><span class="strapcn-trace-title">Ran bun --version</span>
     </div>
-    <a class="strapcn-trace-trigger" href="#link"
+    <a class="strapcn-trace-trigger" href="#package-diff"
       ><span class="strapcn-trace-line"
         ><i class="ri-git-branch-line strapcn-trace-icon" aria-hidden="true"></i
         ><span class="strapcn-trace-title">Ran git diff --stat HEAD~1 -- package.json bun.lock</span
@@ -73,3 +73,14 @@
     </div>
   </div>
 </div>
+<section
+  class="mt-3"
+  style="max-width: min(28rem, 100%); min-width: 0"
+  hidden="until-found"
+  tabindex="-1"
+  id="package-diff"
+>
+  <strong>Dependency changes</strong>
+  <pre class="mt-2" style="white-space: pre-wrap; overflow-wrap: anywhere"><code>package.json | 2 +-
+bun.lock     | 6 +++---</code></pre>
+</section>

@@ -1,0 +1,4 @@
+#calendar-large [data-vc='calendar'] :is([data-vc-date-btn], [data-vc-week-day]) {
+  width: clamp(1.75rem, calc((100vw - 4rem) / 7), 2.5rem);
+  height: clamp(1.75rem, calc((100vw - 4rem) / 7), 2.5rem);
+}

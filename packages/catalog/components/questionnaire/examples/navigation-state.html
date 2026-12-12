@@ -1,0 +1,95 @@
+<form
+  class="strapcn-questionnaire mx-auto"
+  id="survey-navigation-state"
+  data-strapcn-questionnaire
+  method="post"
+  style="width: min(100%, 25rem)"
+>
+  <div
+    class="strapcn-questionnaire-progress"
+    data-strapcn-questionnaire-progress
+    aria-live="polite"
+    role="progressbar"
+    aria-label="Progress"
+    aria-valuemin="1"
+    hidden
+  ></div>
+  <fieldset class="strapcn-questionnaire-item" data-strapcn-question data-strapcn-required>
+    <legend class="strapcn-questionnaire-title">What should we review?</legend>
+    <div class="strapcn-questionnaire-choices">
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="radio" name="source" value="design" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Design files</span></span
+        ><span
+          class="strapcn-questionnaire-shortcut"
+          data-strapcn-questionnaire-shortcut
+          aria-hidden="true"
+        ></span></label
+      ><label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="radio" name="source" value="notes" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Meeting notes</span></span
+        ><span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true"></span
+      ></label>
+    </div>
+    <p
+      class="strapcn-questionnaire-error"
+      id="survey-navigation-state-error-0"
+      data-strapcn-questionnaire-error
+      role="alert"
+      hidden
+    ></p>
+  </fieldset>
+  <fieldset class="strapcn-questionnaire-item" data-strapcn-question data-strapcn-required>
+    <legend class="strapcn-questionnaire-title">How should we share the results?</legend>
+    <div class="strapcn-questionnaire-choices">
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="radio" name="delivery" value="email" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Email</span></span
+        ><span
+          class="strapcn-questionnaire-shortcut"
+          data-strapcn-questionnaire-shortcut
+          aria-hidden="true"
+        ></span></label
+      ><label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="radio" name="delivery" value="meeting" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Team meeting</span></span
+        ><span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true"></span
+      ></label>
+    </div>
+    <p
+      class="strapcn-questionnaire-error"
+      id="survey-navigation-state-error-1"
+      data-strapcn-questionnaire-error
+      role="alert"
+      hidden
+    ></p>
+  </fieldset>
+  <div class="strapcn-questionnaire-actions">
+    <button class="btn-outline theme-secondary" type="button" data-strapcn-questionnaire-previous hidden>
+      Previous
+    </button>
+    <button class="btn-text theme-secondary" type="button" data-strapcn-questionnaire-skip hidden>Skip</button>
+    <button class="btn-solid theme-primary" type="button" data-strapcn-questionnaire-next hidden>Next</button>
+    <button class="btn-solid theme-primary" type="submit" data-strapcn-questionnaire-submit>Finish</button>
+  </div>
+
+  <p class="form-text" data-current>Editing the source</p>
+
+  <output role="status" class="strapcn-questionnaire-description"></output>
+</form>

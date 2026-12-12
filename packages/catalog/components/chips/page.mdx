@@ -28,11 +28,13 @@ The strapcn chips input extends Bootstrap's static chip styles with a real edito
 
 <Example name="chips" id="multiple-value-input" />
 
-After inserting a chips input dynamically, call `StrapCN.init(wrapper)`. Reset events clear the chips as well as the form; the application stores the committed values.
+Copy the example JavaScript to register the `formdata` handler. Set `data-strapcn-name="tags"` on the chips wrapper and leave the editor unnamed. Each committed chip adds one `tags` entry to the form. Read them with `new FormData(form).getAll("tags")`. A draft stays out of the submitted values.
+
+After inserting a chips input dynamically, call `StrapCN.init(wrapper)`. Resetting the form also clears the chips.
 
 ## Accessibility
 
-Give each dismiss control a specific accessible name (`Remove <value>`). Do not communicate selection with color alone: pair `.active` with text, a check icon or `aria-pressed`. The chips input manages focus, removal and repeated form values; keep its visible label associated with the editor.
+Give each dismiss control a specific accessible name (`Remove <value>`). Do not communicate selection with color alone: pair `.active` with text, a check icon or `aria-pressed`. Keep the label associated with the editor. The example script adds repeated form values when the browser collects the form.
 
 ## Related
 

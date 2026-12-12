@@ -18,7 +18,7 @@ const candidates = collections.filter((entry) => entry.name === name);
 const item =
   candidates.find((entry) => entry.examples?.some((example) => example.id === id)) ?? candidates[0];
 const loadItem = item && details['../../data/items/' + item.type + 's/' + name + '.json'];
-const examples = loadItem && await loadItem() as {id:string, title:string, preview:string, previewHeight:number|null, html:string, css:string, js:string}[];
+const examples = loadItem && await loadItem() as {id:string, title:string, preview:string, previewHeight:number|null, html:string, css:string, js:string, demo?:string}[];
 const example = examples?.find(entry => entry.id === id);
 
 if (!item || !example) {
@@ -27,6 +27,8 @@ if (!item || !example) {
 
 const itemId = item.type + 's/' + name;
 const previewId = itemId + '/' + id;
+const edition = item.examples.find(entry => entry.id === id)!.edition;
+const editionLabel = edition[0].toUpperCase() + edition.slice(1);
 const liteCss = marketing.items.includes(itemId) ? `/cdn/${catalog.version}/${marketing.cssFile}` : '';
 const liteJs = (marketing.scripts as Record<string, string | undefined>)[previewId];
 const fixedHeight = example.previewHeight ?? null;
@@ -119,10 +121,20 @@ const peek = example.html.split('\n').slice(0, 7).join('\n');
     <div class="docs-example__code-peek" data-code-peek>
       <Code code={peek} lang="html" />
       <div class="docs-example__code-fade"></div>
-      <button class="docs-example__code-toggle" type="button" data-code-toggle aria-expanded="false">View Code</button>
+      <button class="docs-example__code-toggle" type="button" data-code-toggle aria-controls={`source-${name}-${id}`} aria-expanded="false">View Code</button>
     </div>
 
-    <div class="docs-example__code-full" data-code-full hidden>
+    <div class="docs-example__code-full" id={`source-${name}-${id}`} data-code-full hidden>
+      {item.type === 'component' && (
+        <p class="docs-example__guide" data-copy-guide={previewId}>
+          Load <a href={`/guide/cdn/#${edition}`}>{editionLabel}{edition !== 'full' && ' or higher'}</a> once per page.
+          {' '}Copy the HTML into the body.
+          {example.css && ' Add the CSS after the StrapCN stylesheet.'}
+          {example.js && ' Copy the JavaScript into a script after the markup.'}
+          {example.demo && ' Demo responses run only in the preview.'}
+          {' '}<a href="/guide/installation/#copy-an-example">Setup instructions</a>
+        </p>
+      )}
       <div class="docs-example__toolbar">
         <div class="docs-example__tabs" role="tablist" aria-label={`${item.title} ${example.title} code`}>
           {
@@ -131,6 +143,8 @@ const peek = example.html.split('\n').slice(0, 7).join('\n');
                 class="docs-example__tab"
                 type="button"
                 role="tab"
+                id={`tab-${name}-${id}-${panel.id}`}
+                tabindex={index === 0 ? 0 : -1}
                 data-code-tab={panel.id}
                 aria-selected={index === 0 ? 'true' : 'false'}
                 aria-controls={`code-${name}-${id}-${panel.id}`}
@@ -155,6 +169,8 @@ const peek = example.html.split('\n').slice(0, 7).join('\n');
             data-code-panel={panel.id}
             id={`code-${name}-${id}-${panel.id}`}
             role="tabpanel"
+            aria-labelledby={`tab-${name}-${id}-${panel.id}`}
+            tabindex="0"
             hidden={index !== 0}
           >
             {'source' in panel ? (

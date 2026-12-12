@@ -17,12 +17,15 @@ const render = () => {
   host.lang = language.value;
   label.textContent = text.label;
   const dates = instance ? instance.getSelectedDates() : [];
+  StrapCN.CalendarPresentation.getInstance(host)?.dispose();
   instance?.dispose();
   instance = StrapCN.Datepicker.getOrCreateInstance(host, {
     inline: true,
     locale: language.value,
     firstWeekday: 0
   });
+  host.setAttribute('data-strapcn-calendar', '');
+  StrapCN.CalendarPresentation.getOrCreateInstance(host);
   if (dates.length) instance.setSelectedDates(dates);
 };
 language.addEventListener('change', render);

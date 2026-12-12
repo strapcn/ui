@@ -10,9 +10,69 @@ Message scroller holds the transcript and follows new content only while the rea
 
 <Example name="message-scroller" id="reference" />
 
+## Anchoring turns
+
+Append a turn before calling `anchorTurn`. The scroller places the mounted row near the top, leaving space for a reply.
+
+<Example name="message-scroller" id="anchoring-turns" />
+
+## Group chat
+
+Name each speaker. Readers can scroll back while new messages arrive, then use the latest button to catch up.
+
+<Example name="message-scroller" id="group-chat" />
+
+## Keeping context visible
+
+Set `data-bs-previous-item-peek` in pixels to show part of the previous turn above the new anchor.
+
+<Example name="message-scroller" id="keeping-context-visible" />
+
+## Following the live edge
+
+Scroll up, add a message, then return to the latest message. A paused reader stays in place while the conversation grows.
+
+<Example name="message-scroller" id="following-the-live-edge" />
+
+## Opening saved threads
+
+Restore a message ID and an offset after loading a thread. Use the fallback scroll position if the saved row no longer exists.
+
+<Example name="message-scroller" id="opening-saved-threads" />
+
+## Loading earlier messages
+
+Load the data first. Prepend rows synchronously inside `preservePosition` so the reader keeps the same place.
+
+<Example name="message-scroller" id="loading-earlier-messages" />
+
+## Animating new messages
+
+Fade in the new row without changing its height. Skip the animation when the reader prefers reduced motion.
+
+<Example name="message-scroller" id="animating-new-messages" />
+
+## Jumping to messages
+
+Pass an existing `data-message-id` to `scrollToMessage`. The latest button restores live following.
+
+<Example name="message-scroller" id="jumping-to-messages" />
+
+## Tracking the reader’s position
+
+Save the visible row, scroll elsewhere and restore the saved position. This example keeps the bookmark in memory.
+
+<Example name="message-scroller" id="tracking-the-readers-position" />
+
+## Reading scroll state
+
+Read `atEnd` and `following` from the update event. The button displays the first visible row without moving focus.
+
+<Example name="message-scroller" id="reading-scroll-state" />
+
 ## Setup and behavior
 
-Give the root `data-bs-message-scroller`; provide a labeled, focusable viewport, a content element, and a button marked `data-message-scroller-latest`. `data-bs-auto-follow="true"` opts into following while the viewport is at the end. `data-bs-initial="start"`, `"end"`, or `"last-anchor"` selects the opening position; omit it to preserve the browser's initial position. With `last-anchor`, the last marked turn opens near the top when it has enough following content, otherwise the scroller opens at the end. The viewport is a region, and the content can use `role="log"` with additions announced politely. Avoid announcing every streamed character: use `aria-busy` and a separate concise status when a response completes.
+Give the root `data-bs-message-scroller` and provide a labeled, focusable viewport, a content element, and a button marked `data-message-scroller-latest`. `data-bs-auto-follow="true"` opts into following while the viewport is at the end. `data-bs-initial="start"`, `"end"`, or `"last-anchor"` selects the opening position; omit it to preserve the browser's initial position. With `last-anchor`, the last marked turn opens near the top when it has enough following content, otherwise the scroller opens at the end. The viewport is a region, and the content can use `role="log"` with additions announced politely. Avoid announcing every streamed character: use `aria-busy` and a separate concise status when a response completes.
 
 For programmatic navigation, use `StrapCN.MessageScroller.getOrCreateInstance(root)`. `scrollToEnd()` returns to the latest message and resumes following; `pause()` stops following; `scrollToMessage(id)` moves to a mounted row with a matching `data-message-id`. Wrap a **synchronous** prepend operation in `preservePosition(() => ...)` to keep the same content under the reader. Call `dispose()` before removing the component permanently.
 

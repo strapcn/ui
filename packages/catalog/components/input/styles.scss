@@ -27,7 +27,6 @@
     }
 
     [dir='rtl'] :is(select.form-control, .form-control-caret),
-    [dir='rtl'] :is(select.form-control, .form-control-caret),
     :is(select.form-control, .form-control-caret)[dir='rtl'] {
       --bs-control-select-bg-position: left 0.75rem center;
     }
@@ -54,6 +53,11 @@
       :is(input.form-control, textarea.form-control, .form-select) {
         font-size: 1rem;
         line-height: 1.5rem;
+      }
+
+      // Two mobile lines, padding and both borders fit the four-rem minimum.
+      textarea.form-control:where([rows='2'], :not([rows])) {
+        padding-block: calc(0.5rem - 1px);
       }
     }
   }

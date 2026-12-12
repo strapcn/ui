@@ -17,6 +17,8 @@
 docs
 
 # Rebuild all generated files from the checked-out sources.
+apps/docs/public/admin
+apps/docs/public/website
 apps/docs/public/cdn
 apps/docs/public/downloads
 apps/docs/public/previews

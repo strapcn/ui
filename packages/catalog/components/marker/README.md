@@ -11,8 +11,12 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 ## Examples
 
 - `basic`
+- `variants`
+- `status`
 - `shimmer`
 - `links-and-buttons`
+- `separator`
+- `border`
 - `rtl`
 
 ## Requirements

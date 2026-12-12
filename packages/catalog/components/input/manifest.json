@@ -68,6 +68,52 @@
       "js": "examples/rtl.js"
     },
     {
+      "id": "field-group",
+      "title": "Field group",
+      "html": "examples/field-group.html"
+    },
+    {
+      "id": "inline",
+      "title": "Inline",
+      "html": "examples/inline.html",
+      "js": "examples/inline.js"
+    },
+    {
+      "id": "grid",
+      "title": "Grid",
+      "html": "examples/grid.html"
+    },
+    {
+      "id": "required",
+      "title": "Required",
+      "html": "examples/required.html"
+    },
+    {
+      "id": "badge",
+      "title": "Badge",
+      "html": "examples/badge.html",
+      "requires": ["components/badge"]
+    },
+    {
+      "id": "input-group",
+      "title": "Input group",
+      "html": "examples/input-group.html",
+      "requires": ["components/input-group"]
+    },
+    {
+      "id": "button-group",
+      "title": "Button group",
+      "html": "examples/button-group.html",
+      "js": "examples/button-group.js",
+      "requires": ["components/button-group"]
+    },
+    {
+      "id": "textarea-button",
+      "title": "Textarea with button",
+      "html": "examples/textarea-button.html",
+      "js": "examples/textarea-button.js"
+    },
+    {
       "id": "form-submission",
       "title": "Form submission",
       "html": "examples/form-submission.html"

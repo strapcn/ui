@@ -14,6 +14,30 @@ A turn names its sender, aligns the person's bubble and keeps the agent's reply 
 
 <Example name="message" id="basic" />
 
+## Avatar
+
+Use a decorative initial next to a visible sender name. Keep the name available when the avatar image fails.
+
+<Example name="message" id="avatar" />
+
+## Group
+
+Group consecutive messages by author. Give the group a name and use a new group when the speaker changes.
+
+<Example name="message" id="group" />
+
+## Header and footer
+
+Keep time and delivery details outside the message body. A machine-readable timestamp lets your app format the visible time for each reader.
+
+<Example name="message" id="header-and-footer" />
+
+## Attachment
+
+Keep the filename visible. Give the file link a real destination. This small text file is embedded so the example works offline.
+
+<Example name="message" id="attachment" />
+
 ## Actions
 
 Put actions in `.chat-message-footer`. It follows the message alignment, so the person's controls sit on the right. Use real buttons with a visible label or an accessible name; toggles keep their state in `aria-pressed`.

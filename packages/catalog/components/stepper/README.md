@@ -22,7 +22,7 @@ There is no Stepper JavaScript class. The application owns step transitions, val
 
 ## Examples
 
-- `reference`
+- `basic`
 
 ## Requirements
 

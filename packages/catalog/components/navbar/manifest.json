@@ -17,7 +17,8 @@
       "html": "examples/reference.html",
       "preview": {
         "height": 420
-      }
+      },
+      "js": "examples/reference.js"
     }
   ],
   "files": [

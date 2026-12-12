@@ -58,6 +58,26 @@
       }
     },
     {
+      "id": "avatar",
+      "title": "Avatar",
+      "html": "examples/avatar.html",
+      "requires": ["components/avatar"],
+      "preview": {
+        "height": 400,
+        "align": "center"
+      }
+    },
+    {
+      "id": "avatar-group",
+      "title": "Avatar group",
+      "html": "examples/avatar-group.html",
+      "requires": ["components/avatar"],
+      "preview": {
+        "height": 400,
+        "align": "center"
+      }
+    },
+    {
       "id": "in-card",
       "title": "In card",
       "html": "examples/in-card.html",

@@ -20,6 +20,12 @@
       height: 1rem;
     }
 
+    .chat-marker-icon:has(> .spinner-border) {
+      display: grid;
+      place-items: center;
+      overflow: clip;
+    }
+
     .chat-marker[data-variant='border'] {
       padding-block-end: 0.5rem;
       border-block-end: 1px solid var(--bs-border-color);

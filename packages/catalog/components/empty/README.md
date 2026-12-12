@@ -27,6 +27,8 @@ Keep the title specific and offer one primary action. Add `.strapcn-empty-outlin
 - `background`
 - `inputgroup`
 - `rtl`
+- `avatar`
+- `avatar-group`
 - `in-card`
 
 ## Requirements

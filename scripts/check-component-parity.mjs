@@ -45,6 +45,218 @@ async function copied(ids, edition, wrap = (html) => html) {
 }
 
 try {
+  await test('Code disclosure keeps focus and tabs have one keyboard stop', async () => {
+    await page.goto(origin + '/components/suggestion/');
+    const example = page.locator('[data-example-id="components/suggestion/scrolling"]');
+    const toggle = example.locator('[data-code-toggle]');
+    await toggle.press('Enter');
+    const current = () =>
+      example.locator('[data-code-tab]:focus[aria-selected=true]').getAttribute('data-code-tab', { timeout: 700 });
+    assert.equal(await current(), 'html');
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await current(), 'js');
+    await page.keyboard.press('Home');
+    assert.equal(await current(), 'html');
+    assert.equal(await example.locator('[data-code-tab][tabindex="0"]').count(), 1);
+    await example.locator('[data-code-close]').press('Space');
+    assert.ok(await toggle.evaluate((el) => el.matches(':focus')));
+  });
+
+  await test('Date errors sit below the field and clear when the date is corrected', async () => {
+    for (const edition of ['preview', 'components', 'full']) {
+      if (edition === 'preview') await preview('datepicker/input');
+      else await copied(['datepicker/input'], edition);
+      const field = page.locator('#date-collection');
+      const button = page.locator('#date-collection-trigger');
+      const original = await field.boundingBox();
+      await field.fill('February 29, 2025');
+      await field.press('Tab');
+      const error = page.locator('[role=status]').filter({ hasText: 'valid date' });
+      await error.waitFor();
+      const group = await page.locator('.input-group').boundingBox();
+      assert.ok((await error.boundingBox()).y >= group.y + group.height, edition);
+      assert.equal((await field.boundingBox()).width, original.width, edition);
+      assert.ok((await field.getAttribute('aria-describedby')).split(' ').includes(await error.getAttribute('id')));
+      await field.fill('February 29, 2028');
+      await field.press('Tab');
+      await error.waitFor({ state: 'hidden' });
+      assert.equal(await field.getAttribute('aria-describedby'), 'date-help');
+      assert.equal(await page.locator('form').evaluate((form) => new FormData(form).get('day')), '2028-02-29');
+      await button.click();
+      await page.locator('#date-collection-trigger[aria-expanded=true]').waitFor();
+      await page.keyboard.press('Escape');
+    }
+  });
+
+  await test('The date range and calendar constraints survive automatic setup', async () => {
+    await preview('datepicker/range-picker');
+    assert.deepEqual(await page.locator('form').evaluate((form) => Array.from(new FormData(form).values())), [
+      '2026-01-20',
+      '2026-02-09'
+    ]);
+    for (const id of ['basic', 'booked-dates', 'rtl', 'week-numbers']) {
+      await preview('calendar/' + id);
+      const days = page.locator('[data-vc-date-btn]:visible');
+      assert.ok((await days.count()) >= 28, 'Missing inline days in ' + id);
+    }
+    await preview('datepicker/date-of-birth');
+    const birth = page.locator('#picker-birth');
+    await birth.fill('2200-01-01');
+    await birth.press('Tab');
+    assert.equal(await birth.evaluate((field) => field.validity.valid), false);
+    await birth.fill('2000-02-29');
+    await birth.press('Tab');
+    assert.equal(await birth.evaluate((field) => field.validity.valid), true);
+  });
+
+  await test('A follow-up question preserves the selected radio and omits inactive values', async () => {
+    await preview('questionnaire/conditional-items');
+    const form = page.locator('form');
+    const answers = () => form.evaluate((el) => Object.fromEntries(new FormData(el)));
+    await page.getByRole('radio', { name: 'Meeting notes' }).check();
+    await page.locator('input[type=date]').fill('2026-08-12');
+    await page.locator('button[type=submit]').click();
+    assert.deepEqual(await answers(), { source: 'notes', date: '2026-08-12' });
+    await page.getByRole('radio', { name: 'Design files' }).check();
+    assert.deepEqual(await answers(), { source: 'design' });
+  });
+
+  await test('Menubars expose clickable rows when the trigger rail wraps', async () => {
+    for (const width of [286, 900]) {
+      await page.setViewportSize({ width, height: 800 });
+      for (const id of ['basic', 'checkboxes-and-radio', 'submenu', 'icons', 'rtl']) {
+        await preview('menubar/' + id);
+        for (const trigger of await page.locator('.menubar > .btn-group > [data-bs-toggle=menu]').all()) {
+          await trigger.click();
+          const item = page.locator('.menu.show > .menu-item').first();
+          await item.click({ trial: true, timeout: 1600 });
+          await page.keyboard.press('Escape');
+        }
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+  });
+
+  await test('The RTL table filters and sorts while the chart follows the visual direction', async () => {
+    await preview('data-table/rtl');
+    await page.locator('[data-sort=code]').click();
+    assert.equal((await page.locator('tbody th').first().innerText()).trim(), 'P-203');
+    await page.locator('input').fill('P-204');
+    assert.equal(await page.locator('tbody tr:visible').count(), 1);
+    await preview('chart/rtl');
+    const buttons = page.locator('.chart-point');
+    await buttons.first().press('ArrowLeft');
+    assert.ok(await buttons.nth(1).evaluate((el) => el.matches(':focus')));
+    assert.ok(await page.locator('[data-chart-tooltip]').isVisible());
+  });
+
+  await test('Chart and data table cards give every column room on desktop', async () => {
+    await page.setViewportSize({ width: 900, height: 800 });
+    for (const id of ['chart/rtl', 'chart/a-chart-card-with-a-summary-table', 'data-table/rtl']) {
+      await preview(id);
+      const summary = page.locator('.card .table-responsive');
+      assert.ok(await summary.evaluate((el) => el.scrollWidth === el.clientWidth), id);
+      if (id.startsWith('chart/')) assert.equal(await summary.locator('thead th').count(), 5);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+  });
+
+  await test('RTL live announcements and rotating icons stay inside a flush mobile host', async () => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await copied(['combobox/rtl', 'marker/rtl'], 'full');
+    await page.locator('#combobox-rtl-example .visually-hidden[role="status"]').waitFor({ state: 'attached' });
+    const overflow = await page.evaluate(() => {
+      const icon = document.querySelector('#marker-rtl .spinner-border');
+      icon.style.animation = 'none';
+      icon.style.transform = 'rotate(45deg)';
+      return ['combobox-rtl-example', 'marker-rtl-example'].map((id) => {
+        const example = document.getElementById(id);
+        return example.scrollWidth - example.clientWidth;
+      });
+    });
+    assert.deepEqual(overflow, [0, 0]);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    await page.setViewportSize({ width: 390, height: 844 });
+  });
+
+  await test('Mobile message fields fit two full lines inside the default height', async () => {
+    await preview('input/textarea');
+    const field = page.locator('textarea').first();
+    await field.fill('First line\nSecond line');
+    const size = await field.evaluate((el) => [el.offsetHeight, el.scrollHeight - el.clientHeight]);
+    assert.deepEqual(size, [64, 0]);
+  });
+
+  await test('Drawer triggers and compact code actions have fully rounded ends', async () => {
+    for (const id of [
+      'drawer/basic',
+      'drawer/non-modal',
+      'drawer/responsive-dialog',
+      'code-block/markdown',
+      'code-block/streaming'
+    ]) {
+      await preview(id);
+      const control = page.locator('button').first();
+      const shape = await control.evaluate((el) => {
+        const style = getComputedStyle(el);
+        return [parseFloat(style.borderTopLeftRadius) >= el.offsetHeight / 2, style.paddingInlineStart];
+      });
+      assert.deepEqual(shape, [true, id.startsWith('drawer/') ? '12px' : '0px'], id);
+    }
+  });
+
+  await test('Chips serialize committed values and exclude drafts', async () => {
+    await preview('chips/multiple-value-input');
+    const editor = page.locator('#chips-route-input');
+    const tags = () => page.locator('form').evaluate((form) => new FormData(form).getAll('tags'));
+    for (const tag of ['alpha', 'beta']) {
+      await editor.fill(tag);
+      await editor.press('Enter');
+    }
+    await editor.fill('pending');
+    assert.deepEqual(await tags(), ['alpha', 'beta']);
+    await editor.clear();
+    await editor.press('Backspace');
+    assert.deepEqual(await tags(), ['alpha']);
+    await page.locator('form').evaluate((form) => form.reset());
+    await page.waitForFunction(() => !document.querySelector('.chip'));
+    assert.deepEqual(await tags(), []);
+  });
+
+  await test('Prompt attachment controls reflect the actual files and submission stays local', async () => {
+    await preview('prompt-input/attachments');
+    const files = page.locator('#prompt-files');
+    await files.setInputFiles(
+      ['one.txt', 'two.txt'].map((name) => ({ name, mimeType: 'text/plain', buffer: Buffer.from('file') }))
+    );
+    await page.getByRole('button', { name: 'Remove one.txt' }).click();
+    const uploaded = await page
+      .locator('form')
+      .evaluate((form) => new FormData(form).getAll('files').map((file) => [file.name, file.size]));
+    assert.deepEqual(uploaded, [['two.txt', 4]]);
+    await page.locator('textarea').fill('sample prompt');
+    const url = page.url();
+    await page.locator('button[type=submit]').click();
+    await page.getByText('Demo only. No message was sent.').waitFor();
+    assert.equal(page.url(), url);
+  });
+
+  await test('Sides fit inside narrow docs frames', async () => {
+    await page.setViewportSize({ width: 286, height: 680 });
+    await preview('menu/sides');
+    for (const button of await page.locator('[data-bs-toggle=menu]').all()) {
+      await button.click();
+      const panel = page.locator('.menu.show');
+      await panel.waitFor();
+      await page.waitForFunction(() => document.querySelector('.menu.show')?.style.position);
+      const box = await panel.boundingBox();
+      assert.ok(box.x >= -0.5 && box.x + box.width <= 286.5, 'Menu clips in the 320px guide');
+      await page.keyboard.press('Escape');
+      await panel.waitFor({ state: 'hidden' });
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+  });
+
   await test('Breadcrumb menu links stay named when switching languages', async () => {
     await preview('breadcrumb/rtl');
     for (const lang of ['en', 'he', 'ar']) {
@@ -579,6 +791,12 @@ try {
     await editor.fill('2025-08-13');
     await editor.press('Tab');
     assert.equal(await value(), '2025-08-13');
+    await editor.fill('February 29, 2028');
+    await editor.press('Tab');
+    assert.equal(await value(), '2028-02-29');
+    await editor.fill('February 29, 2027');
+    await editor.press('Tab');
+    assert.equal(await editor.evaluate((input) => input.validity.valid), false);
     await form.evaluate((el) => el.reset());
     await page.waitForFunction(() => new FormData(document.querySelector('form')).get('day') === '2025-06-01');
   });
@@ -692,6 +910,7 @@ try {
       })
     );
     assert.deepEqual(dimensions, [
+      [36, 36],
       [36, 36],
       [36, 36]
     ]);

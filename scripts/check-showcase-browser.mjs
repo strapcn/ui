@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { pageTitle, site } from '../apps/docs/src/site.mjs';
-
-const frameSelector = 'iframe[data-preview-id="home-showcase"]';
+import { pageTitle } from '../apps/docs/src/site.mjs';
 
 export async function verifyShowcaseBrowser(origin) {
   const channel = process.env.STRAPCN_BROWSER_CHANNEL;
@@ -13,74 +11,55 @@ export async function verifyShowcaseBrowser(origin) {
     await page.route('**/*', (route) =>
       new URL(route.request().url()).origin === origin ? route.continue() : route.abort()
     );
-    for (const width of [2560, 2048, 1900, 1440, 1400, 1280, 1024, 768, 390, 320]) {
-      await page.setViewportSize({ width, height: 960 });
-      await page.goto(origin + '/', { waitUntil: 'domcontentloaded' });
-      const merge = await page.locator('.home-hero .brand-merge-stage').evaluate((graphic) => {
-        const heading = graphic.parentElement.querySelector('h1#_top');
-        const description = graphic.parentElement.querySelector('.tagline');
-        const bounds = graphic.getBoundingClientRect();
-        const titleBounds = heading.getBoundingClientRect();
-        const descriptionBounds = description.getBoundingClientRect();
-        return {
-          betweenTitleAndDescription: titleBounds.bottom <= bounds.top && bounds.bottom <= descriptionBounds.top,
-          heading: heading.textContent.trim(),
-          title: document.title,
-          left: bounds.left,
-          right: bounds.right,
-          centerOffset: Math.abs((bounds.left + bounds.right - titleBounds.left - titleBounds.right) / 2),
-          limits: document.documentElement.clientWidth,
-          motion: graphic.getAnimations({ subtree: true }).length
-        };
+    await page.goto(origin + '/');
+    assert.equal(await page.title(), pageTitle());
+    assert.equal(await page.locator('iframe[src*="showcase"]').count(), 0);
+    const hero = page.locator('.home-hero');
+    const preview = hero.locator('.hero-screen img');
+    await preview.evaluate((el) => el.decode());
+    assert.match(await hero.locator('h1').innerText(), /shadcn style\.\s+Bootstrap 6\./);
+    assert.match(await hero.locator('p').innerText(), /\d+ components and \d+ blocks into plain HTML/);
+    assert.equal(await hero.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
+    for (const width of [2560, 1920, 1440, 1280, 1024, 961, 960, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 844 });
+      const fits = await hero.evaluate((root) => {
+        const frame = root.closest('.main-frame');
+        const heading = root.querySelector('h1');
+        const screen = root.querySelector('.hero-screen').getBoundingClientRect();
+        return (
+          frame.scrollWidth <= frame.clientWidth + 1 &&
+          heading.clientHeight <= parseFloat(getComputedStyle(heading).lineHeight) * 2 + 1 &&
+          screen.top < innerHeight &&
+          screen.right <= frame.clientWidth &&
+          [...root.querySelectorAll('.hero-links,.hero-bar')].every((el) => el.scrollWidth <= el.clientWidth + 1)
+        );
       });
-      assert.ok(merge.betweenTitleAndDescription, width + ' places the animation just below the heading');
-      assert.equal(merge.heading, site.tagline);
-      assert.equal(merge.title, pageTitle());
-      assert.ok(merge.left >= 0 && merge.right <= merge.limits, width + ' fits the brand graphic');
-      assert.ok(merge.centerOffset <= 1, width + ' centers the brand graphic under the heading');
-      assert.equal(merge.motion, 0, 'Reduced motion shows the static graphic');
+      assert.ok(fits, width + ' keeps the admin preview in the first screen');
+    }
+    await hero.getByRole('radio', { name: 'Iris' }).press('ArrowRight');
+    await hero.getByRole('button', { name: 'Dark preview' }).click();
+    await preview.evaluate((el) => el.decode());
+    assert.match(await preview.getAttribute('src'), /tide-dark/);
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
 
-      const frame = page.locator(frameSelector);
-      if (width < 768) {
-        assert.equal(await frame.isVisible(), false, width + ' uses the compact homepage');
-        continue;
-      }
-      await frame.scrollIntoViewIfNeeded();
-      const grid = frame.contentFrame().locator('.showcase-grid');
-      await grid.waitFor({ state: 'visible' });
-      // A lazy frame can expose its markup before the responsive stylesheet has loaded.
-      await grid.evaluate(async () => {
-        if (document.readyState !== 'complete') {
-          await new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
-        }
-        await document.fonts.ready;
-      });
-      const measurement = await frame.evaluate((iframe) => {
-        const section = iframe.closest('.home-showcase').getBoundingClientRect();
-        const embed = iframe.getBoundingClientRect();
-        const framePage = iframe.contentDocument;
-        const cards = [...framePage.querySelectorAll('.sc-card')]
+    for (const width of [2560, 2048, 1900, 1440, 1400, 1280, 1024, 768]) {
+      await page.setViewportSize({ width, height: 960 });
+      await page.goto(origin + '/showcase/?embed=1');
+      const grid = page.locator('.showcase-grid');
+      await grid.waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      const measurement = await grid.evaluate((el) => {
+        const cards = [...el.querySelectorAll('.sc-card')]
           .map((card) => card.getBoundingClientRect())
           .filter((card) => card.width && card.height);
         return {
-          available: document.querySelector('.main-frame').clientWidth,
-          section: section.width,
-          iframe: embed.width,
-          inset: [embed.left - section.left, section.right - embed.right],
           left: Math.min(...cards.map((card) => card.left)),
-          right: embed.width - Math.max(...cards.map((card) => card.right)),
-          topInset: Math.min(...cards.map((card) => card.top)),
+          right: document.documentElement.clientWidth - Math.max(...cards.map((card) => card.right)),
           count: cards.length
         };
       });
-      assert.ok(Math.abs(measurement.available - measurement.section) <= 1, width + ' uses the full main frame');
-      assert.ok(
-        measurement.inset.every((size) => Math.abs(size) <= 1),
-        width + ' iframe fits its showcase section'
-      );
       assert.ok(measurement.left >= 0 && measurement.right >= 0, width + ' keeps both grid edges visible');
       assert.ok(Math.abs(measurement.left - measurement.right) <= 1, width + ' centers the cards');
-      assert.ok(measurement.topInset >= 1, width + ' leaves room for the top row outlines');
       const expected = width >= 1900 ? 19 : width >= 1400 ? 15 : width >= 1024 ? 12 : 9;
       assert.equal(measurement.count, expected, width + ' displays the intended responsive columns');
       const buttonRows = await grid.locator('.sc-btn-row').evaluate((row) => {
@@ -117,44 +96,12 @@ export async function verifyShowcaseBrowser(origin) {
 
     await page.setViewportSize({ width: 1440, height: 960 });
     await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto(origin + '/', { waitUntil: 'domcontentloaded' });
-    assert.equal(await page.locator('.brand-merge-stage button').count(), 0);
-    await page.waitForFunction(() => document.querySelector('.signal--bootstrap')?.getAnimations().length > 0);
-    const flow = await page.locator('.brand-merge').evaluate((graphic) => {
-      const animations = graphic.getAnimations({ subtree: true });
-      const signals = [...graphic.querySelectorAll('.signal')];
-      const timing = signals[0].getAnimations()[0].effect.getTiming();
-      const visibleAt = (time) => {
-        for (const animation of animations) {
-          animation.pause();
-          animation.currentTime = time;
-        }
-        return signals.map((signal) => Number(getComputedStyle(signal).opacity) > 0.5);
-      };
-      return {
-        loops: timing.iterations === Infinity,
-        phases: [visibleAt(800), visibleAt(1750), visibleAt(2900), visibleAt(timing.duration + 800)]
-      };
-    });
-    assert.ok(flow.loops, 'The hero animation repeats');
-    assert.deepEqual(
-      flow.phases,
-      [
-        [true, true, false],
-        [false, false, true],
-        [false, false, false],
-        [true, true, false]
-      ],
-      'Both signals reach StrapCN, settle, and start the next pass'
-    );
-    const frame = page.locator(frameSelector);
-    await frame.scrollIntoViewIfNeeded();
-    await verifyShowcaseCardInteractions(frame.contentFrame());
+    await page.goto(origin + '/showcase/');
+    await verifyShowcaseCardInteractions(page);
 
     await page.evaluate(() => localStorage.setItem('starlight-theme', 'dark'));
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await frame.scrollIntoViewIfNeeded();
-    const card = frame.contentFrame().locator('.sc-controls');
+    const card = page.locator('.sc-controls');
     await card.waitFor({ state: 'visible' });
     const dark = await card.evaluate((el) => ({
       stage: getComputedStyle(el.closest('.showcase-stage')).backgroundColor,
@@ -171,14 +118,13 @@ export async function verifyShowcaseBrowser(origin) {
     await touch.route('**/*', (route) =>
       new URL(route.request().url()).origin === origin ? route.continue() : route.abort()
     );
-    await touch.goto(origin + '/', { waitUntil: 'domcontentloaded' });
-    const touchShowcase = touch.frameLocator(frameSelector);
-    await touchShowcase.getByRole('button', { name: 'Alert Dialog', exact: true }).tap();
-    const touchDialog = touchShowcase.getByRole('alertdialog');
+    await touch.goto(origin + '/showcase/', { waitUntil: 'domcontentloaded' });
+    await touch.getByRole('button', { name: 'Alert Dialog', exact: true }).tap();
+    const touchDialog = touch.getByRole('alertdialog');
     await touchDialog.getByRole('button', { name: "Don't allow", exact: true }).tap();
     await touchDialog.waitFor({ state: 'hidden' });
     console.log(
-      'Hero motion and placement, showcase geometry, keyboard interactions and dark card surfaces passed in Chromium.'
+      'Homepage admin themes, standalone showcase geometry, keyboard interactions and dark card surfaces passed in Chromium.'
     );
   } finally {
     await browser.close();
@@ -216,15 +162,13 @@ export async function verifyShowcaseCardInteractions(scope) {
     assert.equal(await modal.evaluate((el) => el.matches(':modal')), true);
     assert.equal(await cancel.evaluate((el) => el === document.activeElement), true);
     const allow = modal.getByRole('button', { name: 'Allow', exact: true });
-    const isVisibleInParent = await modal.evaluate((el) => {
-      const frame = window.frameElement;
-      if (!frame) return true;
-      const box = el.getBoundingClientRect();
-      const frameBox = frame.getBoundingClientRect();
-      const pane = frame.closest('.main-frame').getBoundingClientRect();
-      return box.top + frameBox.top >= pane.top && box.bottom + frameBox.top <= window.parent.innerHeight;
-    });
-    assert.equal(isVisibleInParent, true, 'The modal fits inside the visible part of the homepage');
+    assert.ok(
+      await modal.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return box.top >= 0 && box.bottom <= innerHeight;
+      }),
+      'The modal fits in the viewport'
+    );
     await cancel.press('Shift+Tab');
     await allow.and(scope.locator(':focus')).waitFor({ state: 'attached' });
     await allow.press('Tab');

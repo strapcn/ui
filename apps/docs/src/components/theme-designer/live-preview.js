@@ -1,6 +1,6 @@
 import { contrastRatio } from './theme.mjs';
 
-export function livePreview(root) {
+export function livePreview(root, setMode) {
   const frame = root.querySelector('[data-theme-frame]');
   const probe = document.createElement('span');
   probe.hidden = true;
@@ -41,7 +41,10 @@ export function livePreview(root) {
   }
   function paint() {
     if (!doc) return;
-    doc.documentElement.dataset.bsTheme = state.mode;
+    if (doc.documentElement.dataset.bsTheme !== state.mode) {
+      doc.documentElement.dataset.bsTheme = state.mode;
+      doc.dispatchEvent(new Event('designer-mode'));
+    }
     if (style.textContent !== state.css) style.textContent = state.css;
     readings();
   }
@@ -54,6 +57,9 @@ export function livePreview(root) {
     )
       return;
     doc = incoming;
+    doc.addEventListener('admin-mode', () => {
+      if (doc === incoming) setMode(doc.documentElement.dataset.bsTheme);
+    });
     style = doc.createElement('style');
     style.id = 'designer-theme';
     doc.head.append(style);
@@ -70,7 +76,7 @@ export function livePreview(root) {
       if (frame.getAttribute('src') !== src) {
         doc = undefined;
         frame.title =
-          state.target === 'lite' ? 'Live theme on a strapcn Lite website' : 'Live theme on the component showcase';
+          state.target === 'lite' ? 'Live theme on a strapcn Lite website' : 'Live theme on the admin template';
         frame.setAttribute('src', src);
       } else {
         paint();

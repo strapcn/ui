@@ -6,17 +6,19 @@ editUrl: false
 
 import Example from '../../../components/catalog/Example.astro';
 
-Prompt input is the field a person types into to message the agent. It is a native form with a textarea, an attach control and a submit button. Files appear as [attachments](/components/attachment) above the text, and the [model selector](/components/model-selector) can sit next to the send button. Submitting is an application action; the field does not send by itself.
+Prompt input is the field a person types into to message the agent. It is a native form with a textarea, an attach control and a submit button. Files appear as [attachments](/components/attachment) above the text, and the [model selector](/components/model-selector) can sit next to the send button. The submit button uses the browser’s native form validation.
 
 ## Basic
 
 Keep the label associated with the textarea even when it is visually hidden. The submit button is a real `type="submit"` control, so the browser validates `required` and the form can submit without a custom click handler.
 
+The preview keeps your message on this page. The copied form uses `method="post"`. Set its `action` to your message endpoint before use, or handle `submit` and call `event.preventDefault()` before reading `new FormData(event.currentTarget)`.
+
 <Example name="prompt-input" id="basic" />
 
 ## Attachments
 
-Show each selected file as an attachment chip above the text, with its own remove button. Use a native file input so the browser supplies the picker, the accepted types and the selected files. The application owns the file list and removal.
+Show each selected file as an attachment chip above the text, with its own remove button. Use a native file input so the browser supplies the picker, the accepted types and the selected files. Copy the JavaScript to render filenames and keep the file input in sync when a file is removed. Use `multipart/form-data` so the request includes the file contents. Validate types and the 5 MB per-file limit again on the server.
 
 <Example name="prompt-input" id="attachments" />
 
@@ -63,4 +65,4 @@ Prompt input
 | Model control    | `.strapcn-select` over a native `select` | Submits the model or effort as a normal form value.           |
 | Send             | `button[type="submit"]`                  | Submits the form and remains available to every input method. |
 
-The markup is a complete form. Sending, clearing, file previews and removal belong to the application; the example does not simulate them.
+After a successful response, call `form.reset()` to clear the message and attachments. On failure, keep the draft so the sender can retry.

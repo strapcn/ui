@@ -1,83 +1,15 @@
-/* Homepage: the old docs shell, rebuilt on the current Starlight tokens. */
-
 html[data-has-hero]:not([data-has-sidebar]) {
   --sl-content-width: 70rem;
 }
 
-/* Starlight's splash hero is two columns when it has media. The old homepage
-   used a single centred stack, so keep that composition and scale the type. */
-html[data-has-hero] main .hero {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  padding-block: 88px 40px;
-  text-align: center;
+main > .content-panel:has(.home-hero) {
+  --sl-content-width: 87rem;
+  padding-block: 0;
+  overflow: clip;
 }
 
-html[data-has-hero] main .hero > .hero-html {
-  order: 0;
-  width: auto;
-  max-width: 100%;
-  margin-inline: auto;
-}
-
-html[data-has-hero] main .hero .stack {
-  gap: 1.5rem;
-  text-align: center;
-}
-
-html[data-has-hero] main .hero .copy {
-  gap: 1.5rem;
-  align-items: center;
-}
-
-html[data-has-hero] main .home-hero .copy {
-  gap: 1rem;
-}
-
-html[data-has-hero] main .hero .copy > * {
-  max-width: none;
-}
-
-html[data-has-hero] main .hero h1 {
-  max-width: 60rem;
-  margin: 0;
-  font-size: clamp(2.75rem, 6vw, 4.5rem);
-  font-weight: 700;
-  line-height: 1.02;
-  letter-spacing: -0.045em;
-  text-wrap: balance;
-}
-
-html[data-has-hero] main .hero .tagline {
-  max-width: 45rem;
-  margin: 0;
-  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.25rem);
-  line-height: 1.65;
-  color: var(--docs-fg-muted);
-  text-wrap: pretty;
-}
-
-html[data-has-hero] main .home-hero .tagline {
-  text-wrap: balance;
-}
-
-html[data-has-hero] main .hero .actions {
-  gap: 8px;
-  justify-content: center;
-  margin-block-start: 0.5rem;
-}
-
-html[data-has-hero] main .hero .actions .sl-link-button {
-  min-height: 36px;
-  padding: 0 12px;
-  font-size: 14px;
-  font-weight: 500;
-  border-radius: 10px;
-}
-
-html[data-has-hero] main .hero .actions .sl-link-button svg {
-  width: 16px;
-  height: 16px;
+main > .content-panel:has(.home-hero) + .content-panel {
+  padding-block-start: 0;
 }
 
 .home-page {
@@ -94,7 +26,7 @@ html[data-has-hero] main .hero .actions .sl-link-button svg {
   margin-inline: auto;
 }
 
-/* Hero eyebrow and section eyebrows. */
+/* Section labels. */
 .home-eyebrow {
   display: inline-flex;
   gap: 7px;
@@ -121,47 +53,6 @@ html[data-has-hero] main .hero .actions .sl-link-button svg {
 
 .home-eyebrow i {
   font-size: 13px;
-}
-
-.home-eyebrow-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--docs-fg);
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--docs-fg) 12%, transparent);
-}
-
-.home-eyebrow-sep {
-  color: var(--docs-border-strong);
-}
-
-.home-showcase {
-  --showcase-width: calc(100vw - var(--scrollbar-width, 0px));
-  width: var(--showcase-width);
-  padding-block-start: 24px;
-  margin-inline: calc((100% - var(--showcase-width)) / 2);
-}
-
-/* A modal in the showcase can lock only its own browsing context. */
-@media (min-width: 768px) {
-  .main-frame:has(.home-showcase iframe[data-showcase-modal]) {
-    overflow-y: hidden;
-    scrollbar-gutter: stable;
-  }
-}
-
-.home-showcase iframe {
-  display: block;
-  width: 100%;
-  height: 1360px;
-  background: transparent;
-  border: 0;
-}
-
-@media (max-width: 767.98px) {
-  .home-showcase {
-    display: none;
-  }
 }
 
 .home-grid {
@@ -638,6 +529,50 @@ a.home-card:hover {
   min-width: 0;
 }
 
+.home-website {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(21rem, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.website-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.home-install-copy .website-actions .home-btn {
+  margin: 0;
+  padding-inline: 0.75rem;
+}
+
+.website-actions a:last-child {
+  color: var(--docs-fg);
+  text-underline-offset: 0.22em;
+  font-size: 0.9rem;
+  padding: 0.5rem 0.25rem;
+}
+
+@media (max-width: 52rem) {
+  .home-website {
+    max-width: 38rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 24rem) {
+  .website-actions i {
+    display: none;
+  }
+  .home-install-copy .website-actions .home-btn {
+    padding-inline: 0.55rem;
+    font-size: 0.8125rem;
+  }
+}
+
 .home-code-card {
   min-width: 0;
 }
@@ -961,22 +896,6 @@ a.home-feature-link:hover {
 }
 
 @media (max-width: 639.98px) {
-  html[data-has-hero] main .hero {
-    padding-block: 64px 32px;
-  }
-
-  html[data-has-hero] main .home-hero {
-    padding-block-start: 48px;
-  }
-
-  html[data-has-hero] main .hero .copy {
-    gap: 1rem;
-  }
-
-  html[data-has-hero] main .hero h1 {
-    font-size: clamp(2.2rem, 10vw, 3rem);
-  }
-
   .home-eyebrow {
     font-size: 11px;
   }

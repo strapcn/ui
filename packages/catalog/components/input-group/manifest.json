@@ -58,6 +58,27 @@
       "js": "examples/rtl.js"
     },
     {
+      "id": "block-start",
+      "title": "Block start",
+      "html": "examples/block-start.html"
+    },
+    {
+      "id": "block-end",
+      "title": "Block end",
+      "html": "examples/block-end.html"
+    },
+    {
+      "id": "dropdown",
+      "title": "Dropdown",
+      "html": "examples/dropdown.html"
+    },
+    {
+      "id": "custom-input",
+      "title": "Custom input",
+      "html": "examples/custom-input.html",
+      "js": "examples/custom-input.js"
+    },
+    {
       "id": "form-submission",
       "title": "Form submission",
       "html": "examples/form-submission.html"

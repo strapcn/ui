@@ -15,7 +15,10 @@
       "id": "reference",
       "title": "Date Picker",
       "html": "examples/reference.html",
-      "preview": { "height": 620, "align": "center" }
+      "preview": {
+        "height": 620,
+        "align": "center"
+      }
     },
     {
       "id": "basic",
@@ -30,7 +33,6 @@
       "id": "range-picker",
       "title": "Range Picker",
       "html": "examples/range-picker.html",
-      "js": "examples/range-picker.js",
       "preview": {
         "height": 620,
         "align": "center"
@@ -40,8 +42,47 @@
       "id": "input",
       "title": "Input",
       "html": "examples/input.html",
+      "js": "examples/input.js",
       "preview": {
         "height": 620,
+        "align": "center"
+      }
+    },
+    {
+      "id": "date-of-birth",
+      "title": "Date of birth",
+      "html": "examples/date-of-birth.html",
+      "js": "examples/date-of-birth.js",
+      "preview": {
+        "height": 540,
+        "align": "center"
+      }
+    },
+    {
+      "id": "time-picker",
+      "title": "Time picker",
+      "html": "examples/time-picker.html",
+      "preview": {
+        "height": 540,
+        "align": "center"
+      }
+    },
+    {
+      "id": "natural-language-picker",
+      "title": "Natural language picker",
+      "html": "examples/natural-language-picker.html",
+      "js": "examples/natural-language-picker.js",
+      "preview": {
+        "height": 540,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "preview": {
+        "height": 540,
         "align": "center"
       }
     }

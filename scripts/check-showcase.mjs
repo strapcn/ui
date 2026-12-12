@@ -50,32 +50,38 @@ if (failures.length) {
 
 console.log(`showcase: ${cards} cards, ${columns} columns, ${navigation} navigation cards`);
 
-// The production build can copy a public index.html even when the dev route returns 404.
+// Check that the dashboard is in the homepage hero in both production and development.
+function checkHome(html) {
+  assert.doesNotMatch(html, /<iframe[^>]*showcase/);
+  assert.match(html, /id="admin-template"/);
+  assert.match(html, /href="\/downloads\/strapcn-admin\.zip"/);
+}
+checkHome(readFileSync('apps/docs/dist/index.html', 'utf8'));
+
 const root = new URL('../apps/docs/', import.meta.url);
 const require = createRequire(new URL('package.json', root));
 const { dev } = await import(pathToFileURL(require.resolve('astro')).href);
 const server = await dev({
   root,
   logLevel: 'error',
-  // This one-shot route check doesn't edit files or need a project-wide watcher.
-  vite: { server: { watch: null }, optimizeDeps: { entries: ['src/pages/**/*.astro'] } },
+  // Use Astro's build-time ignore pattern to avoid watching the whole project for a read-only test.
+  vite: { server: { watch: { ignored: ['**'] } }, optimizeDeps: { entries: ['src/pages/**/*.astro'] } },
   server: { host: '127.0.0.1', port: 0 }
 });
 try {
   const origin = 'http://127.0.0.1:' + server.address.port;
-  const homepage = await fetch(origin, { signal: AbortSignal.timeout(15000) });
+  // The first request also compiles Starlight and its dependencies on a cold Vite cache.
+  const homepage = await fetch(origin, { signal: AbortSignal.timeout(90000) });
   assert.equal(homepage.status, 200);
-  const frames = (await homepage.text()).match(/<iframe\b[^>]*>/g) ?? [];
-  const iframe = frames.find((tag) => tag.includes('data-preview-id="home-showcase"'));
-  const src = iframe?.match(/\bsrc="([^"]+)"/)?.[1];
-  assert.ok(src, 'Homepage is missing the showcase iframe source');
-  const url = new URL(src, origin);
-  assert.equal(url.searchParams.get('embed'), '1');
-  const embedded = await fetch(url, { signal: AbortSignal.timeout(15000) });
-  assert.equal(embedded.status, 200, url.pathname + ' must serve the iframe in dev');
-  assert.equal((await embedded.text()).match(/<article class="sc-card\b/g)?.length, cards);
+  checkHome(await homepage.text());
+  const showcase = await fetch(origin + '/showcase/', { signal: AbortSignal.timeout(15000) });
+  assert.equal(showcase.status, 200);
+  assert.equal((await showcase.text()).match(/<article class="sc-card\b/g)?.length, cards);
+  const admin = await fetch(origin + '/admin/', { signal: AbortSignal.timeout(15000) });
+  assert.equal(admin.status, 200, 'Admin must load in the development server');
+  assert.match(await admin.text(), /src="\.\/app\.js"/);
   await verifyShowcaseBrowser(origin);
-  console.log('Homepage showcase iframe loads in the development server.');
+  console.log('Homepage admin preview, standalone showcase and admin example load in the development server.');
 } finally {
   await server.stop();
 }

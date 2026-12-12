@@ -14,6 +14,18 @@ Keep decorative icons hidden and let the text carry the message. The `border` va
 
 <Example name="marker" id="basic" />
 
+## Variants
+
+Use the default for notes, a separator between sections, and a border beneath a summary.
+
+<Example name="marker" id="variants" />
+
+## Status
+
+Keep live updates short. Change the text inside a persistent status so the final result is announced.
+
+<Example name="marker" id="status" />
+
 ## Shimmer
 
 A shimmer can show that a short status is still active. Keep the text present, and remove the motion when the reader prefers reduced motion.
@@ -26,17 +38,28 @@ Use a real anchor when the marker navigates and a real button when it performs a
 
 <Example name="marker" id="links-and-buttons" />
 
+## Separator
+
+Place a labeled separator between message runs. The rule is decorative and the label stays readable.
+
+<Example name="marker" id="separator" />
+
+## Border
+
+Use a border beneath an event to distinguish its related notes.
+
+<Example name="marker" id="border" />
+
 ## RTL
 
 Icon and text order follow the writing direction. Switch languages to check Arabic, Hebrew and English.
 
 <Example name="marker" id="rtl" />
+
 ## Accessibility
 
 The `border` variant separates rows with a bottom border. The `separator` variant adds decorative lines around its label. Do not give a text-bearing divider `role="separator"`: its visible text is useful content, and separator semantics can hide that text from assistive technology. Mark decorative icons `aria-hidden="true"`.
 
 Use `role="status"` only for a live update that should be announced. A plain date label or a static system note does not need a live region.
 
-Related: [Message](/components/message), [Spinner](/components/spinner), [Separator](/components/separator).
-
-The examples below are strapcn additions that are not part of the shadcn example set.
+See [Message](/components/message/), [Spinner](/components/spinner/) and [Separator](/components/separator/) for surrounding content and related states.

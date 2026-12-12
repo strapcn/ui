@@ -123,8 +123,24 @@
         if (copyButton) copyButton.disabled = !activeCode();
       };
       for (const tab of tabs) {
+        tab.addEventListener('keydown', (event) => {
+          const step = getComputedStyle(tab).direction === 'rtl' ? -1 : 1;
+          const index = tabs.indexOf(tab);
+          const next = {
+            Home: 0,
+            End: tabs.length - 1,
+            ArrowLeft: index - step,
+            ArrowRight: index + step
+          }[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          const target = tabs[(next + tabs.length) % tabs.length];
+          target.focus();
+          target.click();
+        });
         tab.addEventListener('click', async () => {
           for (const other of tabs) {
+            other.tabIndex = other === tab ? 0 : -1;
             other.setAttribute('aria-selected', String(other === tab));
           }
           for (const panel of panels) {
@@ -146,6 +162,8 @@
         if (peek) peek.hidden = open;
         if (full) full.hidden = !open;
         openCode?.setAttribute('aria-expanded', String(open));
+        const focusTarget = open ? tabs.find((tab) => tab.tabIndex === 0) : openCode;
+        focusTarget?.focus();
       };
 
       openCode?.addEventListener('click', () => setCodeOpen(true));

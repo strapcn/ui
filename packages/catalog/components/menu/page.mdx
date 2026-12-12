@@ -8,9 +8,15 @@ import Example from '../../../components/catalog/Example.astro';
 
 Place a `.menu` immediately after its `data-bs-toggle="menu"` button. Add `data-strapcn-menu` to the button for the action-menu roles and keyboard behavior shown here. Direct `.menu-item` controls form the choices, and a `.submenu` can contain a nested menu.
 
-Enter and Space open the menu and focus the first available item. Arrow keys move between options and submenus. Escape returns focus to the trigger, and Tab closes the menu and proceeds to the next control. On narrow screens submenus open in place with a Back action.
+Enter and Space open the menu and focus the first available item. Arrow keys move between options and submenus. Escape returns focus to the trigger, and Tab closes the menu and proceeds to the next control. On narrow screens submenus open in place with a Back action. Set `data-bs-offset="0,4"` for a 4 px gap. Use `--menu-min-width` for a preferred width so the panel can still shrink when space is limited.
 
 Connect command buttons to the actions in your application. Use anchors for items with destinations.
+
+## Account actions
+
+Combine icons, shortcuts and a submenu. Shortcut text is a hint. Bind shortcuts in the application if you want them to run commands.
+
+<Example name="menu" id="reference" />
 
 ## Basic
 
@@ -81,8 +87,6 @@ Group file and account actions under headings. Open Recent, Theme and Help have 
 Menu items and submenu chevrons follow the document direction. Switch languages to check Arabic, Hebrew and English.
 
 <Example name="menu" id="rtl" />
-
-The examples below are strapcn additions that are not part of the shadcn example set.
 
 ## Sides
 

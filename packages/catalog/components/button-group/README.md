@@ -18,6 +18,7 @@ For a split action, keep the primary action and the menu trigger as separate but
 
 ## Examples
 
+- `reference`
 - `orientation`
 - `size`
 - `voice-mode`

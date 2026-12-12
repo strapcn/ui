@@ -7,26 +7,138 @@
       <option value="he" lang="he">Hebrew (עברית)</option>
     </select>
   </div>
-  <button
-    class="btn-outline theme-secondary"
-    type="button"
-    data-bs-toggle="interactive-popover"
-    data-bs-target="#popover-rtl"
-    data-bs-placement="bottom-start"
-    data-rtl-text="trigger"
-  >
-    فتح الأبعاد
-  </button>
+  <div class="d-flex flex-wrap gap-2 justify-content-center" style="max-width: 26rem">
+    <button
+      type="button"
+      class="btn-outline theme-secondary"
+      data-bs-toggle="interactive-popover"
+      data-side="left"
+      data-bs-placement="left"
+      data-bs-target="#popover-rtl-0"
+    >
+      يسار
+    </button>
+    <button
+      type="button"
+      class="btn-outline theme-secondary"
+      data-bs-toggle="interactive-popover"
+      data-side="top"
+      data-bs-placement="top"
+      data-bs-target="#popover-rtl-1"
+    >
+      أعلى
+    </button>
+    <button
+      type="button"
+      class="btn-outline theme-secondary"
+      data-bs-toggle="interactive-popover"
+      data-side="bottom"
+      data-bs-placement="bottom"
+      data-bs-target="#popover-rtl-2"
+    >
+      أسفل
+    </button>
+    <button
+      type="button"
+      class="btn-outline theme-secondary"
+      data-bs-toggle="interactive-popover"
+      data-side="right"
+      data-bs-placement="right"
+      data-bs-target="#popover-rtl-3"
+    >
+      يمين
+    </button>
+    <button
+      type="button"
+      class="btn-outline theme-secondary"
+      data-bs-toggle="interactive-popover"
+      data-side="inline-start"
+      data-bs-placement="right"
+      data-bs-target="#popover-rtl-4"
+    >
+      بداية السطر
+    </button>
+    <button
+      type="button"
+      class="btn-outline theme-secondary"
+      data-bs-toggle="interactive-popover"
+      data-side="inline-end"
+      data-bs-placement="left"
+      data-bs-target="#popover-rtl-5"
+    >
+      نهاية السطر
+    </button>
+  </div>
   <div
     class="popover popover-interactive"
-    id="popover-rtl"
     popover="manual"
     role="dialog"
     dir="rtl"
     lang="ar"
-    aria-labelledby="popover-rtl-title"
+    id="popover-rtl-0"
+    aria-labelledby="popover-rtl-title-0"
   >
-    <h3 class="popover-header" id="popover-rtl-title" data-rtl-text="title">الأبعاد</h3>
-    <div class="popover-body" data-rtl-text="body">حدّد أبعاد الطبقة.</div>
+    <h3 class="popover-header" id="popover-rtl-title-0">معلومات إضافية</h3>
+    <div class="popover-body">يسار</div>
+  </div>
+  <div
+    class="popover popover-interactive"
+    popover="manual"
+    role="dialog"
+    dir="rtl"
+    lang="ar"
+    id="popover-rtl-1"
+    aria-labelledby="popover-rtl-title-1"
+  >
+    <h3 class="popover-header" id="popover-rtl-title-1">معلومات إضافية</h3>
+    <div class="popover-body">أعلى</div>
+  </div>
+  <div
+    class="popover popover-interactive"
+    popover="manual"
+    role="dialog"
+    dir="rtl"
+    lang="ar"
+    id="popover-rtl-2"
+    aria-labelledby="popover-rtl-title-2"
+  >
+    <h3 class="popover-header" id="popover-rtl-title-2">معلومات إضافية</h3>
+    <div class="popover-body">أسفل</div>
+  </div>
+  <div
+    class="popover popover-interactive"
+    popover="manual"
+    role="dialog"
+    dir="rtl"
+    lang="ar"
+    id="popover-rtl-3"
+    aria-labelledby="popover-rtl-title-3"
+  >
+    <h3 class="popover-header" id="popover-rtl-title-3">معلومات إضافية</h3>
+    <div class="popover-body">يمين</div>
+  </div>
+  <div
+    class="popover popover-interactive"
+    popover="manual"
+    role="dialog"
+    dir="rtl"
+    lang="ar"
+    id="popover-rtl-4"
+    aria-labelledby="popover-rtl-title-4"
+  >
+    <h3 class="popover-header" id="popover-rtl-title-4">معلومات إضافية</h3>
+    <div class="popover-body">بداية السطر</div>
+  </div>
+  <div
+    class="popover popover-interactive"
+    popover="manual"
+    role="dialog"
+    dir="rtl"
+    lang="ar"
+    id="popover-rtl-5"
+    aria-labelledby="popover-rtl-title-5"
+  >
+    <h3 class="popover-header" id="popover-rtl-title-5">معلومات إضافية</h3>
+    <div class="popover-body">نهاية السطر</div>
   </div>
 </div>

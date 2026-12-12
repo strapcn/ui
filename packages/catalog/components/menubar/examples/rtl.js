@@ -4,6 +4,11 @@ const menubar = root.querySelector('.menubar');
 const menus = root.querySelectorAll('.menu');
 const translations = {
   en: {
+    view: 'View',
+    zoom: 'Zoom in',
+    profiles: 'Profiles',
+    personal: 'Personal',
+    work: 'Work',
     label: 'Editor menubar',
     dir: 'ltr',
     file: 'File',
@@ -15,6 +20,11 @@ const translations = {
     redo: 'Redo'
   },
   ar: {
+    view: 'عرض',
+    zoom: 'تكبير',
+    profiles: 'الملفات الشخصية',
+    personal: 'شخصي',
+    work: 'العمل',
     label: 'قائمة المحرر',
     dir: 'rtl',
     file: 'ملف',
@@ -26,6 +36,11 @@ const translations = {
     redo: 'إعادة'
   },
   he: {
+    view: 'תצוגה',
+    zoom: 'הגדלה',
+    profiles: 'פרופילים',
+    personal: 'אישי',
+    work: 'עבודה',
     label: 'סרגל תפריטים של העורך',
     dir: 'rtl',
     file: 'קובץ',

@@ -1,0 +1,19 @@
+<form style="width: min(100%, 22rem)" class="d-grid gap-3">
+  <div class="form-field">
+    <label for="control-person">Name</label>
+    <input class="form-control" id="control-person" name="name" autocomplete="name" />
+  </div>
+  <div class="form-field">
+    <label for="control-contact">Email</label>
+    <input
+      class="form-control"
+      id="control-contact"
+      type="email"
+      name="email"
+      autocomplete="email"
+      aria-describedby="control-contact-help"
+    />
+    <p class="form-text" id="control-contact-help">We’ll send updates to this address.</p>
+  </div>
+  <div><button class="btn-outline theme-secondary" type="reset">Reset</button></div>
+</form>

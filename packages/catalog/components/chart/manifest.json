@@ -19,6 +19,15 @@
         "height": 420,
         "align": "center"
       }
+    },
+    {
+      "id": "rtl",
+      "title": "Right-to-left chart",
+      "html": "examples/rtl.html",
+      "preview": {
+        "height": 750,
+        "align": "center"
+      }
     }
   ],
   "files": [

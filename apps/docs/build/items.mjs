@@ -1,15 +1,47 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { minimumEdition } from '../../../packages/catalog/catalog.mjs';
+import { editionNames, minimumEdition } from '../../../packages/catalog/catalog.mjs';
+import { format } from 'prettier';
 
 // Consumers can paste several examples as ordinary scripts in the same document.
-function componentScript(source) {
-  if (!source || source.startsWith('(() => {')) return source;
-  const body = source
-    .split(/\r?\n/)
-    .map((line) => line && '  ' + line)
-    .join('\n');
-  return `(() => {\n${body}\n})();`;
+async function componentScript(source) {
+  if (!source) return '';
+  // The installation snippet defers the bundle. Inline scripts at the end of
+  // the body still run before deferred scripts, including automatic mounting.
+  const script = `(() => {
+  function start() {
+${source}
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start, { once: true });
+  } else {
+    start();
+  }
+})();`;
+  return (
+    await format(script, { parser: 'babel', singleQuote: true, printWidth: 110, trailingComma: 'none' })
+  ).trimEnd();
+}
+
+function installationNotes(examples) {
+  const minimum = editionNames.findLast((id) => examples.some((example) => example.edition === id));
+  const label = minimum[0].toUpperCase() + minimum.slice(1);
+  const files = (ext) => examples.filter((example) => example[ext]).map((example) => `\`${example.id}.${ext}\``);
+  const styles = files('css');
+  const scripts = files('js');
+  return [
+    '## Copying the examples',
+    `Use ${label}${minimum === 'full' ? '' : ' or higher'} for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s \`dist/\` folder. Bootstrap is included.`,
+    'Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.',
+    styles.length &&
+      `Load the matching CSS file after the main stylesheet. Available styles include ${styles.join(', ')}.`,
+    scripts.length &&
+      `Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include ${scripts.join(', ')}.`,
+    examples.some((example) => example.demo) &&
+      'Preview responses only run in the guide. Connect forms and application actions before publishing.'
+  ]
+    .filter(Boolean)
+    .join('\n\n');
 }
 
 export async function docsItems(catalog) {
@@ -23,7 +55,7 @@ export async function docsItems(catalog) {
         edition: minimumEdition(catalog, [id, ...(e.requires ?? [])]),
         html: await read(e.html),
         css: await read(e.css),
-        js: manifest.type === 'component' ? componentScript(await read(e.js)) : await read(e.js),
+        js: manifest.type === 'component' ? await componentScript(await read(e.js)) : await read(e.js),
         preview: '/previews/' + id + (e.preview?.legacyPath ? '' : '/' + e.id) + '.html',
         previewHeight: e.preview?.height ?? null,
         previewAlign: e.preview?.align ?? 'start',
@@ -31,6 +63,7 @@ export async function docsItems(catalog) {
       }))
     );
     const { name, type, title, description, categories = [], overview, meta, runtime } = manifest;
+    const readme = await read(manifest.files?.find((f) => f.type === 'readme')?.path);
     const sources = [];
     if (type === 'component') {
       if (meta?.bootstrap || runtime.bootstrap?.length || runtime.plugins?.length) sources.push('bootstrap');
@@ -49,7 +82,7 @@ export async function docsItems(catalog) {
       order: meta?.order ?? 999,
       preview: examples[0].preview,
       examples,
-      readme: await read(manifest.files?.find((f) => f.type === 'readme')?.path),
+      readme: type === 'component' ? readme + '\n\n' + installationNotes(examples) : readme,
       page: await read(manifest.page)
     });
   }

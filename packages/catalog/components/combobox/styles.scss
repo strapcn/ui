@@ -63,6 +63,11 @@
 @mixin editable {
   // Editable combobox and calendar dimensions follow the current shadcn examples.
   @layer custom {
+    // Keep the live region's one-pixel box inside the viewport at an RTL edge.
+    .strapcn-combobox ~ .visually-hidden[role='status'] {
+      inset-inline-start: 50%;
+    }
+
     .strapcn-combobox {
       position: relative;
       display: flex;
@@ -150,10 +155,6 @@
       pointer-events: none;
     }
 
-    .strapcn-combobox:has(> .combobox-trigger) > .combobox-addon {
-      margin-inline-end: 0.25rem;
-    }
-
     .strapcn-combobox > .combobox-input {
       flex: 1 1 0;
       width: 100%;
@@ -197,7 +198,7 @@
       justify-content: center;
       width: 1rem;
       height: 1rem;
-      margin-inline-start: 0.625rem;
+      margin-inline-start: 0.5rem;
       color: var(--bs-fg-2);
       pointer-events: none;
     }

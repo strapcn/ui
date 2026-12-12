@@ -4,17 +4,19 @@
 
 Docs: https://strapcn.com
 Full bundle: https://strapcn.com/downloads/strapcn-0.1.0.zip
-Base CSS: https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.min.css
-Base JS: https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.min.js
-lite: https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.lite.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.lite.min.js
-components: https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.components.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.components.min.js
-full: https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.1.0/dist/strapcn.min.js
+Base CSS: https://strapcn.com/cdn/0.1.0/strapcn.min.css
+Base JS: https://strapcn.com/cdn/0.1.0/strapcn.min.js
+lite: https://strapcn.com/cdn/0.1.0/strapcn.lite.min.css and https://strapcn.com/cdn/0.1.0/strapcn.lite.min.js
+components: https://strapcn.com/cdn/0.1.0/strapcn.components.min.css and https://strapcn.com/cdn/0.1.0/strapcn.components.min.js
+full: https://strapcn.com/cdn/0.1.0/strapcn.min.css and https://strapcn.com/cdn/0.1.0/strapcn.min.js
 License: MIT
 
 ## Guides
 
 - Introduction — https://strapcn.com/guide/introduction/
 - Installation — https://strapcn.com/guide/installation/
+- Admin template — https://strapcn.com/guide/admin-template/ (demo: https://strapcn.com/admin/, ZIP: https://strapcn.com/downloads/strapcn-admin.zip)
+- Website template — https://strapcn.com/guide/website-template/ (demo: https://strapcn.com/website/, ZIP: https://strapcn.com/downloads/strapcn-website.zip)
 - CDN and self-hosting — https://strapcn.com/guide/cdn/
 - Theming — https://strapcn.com/guide/theming/
 - RTL — https://strapcn.com/guide/rtl/

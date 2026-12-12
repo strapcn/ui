@@ -27,6 +27,9 @@ The menu opens at the pointer on right-click and at the trigger for Shift+F10 or
 - `checkboxes`
 - `radio`
 - `destructive`
+- `basic`
+- `shortcuts`
+- `sides`
 - `rtl`
 
 ## Requirements

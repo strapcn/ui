@@ -28,6 +28,14 @@ Use a real input, textarea or native `<select>` and keep its label, name, value,
 - `select-groups`
 - `native-select-states`
 - `rtl`
+- `field-group`
+- `inline`
+- `grid`
+- `required`
+- `badge`
+- `input-group`
+- `button-group`
+- `textarea-button`
 - `form-submission`
 
 ## Requirements

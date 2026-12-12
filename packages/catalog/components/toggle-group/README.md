@@ -23,6 +23,14 @@ Do not imitate selection with an `.active` class alone. The native input keeps t
 
 ## Examples
 
+- `reference`
+- `outline`
+- `size`
+- `spacing`
+- `vertical`
+- `disabled`
+- `custom`
+- `rtl`
 - `single-selection`
 - `an-independent-pressed-button`
 

@@ -49,6 +49,9 @@ Add `data-strapcn-tab-activation="manual"` to move focus with arrow keys without
 - `reference`
 - `vertical`
 - `disabled`
+- `line`
+- `icons`
+- `rtl`
 
 ## Requirements
 

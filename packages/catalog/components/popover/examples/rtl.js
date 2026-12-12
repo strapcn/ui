@@ -1,19 +1,29 @@
-const root = document.querySelector('#popover-rtl-example');
-const language = root.querySelector('#popover-rtl-language');
-const panel = root.querySelector('#popover-rtl');
-const translations = {
-  en: { dir: 'ltr', trigger: 'Open dimensions', title: 'Dimensions', body: 'Set the dimensions for the layer.' },
-  ar: { dir: 'rtl', trigger: 'فتح الأبعاد', title: 'الأبعاد', body: 'حدّد أبعاد الطبقة.' },
-  he: { dir: 'rtl', trigger: 'פתח מידות', title: 'מידות', body: 'הגדר את מידות השכבה.' }
+const root = document.getElementById('popover-rtl-example');
+const language = root.querySelector('select');
+const labels = {
+  en: ['Left', 'Top', 'Bottom', 'Right', 'Inline start', 'Inline end'],
+  ar: ['يسار', 'أعلى', 'أسفل', 'يمين', 'بداية السطر', 'نهاية السطر'],
+  he: ['שמאל', 'למעלה', 'למטה', 'ימין', 'תחילת השורה', 'סוף השורה']
 };
+const title = { en: 'Additional information', ar: 'معلومات إضافية', he: 'מידע נוסף' };
+const buttons = [...root.querySelectorAll('[data-side]')];
+
 language.addEventListener('change', () => {
-  const text = translations[language.value];
-  panel.dir = text.dir;
-  root.dir = panel.dir;
-  root.lang = language.value;
-  panel.lang = language.value;
-  root.querySelectorAll('[data-rtl-text]').forEach((element) => {
-    element.textContent = text[element.dataset.rtlText];
+  const lang = language.value;
+  const rtl = lang !== 'en';
+  root.lang = lang;
+  root.dir = rtl ? 'rtl' : 'ltr';
+  buttons.forEach((button, index) => {
+    StrapCN.InteractivePopover.getInstance(button)?.dispose();
+    button.textContent = labels[lang][index];
+    if (button.dataset.side === 'inline-start') button.dataset.bsPlacement = rtl ? 'right' : 'left';
+    if (button.dataset.side === 'inline-end') button.dataset.bsPlacement = rtl ? 'left' : 'right';
+    const panel = root.querySelector(button.dataset.bsTarget);
+    StrapCN.init(button);
+    panel.lang = lang;
+    panel.dir = root.dir;
+    panel.querySelector('h3').textContent = title[lang];
+    panel.querySelector('.popover-body').textContent = labels[lang][index];
   });
 });
 language.disabled = false;

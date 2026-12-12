@@ -32,6 +32,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - `syntax-highlighting`
 - `syntax-highlighting-2`
 - `syntax-highlighting-3`
+- `streaming`
+- `markdown`
 
 ## Requirements
 

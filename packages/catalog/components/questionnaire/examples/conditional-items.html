@@ -1,0 +1,51 @@
+<form
+  class="strapcn-questionnaire mx-auto"
+  id="survey-conditional-items"
+  data-strapcn-questionnaire
+  method="post"
+  style="width: min(100%, 25rem)"
+>
+  <fieldset class="strapcn-questionnaire-item" data-strapcn-question data-strapcn-required>
+    <legend class="strapcn-questionnaire-title">What should we inspect?</legend>
+    <div class="strapcn-questionnaire-choices">
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="radio" name="source" value="design" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Design files</span></span
+        ><span
+          class="strapcn-questionnaire-shortcut"
+          data-strapcn-questionnaire-shortcut
+          aria-hidden="true"
+        ></span></label
+      ><label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="radio" name="source" value="notes" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Meeting notes</span></span
+        ><span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true"></span
+      ></label>
+    </div>
+    <div hidden data-extra>
+      <label class="form-field"
+        ><span>Meeting date</span><input type="date" class="form-control" name="date" disabled required
+      /></label>
+    </div>
+    <p
+      class="strapcn-questionnaire-error"
+      id="survey-conditional-items-error-0"
+      data-strapcn-questionnaire-error
+      role="alert"
+      hidden
+    ></p>
+  </fieldset>
+  <div class="strapcn-questionnaire-actions">
+    <button type="submit" data-strapcn-questionnaire-submit class="btn-solid theme-primary">Review answers</button>
+  </div>
+
+  <output role="status" class="strapcn-questionnaire-description"></output>
+</form>

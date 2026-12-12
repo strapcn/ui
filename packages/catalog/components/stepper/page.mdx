@@ -8,6 +8,6 @@ import Example from '../../../components/catalog/Example.astro';
 
 `.stepper` and `.stepper-item` draw an ordered workflow. `.active` marks reached steps visually; `aria-current="step"` identifies the current one. Keep completed/current text explicit.
 
-There is no `StrapCN.Stepper` JavaScript class in this alpha. An application owns step transitions, validation and persistence. This static example marks Label as current without pretending Next advances a form.
+There is no `StrapCN.Stepper` JavaScript class in this alpha. An application owns step transitions, validation and persistence. This example marks Label as current. To advance, validate the active step, move `aria-current="step"` to the next item, and focus the heading for the new step. Use a [questionnaire](/components/questionnaire/) for a sequence with Next, Previous and Skip.
 
 <Example name="stepper" id="basic" />

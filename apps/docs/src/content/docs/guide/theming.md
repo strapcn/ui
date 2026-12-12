@@ -5,6 +5,8 @@ description: Set the color mode, use theme classes and override tokens safely.
 
 strapcn sets its default palette through Bootstrap 6’s `--bs-` theme tokens. [Design a theme and export its CSS](/theme-designer/).
 
+Use **Admin** to preview changes on a working dashboard or **Website** to try them on a strapcn Lite site. To use your theme in the [admin template](/guide/admin-template/#apply-a-custom-theme), select **strapcn** before exporting.
+
 ## Color mode
 
 Set `data-bs-theme` on `<html>` or a container:

@@ -33,7 +33,7 @@ html[data-has-sidebar] header.header {
 
 .docs-topbar-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 280px) minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
   gap: 16px;
   align-items: center;
   width: 100%;
@@ -89,7 +89,7 @@ html[data-has-sidebar] header.header {
   justify-content: center;
   width: 100%;
   max-width: 280px;
-  justify-self: center;
+  justify-self: end;
 }
 
 .docs-topbar-search site-search {
@@ -558,26 +558,8 @@ html[data-has-sidebar] header.header {
   font-size: 14px;
 }
 
-@media (min-width: 1024px) and (max-width: 1279.98px) {
+@media (min-width: 50rem) and (max-width: 1100px) {
   .docs-topbar-inner {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 17vw) minmax(0, 1fr);
-    gap: 8px;
-    padding-inline: 16px;
-  }
-
-  .docs-topbar-start {
-    gap: 12px;
-  }
-
-  .docs-topbar-links {
-    gap: 8px;
-  }
-}
-
-/* Keep the primary links available when the documentation sidebar docks. */
-@media (min-width: 50rem) and (max-width: 1023.98px) {
-  .docs-topbar-inner {
-    grid-template-columns: max-content minmax(0, 1fr) max-content;
     gap: 12px;
     padding-inline: 16px;
   }
@@ -585,6 +567,40 @@ html[data-has-sidebar] header.header {
   .docs-topbar-start,
   .docs-topbar-links {
     gap: 10px;
+  }
+}
+
+@media (50rem <= width < 62rem) {
+  .docs-topbar-links a span {
+    display: none;
+  }
+}
+
+@media (50rem <= width < 60rem) {
+  .docs-topbar-search site-search > button > kbd {
+    display: none;
+  }
+
+  .docs-topbar-search site-search > button span::after {
+    content: 'Search';
+  }
+}
+
+@media (50rem <= width < 55rem) {
+  .docs-topbar-search {
+    max-width: 40px;
+  }
+
+  .docs-topbar-search site-search > button {
+    justify-content: center;
+  }
+
+  .docs-topbar-search site-search > button svg {
+    margin: 0;
+  }
+
+  .docs-topbar-search site-search > button span {
+    display: none;
   }
 }
 

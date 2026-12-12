@@ -11,6 +11,19 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 ## Examples
 
 - `reference`
+- `multiple-selection`
+- `freeform-answer`
+- `explicit-skip`
+- `shortcuts`
+- `custom-validation`
+- `controlled`
+- `resume`
+- `conditional-items`
+- `navigation-state`
+- `custom-progress`
+- `animated-items`
+- `card`
+- `dialog`
 
 ## Requirements
 

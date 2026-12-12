@@ -6,7 +6,7 @@ description: Choose a StrapCN edition and copy its versioned CSS and JavaScript.
 import EditionInstall from '../../../components/catalog/EditionInstall.astro';
 import catalog from '../../../data/catalog.json';
 
-Choose one pair for the whole page. Every edition includes its Bootstrap foundation. Snippets use the npm version and integrity hashes of this build. The local CDN mirror also works before publication to npm.
+Choose one pair for the whole page. Every edition includes its Bootstrap foundation. The snippets use versioned files on strapcn.com and the integrity hashes of this build. Keep the CSS and JavaScript from the same build.
 
 The edition badges below each component or block title show which bundles include all the examples on that page.
 
@@ -24,7 +24,7 @@ Use Components for the complete Bootstrap stack, all supported shadcn/ui equival
 
 ## Lite
 
-Use Lite for public websites and landing pages. It includes responsive utilities, navigation, overlays, basic tables, and form controls.
+Use Lite for public websites and landing pages. It includes responsive utilities, navigation, overlays, basic tables, and form controls. See the [Forma website template](/guide/website-template/) for a 15-page example with a carousel, project gallery and contact form.
 
 <EditionInstall edition="lite" showCatalog />
 
@@ -38,4 +38,22 @@ For self-hosting, the same copyable assets are available as `dist/blocks/marketi
 
 Download the <a href={catalog.bundle}>full ZIP</a> and copy its `dist/` directory to your server. Reference your chosen files at that location. Use the matching RTL CSS for a right-to-left page. Each edition shares its JS between directions.
 
-The archive includes component and block markup. Replace sample destinations and images with your own and connect forms to your own endpoints. Preview-only confirmations run in the documentation. Versioned files are suitable for immutable caching. Revalidate the HTML that references them.
+The archive includes component and block markup. Replace sample destinations and images with your own and connect forms to your own endpoints. Preview-only confirmations run in the documentation. During the beta, revalidate files when you update the installation snippets. Cache your own files indefinitely only if you give each build a unique URL.
+
+For example, put `index.html` next to `dist/` in the extracted folder. This page uses Full. For RTL, set `dir="rtl"` and the appropriate language on `<html>` and change the stylesheet to `strapcn.rtl.min.css`.
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My first component</title>
+    <link rel="stylesheet" href="./dist/strapcn.min.css" />
+    <script defer src="./dist/strapcn.min.js"></script>
+  </head>
+  <body>
+    <button type="button" class="btn-solid theme-primary" data-bs-toggle="button" aria-pressed="false">Pin</button>
+  </body>
+</html>
+```

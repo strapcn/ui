@@ -60,6 +60,46 @@
         "height": 540,
         "align": "center"
       }
+    },
+    {
+      "id": "presets",
+      "title": "Presets",
+      "html": "examples/presets.html",
+      "js": "examples/presets.js",
+      "preview": {
+        "height": 465,
+        "align": "center"
+      }
+    },
+    {
+      "id": "date-and-time-picker",
+      "title": "Date and time picker",
+      "html": "examples/date-and-time-picker.html",
+      "preview": {
+        "height": 480,
+        "align": "center"
+      }
+    },
+    {
+      "id": "custom-cell-size",
+      "title": "Custom cell size",
+      "html": "examples/custom-cell-size.html",
+      "css": "examples/custom-cell-size.css",
+      "preview": {
+        "height": 470,
+        "align": "center"
+      }
+    },
+    {
+      "id": "week-numbers",
+      "title": "Week numbers",
+      "html": "examples/week-numbers.html",
+      "css": "examples/week-numbers.css",
+      "js": "examples/week-numbers.js",
+      "preview": {
+        "height": 460,
+        "align": "center"
+      }
     }
   ],
   "files": [

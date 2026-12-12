@@ -27,7 +27,8 @@
       "preview": {
         "height": 520,
         "align": "start"
-      }
+      },
+      "js": "examples/responsive-site-navigation.js"
     },
     {
       "id": "rtl",

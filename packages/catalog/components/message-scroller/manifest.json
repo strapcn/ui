@@ -20,6 +20,106 @@
         "height": 620,
         "align": "center"
       }
+    },
+    {
+      "id": "anchoring-turns",
+      "title": "Anchoring turns",
+      "html": "examples/anchoring-turns.html",
+      "js": "examples/anchoring-turns.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "group-chat",
+      "title": "Group chat",
+      "html": "examples/group-chat.html",
+      "js": "examples/group-chat.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "keeping-context-visible",
+      "title": "Keeping context visible",
+      "html": "examples/keeping-context-visible.html",
+      "js": "examples/keeping-context-visible.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "following-the-live-edge",
+      "title": "Following the live edge",
+      "html": "examples/following-the-live-edge.html",
+      "js": "examples/following-the-live-edge.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "opening-saved-threads",
+      "title": "Opening saved threads",
+      "html": "examples/opening-saved-threads.html",
+      "js": "examples/opening-saved-threads.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "loading-earlier-messages",
+      "title": "Loading earlier messages",
+      "html": "examples/loading-earlier-messages.html",
+      "js": "examples/loading-earlier-messages.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "animating-new-messages",
+      "title": "Animating new messages",
+      "html": "examples/animating-new-messages.html",
+      "js": "examples/animating-new-messages.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "jumping-to-messages",
+      "title": "Jumping to messages",
+      "html": "examples/jumping-to-messages.html",
+      "js": "examples/jumping-to-messages.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "tracking-the-readers-position",
+      "title": "Tracking the reader’s position",
+      "html": "examples/tracking-the-readers-position.html",
+      "js": "examples/tracking-the-readers-position.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "reading-scroll-state",
+      "title": "Reading scroll state",
+      "html": "examples/reading-scroll-state.html",
+      "js": "examples/reading-scroll-state.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
     }
   ],
   "files": [

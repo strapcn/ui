@@ -1,34 +1,29 @@
-const root = document.querySelector('#hover-card-rtl-example');
-const language = root.querySelector('#hover-card-rtl-language');
-const card = root.querySelector('#hover-card-rtl');
-const translations = {
-  en: {
-    dir: 'ltr',
-    trigger: 'Harbor loop',
-    title: 'Harbor loop',
-    body: 'A 6 km waterfront route with two rest points and a parcel locker.'
-  },
-  ar: {
-    dir: 'rtl',
-    trigger: 'مسار الميناء',
-    title: 'مسار الميناء',
-    body: 'مسار ساحلي بطول ٦ كم مع نقطتي استراحة وخزانة طرود.'
-  },
-  he: {
-    dir: 'rtl',
-    trigger: 'מסלול הנמל',
-    title: 'מסלול הנמל',
-    body: 'מסלול חוף באורך 6 ק״מ עם שתי נקודות מנוחה ותא חבילות.'
-  }
+const root = document.getElementById('hover-card-rtl-example');
+const language = root.querySelector('select');
+const labels = {
+  en: ['Left', 'Top', 'Bottom', 'Right', 'Inline start', 'Inline end'],
+  ar: ['يسار', 'أعلى', 'أسفل', 'يمين', 'بداية السطر', 'نهاية السطر'],
+  he: ['שמאל', 'למעלה', 'למטה', 'ימין', 'תחילת השורה', 'סוף השורה']
 };
+const title = { en: 'Additional information', ar: 'معلومات إضافية', he: 'מידע נוסף' };
+const buttons = [...root.querySelectorAll('[data-side]')];
+
 language.addEventListener('change', () => {
-  const text = translations[language.value];
-  card.dir = text.dir;
-  root.dir = card.dir;
-  root.lang = language.value;
-  card.lang = language.value;
-  root.querySelectorAll('[data-rtl-text]').forEach((element) => {
-    element.textContent = text[element.dataset.rtlText];
+  const lang = language.value;
+  const rtl = lang !== 'en';
+  root.lang = lang;
+  root.dir = rtl ? 'rtl' : 'ltr';
+  buttons.forEach((button, index) => {
+    StrapCN.HoverCard.getInstance(button)?.dispose();
+    button.textContent = labels[lang][index];
+    if (button.dataset.side === 'inline-start') button.dataset.bsPlacement = rtl ? 'right' : 'left';
+    if (button.dataset.side === 'inline-end') button.dataset.bsPlacement = rtl ? 'left' : 'right';
+    const panel = root.querySelector(button.dataset.bsTarget);
+    StrapCN.init(button);
+    panel.lang = lang;
+    panel.dir = root.dir;
+    panel.querySelector('h3').textContent = title[lang];
+    panel.querySelector('p').textContent = labels[lang][index];
   });
 });
 language.disabled = false;
