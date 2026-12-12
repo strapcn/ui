@@ -11,6 +11,14 @@ tableOfContents:
 
 All 0.x versions of strapcn are beta releases.
 
+## Unreleased
+
+These changes are planned for the next release.
+
+### Added
+
+- Maintainers can rehearse a release and publish it with one command that checks npm, jsDelivr, GitHub and the deployed site.
+
 ## 0.2.1
 
 2026-12-13 · [GitHub release](https://github.com/strapcn/ui/releases/tag/v0.2.1)

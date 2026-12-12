@@ -6,6 +6,10 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 
 ## [Unreleased]
 
+### Added
+
+- Maintainers can rehearse a release and publish it with one command that checks npm, jsDelivr, GitHub and the deployed site.
+
 ## [0.2.1] - 2026-12-13
 
 ### Added

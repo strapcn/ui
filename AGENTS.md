@@ -13,7 +13,27 @@ Run `bun run verify:brand` after changing copy or examples. Regenerate previews 
 
 ## Releasing strapcn
 
-Follow this procedure when the user asks for a release. A push to `main` runs CI. **Dokploy deploys from a new release tag** on `strapcn/ui`. Keep ordinary changes on the normal Git history. The original history reset was a one-time migration.
+Use the release command when the user asks to publish a version. A push to `main` runs CI. **Dokploy deploys from a new release tag** on `strapcn/ui`. Keep ordinary changes on the normal Git history. The original history reset was a one-time migration.
+
+### One-command release
+
+1. Review `git status -sb`, the changes since the last tag, and `Unreleased` in `CHANGELOG.md`. Reconcile the entries with the changes as described below. Include just the intended changes. Start from committed `main` or stage the reviewed files explicitly and append `--staged`. Unstaged tracked edits block the command. Untracked files stay out of the build and commit.
+2. Run **`bun run release <version> --publish`** in an interactive terminal. Accept either `vX.Y.Z` or `X.Y.Z` for a public release. When the npm trusted publisher below is configured, use **`bun run release <version> --publish --trusted`** instead. Do not run both. If npm requests browser approval in the local flow, open its prompt, alert the user promptly and leave codes and temporary links private.
+3. Monitor the command through the final production checks. Share the commit, CI, npm, GitHub release and site links. On failure report the last completed step. After checking the failure, rerun the same version from the same commit. The command checks existing npm bytes, drafts, uploads and tags before resuming. Never overwrite a mismatched artifact, move a tag or force-push.
+
+For a rehearsal use `bun run release <version> --dry-run` (also the default without `--publish`). It builds an isolated copy of the Git tree, updates the version, readmes, changelog, lockfile and ledger there, runs the verification suite, checks the npm tarball and tests the production Docker image. It does not commit, push, publish, tag or deploy. A real release repeats these checks and backs up the ZIP to `STRAPCN_RELEASE_STORE` or `~/Documents/GitHub-Backups/strapcn-releases`. Use Node 24, the pinned Bun version, Git, tar, Docker and Playwright Chromium. On Windows the command can use an installed Node 24 from NVM without switching the user's global version.
+
+### Optional unattended npm publishing
+
+The regular command uses the existing npm login and GitHub credentials from Git or `GH_TOKEN`. Trusted publishing removes the npm browser step without storing an npm token. Configure it once near a planned release, with the repository owner's authorization.
+
+- Protect the GitHub environment `npm` so deployments can come only from `main`. Use a GitHub login that can dispatch Actions and push releases.
+- In the npm settings for `strapcn`, add a [GitHub trusted publisher](https://docs.npmjs.com/trusted-publishers/) for owner `strapcn`, repository `ui`, workflow filename `npm-publish.yml`, environment `npm`. Enable direct `npm publish`. No separate dist-tag permission is needed. Complete the first real publish within npm's two-day setup window.
+- The manually dispatched workflow checks the successful CI run, commit, version and locally expected SHA-512. It publishes the CI tarball with OIDC. It never checks out or runs project code. The local command verifies the registry and jsDelivr before it creates a GitHub release and the Dokploy tag. Ordinary pushes cannot dispatch the publisher.
+
+### Release details and recovery
+
+The command performs the following steps. Use these details to investigate an interruption or recover a missing step. Keep the same verification gates when recovering manually.
 
 Use the version without a leading `v` for npm, jsDelivr and filenames. Substitute that number for `<version>` below. Only the Git tag gets the `v` prefix.
 
@@ -29,7 +49,7 @@ Use the version without a leading `v` for npm, jsDelivr and filenames. Substitut
 - Run `bun run release:record` from the root. It moves all pending entries to the new version with the release date in India, keeps an empty `Unreleased` heading, builds the site, records the SHA-256 of `apps/docs/public/downloads/strapcn-<version>.zip` in `releases/history.json` and writes `.cache/release/strapcn-<version>.md`. For a scheduled date run `bun run changelog:prepare YYYY-MM-DD` first. Set `STRAPCN_RELEASE_STORE` before recording to retain an external backup. Keep historical ZIPs and integrity hashes intact.
 - When an earlier ZIP is missing locally, the build checks GitHub, then the published site's `/downloads/` directory if the request fails. A checksum mismatch stops the build. Recover the original ZIP from the backup and keep the recorded digest unchanged.
 - On Windows, if Bun fails to launch Astro, run `bun run changelog:prepare`, `bun run build:assets` and `bun run generate` at the root, then `node node_modules/astro/bin/astro.mjs build` from `apps/docs`. After a successful build, return to the root and run `node scripts/record-release.mjs`.
-- Run `bun run verify` with Playwright Chromium installed. This includes `bun run release:pack`, which installs the tarball in an isolated consumer and writes `.cache/release/strapcn-<version>.tgz` and its `.sha512` receipt. Check the production Docker build and test the gallery, downloads, search and offline examples.
+- After `release:record`, run `bun run verify:source`, `bun run release:pack` and `bun run verify:site` with Playwright Chromium installed. This reuses the built site. CI and resumed releases run `bun run verify` with a fresh build. The pack step installs the tarball in an isolated consumer and writes `.cache/release/strapcn-<version>.tgz` and its `.sha512` receipt. Check the production Docker build and test the gallery, downloads, search and offline examples.
 - Review `git diff --check` and the staged changes. Include the version ledger, lockfile and tracked generated docs. Exclude secrets, build caches and unrelated files. Push the release commit to `main` normally and wait for GitHub CI to pass on that exact commit. Record its SHA for the release.
 
 ### 3. Publish npm and verify jsDelivr
