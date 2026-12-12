@@ -1180,6 +1180,13 @@ dialog [data-close] {
   }
 }
 @media (max-width: 23rem) {
+  /* Keep room for the menu when a theme uses a wider system font. */
+  .mast .wordmark {
+    font-size: 1.3rem;
+  }
+  .tools .action {
+    padding-inline: 0.55rem;
+  }
   .tools .action .glyph,
   .slider-count {
     display: none;

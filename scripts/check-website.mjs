@@ -127,6 +127,10 @@ async function checkWebsite({ routes, slug, name, source, fonts }) {
         await page.setViewportSize({ width, height: 800 });
         await go('');
         await fits('Home at ' + width);
+        if (slug === 'forma' && width === 320) {
+          await page.addStyleTag({ content: '.mast :is(.wordmark, .action) { letter-spacing: 0.04em }' });
+          await fits('Forma with wider type at 320px');
+        }
         if (slug === 'forma')
           assert.ok(
             await loc('.feature-copy').evaluate(
