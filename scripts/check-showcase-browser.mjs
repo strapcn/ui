@@ -164,6 +164,8 @@ export async function verifyShowcaseBrowser(origin) {
     ]) {
       await install.getByText(name, { exact: true }).click();
       const snippet = await install.locator('code:visible').textContent();
+      assert.ok(snippet.startsWith(`<!-- strapcn ${name} CSS -->\n<link`), name);
+      assert.ok(snippet.includes(`/>\n\n<!-- strapcn ${name} JavaScript -->\n<script`), name);
       assert.ok(snippet.includes('/' + stem + '.min.css"') && snippet.includes('/' + stem + '.min.js"'), name);
       await install.getByRole('button').click();
       assert.equal(await page.evaluate(() => window.copiedSnippet), snippet.trim());

@@ -63,6 +63,8 @@ if (repository && (section === 'components' || section === 'blocks') && slug) {
   const hasPage = existsSync(join(repoRoot, itemPath, 'page.mdx'));
   const viewPath = hasPage ? `${itemPath}/page.mdx` : itemPath;
   viewUrl = hasPage ? `${repository}/blob/main/${viewPath}` : `${repository}/tree/main/${viewPath}`;
+} else if (repository && pathname === 'resources/changelog') {
+  viewUrl = `${repository}/blob/main/CHANGELOG.md`;
 } else if (repository) {
   const base = `apps/docs/src/content/docs/${section}/${slug ?? 'index'}`;
   const source = [`${base}.md`, `${base}.mdx`].find((path) => existsSync(join(repoRoot, path))) ?? `${base}.md`;

@@ -219,7 +219,7 @@ try {
     }
     assert.ok(await html.evaluate((el) => el.scrollWidth > el.clientWidth));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    assert.match(await html.textContent(), /<link rel="stylesheet"[\s\S]+<\/script>/);
+    assert.match(await html.textContent(), /^<!-- strapcn Full CSS -->\n<link rel="stylesheet"[\s\S]+<\/script>/);
     await copyCode(blocks.first(), await html.textContent());
     const tree = await blocks.last().locator('pre').textContent();
     assert.match(
@@ -227,6 +227,25 @@ try {
       /^dist\/ +compiled CSS.*\ncomponents\/<name>\/ +fragments, runnable pages.*\nblocks\/<name>\/ +fragments, runnable pages/
     );
     await copyCode(blocks.last(), tree);
+  });
+  await test('CDN snippets copy labelled CSS and JavaScript with one blank line between them', async () => {
+    for (const [guide, names] of [
+      ['cdn', ['Full', 'Components', 'Lite']],
+      ['rtl', ['Full']]
+    ]) {
+      await page.goto(origin + '/guide/' + guide + '/');
+      const blocks = page.locator('main [data-strapcn-code-block]');
+      for (const [index, name] of names.entries()) {
+        const block = blocks.nth(index);
+        const snippet = await block.locator('pre').textContent();
+        const parts = snippet.split('\n\n');
+        assert.equal(parts.length, 2);
+        const direction = guide === 'rtl' ? ' (RTL)' : '';
+        assert.ok(parts[0].startsWith(`<!-- strapcn ${name} CSS${direction} -->\n<link rel="stylesheet"`));
+        assert.ok(parts[1].startsWith(`<!-- strapcn ${name} JavaScript -->\n<script defer`));
+        await copyCode(block, snippet);
+      }
+    }
   });
   await test('View Code copies only the active highlighted panel, including indentation', async () => {
     await page.goto(origin + '/components/code-block/');

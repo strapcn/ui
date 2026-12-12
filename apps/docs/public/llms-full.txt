@@ -1,7 +1,7 @@
 # strapcn full reference
 
-Install with npm install --save-exact strapcn@0.2.0
-jsDelivr: https://cdn.jsdelivr.net/npm/strapcn@0.2.0/dist/
+Install with npm install --save-exact strapcn@0.2.1
+jsDelivr: https://cdn.jsdelivr.net/npm/strapcn@0.2.1/dist/
 
 # Alert
 

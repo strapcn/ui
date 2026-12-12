@@ -1,7 +1,7 @@
 {
   "name": "strapcn-monorepo",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "strapcn — shadcn-inspired components and blocks for Bootstrap 6.",
   "license": "MIT",
   "author": "Azad Shaikh",
@@ -53,7 +53,7 @@
     "verify:admin": "node scripts/check-admin.mjs",
     "verify:website": "node scripts/check-website.mjs",
     "verify:theme-designer": "node scripts/check-theme-designer.mjs",
-    "verify": "bun run format:check && bun run verify:brand && bun run release:pack && bun run build && bun run verify:integrity && bun run verify:links && bun run verify:showcase && bun run verify:docs-meta && bun run verify:component-guides && bun run verify:mobile-header && bun run verify:admin && bun run verify:website && bun run verify:theme-designer && bun run verify:editions && bun run verify:catalog && bun run verify:history && bun run verify:edition-browser && bun run verify:parity-overlays && bun run verify:collapsible && bun run verify:launch-parity && bun run verify:component-parity",
+    "verify": "bun run format:check && bun run verify:brand && bun run verify:changelog && bun run release:pack && bun run build && bun run verify:integrity && bun run verify:links && bun run verify:showcase && bun run verify:docs-meta && bun run verify:component-guides && bun run verify:mobile-header && bun run verify:admin && bun run verify:website && bun run verify:theme-designer && bun run verify:editions && bun run verify:catalog && bun run verify:history && bun run verify:edition-browser && bun run verify:parity-overlays && bun run verify:collapsible && bun run verify:launch-parity && bun run verify:component-parity",
     "deploy:docs": "bun run build && npx wrangler pages deploy apps/docs/dist --project-name strapcn",
     "verify:editions": "bun scripts/check-editions.mjs",
     "verify:edition-browser": "node scripts/check-edition-browser.mjs",
@@ -63,12 +63,18 @@
     "verify:collapsible": "node scripts/check-collapsible.mjs",
     "verify:catalog": "node scripts/check-catalog.mjs",
     "verify:history": "node scripts/check-release-history.mjs",
+    "verify:changelog": "node scripts/changelog.mjs check && node --test scripts/check-changelog.mjs",
+    "changelog:add": "node scripts/changelog.mjs add",
+    "changelog:sync": "node scripts/changelog.mjs sync",
+    "changelog:prepare": "node scripts/changelog.mjs prepare",
+    "release:notes": "node scripts/changelog.mjs notes",
     "release:pack": "node scripts/package-release.mjs prepare",
     "release:publish": "node scripts/package-release.mjs publish",
-    "release:record": "bun run build && node scripts/record-release.mjs"
+    "release:record": "bun run changelog:prepare && bun run build && node scripts/record-release.mjs"
   },
   "devDependencies": {
     "playwright": "1.65.2",
-    "prettier": "^3.6.2"
+    "prettier": "^3.6.2",
+    "semver": "7.8.6"
   }
 }

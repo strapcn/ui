@@ -1,0 +1,46 @@
+# Changelog
+
+This file records notable changes to strapcn. It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+All 0.x versions are beta releases. The date for 0.1.0 marks the first public snapshot, before release tags were introduced.
+
+## [Unreleased]
+
+## [0.2.1] - 2026-12-13
+
+### Added
+
+- The changelog groups changes by type and supplies the full list of changes for each GitHub release.
+
+### Changed
+
+- The homepage and installation guides now label the CSS and JavaScript files separately. Copied snippets keep the HTML comments and a blank line between the tags.
+
+### Fixed
+
+- Self-hosted documentation builds now try the published site when GitHub cannot serve a previous release ZIP. The download must still match its recorded SHA-256 checksum.
+
+## [0.2.0] - 2026-12-13
+
+### Added
+
+- Install strapcn from npm or load Full, Components or Lite from a versioned jsDelivr URL.
+- Open 652 runnable examples in the full download or copy their original markup.
+- Browse ten website templates with individual blog indexes and articles, plus an admin dashboard. Each download includes local assets for offline use.
+- Preview templates in the theme designer and compare light and dark layouts.
+
+## [0.1.0] - 2026-12-12
+
+### Added
+
+- 95 components, including 27 AI element patterns.
+- 43 blocks for navigation, authentication and marketing.
+- 558 copyable examples across components and blocks.
+- CDN installation with integrity checks for CSS and JavaScript.
+- Light, dark and right-to-left layouts.
+- A full download with every component, block, example and license.
+
+[Unreleased]: https://github.com/strapcn/ui/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/strapcn/ui/releases/tag/v0.2.1
+[0.2.0]: https://github.com/strapcn/ui/releases/tag/v0.2.0
+[0.1.0]: https://strapcn.com/downloads/strapcn-0.1.0.zip

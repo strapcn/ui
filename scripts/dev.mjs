@@ -111,7 +111,7 @@ for (const [base, recursive] of sources) {
     watch(path.join(root, base), { recursive }, (event, name) => {
       if (!name) return;
       const rel = String(name).split(path.sep).join('/');
-      if (!recursive && !['catalog.mjs', 'build.mjs', 'package.json'].includes(rel)) return;
+      if (!recursive && !['catalog.mjs', 'build.mjs', 'package.json', 'CHANGELOG.md'].includes(rel)) return;
       const featureFolder = /^packages\/catalog\/(components|blocks)$/.test(base) && /^[\w-]+$/.test(rel);
       if (!/\.(?:js|mjs|scss|css|mdx?|json|html|webp)$/.test(rel) && !(event === 'rename' && featureFolder)) return;
       const docsOnly =

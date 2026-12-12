@@ -3,6 +3,8 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateHistory } from '../apps/docs/build/releases.mjs';
+import { parseChangelog, releaseNotes } from '../apps/docs/build/changelog.mjs';
+import { writeChanged } from '../apps/docs/build/files.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const { version } = JSON.parse(await readFile(path.join(root, 'packages/strapcn/package.json')));
@@ -13,6 +15,10 @@ const sha256 = createHash('sha256')
   .digest('hex');
 const ledger = path.join(root, 'releases/history.json');
 const history = validateHistory(JSON.parse(await readFile(ledger)));
+const log = parseChangelog(await readFile(path.join(root, 'CHANGELOG.md'), 'utf8'));
+if (log.releases[0].version !== version || log.pending.groups.size)
+  throw new Error('Run bun run changelog:prepare before building the release.');
+const notes = releaseNotes(log, version, sha256);
 const existing = history.find((r) => r.version === version);
 if (existing && existing.sha256 !== sha256)
   throw new Error('Release ' + version + ' was already recorded with different bytes.');
@@ -28,6 +34,9 @@ if (process.env.STRAPCN_RELEASE_STORE) {
 }
 if (!existing)
   await writeFile(ledger, JSON.stringify(validateHistory([...history, { version, sha256 }]), null, 2) + '\n');
+const notesPath = path.join(root, '.cache/release', 'strapcn-' + version + '.md');
+await writeChanged(notesPath, notes);
+console.log('GitHub release body written to ' + notesPath);
 console.log(
   'Recorded ' + name + ' at SHA-256 ' + sha256 + '. Attach this exact ZIP to the v' + version + ' GitHub release.'
 );

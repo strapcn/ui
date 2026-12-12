@@ -7,11 +7,14 @@ Bootstrap 6 and shadcn-inspired components and blocks for plain HTML, CMS and se
 This public beta ships browser assets. For a plain HTML page, add the following tags to the head.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/strapcn@0.2.0/dist/strapcn.min.css" />
-<script defer src="https://cdn.jsdelivr.net/npm/strapcn@0.2.0/dist/strapcn.min.js"></script>
+<!-- strapcn Full CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/strapcn@0.2.1/dist/strapcn.min.css" />
+
+<!-- strapcn Full JavaScript -->
+<script defer src="https://cdn.jsdelivr.net/npm/strapcn@0.2.1/dist/strapcn.min.js"></script>
 ```
 
-To install the same files locally, run `npm install --save-exact strapcn@0.2.0` and copy the assets you need from `node_modules/strapcn/dist/`. The script runs in the browser and exposes `window.strapcn`.
+To install the same files locally, run `npm install --save-exact strapcn@0.2.1` and copy the assets you need from `node_modules/strapcn/dist/`. The script runs in the browser and exposes `window.strapcn`.
 
 ## Editions
 

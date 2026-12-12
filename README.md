@@ -4,7 +4,7 @@ strapcn is a collection of shadcn-inspired components and blocks for **Bootstrap
 
 The product is **CDN-first and copy-paste**:
 
-- Load an exact npm release from jsDelivr or install locally with `npm install --save-exact strapcn@0.2.0`.
+- Load an exact npm release from jsDelivr or install locally with `npm install --save-exact strapcn@0.2.1`.
 - No Node.js or build step in the consuming project.
 - Copy the versioned CSS and JavaScript from the [CDN guide](https://strapcn.com/guide/cdn/) or self-host the files from the full ZIP.
 - Components and blocks are copied into plain HTML, PHP, CMS or static pages.
@@ -15,8 +15,11 @@ The product is **CDN-first and copy-paste**:
 ## Quick start
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/strapcn@0.2.0/dist/strapcn.min.css" />
-<script defer src="https://cdn.jsdelivr.net/npm/strapcn@0.2.0/dist/strapcn.min.js"></script>
+<!-- strapcn Full CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/strapcn@0.2.1/dist/strapcn.min.css" />
+
+<!-- strapcn Full JavaScript -->
+<script defer src="https://cdn.jsdelivr.net/npm/strapcn@0.2.1/dist/strapcn.min.js"></script>
 ```
 
 See [strapcn on npm](https://www.npmjs.com/package/strapcn) for package files. Each downloaded example includes a ready-to-open page in `pages/` and the original fragment in `examples/`. The pages and all template ZIPs use jsDelivr when served. Opening a file directly uses the bundled assets.
@@ -87,11 +90,13 @@ See [Self-host the docs](docs/self-hosting.md) for Docker Compose, Dokploy, and 
 
 ## Publishing
 
+Record user-facing changes in the [changelog](https://github.com/strapcn/ui/blob/main/CHANGELOG.md) under `Unreleased`. Follow the [release process](https://github.com/strapcn/ui/blob/main/AGENTS.md#releasing-strapcn) for npm, jsDelivr and Dokploy.
+
 Set `strapcn.site.repository` in the root `package.json` to the public GitHub repository URL to enable source links and restore published release downloads. Set the npm repository and issue URLs in `packages/strapcn/package.json` before publishing the package.
 
 From the repository root, run `bun run release:pack`. npm's prepack hook builds all editions and verifies the dist inventory. The release command installs the resulting tarball in an isolated consumer, checks its files against the build, and writes a SHA-512 receipt in `.cache/release/`. To publish that verified tarball with the `next` tag, run `bun run release:publish`.
 
-Run `bun run release:record` for a release candidate to build its reproducible download and pin its SHA-256 in `releases/history.json`. Attach the exact `apps/docs/public/downloads/strapcn-<version>.zip` to the GitHub release tagged `v<version>` and commit the history entry. A fresh production docs build restores each recorded ZIP and its versioned CDN assets. The original 0.1.0 ZIP in `releases/archives/` preserves legacy integrity-pinned URLs. Set `STRAPCN_RELEASE_STORE` to a directory of the same versioned ZIPs to build offline. Once a version is recorded, change the package version before shipping different contents. Verify the pinned CDN pairs after publication.
+After bumping the version, run `bun run release:record` to move the pending changes into the new release, build the download and pin its SHA-256 in `releases/history.json`. Use the complete contents of `.cache/release/strapcn-<version>.md` as the GitHub release notes. Attach the exact `apps/docs/public/downloads/strapcn-<version>.zip` to the GitHub release tagged `v<version>` and commit the history entry. A fresh production docs build restores each recorded ZIP and its versioned CDN assets. The original 0.1.0 ZIP in `releases/archives/` preserves legacy integrity-pinned URLs. Set `STRAPCN_RELEASE_STORE` to a directory of the same versioned ZIPs to build offline. Once a version is recorded, change the package version before shipping different contents. Verify the pinned CDN pairs after publication.
 
 ## License
 

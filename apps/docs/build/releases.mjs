@@ -32,7 +32,13 @@ async function mirror(dir, entries) {
   await prune(dir, keep);
 }
 
-async function restore({ version, sha256 }, { rootDir, publicDir, store, repository }) {
+async function downloadArchive(url) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(45000) });
+  if (!res.ok) throw new Error('Could not restore ' + url + ' (HTTP ' + res.status + ')');
+  return Buffer.from(await res.arrayBuffer());
+}
+
+async function restore({ version, sha256 }, { rootDir, publicDir, store, repository, siteUrl }) {
   const file = filename(version);
   const archivePath = path.join(publicDir, 'downloads', file);
   // The original beta predates npm and has no GitHub release.
@@ -44,10 +50,16 @@ async function restore({ version, sha256 }, { rootDir, publicDir, store, reposit
       throw new Error('Set strapcn.site.repository or provide STRAPCN_RELEASE_STORE to restore ' + file + '.');
     }
     const url = repository + '/releases/download/v' + version + '/' + file;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('Could not restore ' + url + ' (HTTP ' + res.status + ')');
-    bytes = Buffer.from(await res.arrayBuffer());
+    try {
+      bytes = await downloadArchive(url);
+    } catch (error) {
+      if (!siteUrl) throw error;
+      const mirror = new URL('/downloads/' + file, siteUrl);
+      console.warn('GitHub download unavailable for ' + file + '. Checking ' + mirror + '.');
+      bytes = await downloadArchive(mirror);
+    }
   }
+  // Reject a checksum mismatch from any source before unpacking or mirroring the ZIP.
   if (digest(bytes) !== sha256) throw new Error('Archive checksum mismatch: ' + file);
   const zip = await JSZip.loadAsync(bytes);
   const assets = [];
@@ -78,13 +90,14 @@ export async function materializeReleases({
   buildZip,
   historyFile = path.join(rootDir, 'releases/history.json'),
   store = process.env.STRAPCN_RELEASE_STORE,
-  repository
+  repository,
+  siteUrl
 }) {
   if (!safeVersion.test(version)) throw new Error('Invalid package version: ' + version);
   const history = validateHistory(JSON.parse(await readFile(historyFile, 'utf8')));
   if (!dev) {
     for (const release of history.filter((r) => r.version !== version))
-      await restore(release, { rootDir, publicDir, store, repository });
+      await restore(release, { rootDir, publicDir, store, repository, siteUrl });
   }
   const entries = [];
   for (const e of await readdir(distDir, { recursive: true, withFileTypes: true })) {

@@ -16,7 +16,7 @@ COPY packages/ packages/
 COPY releases/ releases/
 COPY scripts/check-links.mjs scripts/verify-integrity.mjs scripts/
 COPY docker/write-bunny-warmup-list.mjs docker/
-COPY LICENSE README.md THIRD_PARTY_NOTICES.md ./
+COPY CHANGELOG.md LICENSE README.md THIRD_PARTY_NOTICES.md ./
 
 ENV NODE_ENV=production ASTRO_TELEMETRY_DISABLED=1
 RUN bun run build \

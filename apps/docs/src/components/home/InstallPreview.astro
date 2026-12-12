@@ -5,16 +5,20 @@ import catalog from '../../data/catalog.json';
 const editions = (['full', 'components', 'lite'] as const).map(id => {
   const { stem, css, js } = catalog.editions[id];
   const url = catalog.baseUrl + '/' + stem;
-  const snippet = `<link rel="stylesheet"
+  const name = id[0].toUpperCase() + id.slice(1);
+  const snippet = `<!-- strapcn ${name} CSS -->
+<link rel="stylesheet"
   href="${url}.min.css" />
 
+<!-- strapcn ${name} JavaScript -->
 <script defer
   src="${url}.min.js"></script>`;
   return {
-    id, name: id[0].toUpperCase() + id.slice(1),
+    id, name,
     size: ((css.gzip + js.gzip) / 1024).toFixed(1),
-    tokens: snippet.split(/("[^"]*"|link|script|rel|href|defer|src)/g).map((part, index) => {
+    tokens: snippet.split(/(<!--.*?-->|"[^"]*"|link|script|rel|href|defer|src)/g).map((part, index) => {
       if (index % 2 === 0) return { text: part };
+      if (part.startsWith('<!--')) return { type: 'comment', text: part };
       if (part.startsWith('"')) {
         const split = part.lastIndexOf('/') + 1;
         return { type: 'value', text: part.slice(0, split) || part, file: split ? part.slice(split) : '' };
@@ -157,6 +161,7 @@ const editions = (['full', 'components', 'lite'] as const).map(id => {
     padding: 0;
   }
   pre { padding-block: clamp(1.5rem, 5cqi, 2.5rem); }
+  .comment { color: var(--dim); }
   .tag { color: #ff99b3; }
   .attr { color: #bdb2ff; }
   .value { color: #91e4ce; }

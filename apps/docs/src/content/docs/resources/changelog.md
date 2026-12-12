@@ -1,22 +1,52 @@
 ---
 title: Changelog
-description: Public release notes for strapcn.
+description: Release dates, changes and downloads for strapcn.
+editUrl: https://github.com/strapcn/ui/edit/main/CHANGELOG.md
+lastUpdated: false
+tableOfContents:
+  maxHeadingLevel: 2
 ---
 
-All v0.x releases are beta releases. v1.0 will be the first production release.
+<!-- Generated from CHANGELOG.md. Edit the root changelog and run bun run changelog:sync. -->
+
+All 0.x versions of strapcn are beta releases.
+
+## 0.2.1
+
+2026-12-13 · [GitHub release](https://github.com/strapcn/ui/releases/tag/v0.2.1)
+
+### Added
+
+- The changelog groups changes by type and supplies the full list of changes for each GitHub release.
+
+### Changed
+
+- The homepage and installation guides now label the CSS and JavaScript files separately. Copied snippets keep the HTML comments and a blank line between the tags.
+
+### Fixed
+
+- Self-hosted documentation builds now try the published site when GitHub cannot serve a previous release ZIP. The download must still match its recorded SHA-256 checksum.
 
 ## 0.2.0
 
-- Install strapcn from npm or use a pinned jsDelivr link for Full, Components or Lite.
-- Open any of 652 example pages in the full download or copy the original markup.
-- Browse ten website templates with individual blogs and one admin dashboard. Each ZIP includes local assets for offline use.
-- Preview templates in the theme designer and compare their layouts in light and dark mode.
+2026-12-13 · [GitHub release](https://github.com/strapcn/ui/releases/tag/v0.2.0)
+
+### Added
+
+- Install strapcn from npm or load Full, Components or Lite from a versioned jsDelivr URL.
+- Open 652 runnable examples in the full download or copy their original markup.
+- Browse ten website templates with individual blog indexes and articles, plus an admin dashboard. Each download includes local assets for offline use.
+- Preview templates in the theme designer and compare light and dark layouts.
 
 ## 0.1.0
+
+2026-12-12 · First public snapshot · [Download ZIP](https://strapcn.com/downloads/strapcn-0.1.0.zip)
+
+### Added
 
 - 95 components, including 27 AI element patterns.
 - 43 blocks for navigation, authentication and marketing.
 - 558 copyable examples across components and blocks.
-- CDN-first CSS and JavaScript with SRI hashes.
-- Light, dark and RTL support.
-- Full-bundle download with every component, block, example and license.
+- CDN installation with integrity checks for CSS and JavaScript.
+- Light, dark and right-to-left layouts.
+- A full download with every component, block, example and license.

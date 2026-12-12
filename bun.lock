@@ -7,11 +7,12 @@
       "devDependencies": {
         "playwright": "1.65.2",
         "prettier": "^3.6.2",
+        "semver": "7.8.6",
       },
     },
     "apps/docs": {
       "name": "@strapcn/docs",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "dependencies": {
         "@astrojs/starlight": "^0.43.2",
         "astro": "^7.5.1",
@@ -31,7 +32,7 @@
     },
     "packages/catalog": {
       "name": "@strapcn/catalog",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "devDependencies": {
         "@floating-ui/dom": "^1.8.0",
         "bootstrap": "6.0.0-alpha.2",
@@ -39,7 +40,7 @@
     },
     "packages/strapcn": {
       "name": "strapcn",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "devDependencies": {
         "@floating-ui/dom": "^1.8.0",
         "bootstrap": "6.0.0-alpha.2",

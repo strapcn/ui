@@ -36,8 +36,12 @@ try {
   assert.equal(await readFile(path.join(publicDir, 'cdn/1.1.0/strapcn.min.css'), 'utf8'), 'current');
   const remoteOutput = path.join(root, 'fresh-hosted-deployment');
   const requests = [];
+  let corruptMirror = false;
   const host = createServer((req, res) => {
     requests.push(req.url);
+    if (req.url.startsWith('/unavailable/')) return res.writeHead(503).end();
+    if (req.url.startsWith('/wrong/') || (corruptMirror && req.url.startsWith('/downloads/')))
+      return res.writeHead(200).end('wrong bytes');
     res.writeHead(200, { 'content-type': 'application/zip' }).end(old);
   });
   await new Promise((resolve, reject) => host.once('error', reject).listen(0, '127.0.0.1', resolve));
@@ -51,6 +55,22 @@ try {
     assert.deepEqual(requests, ['/releases/download/v1.0.0/' + name]);
     assert.deepEqual(await readFile(path.join(remoteOutput, 'downloads', name)), old);
     assert.equal(await readFile(path.join(remoteOutput, 'cdn/1.0.0/strapcn.min.js'), 'utf8'), 'old');
+    const siteUrl = 'http://127.0.0.1:' + host.address().port;
+    const fallback = { ...opts, store: null, siteUrl, repository: siteUrl + '/unavailable' };
+    const mirrored = path.join(root, 'mirror');
+    await materializeReleases({ ...fallback, publicDir: mirrored });
+    assert.deepEqual(requests.slice(1), ['/unavailable/releases/download/v1.0.0/' + name, '/downloads/' + name]);
+    assert.deepEqual(await readFile(path.join(mirrored, 'downloads', name)), old);
+    await assert.rejects(
+      materializeReleases({ ...fallback, repository: siteUrl + '/wrong', publicDir: path.join(root, 'bad-primary') }),
+      /checksum mismatch/
+    );
+    assert.equal(requests.at(-1), '/wrong/releases/download/v1.0.0/' + name);
+    corruptMirror = true;
+    await assert.rejects(
+      materializeReleases({ ...fallback, publicDir: path.join(root, 'bad-mirror') }),
+      /checksum mismatch/
+    );
   } finally {
     await new Promise((resolve) => host.close(resolve));
   }
@@ -59,7 +79,9 @@ try {
   await writeFile(path.join(publicDir, 'downloads', name), old);
   await writeFile(historyFile, JSON.stringify([{ version: '1.1.0', sha256: sha256(old) }]));
   await assert.rejects(materializeReleases(opts), /has changed/);
-  console.log('Fresh two-version deployment, archived block URLs and immutable ZIP checks passed.');
+  console.log(
+    'Fresh two-version deployment, GitHub and mirror downloads, archived blocks and immutable ZIP checks passed.'
+  );
 } finally {
   await rm(root, { recursive: true, force: true });
 }
