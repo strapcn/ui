@@ -1,0 +1,27 @@
+<button class="btn-outline theme-primary" type="button" data-bs-toggle="drawer" data-bs-target="#route-drawer">
+  Open route details
+</button>
+<dialog
+  class="drawer drawer-bottom"
+  id="route-drawer"
+  style="--bs-drawer-height: 24rem"
+  aria-labelledby="route-drawer-title"
+  aria-describedby="route-drawer-description"
+>
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="route-drawer-title">Route details</h2>
+    <p class="drawer-description" id="route-drawer-description">
+      Reception → Workshop → Library. Review the stops before dispatch.
+    </p>
+    <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close route details"></button>
+  </div>
+  <div class="drawer-body">
+    <p>Reception → Workshop → Library</p>
+    <a href="/components/nav/">Explore navigation</a
+    ><button class="btn-outline theme-primary" type="button" data-bs-dismiss="drawer">Return to guide</button>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn-solid theme-primary" type="button" data-bs-dismiss="drawer">Save changes</button>
+    <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="drawer">Cancel</button>
+  </div>
+</dialog>

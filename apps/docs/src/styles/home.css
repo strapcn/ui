@@ -1,0 +1,426 @@
+/* Starlight renders the hero and the rest of the homepage inside one container. */
+.main-frame:has(.home-hero) {
+  --home-width: 87rem;
+}
+
+main > .content-panel:has(.home-hero) {
+  --sl-content-width: var(--home-width);
+  padding-block: 0;
+  overflow: clip;
+}
+
+main > .content-panel:has(.home-hero) > .sl-container {
+  margin-inline: auto;
+}
+
+.home-hero {
+  clip-path: inset(-1rem -100vw 0);
+}
+
+.home-hero #_top {
+  scroll-margin-block-start: 45rem;
+}
+
+.home-page {
+  --muted: color-mix(in srgb, var(--docs-fg-muted) 75%, var(--docs-fg));
+  --section-space: clamp(4.5rem, 7vw, 7.5rem);
+  color: var(--docs-fg);
+}
+
+.home-page :where(h2, h3, p, pre, figure, details, summary) {
+  margin: 0;
+}
+
+.home-section {
+  --tone: var(--docs-ink);
+  position: relative;
+  isolation: isolate;
+  padding-block: var(--section-space);
+  border-top: 1px solid var(--docs-border);
+}
+
+.home-container {
+  margin-inline: auto;
+}
+
+.home-split {
+  display: grid;
+  grid-template-columns: minmax(0, 39fr) minmax(0, 56fr);
+  gap: 5%;
+  align-items: center;
+}
+
+.home-split > * {
+  min-width: 0;
+}
+
+.home-split.reverse {
+  grid-template-columns: minmax(0, 56fr) minmax(0, 39fr);
+}
+
+.home-split.reverse .home-copy {
+  order: 1;
+}
+
+.home-copy {
+  container-type: inline-size;
+}
+
+.home-page .lucide {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke-width: 1.8;
+}
+
+.home-label {
+  display: flex;
+  gap: 0.875rem;
+  align-items: center;
+  margin-bottom: 1.75rem;
+  font-size: 0.9375rem;
+  font-weight: 580;
+  letter-spacing: -0.015em;
+}
+
+.home-label > span {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.4rem;
+  border: 1px solid var(--docs-border-strong);
+  border-radius: 0.75rem;
+  background: linear-gradient(var(--docs-bg), var(--docs-bg-muted));
+  color: var(--tone);
+  box-shadow:
+    inset 0 -3px 0 var(--docs-bg),
+    0 3px 0 var(--docs-border-strong),
+    0 7px 10px -4px #1111;
+}
+
+.home-label .lucide {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.home-page h2 {
+  color: inherit;
+  font-size: clamp(2.75rem, 4.6vw, 4.125rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.home-copy h2 {
+  font-size: clamp(2.3rem, 12cqi, 4.125rem);
+}
+
+.home-page h2 em {
+  color: var(--tone);
+  font-style: normal;
+}
+
+.home-copy p,
+.library-heading p {
+  font-size: clamp(1rem, 1.3vw, 1.1875rem);
+  line-height: 1.65;
+  letter-spacing: -0.015em;
+  color: var(--muted);
+  max-width: 27em;
+  margin-block-start: 1.375rem;
+  text-wrap: pretty;
+}
+
+.home-copy p a {
+  color: var(--docs-fg);
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.home-copy code {
+  font-size: 0.9em;
+  color: var(--docs-fg);
+}
+
+.home-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+  margin-block-start: 2rem;
+}
+
+.home-button,
+.home-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.94rem;
+  line-height: 1.25;
+  font-weight: 550;
+  color: var(--docs-fg);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-button {
+  justify-content: center;
+  padding-inline: 1.15rem;
+  background: var(--docs-bg);
+  border: 1px solid var(--docs-border-strong);
+  border-radius: 0.75rem;
+  box-shadow: var(--docs-shadow);
+}
+
+.home-button:hover {
+  background: var(--docs-bg-muted);
+}
+
+.home-button.primary {
+  background: var(--docs-fg);
+  color: var(--docs-bg);
+  border-color: var(--docs-fg);
+}
+
+.home-button.primary:hover {
+  background: color-mix(in srgb, var(--docs-fg), var(--docs-bg) 14%);
+}
+
+.home-link {
+  padding-inline: 0.5rem;
+}
+
+.home-link .lucide {
+  width: 1rem;
+  height: 1rem;
+}
+
+.home-link:hover,
+.home-copy p a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+
+.home-page :is(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 4px;
+}
+
+.home-designer::before,
+.home-install::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse, color-mix(in oklab, var(--tone) 24%, transparent), transparent 69%);
+}
+
+.home-designer::before {
+  inset: 0 -18% 0 35%;
+}
+
+.home-install::before {
+  inset: 0 35% 0 -18%;
+}
+
+.library-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+}
+
+.library-heading p {
+  max-width: 24em;
+  margin: 0;
+}
+
+.home-faq {
+  align-items: start;
+}
+
+.home-faq .home-link {
+  padding: 0;
+  margin-right: 0.875rem;
+}
+
+.home-questions details {
+  border-bottom: 1px solid var(--docs-border);
+}
+
+.home-questions summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 1.4rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 570;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  letter-spacing: -0.024em;
+  line-height: 1.4;
+}
+
+.home-questions details:first-child summary {
+  padding-top: 0.25rem;
+}
+
+.home-questions summary::-webkit-details-marker {
+  display: none;
+}
+
+.home-questions summary span {
+  flex: none;
+  padding: 0.45rem;
+  background: var(--docs-bg-muted);
+  border-radius: 50%;
+}
+
+.home-questions summary:hover,
+.home-questions details[open] summary {
+  color: var(--tone);
+}
+
+.home-questions details[open] summary span {
+  background: var(--tone);
+  color: var(--docs-bg);
+}
+
+.home-questions details[open] summary svg {
+  transform: rotate(45deg);
+}
+
+.home-questions p {
+  max-width: 44rem;
+  padding-inline-end: 2rem;
+  padding-bottom: 1.5rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-questions summary svg,
+  .home-button .lucide,
+  .home-link .lucide {
+    transition: transform 0.2s ease;
+  }
+  .home-button:hover .lucide-arrow-right,
+  .home-link:hover .lucide-arrow-right {
+    transform: translateX(3px);
+  }
+}
+
+@media (max-width: 72rem) {
+  .home-button {
+    padding-inline: 0.9rem;
+  }
+  .home-copy .home-actions {
+    gap: 0.5rem;
+  }
+  .home-link {
+    padding-inline: 0.25rem;
+  }
+}
+
+@media (max-width: 60rem) {
+  .main-frame:has(.home-hero) {
+    --home-width: 46rem;
+  }
+
+  .home-split,
+  .home-split.reverse {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .home-split.reverse .home-copy {
+    order: 0;
+  }
+
+  .home-copy,
+  .library-heading {
+    text-align: center;
+  }
+
+  .home-page h2 {
+    font-size: clamp(2.25rem, 8vw, 3.5rem);
+  }
+
+  .home-label,
+  .home-actions {
+    justify-content: center;
+  }
+
+  .home-copy p,
+  .library-heading p {
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+
+  .home-label {
+    margin-bottom: 1.5rem;
+  }
+
+  .home-copy br {
+    display: none;
+  }
+
+  .home-copy em {
+    white-space: nowrap;
+  }
+
+  .library-heading {
+    display: block;
+  }
+  .library-heading p {
+    margin-top: 1rem;
+  }
+
+  .home-designer::before,
+  .home-install::before {
+    inset: 30% -10% 0;
+  }
+  .home-faq .home-actions {
+    gap: 1.5rem;
+  }
+  .home-faq .home-link {
+    margin: 0;
+  }
+}
+
+@media (max-width: 35rem) {
+  .home-page {
+    --section-space: 3.5rem;
+  }
+  .home-button,
+  .home-link {
+    font-size: 0.85rem;
+  }
+  .home-actions {
+    margin-top: 1.35rem;
+    gap: 0.5rem;
+  }
+  .home-button,
+  .home-link {
+    min-height: 2.6rem;
+  }
+  .home-button {
+    padding-inline: 0.875rem;
+  }
+  .home-copy p {
+    margin-top: 1rem;
+  }
+  .home-questions p {
+    padding-inline-end: 0;
+  }
+}
+
+@media (max-width: 25rem) {
+  .home-actions .home-button {
+    padding-inline: 0.7rem;
+  }
+}

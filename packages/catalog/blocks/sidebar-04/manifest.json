@@ -1,0 +1,42 @@
+{
+  "name": "sidebar-04",
+  "type": "block",
+  "title": "Sidebar 04",
+  "description": "Floating navigation sidebar. A floating documentation sidebar with nested links and an inset content area.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn Full CSS", "strapcn Full JavaScript"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/sidebar-04",
+    "preview": "/previews/blocks/sidebar-04.html",
+    "previewHeight": 640,
+    "order": 24
+  },
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "html": "examples/default.html",
+      "preview": {
+        "legacyPath": true,
+        "align": "center",
+        "height": 640,
+        "demo": "sidebar"
+      }
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "family": "documentation-sidebar",
+    "legacyAssets": true
+  },
+  "overview": {
+    "summary": "floating navigation with an inset content area.",
+    "order": 14
+  }
+}

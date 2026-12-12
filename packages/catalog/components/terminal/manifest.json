@@ -1,0 +1,55 @@
+{
+  "name": "terminal",
+  "type": "component",
+  "title": "Terminal",
+  "description": "Show a command the agent runs, with its output as it streams.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/terminal",
+    "order": 88
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "usage",
+      "title": "Usage",
+      "html": "examples/usage.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "exit-code",
+      "title": "Exit Code",
+      "html": "examples/exit-code.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "open-while-running",
+      "title": "Open While Running",
+      "html": "examples/open-while-running.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "requires": ["components/code-block"]
+  },
+  "overview": {
+    "summary": "command output and exit status."
+  }
+}

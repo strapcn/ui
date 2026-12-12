@@ -1,0 +1,72 @@
+{
+  "name": "spinner",
+  "type": "component",
+  "title": "Spinner",
+  "description": "Pair a native loading indicator with meaningful status text.",
+  "categories": ["feedback"],
+  "requirements": ["strapcn base CSS"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/components/spinner",
+    "previewHeight": 380,
+    "order": 9
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html"
+    },
+    {
+      "id": "button",
+      "title": "Button",
+      "html": "examples/button.html"
+    },
+    {
+      "id": "badge",
+      "title": "Badge",
+      "html": "examples/badge.html"
+    },
+    {
+      "id": "input-group",
+      "title": "Input Group",
+      "html": "examples/input-group.html"
+    },
+    {
+      "id": "empty",
+      "title": "Empty",
+      "html": "examples/empty.html"
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "spinner",
+    "bootstrap": ["spinner"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 590
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "loading indicators with status text."
+  }
+}

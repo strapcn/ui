@@ -1,0 +1,55 @@
+{
+  "name": "plan",
+  "type": "component",
+  "title": "Plan",
+  "description": "Show the steps an agent plans to take and how far it has got.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/plan",
+    "order": 79
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "usage",
+      "title": "Usage",
+      "html": "examples/usage.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "details",
+      "title": "Details",
+      "html": "examples/details.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "progress",
+      "title": "Progress",
+      "html": "examples/progress.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "requires": ["components/trace"]
+  },
+  "overview": {
+    "summary": "ordered steps with progress."
+  }
+}

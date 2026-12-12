@@ -1,0 +1,42 @@
+{
+  "name": "login-02",
+  "type": "block",
+  "title": "Login 02",
+  "description": "A standalone email and password form beside a cover image.",
+  "categories": ["authentication"],
+  "requirements": ["strapcn Full CSS", "strapcn Full JavaScript"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/login-02",
+    "preview": "/previews/blocks/login-02.html",
+    "previewHeight": 640,
+    "order": 2
+  },
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "html": "examples/default.html",
+      "preview": {
+        "legacyPath": true,
+        "align": "center",
+        "height": 640,
+        "demo": "authentication"
+      }
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "family": "login",
+    "legacyAssets": true
+  },
+  "overview": {
+    "summary": "a split login page with a cover image.",
+    "order": 2
+  }
+}

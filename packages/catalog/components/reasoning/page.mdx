@@ -1,0 +1,83 @@
+---
+title: 'Reasoning'
+description: 'Show the agent’s thinking as a line that opens while it streams.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Reasoning is a line for the agent's thinking. It reads “Thinking” and opens while the model works, then reads “Thought” and closes when it finishes. The thinking itself sits inside, pre-wrapped, and the line can show how long it took.
+
+It is built with [Trace](/components/trace). The same row shows reasoning, tool calls and sources, so a long turn reads as one sequence.
+
+## Usage
+
+Use a collapsible trace row. Put the state in the title and the streamed text in `.strapcn-trace-content`. `.strapcn-trace-text` keeps the line breaks the model produced.
+
+<Example name="reasoning" id="usage" />
+
+Some models return an empty reasoning part before any text arrives. Render that as a plain `.strapcn-trace-line` with a running status, not as an empty disclosure.
+
+## Duration
+
+The AI SDK does not time reasoning. Measure it on the server, send it as message metadata, and put the result in `.strapcn-trace-description` after the title.
+
+<Example name="reasoning" id="duration" />
+
+The description is supplementary. The reader can still understand the row when the duration is missing.
+
+## States
+
+While text streams, set `data-status="running"` and title the row “Thinking”. A streaming application appends text to the content and updates the row when it finishes. This static example shows the row in its open, running state.
+
+<Example name="reasoning" id="states" />
+
+The row opens while the model thinks and closes when it finishes, unless the reader has opened or closed it. That choice then wins for the rest of the message.
+
+## AI SDK
+
+Render each `reasoning` part as a line:
+
+- Start with a plain `.strapcn-trace-line` titled “Thinking”. There is nothing to open before text arrives.
+- When text arrives, switch to a `details` row, set `data-status="running"` and keep it open while the part streams.
+- Remove the status and title it “Thought” when the part finishes. Add the duration if the application measured it.
+- Render several reasoning parts as several lines in the same trace.
+- Keep the text in `.strapcn-trace-text` so the model's line breaks survive.
+
+## Accessibility
+
+- The row is a native `details` element, so it has an expanded state and keyboard behavior without JavaScript.
+- “Thinking” and “Thought” are the accessible names. The icon is decorative.
+- While running, the title changes as well as its color and shimmer, so the state does not depend on motion.
+- The streamed text is plain text in the content region. Do not put interactive controls inside it.
+- A duration in `.strapcn-trace-description` is optional context, not the only way to understand the row.
+- The shimmer and spinner stop under reduced motion and forced colors.
+
+## Composition
+
+```text
+Reasoning
+└── Trace
+    └── details.strapcn-trace-entry
+        ├── summary.strapcn-trace-trigger
+        │   └── TraceLine
+        │       ├── TraceIcon
+        │       ├── TraceTitle
+        │       ├── TraceDescription (optional)
+        │       └── TraceChevron
+        └── TraceContent
+            └── TraceText
+```
+
+| Part                         | Contract                                                 |
+| ---------------------------- | -------------------------------------------------------- |
+| `.strapcn-trace`             | The list that holds one or more reasoning parts.         |
+| `.strapcn-trace-entry`       | Native `details`. Add `open` to start expanded.          |
+| `.strapcn-trace-trigger`     | The `summary` that owns the keyboard and expanded state. |
+| `.strapcn-trace-line`        | The row. `data-status="running"` while the part streams. |
+| `.strapcn-trace-title`       | “Thinking” while running, “Thought” when done.           |
+| `.strapcn-trace-description` | The measured duration, such as `12s`.                    |
+| `.strapcn-trace-content`     | The region that holds the reasoning text.                |
+| `.strapcn-trace-text`        | Pre-wrapped text that keeps the model's line breaks.     |
+
+For the full line contract, see [Trace](/components/trace).

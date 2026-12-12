@@ -1,0 +1,62 @@
+---
+title: 'File Tree'
+description: 'Show the files an agent changed as a folder tree.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A file tree shows the files the agent changed, grouped into folders you can open. Each folder is a native `details` element; each file is a button. Use a tree for a group of changed files, and a [Trace](/components/trace) line for a single file the agent read or edited.
+
+## Basic
+
+Add `.strapcn-file-tree` to the `.strapcn-trace` wrapper for the indented, 28px rows. Render folders and files with nested lists. The summary opens its folder with Enter and Space.
+
+<Example name="file-tree" id="basic" />
+
+## Nested folders
+
+Nest a list inside each open folder. Keep each level indented with the same spacing, and put the change count beside the file name.
+
+<Example name="file-tree" id="nested-folders" />
+
+## Selected file
+
+Mark the file the reader is viewing with `aria-current="true"` and a quiet surface. The state is announced and does not depend on the highlight alone.
+
+<Example name="file-tree" id="selected-file" />
+
+## Accessibility
+
+- Each folder is a native `details` element and each summary is its keyboard-operable trigger. Enter and Space open and close the folder.
+- Nested lists preserve the parent–child relationship, so a screen reader can report the tree structure.
+- File rows are buttons. The file name is the accessible name; keep the icon decorative with `aria-hidden="true"`.
+- The selected file uses `aria-current="true"` in addition to the background. Do not rely on color alone.
+- Change counts such as “+12 −3” are visible text. They do not replace the file name.
+- A closed folder hides its files from the accessibility tree without removing them from the document.
+
+## Composition
+
+```text
+File tree
+└── ul
+    └── li
+        └── details (folder)
+            ├── summary (folder trigger)
+            └── ul (children)
+                ├── li > details (nested folder)
+                └── li > button (file)
+```
+
+| Part                         | Contract                                                                          |
+| ---------------------------- | --------------------------------------------------------------------------------- |
+| `.strapcn-trace`             | Sets the shared font, gap and line layout for the tree.                           |
+| `.strapcn-trace-entry`       | A folder `details` element. Add `open` to start expanded.                         |
+| `.strapcn-trace-trigger`     | The folder summary or the file button. It supplies focus and activation behavior. |
+| `.strapcn-trace-chevron`     | Decorative folder chevron; it rotates when the folder opens.                      |
+| `.strapcn-trace-icon`        | Decorative folder or file icon.                                                   |
+| `.strapcn-trace-title`       | The folder or file name. It truncates on narrow screens.                          |
+| `.strapcn-trace-description` | Optional file count or diff stat.                                                 |
+| `.bg-1`                      | The selected file surface, paired with `aria-current="true"`.                     |
+
+The selection is visual state only. The application opens the file and renders its contents when a file button is activated.

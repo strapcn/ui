@@ -1,0 +1,57 @@
+{
+  "name": "about-us",
+  "type": "block",
+  "title": "About Us",
+  "description": "Introduce the team, story and mission behind the product.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "split-story-with-values",
+      "title": "Split story with values",
+      "html": "examples/split-story-with-values.html",
+      "preview": {
+        "height": 640,
+        "align": "start"
+      }
+    },
+    {
+      "id": "values-on-a-muted-band",
+      "title": "Values on a muted band",
+      "html": "examples/values-on-a-muted-band.html",
+      "preview": {
+        "height": 640,
+        "align": "start"
+      }
+    },
+    {
+      "id": "story-with-numbers-and-team",
+      "title": "Story with numbers and team",
+      "html": "examples/story-with-numbers-and-team.html",
+      "preview": {
+        "height": 640,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/about-us",
+    "order": 47
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "requires": ["components/avatar"],
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "story, values and team sections.",
+    "order": 34
+  }
+}

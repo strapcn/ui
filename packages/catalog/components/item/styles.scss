@@ -1,0 +1,89 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    .strapcn-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.625rem;
+      align-items: center;
+      width: 100%;
+      padding: 0.625rem 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      color: var(--bs-fg-body);
+      text-decoration: none;
+      border: 1px solid transparent;
+      border-radius: 0.625rem;
+      transition: background-color 0.1s ease;
+    }
+
+    .strapcn-item-outline {
+      border-color: var(--bs-border-color);
+    }
+
+    .strapcn-item-muted {
+      background: color-mix(in oklab, var(--bs-bg-1) 50%, transparent);
+    }
+
+    .strapcn-item-xs {
+      gap: 0.5rem;
+      padding: 0.5rem 0.625rem;
+    }
+
+    a.strapcn-item:hover {
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-1);
+    }
+
+    .strapcn-item:focus-visible {
+      border-color: var(--shadcn-ring);
+      outline: 2px solid transparent;
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    .strapcn-item-content {
+      display: flex;
+      flex: 1 1 0%;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .strapcn-item-xs .strapcn-item-content {
+      gap: 0;
+    }
+
+    .strapcn-item-title {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.375;
+    }
+
+    .strapcn-item-description {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--bs-fg-2);
+    }
+
+    .strapcn-item-xs .strapcn-item-description {
+      font-size: 0.75rem;
+      line-height: 1.125rem;
+    }
+
+    :is(.strapcn-item-media, .strapcn-item-actions) {
+      display: flex;
+      flex-shrink: 0;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .strapcn-item-media svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+}

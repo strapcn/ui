@@ -1,0 +1,37 @@
+.panel-dimensions {
+  display: grid;
+  gap: 1rem;
+}
+.panel-dimensions-header {
+  display: grid;
+  gap: 0.5rem;
+}
+.panel-dimensions-header h3 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+}
+.panel-dimensions-header p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--bs-fg-2);
+}
+.panel-dimensions-fields {
+  display: grid;
+  gap: 0.5rem;
+}
+.panel-dimensions-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: center;
+}
+.panel-dimensions-row label {
+  margin: 0;
+  line-height: 1;
+}
+.panel-dimensions-row input {
+  grid-column: span 2;
+}

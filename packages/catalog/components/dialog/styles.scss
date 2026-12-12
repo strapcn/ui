@@ -1,0 +1,224 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    .dialog {
+      --bs-dialog-border-radius: 0.625rem;
+      --bs-dialog-box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+    }
+  }
+}
+
+@mixin surface {
+  /* ==========================================================================
+     Dialogs and alert dialogs
+     ========================================================================== */
+
+  .dialog:where(:not([id='searchModal'])) {
+    --bs-dialog-margin: 1rem;
+    --bs-dialog-padding: 0;
+    --bs-dialog-color: var(--bs-fg-body);
+    --bs-dialog-bg: var(--overlay-surface);
+    --dialog-bg: var(--bs-dialog-bg, var(--overlay-surface));
+    --bs-dialog-border-color: var(--bs-border-color);
+    --bs-dialog-border-width: 0px;
+    --bs-dialog-border-radius: 0.875rem;
+    --bs-dialog-inner-border-radius: var(--bs-dialog-border-radius);
+    --bs-dialog-box-shadow: 0 0 0 1px var(--bs-border-color-translucent);
+    --bs-dialog-transition-duration: 0.1s;
+    --bs-dialog-backdrop-bg: light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 40%));
+    --bs-dialog-backdrop-blur: 4px;
+    // Bootstrap 6 reads unprefixed properties on the panel and its backdrop.
+    --dialog-margin: var(--bs-dialog-margin);
+    --dialog-border-width: var(--bs-dialog-border-width);
+    --dialog-border-color: var(--bs-dialog-border-color);
+    --dialog-color: var(--bs-dialog-color);
+    --dialog-box-shadow: var(--bs-dialog-box-shadow);
+    --dialog-transition-duration: var(--bs-dialog-transition-duration);
+    --dialog-backdrop-bg: var(--bs-dialog-backdrop-bg);
+    --dialog-backdrop-blur: var(--bs-dialog-backdrop-blur);
+    --bs-dialog-header-padding: 0;
+    --bs-dialog-header-border-width: 0;
+    --bs-dialog-footer-padding: 0;
+    --bs-dialog-footer-border-width: 0;
+    --bs-dialog-footer-gap: 0.5rem;
+
+    gap: 1rem;
+    padding: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    text-align: start;
+  }
+
+  /* stylelint-disable @stylistic/selector-pseudo-class-parentheses-space-inside -- Prettier wraps this selector. */
+  .dialog:where(:not([id='searchModal'], .dialog-sm, .dialog-lg, .dialog-xl, .dialog-2xl)):not(
+      [class*='dialog-fullscreen']
+    ) {
+    --bs-dialog-width: 100%;
+    --dialog-width: var(--bs-dialog-width);
+    --dialog-border-radius: var(--bs-dialog-border-radius);
+    --dialog-inner-border-radius: var(--bs-dialog-inner-border-radius);
+
+    @media (min-width: 640px) {
+      --bs-dialog-width: 24rem;
+    }
+  }
+  /* stylelint-enable @stylistic/selector-pseudo-class-parentheses-space-inside */
+
+  .dialog:where(:not([id='searchModal'])) .dialog-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+    padding: 0;
+    text-align: start;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .dialog:where(:not([id='searchModal'])):has(.btn-close) .dialog-title {
+    padding-inline-end: 1.75rem;
+  }
+
+  .dialog:where(:not([id='searchModal'])) .dialog-title {
+    padding: 0;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1;
+    color: inherit;
+    letter-spacing: normal;
+    border: 0;
+  }
+
+  .dialog:where(:not([id='searchModal'])) .dialog-description {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--bs-fg-2);
+  }
+
+  .dialog:where(:not([id='searchModal'])) .dialog-body {
+    padding: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .dialog:where(:not([id='searchModal'])) .dialog-body p {
+    margin: 0;
+  }
+
+  .dialog:where(:not([id='searchModal'])) .dialog-body p + p {
+    margin-top: 1rem;
+  }
+
+  .dialog .dialog-fields {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .dialog .dialog-fields .form-field > .form-label {
+    line-height: 1;
+  }
+
+  .dialog:where(:not([id='searchModal'])) .dialog-footer {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--bs-dialog-footer-gap);
+    align-items: stretch;
+    justify-content: normal;
+    padding: 1rem;
+    margin: 0 -1rem -1rem;
+    background-color: color-mix(in oklab, var(--bs-bg-1) 50%, transparent);
+    border: 0;
+    border-block-start: 1px solid var(--bs-border-color);
+    border-radius: 0 0 var(--dialog-inner-border-radius) var(--dialog-inner-border-radius);
+  }
+
+  @media (min-width: 640px) {
+    .dialog:where(:not([id='searchModal'])) .dialog-footer {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+    }
+  }
+
+  @media (max-width: 639.98px) {
+    .dialog[role='alertdialog'] .dialog-header {
+      align-items: center;
+      padding-inline: 0;
+      text-align: center;
+    }
+  }
+
+  .dialog[role='alertdialog'] {
+    --bs-dialog-width: 20rem;
+    --bs-dialog-margin: 0px;
+    --bs-dialog-bg: var(--overlay-surface);
+  }
+
+  .dialog[role='alertdialog'] .dialog-header {
+    gap: 0.375rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  .dialog[role='alertdialog'] .dialog-title {
+    line-height: 1.5;
+  }
+
+  .dialog[role='alertdialog'][open].dialog-static:not(.hiding) {
+    transform: none;
+  }
+
+  .dialog[role='alertdialog'] .alert-dialog-media {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-block-end: 0.5rem;
+    background: var(--bs-bg-1);
+    border-radius: 0.5rem;
+  }
+
+  .dialog[role='alertdialog'] .alert-dialog-media > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .dialog[role='alertdialog'] .alert-dialog-media.theme-danger {
+    color: light-dark(oklch(57.7% 0.245 27.325deg), oklch(70.4% 0.191 22.216deg));
+    background: light-dark(
+      color-mix(in oklab, oklch(57.7% 0.245 27.325deg) 10%, transparent),
+      color-mix(in oklab, oklch(70.4% 0.191 22.216deg) 20%, transparent)
+    );
+  }
+
+  .dialog[role='alertdialog'].alert-dialog-sm .dialog-footer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 640px) {
+    .dialog[role='alertdialog']:not(.alert-dialog-sm) {
+      --bs-dialog-width: 24rem;
+    }
+
+    .dialog[role='alertdialog']:not(.alert-dialog-sm) .dialog-header {
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    .dialog[role='alertdialog']:not(.alert-dialog-sm) .dialog-header:has(> .alert-dialog-media) {
+      display: grid;
+      grid-template-columns: 2.5rem 1fr;
+      column-gap: 1rem;
+    }
+
+    .dialog[role='alertdialog']:not(.alert-dialog-sm) .dialog-header > .alert-dialog-media {
+      grid-row: span 2;
+    }
+  }
+}

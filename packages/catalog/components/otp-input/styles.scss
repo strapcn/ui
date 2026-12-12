@@ -1,0 +1,100 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  $invalid-ring: 0 0 0 3px
+    light-dark(
+      color-mix(in oklab, var(--bs-danger-fg) 20%, transparent),
+      color-mix(in oklab, var(--bs-danger-fg) 40%, transparent)
+    );
+
+  @layer custom {
+    /* ---------------------------------------------------------------------
+       OTP (shadcn connected group)
+       --------------------------------------------------------------------- */
+    .otp {
+      --otp-size: 2rem;
+      --otp-font-size: 0.875rem;
+      --otp-gap: 0.5rem;
+      --otp-slot-bg: light-dark(transparent, #1a1a1a);
+      --otp-slot-border-color: var(--bs-border-color);
+      --otp-slot-border-radius: 0.625rem;
+      --focus-ring-offset: 0;
+    }
+
+    .otp-slot {
+      font-weight: 400;
+      line-height: 1.25rem;
+      box-shadow: none;
+    }
+
+    .otp-slot-group {
+      display: flex;
+      border-radius: var(--otp-slot-border-radius);
+    }
+
+    .otp-connected .otp-slot + .otp-slot {
+      margin-inline-start: 0;
+      border-inline-start-width: 0;
+    }
+
+    .otp-slot-active {
+      border-color: var(--shadcn-ring);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--shadcn-ring) 50%, transparent);
+    }
+
+    .otp:has(input[aria-invalid='true']) .otp-slot {
+      border-color: var(--bs-danger-fg);
+      box-shadow: none;
+    }
+
+    .otp:has(input[aria-invalid='true']) :is(.otp-slot-group, .otp-slots > .otp-slot) {
+      box-shadow: $invalid-ring;
+    }
+
+    @media (forced-colors: none) {
+      .otp:has(input[aria-invalid='true']) .otp-slot-active {
+        outline: none;
+        box-shadow: $invalid-ring;
+      }
+    }
+
+    .otp:has(input:disabled) {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    .otp-slot-active:not(.otp-slot-filled)::after {
+      top: 50%;
+      left: 50%;
+      width: 1px;
+      height: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .otp-separator {
+      width: 2rem;
+      padding-inline: 0.5rem;
+      font-size: 0;
+      color: transparent;
+    }
+
+    .otp-spaced .otp-separator {
+      width: 1rem;
+      padding: 0;
+    }
+
+    .otp-spaced .otp-separator::before {
+      display: none;
+    }
+
+    .otp-separator::before {
+      display: block;
+      width: 1rem;
+      height: 2px;
+      margin-inline: auto;
+      content: '';
+      background-color: var(--bs-fg-2);
+      border-radius: 1px;
+    }
+  }
+}

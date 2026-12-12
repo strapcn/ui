@@ -1,0 +1,110 @@
+---
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import { BookOpen, ChevronDown, Cloud, History, Menu, X } from 'lucide-static';
+import catalog from '../../data/catalog.json';
+import PrimaryNav from './PrimaryNav.astro';
+import StarLink from './StarLink.astro';
+
+const resources = [
+  { label: 'Installation guide', href: '/guide/installation/', icon: BookOpen },
+  { label: 'CDN and self-hosting', href: '/guide/cdn/', icon: Cloud },
+  { label: 'Changelog', href: '/resources/changelog/', icon: History }
+];
+---
+
+<div class="docs-topbar">
+  <div class="docs-topbar-inner">
+    <div class="docs-topbar-start">
+      <div class="docs-topbar-brand"><SiteTitle /></div>
+      <details class="docs-version">
+        <summary title="Version and setup" aria-label={`v${catalog.version} Beta, version and setup`}>
+          v{catalog.version}<span aria-hidden="true" set:html={ChevronDown} />
+        </summary>
+        <div class="docs-version-menu">
+          <div class="docs-release">
+            <strong>v{catalog.version}</strong><span>Beta</span>
+            <p>v1.0 will be the first stable release.</p>
+          </div>
+          {resources.map(({ label, href, icon }) => (
+            <a href={href}><span aria-hidden="true" set:html={icon} />{label}</a>
+          ))}
+        </div>
+      </details>
+      <PrimaryNav />
+    </div>
+
+    <div class="docs-topbar-search"><Search /></div>
+    <div class="docs-topbar-actions">
+      <ThemeSelect />
+      <StarLink />
+      <button
+        class="docs-menu-toggle"
+        type="button"
+        popovertarget="starlight__sidebar"
+        aria-controls="starlight__sidebar"
+        aria-expanded="false"
+        aria-label="Open navigation menu"
+      >
+        <span class="docs-menu-open" aria-hidden="true" set:html={Menu} />
+        <span class="docs-menu-close" aria-hidden="true" set:html={X} />
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const sidebar = document.getElementById('starlight__sidebar');
+  const menuToggle = document.querySelector('.docs-menu-toggle');
+  const menus = document.querySelectorAll<HTMLDetailsElement>('.docs-topbar details, .mobile-preferences details');
+
+  function syncMenuToggle() {
+    const isOpen = sidebar?.matches(':popover-open') ?? false;
+    menuToggle?.setAttribute('aria-expanded', String(isOpen));
+    menuToggle?.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+  }
+
+  sidebar?.addEventListener('toggle', syncMenuToggle);
+  syncMenuToggle();
+
+  function dismissOutside(event: Event) {
+    if (!(event.target instanceof Node)) return;
+    for (const menu of menus) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    }
+  }
+  document.addEventListener('click', dismissOutside);
+  document.addEventListener('focusin', dismissOutside);
+
+  // Close disclosures before the drawer or a breakpoint change hides their triggers.
+  function closeMenus() {
+    for (const menu of menus) menu.open = false;
+  }
+  matchMedia('(min-width: 50rem)').addEventListener('change', closeMenus);
+  sidebar?.addEventListener('beforetoggle', closeMenus);
+
+  for (const menu of menus) {
+    const trigger = menu.querySelector('summary')!;
+    const items = [...menu.querySelectorAll<HTMLElement>('a, button')];
+    const horizontal = menu.matches('.docs-topbar-links .docs-templates');
+    menu.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        event.preventDefault();
+        menu.open = false;
+        trigger.focus();
+        return;
+      }
+      const previous = event.key === 'ArrowUp' || (horizontal && event.key === 'ArrowLeft');
+      const next = event.key === 'ArrowDown' || (horizontal && event.key === 'ArrowRight');
+      if (!previous && !next && !(menu.open && (event.key === 'Home' || event.key === 'End'))) return;
+      event.preventDefault();
+      menu.open = true;
+      const index = items.findIndex((item) => item === document.activeElement);
+      if (event.key === 'Home') items[0].focus();
+      else if (event.key === 'End') items.at(-1)!.focus();
+      else if (previous) (items[index - 1] ?? items.at(-1)!).focus();
+      else (items[index + 1] ?? items[0]).focus();
+    });
+  }
+</script>

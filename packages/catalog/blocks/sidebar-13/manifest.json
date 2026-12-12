@@ -1,0 +1,45 @@
+{
+  "name": "sidebar-13",
+  "type": "block",
+  "title": "Sidebar 13",
+  "description": "Settings dialog sidebar. A settings dialog with section navigation and a scrollable content area.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn Full CSS", "strapcn Full JavaScript"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/sidebar-13",
+    "preview": "/previews/blocks/sidebar-13.html",
+    "previewHeight": 640,
+    "order": 33
+  },
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "html": "examples/default.html",
+      "preview": {
+        "legacyPath": true,
+        "align": "center",
+        "height": 640,
+        "demo": "sidebar"
+      }
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "family": {
+      "styles": ["styles.css"],
+      "behavior": "behavior.js"
+    },
+    "legacyAssets": true
+  },
+  "overview": {
+    "summary": "a settings dialog with section navigation.",
+    "order": 23
+  }
+}

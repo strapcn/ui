@@ -1,0 +1,56 @@
+<form
+  method="post"
+  enctype="multipart/form-data"
+  action="/messages"
+  class="mx-auto"
+  style="width: min(100%, 32rem)"
+  aria-label="Message the agent with attachments"
+>
+  <div class="form-field">
+    <label class="visually-hidden" for="prompt-attachment">Message</label>
+    <div class="input-group strapcn-prompt flex-column align-items-stretch">
+      <div id="prompt-file-list" class="flex-wrap gap-2 p-2" role="group" aria-label="Attached files" hidden></div>
+      <textarea
+        class="form-control"
+        id="prompt-attachment"
+        name="message"
+        rows="2"
+        placeholder="Add a note about these files..."
+      ></textarea>
+      <div class="input-group-text flex-column align-items-stretch gap-2">
+        <label class="form-label small mb-0" for="prompt-files">Attach files</label>
+        <input
+          class="form-control"
+          id="prompt-files"
+          name="files"
+          type="file"
+          multiple
+          aria-describedby="prompt-files-help"
+        />
+        <p class="form-text text-wrap" id="prompt-files-help" role="status">Up to 5 MB per file.</p>
+        <div class="d-flex justify-content-end">
+          <button
+            class="btn-solid theme-primary btn-icon rounded-pill"
+            type="submit"
+            aria-label="Send message with attachments"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m5 12 7-7 7 7"></path>
+              <path d="M12 19V5"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,120 @@
+{
+  "name": "popover",
+  "type": "component",
+  "title": "Popover",
+  "description": "Show contextual information or an interactive panel beside its trigger.",
+  "categories": ["overlays"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/popover",
+    "order": 32
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "align",
+      "title": "Align",
+      "html": "examples/align.html",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "with-form",
+      "title": "With Form",
+      "html": "examples/with-form.html",
+      "css": "examples/with-form.css",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    },
+    {
+      "id": "sides",
+      "title": "Sides",
+      "html": "examples/sides.html",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "in-dialog",
+      "title": "In dialog",
+      "html": "examples/in-dialog.html",
+      "js": "examples/in-dialog.js",
+      "preview": {
+        "height": 640,
+        "align": "center"
+      }
+    },
+    {
+      "id": "text-only-popovers",
+      "title": "Text-only popovers",
+      "html": "examples/text-only-popovers.html",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "popover",
+    "bootstrap": ["popover"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "overlays",
+            "order": 380,
+            "mixins": ["surface"]
+          }
+        ]
+      }
+    ],
+    "plugins": [
+      {
+        "name": "Popover",
+        "selector": "[data-bs-toggle=\"popover\"]"
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "InteractivePopover",
+        "selector": "[data-bs-toggle=\"interactive-popover\"]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "anchored contextual panels."
+  }
+}

@@ -1,0 +1,101 @@
+<section class="chart-card card" dir="rtl" lang="ar" data-parcel-chart aria-labelledby="rtl-chart-title">
+  <div class="card-header chart-header">
+    <div class="d-grid gap-1">
+      <h2 class="card-title" id="rtl-chart-title">الشحنات</h2>
+      <p class="card-description">عدد الطرود هذا الأسبوع</p>
+    </div>
+    <div lang="en" class="chart-series" role="group" aria-label="Parcel series" hidden>
+      <button type="button" aria-pressed="true" data-chart-series="standard">
+        <span>Standard</span><strong>74</strong>
+      </button>
+      <button type="button" aria-pressed="false" data-chart-series="fragile">
+        <span>Fragile</span><strong>46</strong>
+      </button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="chart-plot" lang="en">
+      <div
+        class="chart-bars"
+        role="img"
+        aria-label="Standard parcels from Monday to Friday. Values are in the summary table."
+      >
+        <button class="chart-point" type="button" style="--chart-value: 55%" disabled>
+          <span class="chart-bar" aria-hidden="true"></span><span class="chart-bar-label">Mon</span>
+        </button>
+        <button class="chart-point" type="button" style="--chart-value: 75%" disabled>
+          <span class="chart-bar" aria-hidden="true"></span><span class="chart-bar-label">Tue</span>
+        </button>
+        <button class="chart-point" type="button" style="--chart-value: 65%" disabled>
+          <span class="chart-bar" aria-hidden="true"></span><span class="chart-bar-label">Wed</span>
+        </button>
+        <button class="chart-point" type="button" style="--chart-value: 95%" disabled>
+          <span class="chart-bar" aria-hidden="true"></span><span class="chart-bar-label">Thu</span>
+        </button>
+        <button class="chart-point" type="button" style="--chart-value: 80%" disabled>
+          <span class="chart-bar" aria-hidden="true"></span><span class="chart-bar-label">Fri</span>
+        </button>
+      </div>
+      <div class="chart-tooltip" data-chart-tooltip aria-hidden="true" hidden>
+        <strong data-chart-day></strong>
+        <div class="chart-tooltip-row">
+          <span class="chart-swatch" aria-hidden="true"></span><span data-chart-label></span>
+          <strong data-chart-amount></strong>
+        </div>
+      </div>
+    </div>
+    <div class="table-responsive mt-4" lang="en">
+      <table class="table table-sm" data-chart-table>
+        <caption>
+          Parcels processed each day
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Day</th>
+            <th scope="col">Standard</th>
+            <th scope="col">Fragile</th>
+            <th scope="col">Total</th>
+            <th scope="col">Share</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Monday</th>
+            <td data-chart-standard>11</td>
+            <td data-chart-fragile>7</td>
+            <td>18</td>
+            <td>15%</td>
+          </tr>
+          <tr>
+            <th scope="row">Tuesday</th>
+            <td data-chart-standard>15</td>
+            <td data-chart-fragile>9</td>
+            <td>24</td>
+            <td>20%</td>
+          </tr>
+          <tr>
+            <th scope="row">Wednesday</th>
+            <td data-chart-standard>13</td>
+            <td data-chart-fragile>8</td>
+            <td>21</td>
+            <td>17.5%</td>
+          </tr>
+          <tr>
+            <th scope="row">Thursday</th>
+            <td data-chart-standard>19</td>
+            <td data-chart-fragile>11</td>
+            <td>30</td>
+            <td>25%</td>
+          </tr>
+          <tr>
+            <th scope="row">Friday</th>
+            <td data-chart-standard>16</td>
+            <td data-chart-fragile>11</td>
+            <td>27</td>
+            <td>22.5%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

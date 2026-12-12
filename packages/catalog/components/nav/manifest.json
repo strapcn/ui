@@ -1,0 +1,45 @@
+{
+  "name": "nav",
+  "type": "component",
+  "title": "Nav",
+  "description": "Compose ordinary navigation without pretending it switches panels.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/nav",
+    "order": 24
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "bootstrap": ["nav"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 470,
+            "mixins": ["base", "pills"]
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "ordinary navigation links."
+  }
+}

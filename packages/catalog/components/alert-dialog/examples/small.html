@@ -1,0 +1,22 @@
+<button class="btn-outline theme-secondary" type="button" data-bs-toggle="dialog" data-bs-target="#alert-dialog-small">
+  Show Dialog
+</button>
+<dialog
+  class="dialog alert-dialog-sm"
+  id="alert-dialog-small"
+  data-bs-backdrop="static"
+  role="alertdialog"
+  aria-labelledby="alert-dialog-small-title"
+  aria-describedby="alert-dialog-small-description"
+>
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="alert-dialog-small-title">Allow accessory to connect?</h2>
+    <p class="dialog-description" id="alert-dialog-small-description">
+      Do you want to allow the USB accessory to connect to this device?
+    </p>
+  </div>
+  <div class="dialog-footer">
+    <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="dialog" autofocus>Don't allow</button>
+    <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Allow</button>
+  </div>
+</dialog>

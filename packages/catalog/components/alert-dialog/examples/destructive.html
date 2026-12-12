@@ -1,0 +1,36 @@
+<button class="btn-solid theme-danger" type="button" data-bs-toggle="dialog" data-bs-target="#alert-dialog-destructive">
+  Delete Chat
+</button>
+<dialog
+  class="dialog alert-dialog-sm"
+  id="alert-dialog-destructive"
+  data-bs-backdrop="static"
+  role="alertdialog"
+  aria-labelledby="alert-dialog-destructive-title"
+  aria-describedby="alert-dialog-destructive-description"
+>
+  <div class="dialog-header">
+    <div class="alert-dialog-media theme-danger" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"></path>
+      </svg>
+    </div>
+    <h2 class="dialog-title" id="alert-dialog-destructive-title">Delete chat?</h2>
+    <p class="dialog-description" id="alert-dialog-destructive-description">
+      This will permanently delete this chat conversation. View
+      <a href="/components/alert-dialog/" style="text-decoration: underline; text-underline-offset: 2px">Settings</a> to
+      delete any memories saved during this chat.
+    </p>
+  </div>
+  <div class="dialog-footer">
+    <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="dialog" autofocus>Cancel</button>
+    <button class="btn-solid theme-danger" type="button" data-bs-dismiss="dialog">Delete</button>
+  </div>
+</dialog>

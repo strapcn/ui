@@ -1,0 +1,105 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* Navbar */
+    .navbar {
+      --navbar-brand-font-size: 0.875rem;
+      --navbar-brand-font-weight: 600;
+      --navbar-nav-link-padding-x: 0.625rem;
+      --navbar-padding-y: 0.5rem;
+    }
+
+    .navbar-brand {
+      font-weight: 600;
+      line-height: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .navbar-nav .nav-link {
+      min-height: 2rem;
+      padding: 0.25rem 0.625rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    @container (max-width: 575.98px) {
+      .navbar .navbar-nav .nav-link {
+        justify-content: flex-start;
+        width: 100%;
+      }
+    }
+
+    :is(.navbar-nav .nav-link.active, .navbar-nav .nav-link[aria-current='page']) {
+      color: var(--bs-fg-body);
+      background-color: transparent;
+    }
+
+    .navbar-nav .nav-link:not(.active):hover {
+      background-color: color-mix(in oklab, var(--bs-bg-body) 55%, transparent);
+    }
+
+    .nav-caret {
+      flex: none;
+      width: 0.375rem;
+      height: 0.375rem;
+      margin-inline-start: 0.25rem;
+      border-block-end: 1.5px solid currentcolor;
+      border-inline-end: 1.5px solid currentcolor;
+      opacity: 0.6;
+      transition: transform 0.15s ease;
+      transform: translateY(-1px) rotate(45deg);
+    }
+
+    [aria-expanded='true'] > .nav-caret,
+    [aria-expanded='true'] .nav-caret {
+      transform: translateY(1px) rotate(225deg);
+    }
+
+    .navbar-toggler {
+      box-sizing: border-box;
+      display: inline-flex;
+      gap: 0.375rem;
+      align-items: center;
+      justify-content: center;
+      height: 2.25rem;
+      padding: 0 0.75rem;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.25rem;
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-body);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.5rem;
+      box-shadow: 0 1px 2px 0 rgb(0 0 0 / 5%);
+      transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+    }
+
+    .navbar-toggler:hover {
+      background-color: var(--bs-bg-1);
+    }
+
+    .navbar-toggler:focus-visible {
+      border-color: var(--shadcn-ring);
+      outline: 0;
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    // Bootstrap expands a navbar drawer inline. The docs drawer surface adds its
+    // own padding in the same cascade layer, so reset it while the navbar is wide
+    // enough to be expanded (the examples expand at the sm container size).
+    @container (min-width: 576px) {
+      .navbar[class~='sm:navbar-expand'] [class*='drawer'] {
+        gap: 0 !important;
+        padding: 0 !important;
+        background-color: transparent;
+        border: 0;
+        box-shadow: none;
+      }
+    }
+  }
+}

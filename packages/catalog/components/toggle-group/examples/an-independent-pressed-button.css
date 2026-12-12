@@ -1,0 +1,4 @@
+#pin-action[data-pinned] {
+  color: var(--bs-theme-contrast);
+  background-color: var(--bs-theme-bg);
+}

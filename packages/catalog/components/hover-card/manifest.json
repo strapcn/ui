@@ -1,0 +1,86 @@
+{
+  "name": "hover-card",
+  "type": "component",
+  "title": "Hover card",
+  "description": "Reveal a richer preview without leaving the current page.",
+  "categories": ["overlays"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/hover-card",
+    "order": 38
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "preview-a-route-from-its-name",
+      "title": "Preview a route from its name",
+      "html": "examples/preview-a-route-from-its-name.html",
+      "js": "examples/preview-a-route-from-its-name.js",
+      "preview": {
+        "height": 380,
+        "align": "center"
+      }
+    },
+    {
+      "id": "sides",
+      "title": "Sides",
+      "html": "examples/sides.html",
+      "preview": {
+        "height": 380,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 380,
+        "align": "center"
+      }
+    },
+    {
+      "id": "in-dialog",
+      "title": "In dialog",
+      "html": "examples/in-dialog.html",
+      "js": "examples/in-dialog.js",
+      "preview": {
+        "height": 380,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "shadcn": "hover-card",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "overlays",
+            "order": 370,
+            "mixins": ["base", "surface"]
+          }
+        ]
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "HoverCard",
+        "selector": "[data-bs-toggle=\"hover-card\"]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "rich previews on hover or focus."
+  }
+}

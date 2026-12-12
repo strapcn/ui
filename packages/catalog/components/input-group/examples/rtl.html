@@ -1,0 +1,26 @@
+<div id="input-group-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="input-group-rtl-language">Preview language</label>
+    <select class="form-control" id="input-group-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div class="form-field" data-input-group-rtl dir="rtl" lang="ar" style="max-width: 24rem">
+    <label for="group-rtl-email" data-rtl-text="label">البريد الإلكتروني</label>
+    <div class="input-group">
+      <span class="input-group-text" id="group-rtl-prefix">@</span>
+      <input
+        class="form-control"
+        id="group-rtl-email"
+        type="text"
+        inputmode="email"
+        autocomplete="email"
+        pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+        placeholder="you@example.com"
+        aria-describedby="group-rtl-prefix"
+      />
+    </div>
+  </div>
+</div>

@@ -1,0 +1,90 @@
+---
+title: 'Chain of Thought'
+description: 'Show a summary line that expands into the steps an agent took.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Chain of Thought is a summary line that expands into the steps behind an answer. The summary says what happened, such as “Researched in 3 steps”, and each step sits in a nested trace. It is built with [Trace](/components/trace), [Code Block](/components/code-block) and [Badge](/components/badge).
+
+Use it when a reply needs the work behind it: the files read, the commands run and the searches that led to the answer.
+
+## Usage
+
+A summary row wraps a nested trace. Put the outcome in the title and the steps underneath. Add `open` to the `details` element while the work runs; the reader can collapse it at any time.
+
+<Example name="chain-of-thought" id="usage" />
+
+## Steps
+
+Each step is a `.strapcn-trace-line`. Set `data-status` and write the title in the matching tense.
+
+| Step              | `data-status` | Title                         |
+| ----------------- | ------------- | ----------------------------- |
+| Running           | `"running"`   | Searching for …               |
+| Done, with detail | none          | Searched for …                |
+| Done, links out   | none          | Read the Image component docs |
+| Failed            | `"error"`     | Failed to search for …        |
+| Waiting its turn  | `"pending"`   | Run the type checker          |
+
+<Example name="chain-of-thought" id="steps" />
+
+State the status in the title as well as in `data-status`. The error row is still readable in forced colors, where the red text is removed.
+
+## Search Results
+
+When a step runs a web search, show each hostname as a badge in the step's content. Badges can be links when the result opens a page.
+
+<Example name="chain-of-thought" id="search-results" />
+
+## AI SDK
+
+The AI SDK is application data. Render each tool part as a step and set the summary from the steps:
+
+- While tool parts stream, set the summary row to `data-status="running"` and title it “Researching”.
+- When the work finishes, remove the status and title it “Researched in N steps”.
+- If any step failed, keep the summary readable and title it with the failure count.
+- Add `open` to the summary while the steps run, then let the reader decide whether to keep it open.
+- Put each step's input, output or error in its own `.strapcn-trace-content`, as in [Tool](/components/tool).
+
+## Accessibility
+
+- The summary is a native `details`/`summary`, so it exposes expanded state and works with Enter and Space without JavaScript.
+- Each step uses the semantics of the element that wraps the line. A plain line is not a tab stop; a link or dialog trigger is.
+- Icons are decorative and hidden with `aria-hidden="true"`. The title is the accessible name.
+- Say what happened in each title, such as “Read the build log”, not “build.log”.
+- Add “(opens in a new tab)” to links that open a new tab.
+- Running, error and pending are visible through color and motion, but they are also written in the title.
+- The running shimmer stops under reduced motion and forced colors.
+
+## Composition
+
+```text
+Chain of Thought
+└── Trace
+    └── details.strapcn-trace-entry
+        ├── summary.strapcn-trace-trigger
+        │   └── TraceLine
+        │       ├── TraceIcon
+        │       ├── TraceTitle
+        │       └── TraceChevron
+        └── TraceContent
+            └── Trace
+                ├── TraceLine
+                ├── a.strapcn-trace-trigger
+                └── details.strapcn-trace-entry
+```
+
+| Part                         | Contract                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| `.strapcn-trace`             | The list of steps. It supplies the gap and the shared line layout.        |
+| `.strapcn-trace-entry`       | Native `details` for the summary or a step. Add `open` to start expanded. |
+| `.strapcn-trace-trigger`     | `summary`, link or button that wraps a line.                              |
+| `.strapcn-trace-line`        | One step. `data-status` accepts `running`, `error` or `pending`.          |
+| `.strapcn-trace-title`       | One-sentence accessible name. It truncates and shimmers while running.    |
+| `.strapcn-trace-description` | A duration or count after the title. It does not truncate.                |
+| `.strapcn-trace-content`     | Detail region for the summary or a step.                                  |
+| `.badge`                     | A search-result hostname, optionally as a real link.                      |
+
+For the full line contract, see [Trace](/components/trace).

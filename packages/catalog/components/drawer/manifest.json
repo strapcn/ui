@@ -1,0 +1,150 @@
+{
+  "name": "drawer",
+  "type": "component",
+  "title": "Drawer",
+  "description": "Open a native side panel with keyboard and focus containment.",
+  "categories": ["overlays"],
+  "requirements": ["strapcn base CSS", "strapcn base JavaScript"],
+  "meta": {
+    "docs": "/components/drawer",
+    "order": 30
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      },
+      "js": "examples/basic.js",
+      "css": "examples/goal.css"
+    },
+    {
+      "id": "responsive-dialog",
+      "title": "Responsive Dialog",
+      "html": "examples/responsive-dialog.html",
+      "css": "examples/responsive-dialog.css",
+      "js": "examples/select-profile.js",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "route",
+      "title": "Route details",
+      "html": "examples/route.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "custom-sizes",
+      "title": "Custom Sizes",
+      "html": "examples/custom-sizes.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "styling",
+      "title": "Styling",
+      "html": "examples/styling.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "position",
+      "title": "Position",
+      "html": "examples/position.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "swipe-handle",
+      "title": "Swipe Handle",
+      "html": "examples/swipe-handle.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "non-modal",
+      "title": "Non Modal",
+      "html": "examples/non-modal.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "scrollable-content",
+      "title": "Scrollable content",
+      "html": "examples/scrollable-content.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      },
+      "css": "examples/goal.css"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "requires": ["components/close-button", "components/dialog"],
+    "shadcn": "drawer",
+    "bootstrap": ["drawer"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "overlays",
+            "order": 320,
+            "mixins": ["surface"]
+          }
+        ]
+      }
+    ],
+    "plugins": ["Drawer"],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "export": "initializeDrawerDrag",
+        "selector": "dialog.drawer"
+      },
+      {
+        "file": "behavior.js",
+        "export": "initializeModalFocus"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "edge panels with sizes and positions."
+  }
+}

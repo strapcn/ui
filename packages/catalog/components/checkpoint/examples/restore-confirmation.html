@@ -1,0 +1,32 @@
+<div style="max-width: 28rem; margin-inline: auto">
+  <div class="chat-marker" data-variant="separator">
+    <span>Tests passing</span>
+    <button
+      class="btn-outline theme-secondary btn-xs ms-1"
+      type="button"
+      aria-haspopup="dialog"
+      data-bs-toggle="dialog"
+      data-bs-target="#checkpoint-restore-dialog"
+    >
+      Restore
+    </button>
+  </div>
+  <dialog
+    class="dialog"
+    id="checkpoint-restore-dialog"
+    aria-labelledby="checkpoint-restore-title"
+    aria-describedby="checkpoint-restore-description"
+  >
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="checkpoint-restore-title">Restore this checkpoint?</h2>
+      <p class="dialog-description" id="checkpoint-restore-description">
+        The thread returns to “Tests passing”. Every message after this checkpoint is removed.
+      </p>
+      <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close restore dialog"></button>
+    </div>
+    <div class="dialog-footer">
+      <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="dialog">Cancel</button>
+      <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Restore checkpoint</button>
+    </div>
+  </dialog>
+</div>

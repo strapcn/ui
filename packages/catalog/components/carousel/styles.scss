@@ -1,0 +1,28 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ==========================================================================
+       Carousel
+       ========================================================================== */
+
+    .carousel:dir(rtl) [data-bs-slide] > svg {
+      transform: scaleX(-1);
+    }
+
+    .carousel-inner {
+      border-radius: 0.875rem;
+    }
+
+    .carousel-inner[data-strapcn-carousel-dragging] {
+      cursor: grabbing;
+      user-select: none;
+      scroll-behavior: auto;
+      scroll-snap-type: none;
+    }
+
+    .carousel-item {
+      border-radius: 0.875rem;
+    }
+  }
+}

@@ -1,0 +1,122 @@
+---
+import { Image } from 'astro:assets';
+import {
+  ArrowRight, ArrowUpRight, BookOpen, ChevronLeft, ChevronRight,
+  CodeXml, Download, Newspaper, PanelsTopLeft
+} from 'lucide-static';
+import { websites } from '../../../build/templates.mjs';
+import { site } from '../../site.mjs';
+import WebsitePreview from './WebsitePreview.astro';
+import './home-templates.css';
+
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/*-desktop-*.webp', { eager: true });
+---
+
+<section class="home-section home-website" id="website-template" aria-labelledby="website-title">
+  <div class="home-container">
+    <div class="home-label" id="website-title">
+      <span aria-hidden="true" set:html={PanelsTopLeft} />
+      {websites.length} website templates
+    </div>
+    <a class="home-link all-templates" href="/guide/templates/">All templates<span aria-hidden="true" set:html={ArrowRight} /></a>
+    <div class="website-controls" hidden>
+      <button type="button" aria-label="Previous website" data-step="-1" set:html={ChevronLeft} />
+      <button type="button" aria-label="Next website" data-step="1" set:html={ChevronRight} />
+    </div>
+    <div class="website-choices" role="radiogroup" aria-label="Website template">
+      {websites.map(({ name, slug, niche }, index) => (
+        <label>
+          <input type="radio" name="website" value={slug} checked={index === 0} />
+          <span class="website-thumb">
+            {['light', 'dark'].map(mode => (
+              <Image src={shots[`../../assets/${slug}-desktop-${mode}.webp`].default} width={256} class={mode} alt="" loading="lazy" />
+            ))}
+          </span>
+          {name}
+          <small>{niche}</small>
+        </label>
+      ))}
+    </div>
+    <div class="home-split reverse">
+      <div class="website-art">
+        <svg class="website-lines" viewBox="0 0 1000 620" fill="none" stroke="currentColor" aria-hidden="true">
+          {Array.from({ length: 36 }, (_, i) => (
+            <path d={`M-60 ${395+i*7} L${292+i*3} ${12+i*3.5} L${532+i*8} ${160+i*5} L${730+i*4} ${65+i*3.5} L1090 ${302+i*4}`} />
+          ))}
+        </svg>
+        {websites.map(({ slug }, index) => <div data-website={slug} hidden={index !== 0}><WebsitePreview slug={slug} /></div>)}
+      </div>
+      <div class="home-copy" aria-live="polite">
+        {websites.map(({ name, slug, niche, pages, source, docs, description, blogIndex, archive }, index) => (
+          <div data-website={slug} hidden={index !== 0}>
+            <div class="website-meta">
+              <span>{niche}</span>
+              <span>{pages} pages</span>
+              <a href="/guide/cdn/#lite">strapcn Lite</a>
+            </div>
+            <h2>Meet <em>{name}.</em></h2>
+            <p>{description}</p>
+            <div class="home-actions">
+              <a class="home-button primary" href={'/preview' + source}>Open demo<span aria-hidden="true" set:html={ArrowUpRight} /></a>
+              <a class="home-button" href={'/downloads/' + archive} download><span aria-hidden="true" set:html={Download} />Download ZIP</a>
+            </div>
+            <div class="website-links">
+              <a class="home-link" href={docs}><span aria-hidden="true" set:html={BookOpen} />Guide</a>
+              <a class="home-link" href={`/preview${source}${blogIndex}/`}><span aria-hidden="true" set:html={Newspaper} />Blog</a>
+              {site.repository && <a class="home-link" href={site.repository + '/tree/main/examples' + source.slice(0, -1)}><span aria-hidden="true" set:html={CodeXml} />View source</a>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('#website-template')!;
+  const strip = gallery.querySelector<HTMLElement>('.website-choices')!;
+  const choices = [...strip.querySelectorAll<HTMLInputElement>('input')];
+  const controls = gallery.querySelector<HTMLElement>('.website-controls')!;
+  const labels = [...strip.querySelectorAll('label')];
+
+  function selectWebsite() {
+    const index = choices.findIndex(input => input.checked);
+    const selected = choices[index].value;
+    if (selected !== gallery.dataset.selected) {
+      gallery.dataset.selected = selected;
+      for (const panel of gallery.querySelectorAll<HTMLElement>('[data-website]')) {
+        panel.hidden = panel.dataset.website !== selected;
+      }
+    }
+    // Move only the thumbnail row, and only when the selection leaves it.
+    const padding = labels[0].offsetLeft;
+    const left = labels[index].offsetLeft - padding;
+    const right = labels[index].offsetLeft + labels[index].offsetWidth + padding;
+    if (left < strip.scrollLeft) strip.scrollLeft = left;
+    else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right - strip.clientWidth;
+  }
+
+  for (const button of controls.querySelectorAll('button')) {
+    button.addEventListener('click', () => {
+      const index = choices.findIndex(input => input.checked);
+      choices[(index + Number(button.dataset.step) + choices.length) % choices.length].click();
+    });
+  }
+
+  // Fit a whole number of thumbnails, including between standard breakpoints.
+  function fitChoices() {
+    const style = getComputedStyle(strip);
+    const gap = parseFloat(style.columnGap);
+    const width = strip.clientWidth - 2 * parseFloat(style.paddingInlineStart);
+    const minimum = parseFloat(getComputedStyle(labels[0]).minWidth);
+    const count = Math.floor((width + gap) / (minimum + gap));
+    const visible = Math.min(choices.length, Math.max(1, count));
+    strip.style.gridAutoColumns = `calc((100% + var(--gap)) / ${visible} - var(--gap))`;
+    controls.hidden = visible === choices.length;
+    selectWebsite();
+  }
+  strip.addEventListener('change', selectWebsite);
+  window.addEventListener('resize', fitChoices);
+  window.addEventListener('pageshow', fitChoices);
+  fitChoices();
+</script>

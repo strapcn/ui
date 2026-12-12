@@ -1,0 +1,19 @@
+<div class="d-grid gap-3" style="width: min(100%, 24rem)">
+  <div class="form-field">
+    <label for="price-ceiling">Maximum budget (USD)</label>
+    <div class="form-range">
+      <input
+        class="form-range-input"
+        id="price-ceiling"
+        type="range"
+        min="200"
+        max="800"
+        step="25"
+        value="500"
+        name="budget"
+        aria-describedby="price-limit"
+      />
+    </div>
+    <p class="form-text" id="price-limit">Spend up to <output for="price-ceiling">$500</output> per month.</p>
+  </div>
+</div>

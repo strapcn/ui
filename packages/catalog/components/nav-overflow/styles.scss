@@ -1,0 +1,14 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    .nav-overflow > .nav {
+      padding-inline-start: 0 !important;
+      margin-block-end: 0 !important;
+    }
+
+    .nav-overflow li.nav-item {
+      margin: 0 !important;
+    }
+  }
+}

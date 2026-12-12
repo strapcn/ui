@@ -1,0 +1,21 @@
+<div id="label-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="label-rtl-language">Preview language</label>
+    <select class="form-control" id="label-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div class="form-field" id="label-rtl" dir="rtl" lang="ar" style="max-width: 22rem">
+    <label class="form-label" for="label-rtl-name" data-rtl-text="label">اسم المستلم</label>
+    <input
+      class="form-control"
+      id="label-rtl-name"
+      type="text"
+      placeholder="اكتب الاسم"
+      aria-describedby="label-rtl-help"
+    />
+    <p class="form-text mb-0" id="label-rtl-help" data-rtl-text="help">اطبع الاسم كما يظهر على الطرد.</p>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<div id="sidebar-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="sidebar-rtl-language">Preview language</label>
+    <select class="form-control" id="sidebar-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div class="d-flex border rounded-5 overflow-hidden" id="sidebar-rtl" dir="rtl" lang="ar" style="max-width: 40rem">
+    <aside class="app-sidebar d-flex flex-column" aria-label="الشريط الجانبي" data-rtl-aria="aside">
+      <a class="sidebar-brand" href="/guide/introduction/"
+        ><span class="badge badge-subtle theme-primary">PD</span><span data-rtl-text="brand">مكتب الطرود</span></a
+      >
+      <details class="sidebar-section" open>
+        <summary class="sidebar-summary">
+          <span data-rtl-text="workspace">مساحة العمل</span><span class="sidebar-chevron" aria-hidden="true"></span>
+        </summary>
+        <nav class="nav flex-column" aria-label="مساحة العمل" data-rtl-aria="nav">
+          <a class="nav-link active" href="/guide/introduction/" aria-current="page" data-rtl-text="overview"
+            >نظرة عامة</a
+          >
+          <a class="nav-link" href="/components/" data-rtl-text="requests">الطلبات</a>
+          <a class="nav-link" href="/components/table/" data-rtl-text="manifests">البيانات</a>
+        </nav>
+      </details>
+    </aside>
+    <div class="flex-grow-1 p-5">
+      <p class="fg-2 mb-1" data-rtl-text="workspace">مساحة العمل</p>
+      <h2 class="fs-lg" data-rtl-text="overview">نظرة عامة</h2>
+      <p class="mb-0" data-rtl-text="pageBody">يبقي الشريط الجانبي الوجهات الأساسية ظاهرة أثناء تغيير محتوى الصفحة.</p>
+    </div>
+  </div>
+</div>

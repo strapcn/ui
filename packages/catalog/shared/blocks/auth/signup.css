@@ -1,0 +1,23 @@
+@scope (.signup-block) {
+  .signup-field-description {
+    color: var(--login-muted-fg);
+    font-size: 14px;
+    line-height: 21px;
+  }
+  .signup-password-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    display: grid;
+  }
+  :scope.signup-block--04 .login-heading p {
+    font-size: 14px;
+    line-height: 20px;
+  }
+  @media (width<=767px) {
+    .signup-preview-notice {
+      width: fit-content;
+      margin: 12px auto;
+      position: static;
+    }
+  }
+}

@@ -1,0 +1,181 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin track-fill {
+  background-image: linear-gradient(
+    var(--range-track-fill-direction),
+    var(--range-track-fill-bg)
+      calc(
+        (var(--range-thumb-width) * 0.5) + var(--range-fill, var(--bs-range-fill, 0)) *
+          (100% - var(--range-thumb-width))
+      ),
+    transparent
+      calc(
+        (var(--range-thumb-width) * 0.5) + var(--range-fill, var(--bs-range-fill, 0)) *
+          (100% - var(--range-thumb-width))
+      )
+  );
+}
+
+@mixin base {
+  @layer custom {
+    /* ---------------------------------------------------------------------
+       Range (shadcn slider)
+       --------------------------------------------------------------------- */
+    .form-range {
+      --bs-focus-ring-width: 3px;
+      --range-track-height: 0.25rem;
+      --range-track-bg: var(--bs-bg-1);
+      --range-track-box-shadow: none;
+      --range-track-fill-bg: var(--bs-primary-base);
+      --range-thumb-width: 0.75rem;
+      --range-thumb-bg: #fff;
+      --range-thumb-border: 1px solid var(--shadcn-ring);
+      --range-thumb-box-shadow: none;
+      --range-thumb-active-bg: #f5f5f5;
+      --focus-ring-offset: 0;
+    }
+
+    .form-range-input {
+      height: 0.75rem;
+    }
+
+    .form-range-input::-webkit-slider-runnable-track {
+      @include track-fill;
+    }
+
+    .form-range-input::-moz-range-track {
+      @include track-fill;
+    }
+
+    .form-range-bubble {
+      inset-inline-start: calc(
+        (var(--range-thumb-width) * 0.5) + var(--range-fill, var(--bs-range-fill, 0)) *
+          (100% - var(--range-thumb-width))
+      );
+    }
+
+    // Keep the vendor pseudo-elements in separate rules: unsupported selectors
+    // invalidate an entire selector list in the other browser engine.
+    .form-range-input:hover::-webkit-slider-thumb {
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    .form-range-input:hover::-moz-range-thumb {
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    /* Multiple thumbs share one track and one fill between the outer values. */
+    .form-range[data-range-thumbs] {
+      position: relative;
+      display: flex;
+      align-items: center;
+      height: 0.75rem;
+    }
+
+    .form-range[data-range-orientation='vertical'] {
+      width: 0.75rem;
+      height: 10rem;
+    }
+
+    .form-range[data-range-orientation='vertical']:not([data-range-thumbs]) .form-range-input {
+      width: 0.75rem;
+      height: 100%;
+      --range-track-fill-direction: to top;
+      --range-track-height: 0.25rem;
+      writing-mode: vertical-lr;
+      direction: rtl;
+    }
+
+    .form-range[data-range-thumbs]::before,
+    .form-range[data-range-thumbs]::after {
+      position: absolute;
+      inset-inline: 0;
+      height: 0.25rem;
+      pointer-events: none;
+      content: '';
+      border-radius: 999px;
+    }
+
+    .form-range[data-range-thumbs]::before {
+      background: var(--range-track-bg);
+    }
+
+    .form-range[data-range-thumbs]::after {
+      inset-inline-start: var(--range-start, var(--bs-range-start, 0%));
+      width: calc(var(--range-end, var(--bs-range-end, 0%)) - var(--range-start, var(--bs-range-start, 0%)));
+      background: var(--range-track-fill-bg);
+    }
+
+    .form-range[data-range-thumbs] .form-range-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 0.75rem;
+      padding: 0;
+      margin: 0;
+      appearance: none;
+      pointer-events: none;
+      background: transparent;
+    }
+
+    .form-range[data-range-thumbs] .form-range-input::-webkit-slider-runnable-track {
+      height: 0.25rem;
+      background: transparent;
+    }
+
+    .form-range[data-range-thumbs] .form-range-input::-moz-range-track {
+      height: 0.25rem;
+      background: transparent;
+    }
+
+    .form-range[data-range-thumbs] .form-range-input::-moz-range-progress {
+      background: transparent;
+    }
+
+    .form-range[data-range-thumbs] .form-range-input::-webkit-slider-thumb {
+      pointer-events: auto;
+    }
+
+    .form-range[data-range-thumbs] .form-range-input::-moz-range-thumb {
+      pointer-events: auto;
+    }
+
+    .form-range[data-range-thumbs]:has(.form-range-input:disabled) {
+      opacity: 0.5;
+    }
+
+    .form-range:not([data-range-thumbs]):has(.form-range-input:disabled) {
+      opacity: 0.5;
+    }
+
+    .form-range[data-range-thumbs][data-range-orientation='vertical'] {
+      width: 0.75rem;
+      height: 10rem;
+    }
+
+    .form-range[data-range-thumbs][data-range-orientation='vertical']::before,
+    .form-range[data-range-thumbs][data-range-orientation='vertical']::after {
+      inset-inline: auto;
+      left: 50%;
+      width: 0.25rem;
+      transform: translateX(-50%);
+    }
+
+    .form-range[data-range-thumbs][data-range-orientation='vertical']::before {
+      inset-block: 0;
+      height: auto;
+    }
+
+    .form-range[data-range-thumbs][data-range-orientation='vertical']::after {
+      inset-block-end: var(--range-start, var(--bs-range-start, 0%));
+      height: calc(var(--range-end, var(--bs-range-end, 0%)) - var(--range-start, var(--bs-range-start, 0%)));
+    }
+
+    .form-range[data-range-thumbs][data-range-orientation='vertical'] .form-range-input {
+      width: 0.75rem;
+      height: 100%;
+      writing-mode: vertical-lr;
+      direction: rtl;
+    }
+  }
+}

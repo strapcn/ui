@@ -1,0 +1,89 @@
+---
+title: 'Subagent'
+description: 'Show a subagent run, with its tool calls and result.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Subagent is a line for work the agent hands to a subagent. The run is the title, such as “Ran the research agent”. Open it for the tool calls the subagent made and what it found.
+
+Subagent is built with [Trace](/components/trace), [Code Block](/components/code-block) and [Badge](/components/badge). The run is a collapsible row; its content is a nested trace followed by the result.
+
+## Usage
+
+Keep the nested trace to the calls that matter. Put the finding in a paragraph after the calls.
+
+<Example name="subagent" id="usage" />
+
+The nested calls use the same line shape as [Tool](/components/tool). A call with output opens into its own content; a quick call stays a line.
+
+## Running
+
+While the subagent runs, set `data-status="running"` on the summary and keep it open. Show the calls so far; add the result when the subagent finishes.
+
+<Example name="subagent" id="running" />
+
+Do not write a result before the subagent returns one. A running row with no result is honest; a filled result is not.
+
+## Details
+
+Put the task the subagent was given at the top of the content, with its model and tools as badges. Show how long it ran in `.strapcn-trace-description` after the title.
+
+<Example name="subagent" id="details" />
+
+## AI SDK
+
+With the AI SDK, a subagent is a tool whose `execute` yields the subagent's message as it streams. Render the tool part as the line and its nested parts as the trace.
+
+| Tool part state                              | `data-status`                      | Title           |
+| -------------------------------------------- | ---------------------------------- | --------------- |
+| `input-streaming`, `input-available`         | `"running"` while the chat streams | Running …       |
+| `output-available` with a preliminary output | `"running"` while the chat streams | Running …       |
+| `output-available`                           | none                               | Ran …           |
+| `output-error`                               | `"error"`                          | Failed to run … |
+| A running state after the chat stops         | `"error"`                          | Failed to run … |
+
+- Check the preliminary flag before you change the title to “Ran”.
+- Render each nested tool part as in [Tool](/components/tool#states).
+- Put the subagent's final message after the nested trace.
+
+## Accessibility
+
+- The run is a native `details` element with an expanded state and keyboard behavior.
+- The summary title is the accessible name; the icon is decorative.
+- “Running” and “Failed” are written in the title, not only shown with color or motion.
+- The model and tool badges are text, so they remain readable without color.
+- A nested tool row uses its own element's semantics. A plain line is not a tab stop.
+- Add “(opens in a new tab)” to links that leave the page.
+
+## Composition
+
+```text
+Subagent
+└── Trace
+    └── details.strapcn-trace-entry
+        ├── summary.strapcn-trace-trigger
+        │   └── TraceLine
+        │       ├── TraceIcon
+        │       ├── TraceTitle
+        │       ├── TraceDescription
+        │       └── TraceChevron
+        └── TraceContent
+            ├── Badge list (model and tools)
+            ├── p (task)
+            ├── Trace (tool calls)
+            └── p (result)
+```
+
+| Part                         | Contract                                                               |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| `.strapcn-trace`             | The subagent run and its nested tool calls.                            |
+| `.strapcn-trace-entry`       | Native `details` for the run or a tool call with output.               |
+| `.strapcn-trace-trigger`     | The `summary` that owns the expanded state.                            |
+| `.strapcn-trace-line`        | The run or one tool call. `data-status` accepts `running` and `error`. |
+| `.strapcn-trace-description` | The run duration or a count after a call.                              |
+| `.strapcn-trace-content`     | The model badges, task, nested trace and result.                       |
+| `.badge`                     | The model name and the tools the subagent could use.                   |
+
+For the full line contract, see [Trace](/components/trace).

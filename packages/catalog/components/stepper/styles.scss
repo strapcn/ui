@@ -1,0 +1,25 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ==========================================================================
+       Stepper
+       ========================================================================== */
+
+    .stepper {
+      --stepper-size: 2rem;
+      --stepper-bg: var(--bs-bg-1);
+      --stepper-active-bg: var(--bs-primary-base);
+      --stepper-gap: 0.75rem;
+      --stepper-text-gap: 0.75rem;
+
+      padding-inline-start: 0;
+      font-size: 0.875rem;
+    }
+
+    .stepper-item {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+  }
+}

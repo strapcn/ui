@@ -1,0 +1,75 @@
+---
+title: 'Stack Trace'
+description: 'Show a failed tool call and its stack frames.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Stack Trace is a line for a tool call that failed. The error is the title, such as “Failed: TypeError”. Open it for the stack frames, which can link to the file and line.
+
+Stack Trace is built with [Trace](/components/trace) and [Code Block](/components/code-block). The failed call is a collapsible row; the error message and frames sit inside it.
+
+## Usage
+
+The title truncates, so repeat the full error at the top of the content. Put the frames below it, and dim the ones from dependencies so your own frames stand out.
+
+<Example name="stack-trace" id="usage" />
+
+The error message is real text, not an image. The frame paths use `<code>` so they read as code without losing the line layout.
+
+## Frame Links
+
+Turn your own frames into links that open the file at the line. Fold the framework frames into a collapsible row of their own, so the frames you can fix come first.
+
+<Example name="stack-trace" id="frame-links" />
+
+In an application, each frame link opens the file at the line in the editor. The link here returns to this section. Keep the href real, and give the frame a name that stays readable when the title truncates.
+
+## AI SDK
+
+When a tool throws, its part is `output-error`. By default `errorText` is only the message, with no frames. Return `error.stack` from `onError` in the streamed response to send them.
+
+- Split the stack into the first line, the message, and the frames below it.
+- Put the message in a destructive code block and the frames in a trace.
+- Link the frames that belong to your code; leave dependency frames as text.
+- A stack shows file paths from your server, so only send it in development.
+- Map the other tool states as in [Tool](/components/tool#states).
+
+## Accessibility
+
+- The failed call is a native `details` element with an expanded state and keyboard behavior.
+- The title names the failure. The icon is decorative and hidden.
+- The full error is repeated in the content, so truncation never hides it.
+- Frame links are real anchors with a useful name; the hidden file and line stay visible text.
+- Dependency frames are dimmed visually but remain readable text.
+- The error block is a focusable `pre` and scrolls by keyboard.
+- The running shimmer and spinner stop under reduced motion and forced colors.
+
+## Composition
+
+```text
+Stack Trace
+└── Trace
+    └── details.strapcn-trace-entry
+        ├── summary.strapcn-trace-trigger
+        │   └── TraceLine[data-status="error"]
+        └── TraceContent
+            ├── CodeBlock (error message)
+            └── Trace (frames)
+                ├── a.strapcn-trace-trigger (your frame)
+                └── details.strapcn-trace-entry (framework frames)
+```
+
+| Part                         | Contract                                                              |
+| ---------------------------- | --------------------------------------------------------------------- |
+| `.strapcn-trace`             | The failed call and the list of frames.                               |
+| `.strapcn-trace-entry`       | Native `details` for the call and for the framework frames.           |
+| `.strapcn-trace-trigger`     | The `summary`, or an anchor for a frame that opens a file.            |
+| `.strapcn-trace-line`        | The failure or one frame. `data-status="error"` marks the failure.    |
+| `.strapcn-trace-title`       | The error message or the function name.                               |
+| `.strapcn-trace-description` | The file and line for a frame.                                        |
+| `.strapcn-trace-content`     | The full error and the frames.                                        |
+| `.strapcn-code-block`        | The error message, with `data-size="sm"` and the destructive variant. |
+
+For the full contracts, see [Trace](/components/trace) and [Code Block](/components/code-block).

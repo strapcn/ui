@@ -1,0 +1,55 @@
+<form method="post" class="card" id="form-otp-input">
+  <div class="card-header">
+    <h2 class="card-title">Verify your email</h2>
+    <p class="card-description">Enter the six digits we sent to your email address.</p>
+  </div>
+  <div class="card-body">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <label class="form-label mb-0" for="otp-parcel-code">Verification code</label>
+      <button type="button" class="btn-text theme-secondary btn-xs">
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"></path>
+        </svg>
+        Resend code
+      </button>
+    </div>
+    <div class="otp otp-connected" id="otp-parcel" data-bs-otp data-bs-length="6" data-bs-groups="[3,3]">
+      <input
+        id="otp-parcel-code"
+        type="text"
+        name="code"
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        minlength="6"
+        maxlength="6"
+        pattern="[0-9]{6}"
+        required
+        aria-describedby="otp-delivery"
+      />
+    </div>
+    <button class="otp-help-action" type="button" popovertarget="otp-recovery">
+      I can’t access this email address
+    </button>
+  </div>
+  <div class="card-footer">
+    <button class="btn-solid theme-primary w-100" type="submit" disabled>Verify</button>
+    <p class="m-0">
+      Need help? <button type="button" class="otp-help-action" popovertarget="otp-delivery">Delivery tips</button>
+    </p>
+  </div>
+</form>
+<div id="otp-recovery" class="otp-advice" popover>
+  Use a saved backup code or ask your account administrator to update your email.
+</div>
+<div class="otp-advice" id="otp-delivery" popover>
+  Check the email address and your spam folder before requesting another code.
+</div>

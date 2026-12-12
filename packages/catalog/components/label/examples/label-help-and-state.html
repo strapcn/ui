@@ -1,0 +1,36 @@
+<form id="form-label">
+  <div class="form-field">
+    <label class="form-label" for="label-name"
+      >Recipient name <span class="fg-danger" aria-hidden="true">*</span
+      ><span class="visually-hidden">(required)</span></label
+    >
+    <input
+      class="form-control"
+      id="label-name"
+      name="name"
+      autocomplete="name"
+      required
+      aria-describedby="label-name-help"
+    />
+    <p class="form-text mb-0" id="label-name-help">Print the name exactly as it appears on the parcel.</p>
+  </div>
+  <fieldset class="mt-5">
+    <legend class="form-label">Handling</legend>
+    <div class="form-field">
+      <input class="check" id="label-fragile" type="checkbox" name="handling" value="fragile" />
+      <label for="label-fragile">Fragile parcel</label>
+    </div>
+  </fieldset>
+  <div class="form-field mt-5">
+    <label class="form-label" for="label-locker">Locker number</label>
+    <input
+      class="form-control"
+      id="label-locker"
+      name="locker"
+      value="B-12"
+      disabled
+      aria-describedby="label-locker-help"
+    />
+    <p class="form-text mb-0" id="label-locker-help">Disabled while reception assigns the locker.</p>
+  </div>
+</form>

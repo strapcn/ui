@@ -1,0 +1,19 @@
+---
+import { templateAssets } from '../../../build/cdn.mjs';
+import catalog from '../../data/catalog.json';
+import { websites } from '../../../build/templates.mjs';
+import { pageTitle } from '../../site.mjs';
+
+export function getStaticPaths() {
+  return websites.flatMap(({ slug, routes }) => routes.map((route) => ({
+    params: { page: route ? `${slug}/${route}` : slug },
+    props: { slug, route }
+  })));
+}
+
+const { slug, route } = Astro.props;
+const { renderSite, source } = websites.find((site) => site.slug === slug);
+const html = renderSite(route, { base: source, title: pageTitle });
+---
+
+<Fragment set:html={templateAssets(html, catalog)} />

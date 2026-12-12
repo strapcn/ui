@@ -1,0 +1,31 @@
+---
+title: Hearth website template
+description: Search homes, compare listings, follow mapped walks and manage private viewings and valuation requests in a real estate website.
+---
+
+import WebsitePreview from '../../../../components/home/WebsitePreview.astro';
+
+Hearth is a 25-page real estate website for an independent agency, built with [strapcn Lite](/guide/cdn/#lite). Buyers can compare homes and walk the streets around them. Sellers can plan a listing and request a visit.
+
+[Preview Hearth](/preview/website/hearth/) · [Download the standalone ZIP](/downloads/strapcn-website-hearth.zip)
+
+<WebsitePreview slug="hearth" />
+
+## Explore the site
+
+- [Find a home](/preview/website/hearth/homes/) by neighbourhood, price, bedrooms, bathrooms, address, type or features. Switch to list view, sort by price or space and save two homes to [compare them](/preview/website/hearth/saved/).
+- Open [31 Inlet Drive](/preview/website/hearth/homes/inlet/) for the gallery, room notes, parking and monthly dues, agent and tour questions. Download the property details or request an in-person or video visit.
+- Browse [three neighbourhood guides](/preview/website/hearth/neighbourhoods/) and the [walking journal](/preview/website/hearth/walks/). Each of the four walks has a sketch map with numbered links to stops, field notes to take along and nearby listings.
+- Try the [buyer checklist](/preview/website/hearth/buy/), [selling guide](/preview/website/hearth/sell/) and [valuation request](/preview/website/hearth/valuation/).
+
+## Receive requests
+
+Extract the ZIP and open `index.html`. In the preview and the static version, visitors review a draft and send it using their own email app. Saved homes use browser storage on the web and travel in internal links when opened offline.
+
+For direct enquiries, run `node server.mjs` in the extracted folder with Node.js 24 and open `http://127.0.0.1:8080/`. The included SQLite service checks availability across viewing and valuation requests. A private link lets a customer check progress, change the time or cancel. Staff confirm visits with the included commands and send replies themselves. The README covers configuration, storage and deployment.
+
+## Make it yours
+
+The listings, office details, agents and routes are fictional. Replace the generated photos, maps and example copy with verified material. Edit `properties.mjs` for listings, people and hours, `journal.mjs` for walks and `site.mjs` for the homepage and navigation. Run `node build.mjs` in the extracted folder or `bun run generate` from the [repository](https://github.com/strapcn/ui/tree/main/examples/website/hearth).
+
+Open [Hearth in the theme designer](/theme-designer/?template=website/hearth), try light and dark modes and choose **Export CSS**. Link the exported stylesheet after `website.css` on each page.

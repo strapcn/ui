@@ -1,0 +1,49 @@
+{
+  "name": "footer",
+  "type": "block",
+  "title": "Footer",
+  "description": "Close the page with navigation, a newsletter and legal links.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "footer-with-newsletter-and-four-columns",
+      "title": "Footer with newsletter and four columns",
+      "html": "examples/footer-with-newsletter-and-four-columns.html",
+      "preview": {
+        "height": 420,
+        "align": "start",
+        "demo": "marketing-forms"
+      }
+    },
+    {
+      "id": "compact-footer-with-contact-details",
+      "title": "Compact footer with contact details",
+      "html": "examples/compact-footer-with-contact-details.html",
+      "preview": {
+        "height": 420,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/footer",
+    "order": 55
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "requires": ["components/input", "components/label", "components/button"],
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "newsletter and compact footers.",
+    "order": 42
+  }
+}

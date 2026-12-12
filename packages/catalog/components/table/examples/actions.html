@@ -1,0 +1,59 @@
+<div class="table-responsive">
+  <table class="table">
+    <caption>
+      Products
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Product</th>
+        <th scope="col">Price</th>
+        <th scope="col" class="text-end">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">Wireless mouse</th>
+        <td>$29.99</td>
+        <td class="text-end">
+          <button
+            class="btn-text"
+            type="button"
+            data-bs-toggle="menu"
+            aria-label="Actions for wireless mouse"
+            aria-haspopup="menu"
+          >
+            Actions
+          </button>
+          <div class="menu" id="row-actions-menu" role="menu" aria-label="Actions for wireless mouse">
+            <button class="menu-item" type="button" role="menuitem" data-row-action="Edit">Edit</button
+            ><button class="menu-item" type="button" role="menuitem" data-row-action="Duplicate">Duplicate</button>
+            <div class="menu-divider" role="separator"></div>
+            <button class="menu-item danger" type="button" role="menuitem" data-row-action="Delete">Delete</button>
+          </div>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Mechanical keyboard</th>
+        <td>$129.99</td>
+        <td class="text-end">
+          <button
+            class="btn-text"
+            type="button"
+            data-bs-toggle="menu"
+            aria-label="Actions for mechanical keyboard"
+            aria-haspopup="menu"
+          >
+            Actions
+          </button>
+          <div class="menu" id="row-actions-menu-2" role="menu" aria-label="Actions for mechanical keyboard">
+            <button class="menu-item" type="button" role="menuitem" data-row-action="Edit">Edit</button
+            ><button class="menu-item" type="button" role="menuitem" data-row-action="Duplicate">Duplicate</button>
+            <div class="menu-divider" role="separator"></div>
+            <button class="menu-item danger" type="button" role="menuitem" data-row-action="Delete">Delete</button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<p class="mt-3 mb-0" id="table-action-status" role="status">No action chosen.</p>

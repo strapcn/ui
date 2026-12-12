@@ -1,0 +1,64 @@
+{
+  "name": "team",
+  "type": "block",
+  "title": "Team",
+  "description": "Introduce people with roles and social links.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "portrait-cards-with-profile-links",
+      "title": "Portrait cards with profile links",
+      "html": "examples/portrait-cards-with-profile-links.html",
+      "preview": {
+        "height": 560,
+        "align": "start"
+      }
+    },
+    {
+      "id": "carousel-with-previous-and-next-controls",
+      "liteScript": true,
+      "title": "Carousel with previous and next controls",
+      "html": "examples/carousel-with-previous-and-next-controls.html",
+      "preview": {
+        "height": 560,
+        "align": "start"
+      }
+    },
+    {
+      "id": "compact-roster-list",
+      "title": "Compact roster list",
+      "html": "examples/compact-roster-list.html",
+      "preview": {
+        "height": 560,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/team",
+    "order": 48
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "requires": ["components/avatar", "components/carousel"],
+    "styles": ["shared/marketing"],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "export": "initializeTeamCarousels"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "portrait cards, carousel and roster.",
+    "order": 35
+  }
+}

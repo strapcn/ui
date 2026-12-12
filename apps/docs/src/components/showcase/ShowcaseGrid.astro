@@ -1,0 +1,488 @@
+---
+import ShowcaseExtras from './ShowcaseExtras.astro';
+---
+
+<div class="showcase-grid">
+  <div class="showcase-col">
+    <article class="sc-card sc-controls" aria-label="Controls">
+      <div class="sc-btn-row">
+        <button class="sc-btn sc-btn-dark" type="button">
+          Button<i class="ri-arrow-right-line" aria-hidden="true"></i>
+        </button>
+        <button class="sc-btn sc-btn-soft" type="button">Secondary</button>
+        <button class="sc-btn sc-btn-outline" type="button">Outline</button>
+      </div>
+
+      <label class="sc-input-group">
+        <span class="visually-hidden">Name</span>
+        <input class="sc-input" type="text" placeholder="Name" />
+        <i class="ri-search-line" aria-hidden="true"></i>
+      </label>
+
+      <label class="sc-input-group sc-input-group-area">
+        <span class="visually-hidden">Message</span>
+        <textarea class="sc-input" rows="2" placeholder="Message"></textarea>
+      </label>
+
+      <div class="sc-control-grid">
+        <div class="sc-controls-row">
+          <span class="sc-badge sc-badge-dark">Badge</span>
+          <span class="sc-badge">Secondary</span>
+          <span class="sc-badge sc-badge-outline">Outline</span>
+          <fieldset class="sc-options">
+            <legend class="visually-hidden">Example choice</legend>
+            <input class="radio" type="radio" name="showcase-choice" value="first" aria-label="First option" checked />
+            <input class="radio" type="radio" name="showcase-choice" value="second" aria-label="Second option" />
+          </fieldset>
+          <input class="check" type="checkbox" aria-label="Example checkbox" checked />
+          <input class="check sc-extra-check" type="checkbox" aria-label="Additional checkbox" />
+        </div>
+
+        <div class="sc-controls-row sc-controls-row-end">
+          <button
+            class="sc-btn sc-btn-outline"
+            type="button"
+            data-bs-toggle="dialog"
+            data-bs-target="#showcase-alert"
+          >Alert Dialog</button>
+          <div class="sc-btn-group" data-strapcn-menu>
+            <button type="button">Button Group</button>
+            <button type="button" aria-label="Open quick actions" data-bs-toggle="menu" data-bs-placement="top-end" data-bs-offset="0,4" data-strapcn-menu>
+              <i class="ri-arrow-up-s-line" aria-hidden="true"></i>
+            </button>
+            <div class="menu sc-quick-actions">
+              <div class="menu-header">Quick Actions</div>
+              <button class="menu-item" type="button">Mute Conversation</button>
+              <button class="menu-item" type="button">Mark as Read</button>
+              <button class="menu-item" type="button">Block User</button>
+              <div class="menu-divider"></div>
+              <button class="menu-item danger" type="button">Delete Conversation</button>
+            </div>
+          </div>
+        </div>
+        <span class="switch">
+          <input type="checkbox" role="switch" aria-label="Example switch" checked />
+        </span>
+      </div>
+      <dialog
+        class="dialog"
+        id="showcase-alert"
+        data-bs-backdrop="static"
+        role="alertdialog"
+        aria-labelledby="showcase-alert-title"
+        aria-describedby="showcase-alert-description"
+      >
+        <div class="dialog-header">
+          <h2 class="dialog-title" id="showcase-alert-title">Allow this accessory?</h2>
+          <p class="dialog-description" id="showcase-alert-description">
+            Confirm whether to connect a new accessory to this device.
+          </p>
+        </div>
+        <div class="dialog-footer">
+          <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="dialog" autofocus>
+            Don't allow
+          </button>
+          <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Allow</button>
+        </div>
+      </dialog>
+    </article>
+
+    <div class="sc-nav-grid">
+      <article class="sc-card sc-nav" data-nav-group="overview" aria-label="Overview navigation">
+        <span class="sc-nav-label">Overview</span>
+        <nav class="sc-nav-list">
+          <button type="button" class="sc-nav-item is-active">
+            <i class="ri-pie-chart-line" aria-hidden="true"></i>Analytics
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-arrow-left-right-line" aria-hidden="true"></i>Transactions
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-line-chart-line" aria-hidden="true"></i>Investments
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-bank-line" aria-hidden="true"></i>Accounts
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-time-line" aria-hidden="true"></i>Spending
+          </button>
+        </nav>
+      </article>
+
+      <article class="sc-card sc-nav" data-nav-group="planning" aria-label="Planning navigation">
+        <span class="sc-nav-label">Planning</span>
+        <nav class="sc-nav-list">
+          <button type="button" class="sc-nav-item">
+            <i class="ri-file-list-3-line" aria-hidden="true"></i>Documents
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-wallet-3-line" aria-hidden="true"></i>Budget
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-bar-chart-box-line" aria-hidden="true"></i>Reports
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-focus-3-line" aria-hidden="true"></i>Goals
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-calendar-line" aria-hidden="true"></i>Calendar
+          </button>
+        </nav>
+      </article>
+
+      <article class="sc-card sc-nav" data-nav-group="support" aria-label="Support navigation">
+        <span class="sc-nav-label">Support</span>
+        <nav class="sc-nav-list">
+          <button type="button" class="sc-nav-item">
+            <i class="ri-question-line" aria-hidden="true"></i>Help Center
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-book-open-line" aria-hidden="true"></i>Docs
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-chat-3-line" aria-hidden="true"></i>Contact Us
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-pulse-line" aria-hidden="true"></i>Status
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-global-line" aria-hidden="true"></i>Community
+          </button>
+        </nav>
+      </article>
+
+      <article class="sc-card sc-nav" data-nav-group="account" aria-label="Account navigation">
+        <span class="sc-nav-label">Account</span>
+        <nav class="sc-nav-list">
+          <button type="button" class="sc-nav-item">
+            <i class="ri-user-line" aria-hidden="true"></i>Profile
+          </button>
+          <button type="button" class="sc-nav-item is-active">
+            <i class="ri-bank-card-line" aria-hidden="true"></i>Billing
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-notification-3-line" aria-hidden="true"></i>Notifications
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-shield-check-line" aria-hidden="true"></i>Security
+          </button>
+          <button type="button" class="sc-nav-item">
+            <i class="ri-palette-line" aria-hidden="true"></i>Appearance
+          </button>
+        </nav>
+      </article>
+    </div>
+
+    <article class="sc-card sc-savings">
+      <div class="sc-card-head">
+        <h3 class="sc-card-title">Savings Targets</h3>
+        <p class="sc-card-desc">
+          Active milestones for 2024 across your portfolio. Monitor how close you are to each savings goal.
+        </p>
+      </div>
+      <div class="sc-goal">
+        <span class="sc-eyebrow">Retirement</span>
+        <strong class="sc-amount">$420,000</strong>
+        <progress class="sc-progress" value="65" max="100" aria-label="Retirement savings"></progress>
+        <div class="sc-goal-meta"><span>65% achieved</span><span>$273,000</span></div>
+      </div>
+      <div class="sc-goal">
+        <span class="sc-eyebrow">Real Estate</span>
+        <strong class="sc-amount">$85,000</strong>
+        <progress class="sc-progress" value="32" max="100" aria-label="Real estate savings"></progress>
+        <div class="sc-goal-meta"><span>32% achieved</span><span>$27,200</span></div>
+      </div>
+      <p class="sc-note">You have not met your targets for this year.</p>
+    </article>
+  </div>
+
+  <div class="showcase-col">
+    <article class="sc-card sc-contribution">
+      <div class="sc-card-head">
+        <h3 class="sc-card-title">Contribution History</h3>
+        <p class="sc-card-desc">Last 5 months of activity</p>
+      </div>
+      <div class="sc-chart" role="img" aria-label="Contribution activity from December to April" aria-description="December $700, January $950, February $780, March $1,000, April $660">
+        <div class="sc-chart-column" data-value="$700">
+          <span class="sc-bar" style="--h: 61.54%"></span>
+          <span>Dec</span>
+        </div>
+        <div class="sc-chart-column" data-value="$950">
+          <span class="sc-bar" style="--h: 84.62%"></span>
+          <span>Jan</span>
+        </div>
+        <div class="sc-chart-column" data-value="$780">
+          <span class="sc-bar" style="--h: 69.23%"></span>
+          <span>Feb</span>
+        </div>
+        <div class="sc-chart-column" data-value="$1,000">
+          <span class="sc-bar" style="--h: 88%"></span>
+          <span>Mar</span>
+        </div>
+        <div class="sc-chart-column" data-value="$660">
+          <span class="sc-bar" style="--h: 57.69%"></span>
+          <span>Apr</span>
+        </div>
+      </div>
+      <div class="sc-stat-grid">
+        <div class="sc-stat">
+          <span class="sc-eyebrow">Upcoming</span><strong>May 2024</strong><span>Scheduled</span>
+        </div>
+        <div class="sc-stat">
+          <span class="sc-eyebrow">Savings Plan</span><strong>Accelerated</strong><span>Recurring</span>
+        </div>
+      </div>
+      <button class="sc-btn sc-btn-dark sc-btn-block" type="button">View Full Report</button>
+    </article>
+
+    <article class="sc-card sc-claimable">
+      <p class="sc-card-desc">Claimable Balance</p>
+      <strong class="sc-balance">$1,211.29</strong>
+      <span class="sc-status"><i class="ri-circle-fill" aria-hidden="true"></i>Pending Setup</span>
+      <div class="sc-sheet">
+        <div><span>Net Royalties</span><strong>$1,248.75</strong></div>
+        <div><span>Processing Fee</span><strong>-$37.46</strong></div>
+        <div class="sc-sheet-total"><span>Total Ready to Claim</span><strong>$1,211.29 USD</strong></div>
+      </div>
+      <p class="sc-note">
+        Once your bank is connected, balances over $10.00 are automatically eligible for monthly distribution on
+        the 15th of each month.
+      </p>
+    </article>
+
+    <article class="sc-card sc-dividends">
+      <div class="sc-card-head sc-card-head-row">
+        <div>
+          <h3 class="sc-card-title">Q2 Dividend Income</h3>
+          <p class="sc-card-desc">Quarterly dividend payouts across your portfolio holdings.</p>
+        </div>
+        <button class="sc-icon-btn" type="button" aria-label="Dismiss dividend income">
+          <i class="ri-close-line" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="sc-holding">
+        <div><strong>Vanguard</strong><span>450 Shares</span></div>
+        <span class="sc-mini-bars" role="img" aria-label="Vanguard quarterly dividend trend"
+          ><span style="--h: 56%"></span><span style="--h: 62%"></span><span style="--h: 59%"></span><span style="--h: 100%"></span
+        ></span>
+      </div>
+      <div class="sc-holding">
+        <div><strong>S&amp;P 500 VOO</strong><span>112 Shares</span></div>
+        <span class="sc-mini-bars" role="img" aria-label="S&amp;P 500 quarterly dividend trend"
+          ><span style="--h: 56%"></span><span style="--h: 66%"></span><span style="--h: 100%"></span><span style="--h: 69%"></span
+        ></span>
+      </div>
+      <div class="sc-holding">
+        <div><strong>Apple AAPL</strong><span>85 Shares</span></div>
+        <span class="sc-mini-bars" role="img" aria-label="Apple quarterly dividend trend"
+          ><span style="--h: 50%"></span><span style="--h: 59%"></span><span style="--h: 100%"></span><span style="--h: 75%"></span
+        ></span>
+      </div>
+      <div class="sc-holding">
+        <div><strong>Realty Income</strong><span>320 Shares</span></div>
+        <span class="sc-mini-bars" role="img" aria-label="Realty Income quarterly dividend trend"
+          ><span style="--h: 50%"></span><span style="--h: 84%"></span><span style="--h: 65%"></span><span style="--h: 100%"></span
+        ></span>
+      </div>
+    </article>
+  </div>
+
+  <div class="showcase-col">
+    <article class="sc-card sc-milestone">
+      <div class="sc-card-head">
+        <h3 class="sc-card-title">Set a new milestone</h3>
+        <p class="sc-card-desc">Define your financial target and we'll help you pace your savings.</p>
+      </div>
+      <div class="sc-fields">
+        <div class="sc-field">
+          <label class="sc-label" for="sc-goal-name">Goal Name</label>
+          <input
+            id="sc-goal-name"
+            class="sc-input sc-input-solid"
+            type="text"
+            placeholder="e.g. New Car, Home Downpayment"
+          />
+        </div>
+        <div class="sc-form-grid">
+          <div class="sc-field">
+            <label class="sc-label" for="sc-target-amount">Target Amount</label>
+            <input id="sc-target-amount" class="sc-input sc-input-solid" type="text" value="$15,000" />
+          </div>
+          <div class="sc-field">
+            <label class="sc-label" for="sc-target-date">Target Date</label>
+            <input id="sc-target-date" class="sc-input sc-input-solid" type="text" value="Dec 2025" />
+          </div>
+        </div>
+      </div>
+      <div class="sc-card-actions">
+        <button class="sc-btn sc-btn-dark sc-btn-block" type="button">Create Goal</button>
+        <button class="sc-btn sc-btn-outline sc-btn-block" type="button">Cancel</button>
+      </div>
+    </article>
+
+    <article class="sc-card sc-payout">
+      <div class="sc-card-head sc-card-head-row">
+        <div>
+          <h3 class="sc-card-title">Payout Threshold</h3>
+          <p class="sc-card-desc">Set the minimum balance required before a payout is triggered.</p>
+        </div>
+        <button class="sc-icon-btn" type="button" aria-label="Dismiss payout threshold">
+          <i class="ri-close-line" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="sc-fields">
+        <div class="sc-field">
+          <label class="sc-label" for="sc-currency">Preferred Currency</label>
+          <div class="strapcn-select sc-currency" data-strapcn-select>
+            <select class="form-control" id="sc-currency">
+              <option value="usd">USD — United States Dollar</option>
+              <option value="eur">EUR — Euro</option>
+              <option value="gbp">GBP — British Pound</option>
+              <option value="jpy">JPY — Japanese Yen</option>
+            </select>
+          </div>
+        </div>
+        <div class="sc-field">
+          <div class="sc-amount-row">
+            <span class="sc-label" id="sc-payout-amount-label">Minimum Payout Amount</span>
+            <strong>$2500.00</strong>
+          </div>
+          <progress
+            class="sc-progress"
+            value="2500"
+            max="10000"
+            aria-labelledby="sc-payout-amount-label"
+            aria-valuetext="$2,500 of $10,000"
+          ></progress>
+          <div class="sc-slider-meta"><span>$50 (MIN)</span><span>$10,000 (MAX)</span></div>
+        </div>
+        <div class="sc-field">
+          <label class="sc-label" for="sc-notes">Notes</label>
+          <textarea
+            id="sc-notes"
+            class="sc-input sc-input-solid sc-textarea-solid"
+            rows="3"
+            placeholder="Add any notes for this payout configuration..."
+          ></textarea>
+        </div>
+      </div>
+      <button class="sc-btn sc-btn-dark sc-btn-block" type="button">Save Threshold</button>
+    </article>
+
+    <article class="sc-card sc-access">
+      <div class="sc-card-head">
+        <h3 class="sc-card-title">Account Access</h3>
+        <p class="sc-card-desc">Update your credentials or re-authenticate.</p>
+      </div>
+      <div class="sc-fields">
+        <div class="sc-field">
+          <label class="sc-label" for="sc-email">Email Address</label>
+          <input id="sc-email" class="sc-input sc-input-solid" type="email" placeholder="artist@studio.inc" />
+        </div>
+        <div class="sc-field">
+          <div class="sc-label-row">
+            <label class="sc-label" for="sc-password">Current Password</label>
+            <a class="sc-link" href="/components/otp-input/" target="_blank" rel="noopener" title="View the verification code example in a new tab">Forgot?</a>
+          </div>
+          <input id="sc-password" class="sc-input sc-input-solid" type="password" placeholder="••••••••••••••••••••••" autocomplete="off" />
+        </div>
+      </div>
+      <button class="sc-btn sc-btn-dark sc-btn-block" type="button">
+        <i class="ri-lock-line" aria-hidden="true"></i>Update Security
+      </button>
+      <a class="sc-danger" href="/components/alert-dialog/#destructive" target="_blank" rel="noopener" title="View the destructive action example in a new tab">
+        <i class="ri-error-warning-line" aria-hidden="true"></i>
+        <div>
+          <strong>Danger Zone</strong>
+          <span>Archive account and remove all data</span>
+        </div>
+        <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+      </a>
+    </article>
+  </div>
+
+  <div class="showcase-col">
+    <article class="sc-card sc-qr">
+      <div class="sc-qr-code" data-showcase-qr></div>
+      <div class="sc-qr-copy">
+        <h3 class="sc-card-title">Scan to connect your mobile device</h3>
+        <p class="sc-card-desc">Open the Ledger mobile app and scan this code to link your device.</p>
+      </div>
+    </article>
+
+    <article class="sc-card sc-chat">
+      <div class="sc-card-head sc-card-head-row">
+        <div>
+          <h3 class="sc-card-title">New Chat</h3>
+          <p class="sc-card-desc">How can I help you today?</p>
+        </div>
+        <button class="sc-icon-btn" type="button" aria-label="Start a new chat">
+          <i class="ri-refresh-line" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="sc-chat-body">
+        <span class="sc-empty-icon" aria-hidden="true"><i class="ri-chat-1-line"></i></span>
+        <strong>Morning, shadcn!</strong>
+        <p>What are we working on today? Press send to start a new conversation.</p>
+      </div>
+      <div class="sc-thread" hidden></div>
+      <div class="sc-message">
+        <textarea rows="2" aria-label="Message draft" placeholder="Write a message…">I’m building a chat for our app. How can I keep the conversation steady while new replies arrive?</textarea>
+        <div class="sc-message-foot">
+          <button class="sc-icon-btn sc-icon-btn-outline" type="button" aria-label="Attach a file">
+            <i class="ri-add-line" aria-hidden="true"></i>
+          </button>
+          <input type="file" hidden />
+          <span class="sc-attachment"></span>
+          <button class="sc-icon-btn sc-icon-btn-dark" type="button" aria-label="Send">
+            <i class="ri-arrow-up-line" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <article class="sc-card sc-payments">
+      <nav class="sc-breadcrumb" aria-label="Breadcrumb">
+        <a href="/" target="_blank" rel="noopener" title="Open the homepage in a new tab">Home</a>
+        <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+        <div data-strapcn-menu>
+          <button class="sc-icon-btn sc-breadcrumb-menu" type="button" aria-label="Account options" data-bs-offset="0,4" data-bs-toggle="menu" data-strapcn-menu>
+            <i class="ri-more-line" aria-hidden="true"></i>
+          </button>
+          <div class="menu sc-account-menu">
+            <button class="menu-item" type="button">Profile</button>
+            <button class="menu-item" type="button">Statements</button>
+            <button class="menu-item" type="button">Documents</button>
+          </div>
+        </div>
+        <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+        <span aria-current="page">Payments</span>
+      </nav>
+      <a class="sc-list-item" href="/components/range/" target="_blank" rel="noopener" title="View the range slider example in a new tab">
+        <span class="sc-list-icon"><i class="ri-settings-4-line" aria-hidden="true"></i></span>
+        <span class="sc-list-copy">
+          <strong>Change transfer limit</strong>
+          <span>Adjust how much you can send from your balance.</span>
+        </span>
+        <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+      </a>
+      <a class="sc-list-item" href="/components/datepicker/" target="_blank" rel="noopener" title="View the date picker example in a new tab">
+        <span class="sc-list-icon"><i class="ri-calendar-check-line" aria-hidden="true"></i></span>
+        <span class="sc-list-copy">
+          <strong>Scheduled transfers</strong>
+          <span>Set up a transfer to send at a later date.</span>
+        </span>
+        <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+      </a>
+      <a class="sc-list-item" href="/components/switch/" target="_blank" rel="noopener" title="View the switch example in a new tab">
+        <span class="sc-list-icon"><i class="ri-loop-left-line" aria-hidden="true"></i></span>
+        <span class="sc-list-copy">
+          <strong>Recurring card payments</strong>
+          <span>Manage your repeated card transactions.</span>
+        </span>
+        <i class="ri-arrow-right-s-line" aria-hidden="true"></i>
+      </a>
+    </article>
+  </div>
+  <ShowcaseExtras />
+</div>

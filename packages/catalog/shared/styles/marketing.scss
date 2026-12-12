@@ -1,0 +1,198 @@
+// Shared surfaces for the shadcn-style marketing blocks.
+@mixin base {
+  @layer custom {
+    .mk-team-carousel {
+      --bs-carousel-items: 1;
+      --bs-carousel-items-gap: 1rem;
+    }
+    @media (min-width: 576px) {
+      .mk-team-carousel {
+        --bs-carousel-items: 2;
+      }
+    }
+    @media (min-width: 768px) {
+      .mk-team-carousel {
+        --bs-carousel-items: 3;
+      }
+    }
+    @media (min-width: 992px) {
+      .mk-team-carousel {
+        --bs-carousel-items: 4;
+      }
+    }
+
+    .team-carousel-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 100%;
+      gap: 1.5rem;
+      overflow-x: auto;
+      scroll-snap-type: inline mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+    }
+
+    .team-carousel-track > * {
+      min-width: 0;
+      scroll-snap-align: start;
+    }
+
+    .team-carousel-track:focus-visible {
+      outline: 2px solid var(--shadcn-ring);
+      outline-offset: 2px;
+    }
+
+    @media (width >= 36rem) {
+      .team-carousel-track {
+        grid-auto-columns: calc((100% - 1.5rem) / 2);
+      }
+    }
+
+    @media (width >= 48rem) {
+      .team-carousel-track {
+        grid-auto-columns: calc((100% - 3rem) / 3);
+      }
+    }
+
+    @media (width >= 62rem) {
+      .team-carousel-track {
+        grid-auto-columns: calc((100% - 4.5rem) / 4);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .team-carousel-track {
+        scroll-behavior: auto;
+      }
+    }
+
+    .mk-section {
+      padding-block: clamp(2.5rem, 6vw, 5rem);
+      background-color: var(--bs-bg-body);
+    }
+
+    .mk-section-alt {
+      background-color: var(--bs-bg-1);
+      border-block: 1px solid var(--bs-border-color);
+    }
+
+    .mk-eyebrow {
+      display: inline-flex;
+      gap: 0.375rem;
+      align-items: center;
+      padding: 0.25rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--bs-fg-2);
+      background-color: var(--bs-bg-1);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 999px;
+    }
+
+    .mk-title {
+      margin: 0;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 600;
+      line-height: 1.04;
+      color: var(--bs-fg-body);
+      text-wrap: balance;
+      letter-spacing: -0.04em;
+    }
+
+    .mk-title-sm {
+      margin: 0;
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--bs-fg-body);
+      text-wrap: balance;
+      letter-spacing: -0.025em;
+    }
+
+    p.mk-lead {
+      max-width: 42rem;
+      margin: 0;
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.7;
+      color: var(--bs-fg-2);
+      text-wrap: pretty;
+    }
+
+    .mk-muted {
+      color: var(--bs-fg-2);
+    }
+
+    .mk-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    :is(.mk-grid-2, .mk-grid-3) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (width >= 48rem) {
+      .mk-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .mk-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .mk-card {
+      background-color: var(--bs-bg-body);
+      border: 1px solid var(--bs-border-color);
+      border-radius: var(--shadcn-card-radius);
+    }
+
+    .mk-card-pad {
+      padding: 1.5rem;
+    }
+
+    .mk-card-hover {
+      transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.15s ease;
+    }
+
+    .mk-card-hover:hover {
+      background-color: var(--bs-bg-1);
+      border-color: color-mix(in oklab, var(--bs-border-color) 65%, var(--bs-fg-body));
+      transform: translateY(-2px);
+    }
+
+    .mk-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      font-size: 1.125rem;
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-1);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.75rem;
+    }
+
+    .mk-rule {
+      height: 1px;
+      margin: 0;
+      background-color: var(--bs-border-color);
+      border: 0;
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mk-card-hover {
+        transition: none;
+      }
+
+      .mk-card-hover:hover {
+        transform: none;
+      }
+    }
+  }
+}

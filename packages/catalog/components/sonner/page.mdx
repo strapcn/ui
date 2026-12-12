@@ -1,0 +1,37 @@
+---
+title: 'Sonner'
+description: 'Stack native toast messages with success, error and action variants.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Sonner is shadcn's toast surface. strapcn's Toast is the native equivalent: a nonmodal status message with its own live region, close control and optional action. It does not move focus and it should not hide critical information behind a short timer.
+
+Keep one toast region present before messages arrive. Stack messages in a flex column, give each one a specific title and dismiss control, and let the reader act before the message disappears.
+
+## Success, error and action
+
+Both previews disable autohide. The success toast offers Undo; the error toast offers Retry. The action updates a status line only; no manifest is saved and no request is retried.
+
+<Example name="sonner" id="success-error-and-action" />
+
+## Stacking and dismissal
+
+Stack toasts in source order with `gap-3`. In a real application, place the stack in a fixed corner container so it does not move the page, but keep the live region in the DOM. New messages can be appended; do not create a new live region for every toast.
+
+Each toast needs a close button with an accessible name. If the message has an action, keep the action inside the toast body and make it a real button. The close control removes the message; it does not undo the action.
+
+## Accessibility
+
+- Keep the live region present before the first message.
+- Use polite announcements for routine success and reserve assertive behavior for urgent failure.
+- Do not autohide an error or a message that requires a decision.
+- Keep text specific: say what happened and what the reader can do next.
+- Toast is not a substitute for inline field validation or a dialog.
+
+## Related
+
+- [Toasts](/components/toasts)
+- [Alert](/components/alert)
+- [Dialog](/components/dialog)

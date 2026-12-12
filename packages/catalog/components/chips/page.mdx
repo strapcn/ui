@@ -1,0 +1,43 @@
+---
+title: 'Chips'
+description: 'Represent people, places, tags and values with chips, or collect them with the chips input.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Chips are compact tokens for tags, filters, people and selected values. Use the standalone `.chip` element for display, and the strapcn chips input (`data-bs-chips`) when people need to add several free-form values.
+
+Chips support icons, avatars, dismiss buttons, themes and an active state. The optional chips input keeps keyboard behavior and form submission in one place: committed values are exposed through `getValues()`, so an unfinished draft never submits by accident.
+
+## Standalone chips
+
+A static chip has no hover treatment. Use `.chip-img` for an avatar, `.chip-icon` for a leading symbol and a `theme-*` class to change the palette. The example connects the `.chip-dismiss` button to a click handler that removes its chip. Update the underlying data in the same handler when needed.
+
+<Example name="chips" id="standalone-chips" />
+
+## Active and interactive
+
+Use `.active` for a selected value. Chips rendered as a `<button>` or link gain a pointer cursor and hover feedback; keep the label meaningful without relying on color alone.
+
+<Example name="chips" id="active-and-interactive" />
+
+## Multiple-value input
+
+The strapcn chips input extends Bootstrap's static chip styles with a real editor. Enter or comma commits a value; Backspace on an empty editor removes the previous chip. `maxChips` limits the example to three, and `add()`, `remove()` and `clear()` are public APIs.
+
+<Example name="chips" id="multiple-value-input" />
+
+Copy the example JavaScript to register the `formdata` handler. Set `data-strapcn-name="tags"` on the chips wrapper and leave the editor unnamed. Each committed chip adds one `tags` entry to the form. Read them with `new FormData(form).getAll("tags")`. A draft stays out of the submitted values.
+
+After inserting a chips input dynamically, call `strapcn.init(wrapper)`. Resetting the form also clears the chips.
+
+## Accessibility
+
+Give each dismiss control a specific accessible name (`Remove <value>`). Do not communicate selection with color alone: pair `.active` with text, a check icon or `aria-pressed`. Keep the label associated with the editor. The example script adds repeated form values when the browser collects the form.
+
+## Related
+
+- [Combobox](/components/combobox) for selectable options instead of free-form values
+- [Badge](/components/badge) for status labels that are not interactive
+- [Form control](/components/input/) for the input surface used by the editor

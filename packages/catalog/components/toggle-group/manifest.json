@@ -1,0 +1,141 @@
+{
+  "name": "toggle-group",
+  "type": "component",
+  "title": "Toggle group",
+  "description": "Group toolbar actions and form choices.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS", "strapcn base JavaScript"],
+  "meta": {
+    "docs": "/components/toggle-group",
+    "order": 60
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Formatting",
+      "html": "examples/reference.html",
+      "js": "examples/keyboard.js",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "outline",
+      "title": "Outline",
+      "html": "examples/outline.html",
+      "js": "examples/keyboard.js",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "size",
+      "title": "Size",
+      "html": "examples/size.html",
+      "js": "examples/keyboard.js",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "spacing",
+      "title": "Spacing",
+      "html": "examples/spacing.html",
+      "js": "examples/keyboard.js",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "vertical",
+      "title": "Vertical",
+      "html": "examples/vertical.html",
+      "js": "examples/keyboard.js",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "disabled",
+      "title": "Disabled",
+      "html": "examples/disabled.html",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "custom",
+      "title": "Custom",
+      "html": "examples/custom.html",
+      "js": "examples/custom.js",
+      "css": "examples/custom.css",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "single-selection",
+      "title": "Single selection",
+      "html": "examples/single-selection.html",
+      "js": "examples/single-selection.js",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "an-independent-pressed-button",
+      "title": "An independent pressed button",
+      "html": "examples/an-independent-pressed-button.html",
+      "css": "examples/an-independent-pressed-button.css",
+      "js": "examples/an-independent-pressed-button.js",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/toggle"],
+    "shadcn": "toggle-group",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "overlays",
+            "order": 350
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "pressed buttons and native form choices."
+  }
+}

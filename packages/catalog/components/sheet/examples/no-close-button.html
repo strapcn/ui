@@ -1,0 +1,22 @@
+<button class="btn-outline theme-secondary" type="button" data-bs-toggle="drawer" data-bs-target="#sheet-no-close">
+  No close button
+</button>
+<dialog
+  class="drawer drawer-end"
+  id="sheet-no-close"
+  aria-labelledby="sheet-no-close-title"
+  aria-describedby="sheet-no-close-description"
+>
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="sheet-no-close-title">No close button</h2>
+    <p class="drawer-description" id="sheet-no-close-description">
+      This sheet has no close control in the header. Use the button below or press Escape.
+    </p>
+  </div>
+  <div class="drawer-body">
+    <p class="mb-0">The panel still moves focus into itself and makes the rest of the page inert.</p>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn-solid theme-primary" type="button" data-bs-dismiss="drawer">Close</button>
+  </div>
+</dialog>

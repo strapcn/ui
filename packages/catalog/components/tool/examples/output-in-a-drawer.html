@@ -1,0 +1,42 @@
+<div style="max-width: 32rem">
+  <div class="strapcn-trace" aria-label="Tool output">
+    <button
+      class="strapcn-trace-trigger"
+      type="button"
+      aria-haspopup="dialog"
+      data-bs-toggle="drawer"
+      data-bs-target="#tool-output-drawer"
+    >
+      <span class="strapcn-trace-line"
+        ><i class="ri-terminal-box-line strapcn-trace-icon" aria-hidden="true"></i
+        ><span class="strapcn-trace-title">Ran pnpm test</span><span class="strapcn-trace-description">2.1s</span
+        ><i class="ri-arrow-right-s-line strapcn-trace-icon" aria-hidden="true"></i
+      ></span>
+    </button>
+  </div>
+  <dialog
+    class="drawer drawer-end"
+    id="tool-output-drawer"
+    aria-labelledby="tool-output-title"
+    aria-describedby="tool-output-description"
+  >
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="tool-output-title">pnpm test</h2>
+      <p class="drawer-description" id="tool-output-description">Exit code 0. The full output is below.</p>
+      <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close test output"></button>
+    </div>
+    <div class="drawer-body">
+      <section class="strapcn-code-block" data-strapcn-code-block data-size="sm">
+        <pre class="strapcn-code-block-content" tabindex="0" aria-label="Test output"><code>RUN  v3.2.4
+
+ ✓ src/cart.test.ts (3 tests) 412ms
+ ✓ src/format.test.ts (4 tests) 208ms
+ ✓ src/payment.test.ts (2 tests) 531ms
+
+ Test Files  3 passed (3)
+      Tests  9 passed (9)
+   Duration  2.1s</code></pre>
+      </section>
+    </div>
+  </dialog>
+</div>

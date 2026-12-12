@@ -1,0 +1,90 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    .alert {
+      --bs-alert-border-radius: 0.625rem;
+      --bs-alert-padding-x: 1rem;
+      --bs-alert-padding-y: 0.75rem;
+    }
+  }
+}
+
+@mixin appearance {
+  @layer custom {
+    /* ==========================================================================
+       Alert
+       ========================================================================== */
+
+    .alert {
+      --alert-gap: 0.5rem;
+      --alert-padding-x: 0.625rem;
+      --alert-padding-y: 0.5rem;
+      --alert-border-radius: 0.625rem;
+      --alert-bg: var(--overlay-surface);
+
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      color: var(--bs-fg-body);
+    }
+
+    .alert > i,
+    .alert > svg {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      margin-block-start: 0.125rem;
+      font-size: 1rem;
+      line-height: 1;
+    }
+
+    .alert:has(> .alert-action) {
+      position: relative;
+      padding-inline-end: 4.5rem;
+    }
+
+    .alert > .alert-action {
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-end: 0.5rem;
+    }
+
+    .alert-title {
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.25rem;
+      letter-spacing: normal;
+    }
+
+    .alert-description {
+      margin-block-start: 0.125rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      color: var(--bs-fg-2);
+      text-wrap: balance;
+    }
+
+    @media (min-width: 768px) {
+      .alert-description {
+        text-wrap: pretty;
+      }
+    }
+
+    .alert.theme-danger {
+      --alert-bg: var(--overlay-surface);
+
+      color: light-dark(oklch(57.7% 0.245 27.325deg), oklch(70.4% 0.191 22.216deg));
+      background-color: var(--overlay-surface);
+      border-color: var(--bs-border-color);
+    }
+
+    .alert.theme-danger .alert-description {
+      color: color-mix(in srgb, currentcolor 90%, transparent);
+    }
+
+    .alert > .btn-close {
+      flex: none;
+      margin-inline-start: auto;
+    }
+  }
+}

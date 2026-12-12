@@ -1,0 +1,275 @@
+---
+title: 'Code Block'
+description: 'Display highlighted code, terminal output and diffs with line numbers, copy, wrap and download actions.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Show source code, terminal output or a diff. The toolbar wraps long lines, downloads a text file and copies the source without line numbers.
+
+<Example name="code-block" id="demo" />
+
+## Features
+
+- Use plain text or [highlight with Shiki](#syntax-highlighting) at build time.
+- Display line numbers, highlight changes and collapse long output.
+- Keep code left-to-right in any layout. The header follows the page direction.
+- Scroll with the keyboard and copy the original indentation and blank lines.
+
+## Composition
+
+```text
+CodeBlock
+├── CodeBlockHeader
+│   ├── CodeBlockTitle
+│   └── CodeBlockActions
+│       └── CodeBlockCopyButton
+├── CodeBlockActions (floating, when there is no header)
+├── CodeBlockContent
+│   └── CodeBlockLine
+└── CodeBlockFooter
+```
+
+## Usage
+
+Load the [Full stylesheet and script](/guide/cdn/#full) once. Put escaped source inside `pre` and `code`. Add buttons for the actions you need. The script mounts each `data-strapcn-code-block` automatically. The examples use Geist Mono with a system monospace fallback.
+
+```html
+<section class="strapcn-code-block" data-strapcn-code-block>
+  <div class="strapcn-code-block-header">
+    <span class="strapcn-code-block-title">hello.js</span>
+    <div class="strapcn-code-block-actions">
+      <button type="button" class="btn-text btn-xs" data-strapcn-copy-code>
+        <span data-strapcn-copy-label>Copy</span>
+      </button>
+    </div>
+  </div>
+  <pre
+    class="strapcn-code-block-content"
+    dir="ltr"
+    tabindex="0"
+    aria-label="JavaScript"
+  ><code>console.log("Hello")</code></pre>
+</section>
+```
+
+## Basic
+
+Put terminal output or source in the `code` element. Copy includes only that text.
+
+<Example name="code-block" id="basic" />
+
+## Header
+
+The header holds a title and any number of actions. A long title truncates. Wrap the title in an anchor when it represents a file that can be opened.
+
+<Example name="code-block" id="header" />
+
+## Actions
+
+Put copy, download and wrap actions in `.strapcn-code-block-actions`. The wrap toggle uses `aria-pressed`. Download saves the plain code as a text file.
+
+<Example name="code-block" id="actions" />
+
+## Floating Actions
+
+Without a header, place `.strapcn-code-block-actions` directly inside the block. The actions float at the top end, stay hidden until hover or focus, and remain visible on touch screens.
+
+<Example name="code-block" id="floating-actions" />
+
+## Line Numbers
+
+Add `data-line-numbers` to the content. The script numbers plain text or Shiki lines. The numbers stay out of a copied selection. Empty lines survive the copy.
+
+<Example name="code-block" id="line-numbers" />
+
+## Start Line
+
+Set `data-start-line` to number a snippet from the middle of a file. The gutter grows to fit the widest number.
+
+<Example name="code-block" id="start-line" />
+
+## Wrap
+
+Long lines scroll by default. Add `data-wrap="true"` or the actions toggle to wrap them. Wrapping suits errors and tool output.
+
+<Example name="code-block" id="wrap" />
+
+## Highlighted Lines
+
+Render each line as `.strapcn-code-block-line` and set `data-variant="highlighted"` on the lines to call out.
+
+<Example name="code-block" id="highlighted-lines" />
+
+## Diff
+
+Set `data-variant="added"` or `data-variant="removed"` on a line. Each line gets a `+` or `−` marker as well as a tint.
+
+<Example name="code-block" id="diff" />
+
+## Height
+
+Cap the content with a `max-height` style. The content scrolls inside the block, and `data-scroll-fade` fades the bottom edge.
+
+<Example name="code-block" id="height" />
+
+## Show More
+
+Use `.strapcn-code-block-footer` for a Show More action. Set `aria-controls` to the content ID. The button updates `aria-expanded` as you open and close the block.
+
+<Example name="code-block" id="show-more" />
+
+### Max Height
+
+To keep a long block from taking over the page, raise the collapsed or expanded cap instead of removing it. The content scrolls and the edges fade as it scrolls. Set `--strapcn-code-block-collapsed-height` or `--strapcn-code-block-expanded-height` on the content.
+
+<Example name="code-block" id="show-more-2" />
+
+## Size
+
+Use `data-size="sm"` for tool and trace output. It has tighter padding and smaller code text.
+
+<Example name="code-block" id="size" />
+
+## Destructive
+
+Use `data-variant="destructive"` for errors and failed output. Keep the error text explicit.
+
+<Example name="code-block" id="destructive" />
+
+## Trace
+
+A code block fits inside a trace detail. Use `data-size="sm"` and let the trace row own the title and expanded state.
+
+<Example name="code-block" id="trace" />
+
+## Tabs
+
+Use Bootstrap tabs to switch between files. Give each tab a named code block so readers can select and copy each file.
+
+<Example name="code-block" id="tabs" />
+
+## Message
+
+A code block can sit between paragraphs inside a chat message. Keep the surrounding prose as real text and the code as real code.
+
+<Example name="code-block" id="message" />
+
+## Typeset
+
+Place the block inside your prose container. The container sets the space above the block, and the block keeps its own padding, colors and typography.
+
+<Example name="code-block" id="typeset" />
+
+## RTL
+
+Code always reads left to right. The header follows the page direction.
+
+<Example name="code-block" id="rtl" />
+
+## Syntax Highlighting
+
+The examples and this guide use [Shiki](https://shiki.style/guide/dual-themes) to tokenize source at build time. **View Code** includes the finished HTML, so copied examples and the ZIP work offline. For your own source, install Shiki in your project.
+
+```bash
+bun add shiki
+```
+
+Pass the source string directly to `codeToHtml`. Shiki escapes the text and returns a `pre.shiki` with a `code` child. Place it directly inside the block. Use `defaultColor: false` so the component can select the light or dark token colors when the theme changes.
+
+```js
+import { codeToHtml } from 'shiki';
+
+export async function renderCode(source, lang = 'js') {
+  const pre = await codeToHtml(source, {
+    lang,
+    themes: { light: 'github-light-default', dark: 'github-dark-default' },
+    defaultColor: false
+  });
+
+  return `<section class="strapcn-code-block" data-strapcn-code-block>
+    <div class="strapcn-code-block-actions">
+      <button class="btn-text btn-xs" type="button" data-strapcn-copy-code>
+        <span data-strapcn-copy-label>Copy</span>
+      </button>
+    </div>
+    ${pre}
+  </section>`;
+}
+```
+
+<Example name="code-block" id="syntax-highlighting" />
+
+### Languages
+
+Choose a [Shiki language](https://shiki.style/languages) such as `json`, `css`, `python` or `tsx`. Use `text` for an unknown language. A `language-…` class alone does not run a highlighter.
+
+<Example name="code-block" id="syntax-highlighting-2" />
+
+### Terminal Output
+
+Use `renderCode(output, 'ansi')` for terminal output containing ANSI colors. The color codes become styled spans, so Copy returns readable text.
+
+<Example name="code-block" id="syntax-highlighting-3" />
+
+### Server Rendering
+
+Call `renderCode` in your page template or build script. Insert only the HTML returned by the helper. The browser needs the Full CSS and JavaScript for styling and controls. Shiki stays on the server.
+
+```js
+const source = JSON.stringify({ temperature: 18, unit: 'celsius' }, null, 2);
+const html = await renderCode(source, 'json');
+```
+
+For client-side rendering, import the helper in your application bundle. Mount the new markup with `strapcn.init` after the Full script loads.
+
+```js
+const host = document.querySelector('#snippet');
+host.innerHTML = await renderCode('const ready = true', 'js');
+strapcn.init(host);
+```
+
+To add a gutter, set `data-line-numbers` on the generated `pre` before initialization. Shiki’s line spans keep their colors. For custom renderers, `.strapcn-code-token` still accepts `--strapcn-code-token-light` and `--strapcn-code-token-dark`.
+
+### Streaming
+
+Replay appends a plain text node for each new line to preserve the reader’s scroll position. Copy reads the current contents, including lines that arrived after initialization.
+
+<Example name="code-block" id="streaming" />
+
+### Markdown
+
+A Markdown renderer can route fenced code to this block. Keep inline code inline and render the fence as a real `pre` with a `code` child.
+
+This is the HTML output of a fenced example with a short inline snippet. Escape source text before inserting it into the code element.
+
+<Example name="code-block" id="markdown" />
+
+## Accessibility
+
+- The focusable `pre` contains a `code` child, so keyboard users can scroll it.
+- The copy button is labelled and the status region announces success or failure.
+- Line numbers, diff markers and wrap controls are visual aids; the copied text omits them.
+- Diff lines carry a `+` or `−` marker as well as color.
+- Give a wrap toggle `aria-pressed` and a Show More button `aria-expanded` plus `aria-controls`.
+- Keep code content left-to-right in RTL layouts; only the header follows the page direction.
+
+## API Reference
+
+| Part                          | Contract                                                                                                                                           |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.strapcn-code-block`         | Root surface. `data-size="sm"` and `data-variant="destructive"` change the tone.                                                                   |
+| `.strapcn-code-block-header`  | Holds the title and actions.                                                                                                                       |
+| `.strapcn-code-block-title`   | Truncating filename or label; may wrap an anchor.                                                                                                  |
+| `.strapcn-code-block-actions` | Action row in a header, or a floating row directly inside the root.                                                                                |
+| `.strapcn-code-block-content` | Focusable `pre`. Supports `data-line-numbers`, `data-start-line`, `data-wrap`, `data-scroll-fade`, `is-wrapped`, `is-collapsed` and `is-expanded`. |
+| `pre.shiki`                   | Accepts Shiki’s dual-theme output as a direct child of the block. Use `defaultColor: false` with light and dark themes.                            |
+| `.strapcn-code-block-line`    | One line. `data-variant` is `added`, `removed` or `highlighted`; `data-line` sets the gutter number.                                               |
+| `.strapcn-code-block-footer`  | Footer slot for Show More or another action.                                                                                                       |
+| `data-strapcn-copy-code`      | Copy action. The copied text omits gutters and markers.                                                                                            |
+| `data-strapcn-download-code`  | Download action. Saves the plain code as a `.txt` file named after the title.                                                                      |
+| `data-strapcn-wrap-code`      | Toggle with `aria-pressed`.                                                                                                                        |
+| `data-strapcn-show-more`      | Toggle with `aria-expanded` and `aria-controls`.                                                                                                   |
+
+`strapcn.CodeBlock.getOrCreateInstance(element)`, `getText()`, `download()`, `copy()` and `dispose()` are available.

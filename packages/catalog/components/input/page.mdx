@@ -1,0 +1,131 @@
+---
+title: 'Form control'
+description: 'Style text inputs, textareas and native selects without changing their native values.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Apply `.form-control` to text inputs, textareas or a native `select`. Use appropriate types, autocomplete and visible labels. `readonly` permits reading/copying and still submits a named value; `disabled` prevents interaction and excludes it.
+
+The browser checks native constraints before submission. Styling is not server validation. Avoid a fixed height on a textarea when users need to resize it.
+
+## Basic
+
+Use the native input type that matches the value. The label remains the accessible name.
+
+<Example name="input" id="basic" />
+
+## Text input
+
+Pair the control with a visible label and connect supplementary text with `aria-describedby`.
+
+<Example name="input" id="text-input" />
+
+## Field description
+
+Use `.form-field` for the label, control and supporting text. The description is associated with `aria-describedby` when it changes how the value is used.
+
+<Example name="input" id="field-description" />
+
+## Invalid
+
+Set `aria-invalid="true"` and connect the error text. Native validation and the visual error stay aligned.
+
+<Example name="input" id="invalid" />
+
+## Disabled
+
+The native `disabled` attribute prevents editing and excludes the control from submission. The label stays visible.
+
+<Example name="input" id="disabled" />
+
+## File
+
+A file input keeps the browser's picker and file list. Do not replace it with a hidden input for normal uploads.
+
+<Example name="input" id="file" />
+
+## Textarea
+
+Textareas share the form-control surface but keep their own height and resize behavior.
+
+<Example name="input" id="textarea" />
+
+## Native select
+
+Use `.form-control` on a native `select`. It preserves the platform's keyboard, touch and form submission behavior. Use [Combobox](/components/combobox) when users need searchable choices.
+
+<Example name="input" id="native-select" />
+
+## Select groups
+
+Use native `optgroup` elements to label related choices. The select still submits one value.
+
+<Example name="input" id="select-groups" />
+
+## Native select states
+
+A disabled native select is excluded from submission; `aria-invalid` shows the destructive border and ring.
+
+<Example name="input" id="native-select-states" />
+
+## RTL
+
+Labels, select controls and descriptions use logical placement. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="input" id="rtl" />
+
+## Field group
+
+Give related fields a shared layout and each field its own label. Reset returns the controls to their initial values.
+
+<Example name="input" id="field-group" />
+
+## Inline
+
+Place an action alongside the field. The script shows the query locally. Remove the handler and set the form action to your search endpoint to run a search.
+
+<Example name="input" id="inline" />
+
+## Grid
+
+Use a single column on small screens. Give each part of a name its own autocomplete token.
+
+<Example name="input" id="grid" />
+
+## Required
+
+Use the native `required` attribute for validation. Keep a visible explanation of the asterisk next to the field.
+
+<Example name="input" id="required" />
+
+## Badge
+
+Use a short badge to qualify a field. The label still names the value people should enter.
+
+<Example name="input" id="badge" />
+
+## Input group
+
+Put a fixed prefix in an [input group](/components/input-group/). The submitted value contains the host only. Add the protocol in your application.
+
+<Example name="input" id="input-group" />
+
+## Button group
+
+Use a [button group](/components/button-group/) for a connected action. This example echoes the query locally. Remove the handler and set your own search URL before publishing.
+
+<Example name="input" id="button-group" />
+
+## Textarea with button
+
+The browser validates the required message before the submit handler runs. Use Enter for line breaks and the button to submit.
+
+<Example name="input" id="textarea-button" />
+
+## Form submission
+
+Use `new FormData(form)` to read `contact` and `note`. The browser checks that the contact address is present and correctly formatted. Add a submit button and a POST endpoint when connecting the fields to your application.
+
+<Example name="input" id="form-submission" />

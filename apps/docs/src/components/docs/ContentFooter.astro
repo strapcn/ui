@@ -1,0 +1,45 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import Pagination from 'virtual:starlight/components/Pagination';
+import config from 'virtual:starlight/user-config';
+
+const { prev, next } = Astro.locals.starlightRoute.pagination;
+---
+
+{
+  (prev || next || config.credits) && (
+    <footer>
+      <Pagination />
+      {config.credits && (
+        <a class="credits" href="https://starlight.astro.build">
+          <Icon name="starlight" /> {Astro.locals.t('builtWithStarlight.label')}
+        </a>
+      )}
+    </footer>
+  )
+}
+
+<style>
+  footer {
+    margin-block-start: 2rem;
+  }
+
+  .credits {
+    display: flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.5em;
+    margin: 1.5rem auto;
+    color: var(--docs-fg-muted);
+    font-size: var(--sl-text-xs);
+    text-decoration: none;
+  }
+
+  .credits:hover {
+    color: var(--docs-fg);
+  }
+
+  .credits :global(svg) {
+    color: var(--sl-color-orange);
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+title: 'Confirmation'
+description: 'Ask for approval before a tool call runs.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A confirmation asks for a yes or no before a tool runs. The request is an [Item](/components/item) with a terminal icon, a title that names the command, and Deny and Approve buttons. After the person answers, the same call becomes a [Trace](/components/trace) line.
+
+## Approval request
+
+Keep the command in the title and explain its effect in the description. Put the two actions together, with the safe choice first.
+
+<Example name="confirmation" id="approval-request" />
+
+## Approved and denied
+
+Once answered, replace the request with a trace line. Say which command ran or was denied; the icon is not the only signal.
+
+<Example name="confirmation" id="approved-and-denied" />
+
+## Multiple requests
+
+When several calls need an answer, keep one item per call and repeat the command in each action label. The person can approve or deny them independently.
+
+<Example name="confirmation" id="multiple-requests" />
+
+## Accessibility
+
+- The item title is the question. It names the command, so “Run bun test?” is clearer than “Are you sure?”.
+- Each button repeats the command in an `aria-label`. “Approve” on its own is ambiguous when several requests are visible.
+- Deny comes before Approve in the source order, so the safer choice is reached first with a keyboard or screen reader.
+- Focus stays on the request until the answer is sent. Do not move focus to a result that has not arrived yet.
+- Approval is never automatic. A timeout or retry must not approve a call on the person's behalf.
+- State the outcome in text after the answer, such as “Ran bun test” or “Denied bun test”; do not rely on icon color alone.
+
+## Composition
+
+```text
+Confirmation request
+└── Item (outline, extra small)
+    ├── Item media (terminal icon)
+    ├── Item content
+    │   ├── Item title (the command)
+    │   └── Item description (the effect)
+    └── Item actions
+        ├── Deny
+        └── Approve
+```
+
+| Part                    | Contract                                                                                           |
+| ----------------------- | -------------------------------------------------------------------------------------------------- |
+| `.strapcn-item`         | The request row. Add `.strapcn-item-outline` for a border and `.strapcn-item-xs` for a dense list. |
+| `.strapcn-item-media`   | Decorative terminal icon; hide it from assistive technology.                                       |
+| `.strapcn-item-content` | Holds the question and its explanation.                                                            |
+| `.strapcn-item-title`   | The command being approved.                                                                        |
+| `.strapcn-item-actions` | The Deny and Approve buttons, in that order.                                                       |
+| `.btn-outline`          | Deny uses `theme-secondary`; Approve uses `.btn-solid` with `theme-primary`.                       |
+
+An approval is application data. The buttons answer the request; the application sends the approval id and streams the tool output or denial.

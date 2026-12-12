@@ -1,0 +1,94 @@
+<div id="collapsible-rtl-example" dir="ltr" class="w-100">
+  <div class="d-flex align-items-center justify-content-between mb-5">
+    <select
+      class="form-control"
+      aria-label="Preview language"
+      style="
+        width: 9rem;
+        height: 1.75rem;
+        min-height: 1.75rem;
+        font-size: 0.875rem;
+        padding-block: 0;
+        border-radius: var(--bs-radius-5);
+      "
+      disabled
+    >
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+    <button
+      type="button"
+      class="btn-text btn-sm btn-icon"
+      data-bs-toggle="interactive-popover"
+      data-bs-target="#order-language-note"
+      data-bs-placement="bottom-end"
+      aria-label="About the translations"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 11v5M12 8h.01"></path>
+      </svg>
+    </button>
+    <div
+      class="popover popover-interactive"
+      popover="manual"
+      id="order-language-note"
+      role="dialog"
+      aria-label="About the translations"
+    >
+      <div class="popover-body">
+        <p class="mb-1">Example translations only.</p>
+        <p dir="rtl" lang="ar" class="mb-1">الترجمات لأغراض العرض فقط.</p>
+        <p dir="rtl" lang="he" class="mb-0">התרגומים להדגמה בלבד.</p>
+      </div>
+    </div>
+  </div>
+  <div class="order-disclosure" dir="rtl" lang="ar" data-rtl-collapsible>
+    <div class="order-heading">
+      <h3 data-rtl-text="title">الطلب #4189</h3>
+      <button
+        class="btn-text btn-icon"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#order-details-rtl"
+        aria-expanded="false"
+        aria-controls="order-details-rtl"
+        aria-label="تبديل التفاصيل"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m7 9 5-5 5 5M7 15l5 5 5-5"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="order-row d-flex justify-content-between">
+      <span class="fg-2" data-rtl-text="status">الحالة</span>
+      <span class="fw-medium" data-rtl-text="shipped">تم الشحن</span>
+    </div>
+    <div class="collapse" id="order-details-rtl">
+      <div class="order-row">
+        <div class="fw-medium" data-rtl-text="address">عنوان الشحن</div>
+        <div class="fg-2"><bdi dir="ltr" lang="en">100 Market St, San Francisco</bdi></div>
+      </div>
+      <div class="order-row">
+        <div class="fw-medium" data-rtl-text="items">العناصر</div>
+        <div class="fg-2" data-rtl-text="product">2x سماعات الاستوديو</div>
+      </div>
+    </div>
+  </div>
+</div>

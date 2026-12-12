@@ -1,0 +1,49 @@
+---
+title: 'Carousel'
+description: 'Move through related panels with the rebuilt native carousel.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+The v6 carousel uses scroll snapping. Put equal-sized `.carousel-item` panels inside `.carousel-inner`, with one initial `.active` item. Controls target the unique carousel ID.
+
+Drag the track with a mouse, swipe on touch, or use the previous and next controls. This example initializes the API without autoplay. If enabling autoplay, keep manual controls available, provide pause and resume, and honor reduced motion.
+
+## Basic
+
+<Example name="carousel" id="basic" />
+
+## Multiple
+
+Set `--bs-carousel-items` to show more than one slide at a time. The flex basis divides the track evenly, and each item still snaps to the start.
+
+<Example name="carousel" id="multiple" />
+
+## Spacing
+
+Use `--bs-carousel-items-gap` for the space between slides and `--bs-carousel-items-peek` to show the edges of the next and previous slides. Add `.carousel-center` to center the active slide.
+
+<Example name="carousel" id="spacing" />
+
+## Events
+
+Listen on the carousel element for `slid.bs.carousel`. The event exposes `from`, `to`, `direction` and the active item as `relatedTarget`.
+
+<Example name="carousel" id="events" />
+
+## Autoplay
+
+Set `data-bs-autoplay="true"` and an interval, then add `.carousel-control-play-pause` so people can stop the motion. The control toggles its own paused state and the native carousel honors reduced motion.
+
+<Example name="carousel" id="autoplay" />
+
+## RTL
+
+Scroll direction and the previous/next controls follow the document direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="carousel" id="rtl" />
+
+## Orientation
+
+The native carousel scrolls horizontally. A vertical slide track is not part of the scroll-snap engine; use a vertical list or a scroll area when the content should move on the other axis. Controls must stay visible so a keyboard or switch user can move the track.

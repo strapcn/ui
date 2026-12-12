@@ -1,0 +1,46 @@
+<div
+  id="bubble-tooltip-example"
+  class="chat-bubble-group"
+  style="
+    width: 24rem;
+    max-width: 100%;
+    gap: 1rem;
+    padding-block: 3rem;
+    --bs-chat-bubble-primary-bg: light-dark(#1447e6, #193cb8);
+    --bs-chat-bubble-primary-fg: #eff6ff;
+    --bs-chat-bubble-secondary-bg: light-dark(#f4f4f5, #27272a);
+    --bs-chat-bubble-secondary-fg: light-dark(#18181b, #fafafa);
+  "
+>
+  <div class="chat-bubble" data-variant="secondary">
+    <div class="chat-bubble-content">Did you remove the stale route?</div>
+  </div>
+  <div class="chat-bubble" data-align="end">
+    <div class="chat-bubble-content">Yes, removed it from the registry.</div>
+    <div class="chat-bubble-reactions">
+      <button
+        class="btn-text theme-secondary btn-icon btn-xs rounded-pill"
+        type="button"
+        aria-label="Read status"
+        data-bs-toggle="tooltip"
+        data-bs-offset="0,4"
+        data-bs-fallback-placements='["top","bottom"]'
+        data-bs-container="#bubble-tooltip-example"
+        data-bs-custom-class="bubble-reaction-tooltip"
+        data-bs-title="Read on Jan 5, 2026 at 4:32 PM"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 6 9 17l-5-5"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>

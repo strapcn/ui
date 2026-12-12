@@ -1,0 +1,17 @@
+---
+import catalog from '../../data/catalog.json';
+import { listComponents } from './component-lists.mjs';
+
+type Props =
+  | { collection: 'components'; group?: 'general' | 'forms' | 'ai' }
+  | { collection: 'blocks'; group?: never };
+const { collection, group } = Astro.props;
+const title = (item: (typeof catalog.components | typeof catalog.blocks)[number]) => item.overview?.title ?? item.title;
+const items = collection === 'components'
+  ? listComponents(catalog.components, group, title)
+  : [...catalog.blocks].sort((a, b) =>
+      (a.overview?.order ?? 999) - (b.overview?.order ?? 999) || a.name.localeCompare(b.name));
+---
+<ul>
+  {items.map(item => <li><a href={'/' + collection + '/' + item.name + '/'}>{title(item)}</a>{' — ' + (item.overview?.summary ?? item.description)}</li>)}
+</ul>

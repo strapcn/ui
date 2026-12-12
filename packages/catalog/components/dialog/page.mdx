@@ -1,0 +1,51 @@
+---
+title: 'Dialog'
+description: 'Open a focused task in a named, accessible modal.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use an actual `dialog.dialog` with a labelled title and a named close button. The native component opens the modal top layer, handles Escape and returns focus to the trigger.
+
+Keep dialogs short and avoid opening nested modals. Pass the trigger when calling `show(trigger)` programmatically and await readiness before another operation. Use `.dialog-2xl` for wider content and `.dialog-instant` when a dialog should skip its animation. The profile editor below is a local demonstration and does not save a record.
+
+## Basic
+
+<Example name="dialog" id="basic" />
+
+## Composition
+
+Place the title and description in `.dialog-header`. Follow the body and footer with the named `.btn-close` so keyboard users reach it after the form actions. Set `autofocus` on the field that starts the task. The close control stays in the upper corner in either text direction.
+
+The backdrop is frosted: `--bs-dialog-backdrop-bg` sets the tint and `--bs-dialog-backdrop-blur` sets the blur (4px by default). Alert dialogs use the same backdrop tokens.
+
+## Custom Close Button
+
+The footer action and the corner button both use `data-bs-dismiss="dialog"`. The read-only link receives focus so it can be copied immediately.
+
+<Example name="dialog" id="custom-close-button" />
+
+## No Close Button
+
+This informational dialog has no actions. Press Escape or click outside the panel to return to the trigger. For a task with a decision, include a visible Cancel button.
+
+<Example name="dialog" id="no-close-button" />
+
+## Sticky Footer
+
+Add `.dialog-scrollable` so a long body scrolls while the header and footer stay visible. Keep the Close action within reach as the content scrolls.
+
+<Example name="dialog" id="sticky-footer" />
+
+## Scrollable Content
+
+Long content can scroll while the header stays in view. Use the same `.dialog-scrollable` class when there is no footer.
+
+<Example name="dialog" id="scrollable-content" />
+
+## RTL
+
+Header alignment, close placement and footer order follow the document direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="dialog" id="rtl" />

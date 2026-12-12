@@ -1,0 +1,34 @@
+---
+title: Relay website template
+description: Build a software website with a webhook workspace, six integration recipes, searchable developer guides, a pricing calculator and a request inbox.
+---
+
+import WebsitePreview from '../../../../components/home/WebsitePreview.astro';
+
+Relay is a software website built with [strapcn Lite](/guide/cdn/#lite). Visitors can follow an order through delivery, inspect the data each app needs, estimate a plan and prepare a technical walkthrough.
+
+[Open Relay](/preview/website/relay/) · [Download the standalone ZIP](/downloads/strapcn-website-relay.zip)
+
+<WebsitePreview slug="relay" />
+
+## Follow a delivery
+
+1. Open [Warehouse to Storefront](/preview/website/relay/integrations/stock/), review the field map and choose **Test a failed delivery**.
+2. Run the stock event in [Studio](/preview/website/relay/studio/). Switch the local receiver from Unavailable to Ready and replay the failed record. Compare the two attempts, then run the alternate example to check for an older revision.
+3. Save the input, download the log or export a JavaScript mapper. The transformation runs locally. The receiver responses are examples. Connect your own service for live delivery and persistent receipts.
+
+The [developer journal](/preview/website/relay/guides/) has six searchable tutorials. Each article includes a local exercise, expected result, troubleshooting advice and a related field map. Start with [Send your first webhook](/preview/website/relay/guides/first-event/) or use the [event reference](/preview/website/relay/reference/) to check your own redacted input.
+
+## From pricing to a request
+
+Use [Pricing](/preview/website/relay/pricing/) to compare monthly and yearly charges and estimate a plan by peak volume, destinations and history. The request form carries those choices forward. [Support](/preview/website/relay/support/) includes delivery diagnostics and a downloadable incident note.
+
+The static site lets visitors review, copy, download or email a brief. For direct submissions, run `node server.mjs` in the extracted folder with Node.js 24 or newer. Open `http://127.0.0.1:8080/` and submit a request, then run `node server.mjs list` in another terminal. The optional SQLite inbox stores requests for follow-up. It does not schedule meetings or send email.
+
+## Customise and publish
+
+Extract the ZIP and open `index.html` for offline use. Replace the example address, plans and workflows in `catalogue.mjs`. Edit the tutorials in `articles.mjs`. Run `node build.mjs` to update every page without installing packages. The included README explains the source files, mapper export, static hosting and private inbox setup.
+
+Open [Relay in the theme designer](/theme-designer/?template=website/relay), check light and dark mode and choose **Export CSS**. Load the exported stylesheet after `website.css`.
+
+When working in the [repository](https://github.com/strapcn/ui/tree/main/examples/website/relay), run `bun run generate` at the root to rebuild the site and ZIP.

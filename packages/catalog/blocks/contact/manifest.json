@@ -1,0 +1,59 @@
+{
+  "name": "contact",
+  "type": "block",
+  "title": "Contact Us",
+  "description": "Collect messages with a contact form and clear team details.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "split-form-with-contact-details",
+      "title": "Split form with contact details",
+      "html": "examples/split-form-with-contact-details.html",
+      "preview": {
+        "height": 620,
+        "align": "start",
+        "demo": "marketing-forms"
+      }
+    },
+    {
+      "id": "route-requests-by-team",
+      "title": "Route requests by team",
+      "html": "examples/route-requests-by-team.html",
+      "preview": {
+        "height": 620,
+        "align": "start"
+      }
+    },
+    {
+      "id": "newsletter-with-office-hours",
+      "title": "Newsletter with office hours",
+      "html": "examples/newsletter-with-office-hours.html",
+      "preview": {
+        "height": 620,
+        "align": "start",
+        "demo": "marketing-forms"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/contact",
+    "order": 49
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "requires": ["components/field", "components/input", "components/label", "components/button"],
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "split forms and routed requests.",
+    "order": 36
+  }
+}

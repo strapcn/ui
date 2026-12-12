@@ -1,0 +1,505 @@
+<div class="sidebar-block sidebar-block--02" data-sidebar-block>
+  <dialog class="sidebar-block-nav" id="sidebar-block-nav" aria-labelledby="sidebar-block-title" tabindex="-1" open>
+    <h2 class="sidebar-block-sr" id="sidebar-block-title">Documentation navigation</h2>
+    <button class="sidebar-block-close sidebar-block-sr" type="button" data-sidebar-close>Close navigation</button>
+    <div class="sidebar-block-header">
+      <div class="sidebar-block-version">
+        <button
+          class="sidebar-block-brand"
+          type="button"
+          data-bs-toggle="menu"
+          data-bs-placement="bottom-start"
+          aria-expanded="false"
+          aria-label="Select documentation version"
+        >
+          <span class="sidebar-block-logo" aria-hidden="true"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 3h10M5 7h14M5 17h14M7 21h10"></path>
+              <rect x="3" y="7" width="18" height="10" rx="2"></rect></svg
+          ></span>
+          <span class="sidebar-block-brand-text"
+            ><strong>Documentation</strong><span data-sidebar-version-label>v1.0.1</span></span
+          >
+          <svg
+            class="sidebar-block-chevron-double"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path>
+          </svg>
+        </button>
+        <div class="menu sidebar-block-version-menu" aria-label="Documentation versions">
+          <button class="menu-item" type="button" data-sidebar-version="1.0.1" aria-current="true">
+            v1.0.1<span class="sidebar-block-version-check" aria-hidden="true">✓</span></button
+          ><button class="menu-item" type="button" data-sidebar-version="1.1.0-alpha">
+            v1.1.0-alpha<span class="sidebar-block-version-check" aria-hidden="true">✓</span></button
+          ><button class="menu-item" type="button" data-sidebar-version="2.0.0-beta1">
+            v2.0.0-beta1<span class="sidebar-block-version-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
+      <form class="sidebar-block-search" role="search">
+        <label class="sidebar-block-sr" for="sidebar-block-search">Search the navigation</label>
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="sidebar-block-search"
+          type="search"
+          placeholder="Search the docs..."
+          autocomplete="off"
+          data-sidebar-search
+        />
+      </form>
+    </div>
+    <nav class="sidebar-block-scroll" aria-label="Documentation">
+      <details class="sidebar-block-group sidebar-block-disclosure" open data-sidebar-group>
+        <summary class="sidebar-block-group-title">
+          Getting Started<svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </summary>
+        <ul class="sidebar-block-list">
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=installation"
+              data-sidebar-link
+              data-sidebar-label="Installation"
+              data-sidebar-group="Getting Started"
+              >Installation</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=project-structure"
+              data-sidebar-link
+              data-sidebar-label="Project Structure"
+              data-sidebar-group="Getting Started"
+              >Project Structure</a
+            >
+          </li>
+        </ul>
+      </details>
+      <details class="sidebar-block-group sidebar-block-disclosure" open data-sidebar-group>
+        <summary class="sidebar-block-group-title">
+          Build Your Application<svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </summary>
+        <ul class="sidebar-block-list">
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=routing"
+              data-sidebar-link
+              data-sidebar-label="Routing"
+              data-sidebar-group="Build Your Application"
+              >Routing</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link is-active"
+              href="?topic=data-fetching"
+              data-sidebar-link
+              data-sidebar-label="Data Fetching"
+              data-sidebar-group="Build Your Application"
+              aria-current="page"
+              >Data Fetching</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=rendering"
+              data-sidebar-link
+              data-sidebar-label="Rendering"
+              data-sidebar-group="Build Your Application"
+              >Rendering</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=caching"
+              data-sidebar-link
+              data-sidebar-label="Caching"
+              data-sidebar-group="Build Your Application"
+              >Caching</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=styling"
+              data-sidebar-link
+              data-sidebar-label="Styling"
+              data-sidebar-group="Build Your Application"
+              >Styling</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=optimizing"
+              data-sidebar-link
+              data-sidebar-label="Optimizing"
+              data-sidebar-group="Build Your Application"
+              >Optimizing</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=configuring"
+              data-sidebar-link
+              data-sidebar-label="Configuring"
+              data-sidebar-group="Build Your Application"
+              >Configuring</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=testing"
+              data-sidebar-link
+              data-sidebar-label="Testing"
+              data-sidebar-group="Build Your Application"
+              >Testing</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=authentication"
+              data-sidebar-link
+              data-sidebar-label="Authentication"
+              data-sidebar-group="Build Your Application"
+              >Authentication</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=deploying"
+              data-sidebar-link
+              data-sidebar-label="Deploying"
+              data-sidebar-group="Build Your Application"
+              >Deploying</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=upgrading"
+              data-sidebar-link
+              data-sidebar-label="Upgrading"
+              data-sidebar-group="Build Your Application"
+              >Upgrading</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=examples"
+              data-sidebar-link
+              data-sidebar-label="Examples"
+              data-sidebar-group="Build Your Application"
+              >Examples</a
+            >
+          </li>
+        </ul>
+      </details>
+      <details class="sidebar-block-group sidebar-block-disclosure" open data-sidebar-group>
+        <summary class="sidebar-block-group-title">
+          API Reference<svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </summary>
+        <ul class="sidebar-block-list">
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=components"
+              data-sidebar-link
+              data-sidebar-label="Components"
+              data-sidebar-group="API Reference"
+              >Components</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=file-conventions"
+              data-sidebar-link
+              data-sidebar-label="File Conventions"
+              data-sidebar-group="API Reference"
+              >File Conventions</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=functions"
+              data-sidebar-link
+              data-sidebar-label="Functions"
+              data-sidebar-group="API Reference"
+              >Functions</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=next-config-js-options"
+              data-sidebar-link
+              data-sidebar-label="next.config.js Options"
+              data-sidebar-group="API Reference"
+              >next.config.js Options</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=cli"
+              data-sidebar-link
+              data-sidebar-label="CLI"
+              data-sidebar-group="API Reference"
+              >CLI</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=edge-runtime"
+              data-sidebar-link
+              data-sidebar-label="Edge Runtime"
+              data-sidebar-group="API Reference"
+              >Edge Runtime</a
+            >
+          </li>
+        </ul>
+      </details>
+      <details class="sidebar-block-group sidebar-block-disclosure" open data-sidebar-group>
+        <summary class="sidebar-block-group-title">
+          Architecture<svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </summary>
+        <ul class="sidebar-block-list">
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=accessibility"
+              data-sidebar-link
+              data-sidebar-label="Accessibility"
+              data-sidebar-group="Architecture"
+              >Accessibility</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=fast-refresh"
+              data-sidebar-link
+              data-sidebar-label="Fast Refresh"
+              data-sidebar-group="Architecture"
+              >Fast Refresh</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=next-js-compiler"
+              data-sidebar-link
+              data-sidebar-label="Next.js Compiler"
+              data-sidebar-group="Architecture"
+              >Next.js Compiler</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=supported-browsers"
+              data-sidebar-link
+              data-sidebar-label="Supported Browsers"
+              data-sidebar-group="Architecture"
+              >Supported Browsers</a
+            >
+          </li>
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=turbopack"
+              data-sidebar-link
+              data-sidebar-label="Turbopack"
+              data-sidebar-group="Architecture"
+              >Turbopack</a
+            >
+          </li>
+        </ul>
+      </details>
+      <details class="sidebar-block-group sidebar-block-disclosure" open data-sidebar-group>
+        <summary class="sidebar-block-group-title">
+          Community<svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </summary>
+        <ul class="sidebar-block-list">
+          <li>
+            <a
+              class="sidebar-block-link"
+              href="?topic=contribution-guide"
+              data-sidebar-link
+              data-sidebar-label="Contribution Guide"
+              data-sidebar-group="Community"
+              >Contribution Guide</a
+            >
+          </li>
+        </ul>
+      </details>
+      <p class="sidebar-block-empty" role="status" data-sidebar-empty hidden>No matching navigation items.</p>
+    </nav>
+  </dialog>
+  <main class="sidebar-block-main" id="sidebar-block-main">
+    <button
+      class="strapcn-sidebar-rail"
+      type="button"
+      data-strapcn-sidebar-rail
+      tabindex="-1"
+      aria-label="Toggle sidebar from edge"
+      aria-controls="sidebar-block-nav"
+      aria-expanded="true"
+    ></button>
+    <header class="sidebar-block-topbar">
+      <button
+        class="sidebar-block-toggle"
+        type="button"
+        data-sidebar-toggle
+        aria-controls="sidebar-block-nav"
+        aria-expanded="true"
+        aria-label="Toggle sidebar"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+          <path d="M9 3v18"></path>
+        </svg>
+      </button>
+      <span class="sidebar-block-divider" aria-hidden="true"></span>
+      <nav class="sidebar-block-breadcrumb" aria-label="Breadcrumb">
+        <span class="sidebar-block-crumb-parent" data-sidebar-current-group>Build Your Application</span>
+        <svg
+          class="sidebar-block-crumb-parent"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
+        <span aria-current="page" data-sidebar-current>Data Fetching</span>
+      </nav>
+    </header>
+    <section class="sidebar-block-content" aria-labelledby="sidebar-block-content-title">
+      <h1 class="sidebar-block-sr" id="sidebar-block-content-title" data-sidebar-content-title>Data Fetching</h1>
+      <div class="sidebar-block-lines" aria-hidden="true">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </section>
+  </main>
+</div>

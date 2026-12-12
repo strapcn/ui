@@ -1,0 +1,45 @@
+{
+  "name": "label",
+  "type": "component",
+  "title": "Label",
+  "description": "Name a form control with a real label, help and required text.",
+  "categories": ["forms"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/label",
+    "order": 14
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "label-in-field",
+      "title": "Label in field",
+      "html": "examples/label-in-field.html"
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js"
+    },
+    {
+      "id": "label-help-and-state",
+      "title": "Label, help and state",
+      "html": "examples/label-help-and-state.html"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "label",
+    "bootstrap": ["forms/labels"]
+  },
+  "overview": {
+    "summary": "accessible names, help and required state."
+  }
+}

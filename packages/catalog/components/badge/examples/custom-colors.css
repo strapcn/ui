@@ -1,0 +1,20 @@
+.badge-color-blue {
+  --bs-badge-bg: light-dark(#eff6ff, #162456);
+  --bs-badge-color: light-dark(#1447e6, #8ec5ff);
+}
+.badge-color-green {
+  --bs-badge-bg: light-dark(#f0fdf4, #032e15);
+  --bs-badge-color: light-dark(#008235, #7bf1a7);
+}
+.badge-color-sky {
+  --bs-badge-bg: light-dark(#f0f9ff, #052f4a);
+  --bs-badge-color: light-dark(#0069a8, #73d4ff);
+}
+.badge-color-purple {
+  --bs-badge-bg: light-dark(#faf5ff, #3c0366);
+  --bs-badge-color: light-dark(#8200db, #dab2ff);
+}
+.badge-color-red {
+  --bs-badge-bg: light-dark(#fef2f2, #460809);
+  --bs-badge-color: light-dark(#c10007, #ffa2a2);
+}

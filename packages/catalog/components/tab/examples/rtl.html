@@ -1,0 +1,112 @@
+<div id="project-languages">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-5" dir="ltr" lang="en">
+    <label for="project-language">Preview language</label>
+    <select id="project-language" class="form-control" style="width: 9rem" disabled>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+      <option value="en">English</option>
+    </select>
+  </div>
+  <div dir="rtl" lang="ar" data-content>
+    <div style="max-width: 100%">
+      <div
+        class="nav nav-pills strapcn-tabs-list"
+        role="tablist"
+        aria-label="Project"
+        data-strapcn-tab-activation="manual"
+      >
+        <button
+          class="nav-link active"
+          type="button"
+          id="project-tab-0"
+          role="tab"
+          data-bs-toggle="tab"
+          data-bs-target="#project-panel-0"
+          aria-controls="project-panel-0"
+          aria-selected="true"
+        >
+          <span data-label="0">نظرة عامة</span>
+        </button>
+        <button
+          class="nav-link"
+          type="button"
+          id="project-tab-1"
+          role="tab"
+          data-bs-toggle="tab"
+          data-bs-target="#project-panel-1"
+          aria-controls="project-panel-1"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span data-label="1">التحليلات</span>
+        </button>
+        <button
+          class="nav-link"
+          type="button"
+          id="project-tab-2"
+          role="tab"
+          data-bs-toggle="tab"
+          data-bs-target="#project-panel-2"
+          aria-controls="project-panel-2"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span data-label="2">التقارير</span>
+        </button>
+        <button
+          class="nav-link"
+          type="button"
+          id="project-tab-3"
+          role="tab"
+          data-bs-toggle="tab"
+          data-bs-target="#project-panel-3"
+          aria-controls="project-panel-3"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          <span data-label="3">الإعدادات</span>
+        </button>
+      </div>
+      <div class="tab-content mt-3">
+        <section
+          class="tab-pane active show"
+          id="project-panel-0"
+          role="tabpanel"
+          aria-labelledby="project-tab-0"
+          tabindex="0"
+        >
+          <article class="card">
+            <header class="card-header">
+              <h2 class="card-title"><span data-label="0">نظرة عامة</span></h2>
+              <p class="card-description"><span data-label="4">راجع أحدث الأنشطة في مشاريعك.</span></p>
+            </header>
+          </article>
+        </section>
+        <section class="tab-pane" id="project-panel-1" role="tabpanel" aria-labelledby="project-tab-1" tabindex="0">
+          <article class="card">
+            <header class="card-header">
+              <h2 class="card-title"><span data-label="1">التحليلات</span></h2>
+              <p class="card-description"><span data-label="5">زادت الزيارات هذا الشهر بنسبة ٢٥٪.</span></p>
+            </header>
+          </article>
+        </section>
+        <section class="tab-pane" id="project-panel-2" role="tabpanel" aria-labelledby="project-tab-2" tabindex="0">
+          <article class="card">
+            <header class="card-header">
+              <h2 class="card-title"><span data-label="2">التقارير</span></h2>
+              <p class="card-description"><span data-label="6">خمسة تقارير جاهزة للمراجعة.</span></p>
+            </header>
+          </article>
+        </section>
+        <section class="tab-pane" id="project-panel-3" role="tabpanel" aria-labelledby="project-tab-3" tabindex="0">
+          <article class="card">
+            <header class="card-header">
+              <h2 class="card-title"><span data-label="3">الإعدادات</span></h2>
+              <p class="card-description"><span data-label="7">عدّل تفضيلات مساحة العمل.</span></p>
+            </header>
+          </article>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>

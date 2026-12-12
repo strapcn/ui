@@ -1,0 +1,27 @@
+<article class="card" style="width: 100%; max-width: 24rem; margin-inline: auto">
+  <header class="card-header">
+    <h2 class="card-title">Login to your account</h2>
+    <p class="card-description">Enter your email below to login to your account</p>
+    <div class="card-action"><a class="btn-link" href="/blocks/signup-01">Sign Up</a></div>
+  </header>
+  <div class="card-body">
+    <form id="card-login-preview" class="d-grid gap-7">
+      <div class="form-field">
+        <label class="form-label mb-0" for="card-login-email">Email</label>
+        <input class="form-control" id="card-login-email" type="email" placeholder="m@example.com" required />
+      </div>
+      <div class="form-field">
+        <div class="d-flex align-items-center justify-content-between">
+          <label class="form-label mb-0" for="card-login-password">Password</label>
+          <a class="card-inline-link" id="card-forgot-preview" href="#card-login-status">Forgot your password?</a>
+        </div>
+        <input class="form-control" id="card-login-password" type="password" required />
+      </div>
+    </form>
+    <p id="card-login-status" class="mt-3" role="status" hidden></p>
+  </div>
+  <footer class="card-footer flex-column align-items-stretch">
+    <button class="btn-solid theme-primary w-100" form="card-login-preview" type="submit">Login</button>
+    <button class="btn-outline w-100" id="card-google-preview" type="button">Login with Google</button>
+  </footer>
+</article>

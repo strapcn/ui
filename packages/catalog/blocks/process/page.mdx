@@ -1,0 +1,46 @@
+---
+title: 'Process'
+description: 'Explain how the product works in ordered steps.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A process block explains how work moves from a first question to a finished result. Number the steps, keep each description to one or two sentences, and make the connector do the work of showing sequence so you do not need arrows or color.
+
+The sequence below describes Acme, an AI workspace for product teams, from connecting sources to shipping a brief. Change the steps to match what actually happens in your product rather than what sounds tidy.
+
+## Examples
+
+### Vertical steps with a connector
+
+The line between the markers carries the sequence. Each step stays in a flex row, which means long descriptions wrap without pushing the marker out of place, and the whole block stacks naturally on a phone.
+
+<Example name="process" id="vertical-steps-with-a-connector" />
+
+### Three steps in cards
+
+Use cards when the steps are independent enough to read in any order, and keep the marker inside the card so each card stands alone when it is copied to another page.
+
+<Example name="process" id="three-steps-in-cards" />
+
+### A weekly rhythm in a bordered panel
+
+For a repeating process, a divided panel keeps the whole week in one view. The time next to each step sets expectations, and the hairline rows replace separate cards when the steps belong together.
+
+<Example name="process" id="a-weekly-rhythm-in-a-bordered-panel" />
+
+## Composition
+
+Use an ordered list for real sequences and a grid of cards when the steps can stand alone. Keep the marker in the same column as the line, so the connector always meets the next marker, and let the description wrap freely beside it.
+
+Two to four steps fit on one screen. If the process is longer, group the steps into phases and give each phase its own short heading instead of shrinking the type.
+
+## Accessibility
+
+- Use `<ol>` for ordered steps so the sequence is announced, and add `role="list"` when `list-style: none` is applied.
+- Hide the numeric marker from assistive technology only when the list itself already conveys order; otherwise keep the number as text.
+- Do not rely on the connector line to explain sequence. The order in the DOM and in the copy should do that on its own.
+- Keep step titles as headings with a consistent level, and keep the time estimate in text rather than in a tooltip.
+- Make sure each step still reads in order when the columns stack at narrow widths.

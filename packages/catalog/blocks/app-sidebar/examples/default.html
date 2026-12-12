@@ -1,0 +1,252 @@
+<div class="app-shell" data-app-sidebar>
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Main navigation">
+    <a class="sidebar-brand" href="#">
+      <span class="sidebar-brand-mark" aria-hidden="true">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        >
+          <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
+          <path d="m2 17 10 5 10-5"></path>
+          <path d="m2 12 10 5 10-5"></path>
+        </svg>
+      </span>
+      <span class="sidebar-brand-text">Acme Inc</span>
+      <span class="badge theme-secondary ms-auto">Pro</span>
+    </a>
+
+    <form class="app-sidebar-search" role="search">
+      <label class="visually-hidden" for="app-sidebar-search">Search the workspace</label>
+      <input class="form-control" id="app-sidebar-search" type="search" placeholder="Search..." autocomplete="off" />
+    </form>
+
+    <nav class="sidebar-section" aria-label="Workspace">
+      <p class="sidebar-section-label">Workspace</p>
+      <ul class="nav flex-column">
+        <li>
+          <a class="nav-link active" href="#" aria-current="page">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+              <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+              <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+            </svg>
+            Dashboard
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="#">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path>
+            </svg>
+            Customers
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="#">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M3 3v18h18"></path>
+              <path d="m7 15 4-4 4 3 5-6"></path>
+            </svg>
+            Reports
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <nav class="sidebar-section" aria-label="Projects">
+      <p class="sidebar-section-label">Projects</p>
+      <ul class="nav flex-column">
+        <li>
+          <a class="nav-link" href="#">
+            <span class="sidebar-dot" style="--dot: #3f78e0"></span>
+            Website redesign
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="#">
+            <span class="sidebar-dot" style="--dot: #45c4a0"></span>
+            Mobile app
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="#">
+            <span class="sidebar-dot" style="--dot: #fab758"></span>
+            Design system
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-footer-block">
+      <a class="sidebar-brand sidebar-user" href="#">
+        <span class="avatar" aria-hidden="true">AM</span>
+        <span class="sidebar-user-text">
+          <strong>Avery Morgan</strong>
+          <span>avery@acme.com</span>
+        </span>
+      </a>
+    </div>
+    <button class="btn-close app-sidebar-close" type="button" data-sidebar-close aria-label="Close navigation"></button>
+  </aside>
+
+  <dialog class="app-sidebar-dialog" aria-label="Main navigation"></dialog>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <button
+        class="btn-outline theme-secondary btn-icon app-sidebar-toggle"
+        type="button"
+        data-sidebar-toggle
+        aria-controls="app-sidebar"
+        aria-expanded="false"
+        aria-label="Open navigation"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+      <div class="app-topbar-title">
+        <strong>Dashboard</strong>
+        <span>Workspace overview</span>
+      </div>
+      <button class="btn-outline theme-secondary btn-icon ms-auto" type="button" aria-label="Notifications">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"></path>
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main class="app-content">
+      <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+        <div>
+          <h1 class="h4 mb-1">Good morning, Avery</h1>
+          <p class="fg-2 mb-0">Here is what changed in your workspace today.</p>
+        </div>
+        <button class="btn-solid theme-primary" type="button">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M12 5v14M5 12h14"></path>
+          </svg>
+          New project
+        </button>
+      </div>
+
+      <div class="row g-3">
+        <div class="sm:col-6 xl:col-3">
+          <div class="card app-stat">
+            <div class="card-body">
+              <p class="fg-2 small mb-1">Revenue</p>
+              <p class="app-stat-value mb-0">$48,210</p>
+            </div>
+          </div>
+        </div>
+        <div class="sm:col-6 xl:col-3">
+          <div class="card app-stat">
+            <div class="card-body">
+              <p class="fg-2 small mb-1">Customers</p>
+              <p class="app-stat-value mb-0">2,420</p>
+            </div>
+          </div>
+        </div>
+        <div class="sm:col-6 xl:col-3">
+          <div class="card app-stat">
+            <div class="card-body">
+              <p class="fg-2 small mb-1">Open tickets</p>
+              <p class="app-stat-value mb-0">18</p>
+            </div>
+          </div>
+        </div>
+        <div class="sm:col-6 xl:col-3">
+          <div class="card app-stat">
+            <div class="card-body">
+              <p class="fg-2 small mb-1">Conversion</p>
+              <p class="app-stat-value mb-0">4.8%</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-body">
+          <h2 class="h6">Recent activity</h2>
+          <ul class="list-unstyled mb-0 app-activity">
+            <li>
+              <span class="avatar" aria-hidden="true">JD</span
+              ><span><strong>Jordan Lee</strong> created a new project.</span><time>2m ago</time>
+            </li>
+            <li>
+              <span class="avatar" aria-hidden="true">SK</span
+              ><span><strong>Sam Kim</strong> invited two teammates.</span><time>18m ago</time>
+            </li>
+            <li>
+              <span class="avatar" aria-hidden="true">MR</span
+              ><span><strong>Mia Ross</strong> updated the billing plan.</span><time>1h ago</time>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

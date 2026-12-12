@@ -1,0 +1,136 @@
+{
+  "name": "bubble",
+  "type": "component",
+  "title": "Bubble",
+  "description": "Frame conversational content with alignment, variants and reactions.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/bubble",
+    "order": 92
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "variants",
+      "title": "Variants",
+      "html": "examples/variants.html",
+      "css": "examples/variants.css",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "alignment",
+      "title": "Alignment",
+      "html": "examples/alignment.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "bubble-group",
+      "title": "Bubble Group",
+      "html": "examples/bubble-group.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "links-and-buttons",
+      "title": "Links and Buttons",
+      "html": "examples/links-and-buttons.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "reactions",
+      "title": "Reactions",
+      "html": "examples/reactions.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "show-more-collapsible",
+      "title": "Show More / Collapsible",
+      "html": "examples/show-more-collapsible.html",
+      "css": "examples/show-more-collapsible.css",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "read-on-jan-5-2026-at-4-32-pm",
+      "title": "Read on Jan 5, 2026 at 4:32 PM",
+      "html": "examples/read-on-jan-5-2026-at-4-32-pm.html",
+      "css": "examples/read-on-jan-5-2026-at-4-32-pm.css",
+      "js": "examples/read-on-jan-5-2026-at-4-32-pm.js",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "popover",
+      "title": "Popover",
+      "html": "examples/popover.html",
+      "css": "examples/popover.css",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "css": "examples/rtl.css",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "details",
+            "order": 700,
+            "mixins": ["base", "reactions"]
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "conversational surfaces and reactions."
+  }
+}

@@ -1,0 +1,43 @@
+.bubble-more {
+  display: flex;
+  flex-direction: column;
+}
+.bubble-more summary {
+  display: inline-flex;
+  order: 2;
+  align-items: center;
+  gap: 0.25rem;
+  width: fit-content;
+  height: 2rem;
+  color: var(--bs-fg-2);
+  cursor: default;
+  font-weight: 500;
+  list-style: none;
+}
+.bubble-more summary::-webkit-details-marker {
+  display: none;
+}
+.bubble-more summary svg {
+  width: 1rem;
+  height: 1rem;
+}
+.bubble-more[open] summary svg {
+  transform: rotate(180deg);
+}
+.bubble-more-short,
+.bubble-more-full {
+  white-space: pre-line;
+}
+.bubble-more summary:hover {
+  text-decoration: underline;
+}
+.bubble-more-wrapper:has(.bubble-more[open]) .bubble-more-short {
+  display: none;
+}
+.bubble-more .bubble-more-close,
+.bubble-more[open] .bubble-more-open {
+  display: none;
+}
+.bubble-more[open] .bubble-more-close {
+  display: inline;
+}

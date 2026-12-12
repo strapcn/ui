@@ -1,0 +1,28 @@
+<div class="chat-message-group mx-auto" style="width: min(100%, 30rem)">
+  <div class="chat-message" data-align="end">
+    <div class="chat-message-avatar" aria-hidden="true">AM</div>
+    <div class="chat-message-content">
+      <div class="chat-message-header">You</div>
+      <div class="chat-bubble" data-variant="muted">
+        <div class="chat-bubble-content">
+          How do I add a settings dialog? It should open from the gear icon in the header.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chat-message">
+    <div class="chat-message-avatar" aria-hidden="true">S</div>
+    <div class="chat-message-content">
+      <div class="chat-message-header">Strap</div>
+      <div class="chat-bubble" data-variant="ghost">
+        <div class="chat-bubble-content">
+          <p class="mb-2">Install Dialog, then open it from the gear button in <code>site-header.tsx</code>.</p>
+          <p class="mb-0">
+            Wrap the button in a dialog trigger and put the settings form in the dialog body. Focus moves into the
+            dialog when it opens, and Esc closes it.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

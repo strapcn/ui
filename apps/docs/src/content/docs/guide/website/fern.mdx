@@ -1,0 +1,45 @@
+---
+title: Fern website template
+description: Build a landscaping studio website with service pricing, interactive garden transformations, seasonal articles and optional visit scheduling.
+---
+
+import WebsitePreview from '../../../../components/home/WebsitePreview.astro';
+
+Fern is a 21-page garden studio website built with [strapcn Lite](/guide/cdn/#lite). Clients can choose a service, compare local projects and prepare a brief for a site visit.
+
+[Open Fern](/preview/website/fern/) · [Download the standalone ZIP](/downloads/strapcn-website-fern.zip)
+
+<WebsitePreview slug="fern" />
+
+## Choose a service
+
+The [service finder](/preview/website/fern/services/) suggests a starting point for design, landscaping, planting or ongoing care. Each service has its own process, starting fee, possible extras and a checklist to save before a visit.
+
+Check [where the team works](/preview/website/fern/areas/) using a postcode such as BS6. The checker carries the district into the enquiry. Other areas can still request a manual check.
+
+## Explore the portfolio and journal
+
+Filter [garden stories](/preview/website/fern/gardens/) by light and size. In [A courtyard in the shade](/preview/website/fern/gardens/courtyard/), compare both views with the slider, arrow keys or buttons. Review the project budget, save its plant list and follow the enquiry link to carry the garden and service into the form.
+
+The [garden journal](/preview/website/fern/journal/) has an illustrated index and four full seasonal articles. Read [A border that lasts past June](/preview/website/fern/journal/summer/), tick off the tasks and save a copy of the checklist.
+
+## Take enquiries and arrange visits
+
+The [quote form](/preview/website/fern/quote/) collects scope, budget, access, timing and contact information. In the preview and static files, visitors review the brief and send it in their email app or save a text copy.
+
+The ZIP includes an optional Node.js and SQLite service. It accepts enquiries directly and gives clients a private status link. The studio proposes times and clients can confirm, request a different time or withdraw. Staff handle correspondence and final quotes separately.
+
+## Make it yours
+
+Extract the ZIP and open `index.html`. Set your email, location, services, fees and postcode districts in `studio.mjs`. Replace the example projects in `gardens.mjs`, articles in `journal.mjs`, studio copy and generated photographs before publishing.
+
+Run these commands from the extracted directory using Node.js 24 or newer. The first rebuilds the pages and the second runs the optional service at `http://127.0.0.1:8080/`.
+
+```sh
+node build.mjs
+node server.mjs
+```
+
+The included README covers private storage, visit scheduling, managing enquiries and publishing. Open [Fern in the theme designer](/theme-designer/?template=website/fern) to try light and dark modes. Link exported styles after `website.css`.
+
+To edit the [repository source](https://github.com/strapcn/ui/tree/main/examples/website/fern), change the files under `examples/website/fern/` and run `bun run generate`. The builder includes the shared navigation, theme code and Lite assets.

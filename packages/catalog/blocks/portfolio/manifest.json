@@ -1,0 +1,57 @@
+{
+  "name": "portfolio",
+  "type": "block",
+  "title": "Portfolio",
+  "description": "Showcase work with a filterable project gallery.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "project-card-grid",
+      "title": "Project card grid",
+      "html": "examples/project-card-grid.html",
+      "preview": {
+        "height": 600,
+        "align": "start"
+      }
+    },
+    {
+      "id": "featured-case-study",
+      "title": "Featured case study",
+      "html": "examples/featured-case-study.html",
+      "preview": {
+        "height": 600,
+        "align": "start"
+      }
+    },
+    {
+      "id": "compact-project-list",
+      "title": "Compact project list",
+      "html": "examples/compact-project-list.html",
+      "preview": {
+        "height": 600,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/portfolio",
+    "order": 51
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "requires": ["components/card"],
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "project grids and case studies.",
+    "order": 38
+  }
+}

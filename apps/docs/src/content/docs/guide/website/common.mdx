@@ -1,0 +1,32 @@
+---
+title: Common Room website template
+description: Explore a community library with a searchable catalogue, reading lists, weekly events, volunteer shifts, pledges and a neighbourhood noticeboard.
+---
+
+import WebsitePreview from '../../../../components/home/WebsitePreview.astro';
+
+Common Room is a 36-page website for a neighbourhood library run by volunteers. It uses [strapcn Lite](/guide/cdn/#lite) and includes a searchable collection, weekly groups and a community noticeboard.
+
+[Preview Common Room](/preview/website/common/) · [Download the standalone ZIP](/downloads/strapcn-website-common.zip)
+
+<WebsitePreview slug="common" />
+
+## Explore the library
+
+- [Plan a visit](/preview/website/common/projects/) with local opening hours, closures, accessible routes and notes to take along.
+- [Browse the catalogue](/preview/website/common/books/) by title, author, subject or edition. Open [The Last Beacon](/preview/website/common/books/beacon/) to read an extract and request a copy. Use the hearts to build a [reading list](/preview/website/common/shelf/) you can print or download.
+- [Check the programme](/preview/website/common/events/), choose a session and save a dated calendar reminder. [Volunteer](/preview/website/common/volunteer/) for a first shift with a host.
+- [Read community news](/preview/website/common/news/). Each of the six reports combines an interview, local photography, itemised spending and a way to join in. Try [the Saturday book bike](/preview/website/common/news/bike/).
+- [Offer books](/preview/website/common/donate/) or [review the yearly budget](/preview/website/common/pledge/). Pledges record interest only. No payment is collected.
+
+## Run the library desk
+
+Extract the ZIP and open `index.html`. The preview and static files prepare email drafts. Visitors send them using their own email app.
+
+For direct requests, use Node.js 24 and run `node server.mjs` from the extracted folder. Open `http://127.0.0.1:8080/`. The optional SQLite service tracks holds, loans, returns, event places and volunteer introductions. Visitors can check progress and cancel eligible requests with a private link. The team handles replies and card issuance. The included README covers staff commands and deployment.
+
+## Adapt it
+
+Replace the fictional library, catalogue, quotes, finances, contacts and generated photography. Edit `library.mjs` for hours, closures and sessions, `collection.mjs` for books and `news.mjs` for articles. Run `node build.mjs` in the extracted folder or `bun run generate` from the [source repository](https://github.com/strapcn/ui/tree/main/examples/website/common).
+
+Open [Common Room in the theme designer](/theme-designer/?template=website/common), try light and dark modes and choose **Export CSS**. Link the exported stylesheet after `website.css` on every page.

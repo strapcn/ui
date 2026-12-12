@@ -1,0 +1,26 @@
+<fieldset class="form-field" data-invalid style="max-width: 24rem">
+  <legend class="form-label">Notification preferences</legend>
+  <p class="form-text mb-0">Choose how you want to receive notifications.</p>
+  <div class="d-grid gap-2">
+    <div class="form-field">
+      <input
+        class="radio"
+        id="radio-invalid-email"
+        type="radio"
+        name="notification"
+        value="email"
+        checked
+        aria-invalid="true"
+      />
+      <label for="radio-invalid-email">Email only</label>
+    </div>
+    <div class="form-field">
+      <input class="radio" id="radio-invalid-sms" type="radio" name="notification" value="sms" aria-invalid="true" />
+      <label for="radio-invalid-sms">SMS only</label>
+    </div>
+    <div class="form-field">
+      <input class="radio" id="radio-invalid-both" type="radio" name="notification" value="both" aria-invalid="true" />
+      <label for="radio-invalid-both">Both email &amp; SMS</label>
+    </div>
+  </div>
+</fieldset>

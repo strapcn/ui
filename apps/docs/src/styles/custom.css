@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
+:root {
+  --sl-font: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --sl-color-accent-low: #e4e4e7;
+  --sl-color-accent: #18181b;
+  --sl-color-accent-high: #09090b;
+}
+
+:root[data-theme='dark'] {
+  --sl-color-accent-low: #27272a;
+  --sl-color-accent: #fafafa;
+  --sl-color-accent-high: #ffffff;
+}

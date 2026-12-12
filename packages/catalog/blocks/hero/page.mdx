@@ -1,0 +1,40 @@
+---
+title: 'Hero'
+description: 'Introduce Acme with a focused headline, supporting copy and a primary action.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Hero sections set the tone for the rest of the page. Each example below uses one headline, a short lead and a single primary action, with a quiet product surface instead of a large illustration.
+
+The sample copy describes Acme, an AI workspace for product teams. Destinations point to labeled preview pages; replace them with your own content and links.
+
+## Examples
+
+### Centered hero with a product surface
+
+<Example name="hero" id="centered-hero-with-a-product-surface" />
+
+### Split hero with supporting points
+
+<Example name="hero" id="split-hero-with-supporting-points" />
+
+### Compact hero on a muted band
+
+<Example name="hero" id="compact-hero-on-a-muted-band" />
+
+## Composition
+
+Every example is a single `<section class="mk-section">` with a `container`, one eyebrow, a title and a lead paragraph. The centered version adds a bordered `mk-card` as the product surface; the split version pairs the copy with a placeholder image; the compact version uses `mk-section-alt` and a small row of numbers.
+
+Keep one `h1` on the page and let the section headings follow it. Replace the placeholder image and the sample numbers with content from your own product.
+
+## Accessibility
+
+- Use one `h1` per page and keep later section headings in order.
+- Mark decorative icons with `aria-hidden="true"` and put the meaning in the adjacent text.
+- Give each action a descriptive name such as "Start building" instead of "Click here".
+- Do not hide essential information inside the product surface; it is a visual sample.
+- Make sure text over `bg-body` and `bg-1` keeps a comfortable contrast ratio in both color modes.

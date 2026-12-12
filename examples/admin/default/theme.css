@@ -1,0 +1,98 @@
+/* Optional. Load after admin.css and before a Theme Designer export. */
+:root {
+  --paper: var(--bs-bg-body, var(--bg-body));
+  --panel: var(--bs-card-bg, var(--paper));
+  --ink: var(--bs-fg-body, var(--fg-body));
+  --primary: var(--bs-primary-bg, var(--primary-bg));
+  --muted: var(--bs-fg-2, var(--fg-2, var(--ink)));
+  --soft: var(--bs-bg-1, var(--bg-1));
+  --danger: var(--bs-danger-fg);
+  --shadow: var(--bs-box-shadow-sm, var(--box-shadow-sm));
+  --pad: var(--bs-spacer, var(--spacer, 1rem));
+  --card-inset: var(--bs-spacer-6, var(--spacer-6, 1.25rem));
+}
+:root[data-font='Inter'] {
+  --font: var(--bs-body-font-family, Inter, system-ui, sans-serif);
+}
+body.strapcn {
+  font-size: calc(var(--bs-body-font-size, 1rem) * 0.875);
+  line-height: var(--bs-body-line-height, 1.45);
+}
+h1,
+h2,
+h3,
+.metric strong {
+  font-family: var(--bs-heading-font-family, inherit);
+  font-weight: var(--bs-heading-font-weight, 650);
+}
+.page-heading h1 {
+  font-size: var(--bs-font-size-xl, 1.5rem);
+}
+.metric {
+  container-type: inline-size;
+}
+.metric strong {
+  font-size: min(var(--bs-font-size-xl, 1.5rem), 17cqi);
+}
+.metrics,
+.visuals {
+  gap: var(--pad);
+}
+.card {
+  background: var(--bs-card-bg, var(--panel));
+  border: var(--bs-card-border-width, 1px) solid var(--bs-card-border-color, var(--line));
+  border-radius: var(--bs-card-border-radius, var(--bs-radius-7));
+  box-shadow: var(--bs-card-box-shadow, var(--shadow));
+  padding: var(--bs-card-spacer-y, var(--card-inset)) var(--bs-card-spacer-x, var(--card-inset));
+}
+.rail a[aria-current],
+.settings-body nav a[aria-current],
+.portrait {
+  background: var(--bs-secondary-bg);
+  color: var(--bs-secondary-contrast);
+}
+.rail a,
+.rail summary,
+.icon-btn,
+button.search-btn {
+  border-radius: var(--bs-radius-5);
+}
+.segments {
+  border-radius: var(--bs-nav-pills-border-radius, var(--bs-radius-6));
+}
+.segments a {
+  border-radius: var(--bs-nav-pills-link-border-radius, var(--bs-radius-5));
+}
+.bar > div {
+  border-radius: var(--bs-radius-3, 4px) var(--bs-radius-3, 4px) 0 0;
+}
+.count,
+.choice-mark,
+.thread p.sent {
+  color: var(--bs-primary-contrast);
+}
+.btn-solid,
+.btn-outline {
+  height: auto;
+  min-height: var(--bs-btn-min-height, var(--btn-min-height, 36px));
+  padding: var(--bs-btn-padding-y, var(--btn-padding-y, 6px)) var(--bs-btn-padding-x, var(--btn-padding-x, 12px));
+  border-radius: var(--bs-btn-border-radius, var(--bs-radius-5));
+  font-weight: var(--bs-btn-font-weight, 500);
+}
+.btn-solid.theme-primary {
+  background: var(--bs-btn-bg, var(--primary));
+  color: var(--bs-btn-color, var(--bs-primary-contrast));
+}
+.form-control {
+  border-radius: var(--bs-control-border-radius, var(--bs-radius-5));
+  background-color: var(--bs-control-bg, var(--control-bg, var(--panel)));
+  border-color: var(--bs-control-border-color, var(--line));
+}
+dialog {
+  background: var(--bs-dialog-bg, var(--panel));
+  border-radius: var(--bs-dialog-border-radius, var(--bs-radius-7));
+}
+#popup {
+  background: var(--bs-menu-bg, var(--panel));
+  border-radius: var(--bs-menu-border-radius, var(--bs-radius-5));
+}

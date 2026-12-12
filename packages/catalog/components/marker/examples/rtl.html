@@ -1,0 +1,23 @@
+<div id="marker-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="marker-rtl-language">Preview language</label>
+    <select class="form-control" id="marker-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div class="d-grid gap-3" id="marker-rtl" dir="rtl" lang="ar" style="max-width: 24rem; margin: auto">
+    <div class="chat-marker" role="status">
+      <span class="chat-marker-icon" aria-hidden="true"
+        ><span class="spinner-border" style="font-size: 0.75rem"></span
+      ></span>
+      <span data-rtl-text="status">جارٍ مراجعة آخر التغييرات</span>
+    </div>
+    <div class="chat-marker" data-variant="border">
+      <span class="chat-marker-icon" aria-hidden="true">✓</span>
+      <span data-rtl-text="reviewed">تمت مراجعة ثلاثة ملفات</span>
+    </div>
+    <div class="chat-marker" data-variant="separator"><span data-rtl-text="today">اليوم</span></div>
+  </div>
+</div>

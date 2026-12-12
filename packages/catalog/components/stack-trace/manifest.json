@@ -1,0 +1,47 @@
+{
+  "name": "stack-trace",
+  "type": "component",
+  "title": "Stack Trace",
+  "description": "Show a failed tool call and its stack frames.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/stack-trace",
+    "order": 84
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "usage",
+      "title": "Usage",
+      "html": "examples/usage.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "frame-links",
+      "title": "Frame Links",
+      "html": "examples/frame-links.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "requires": ["components/trace", "components/code-block"]
+  },
+  "overview": {
+    "summary": "error frames and frame links.",
+    "title": "Stack trace"
+  }
+}

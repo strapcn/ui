@@ -1,0 +1,17 @@
+@mixin base {
+  @layer custom {
+    .btn-outline.btn-sm.strapcn-suggestion {
+      height: auto;
+      padding-inline: 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      border-radius: 1.125rem;
+    }
+
+    .flex-wrap > .strapcn-suggestion.btn-outline {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
+}

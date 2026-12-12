@@ -1,0 +1,40 @@
+<button class="btn-outline theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#scrollable-dialog">
+  Scrollable content
+</button>
+<dialog
+  class="dialog dialog-scrollable"
+  id="scrollable-dialog"
+  aria-labelledby="scrollable-title"
+  aria-describedby="scrollable-description"
+>
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="scrollable-title">Release notes</h2>
+    <p class="dialog-description" id="scrollable-description">This dialog has scrollable content.</p>
+  </div>
+  <div class="dialog-body" style="max-height: 50vh">
+    <p>The catalog now keeps a stable identifier for every item, even when the title or author changes.</p>
+    <p>
+      Search results show the collection a record belongs to. Filtering by collection is available from the results
+      toolbar.
+    </p>
+    <p>
+      Bulk edit can update access conditions for up to fifty records at once. Invalid rows are skipped and reported
+      after the operation.
+    </p>
+    <p>The editor warns before leaving a page with unsaved metadata. Drafts are kept in the browser for one day.</p>
+    <p>Uploads accept PDF, PNG and JPEG files. Each file is checked for a matching license before it is attached.</p>
+    <p>
+      History records who changed a field, when it changed and which value was replaced. Restoring a revision creates a
+      new entry.
+    </p>
+    <p>
+      The public page shows the license next to every file. Restricted files require a signed-in account with the right
+      role.
+    </p>
+    <p>
+      Administrators can disable public comments per collection. Existing comments remain visible unless they are
+      removed.
+    </p>
+  </div>
+  <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close release notes"></button>
+</dialog>

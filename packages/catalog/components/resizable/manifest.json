@@ -1,0 +1,86 @@
+{
+  "name": "resizable",
+  "type": "component",
+  "title": "Resizable",
+  "description": "Let people rebalance two panes with a drag or the keyboard.",
+  "categories": ["data-display"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/resizable",
+    "order": 45
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "a-route-manifest-beside-its-preview",
+      "title": "A route manifest beside its preview",
+      "html": "examples/a-route-manifest-beside-its-preview.html",
+      "js": "examples/a-route-manifest-beside-its-preview.js",
+      "preview": {
+        "height": 380,
+        "align": "center"
+      }
+    },
+    {
+      "id": "vertical",
+      "title": "Vertical",
+      "html": "examples/vertical.html",
+      "js": "examples/vertical.js",
+      "preview": {
+        "height": 380,
+        "align": "center"
+      }
+    },
+    {
+      "id": "handle",
+      "title": "Handle",
+      "html": "examples/handle.html",
+      "css": "examples/handle.css",
+      "preview": {
+        "height": 380,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 380,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "shadcn": "resizable",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "foundation",
+            "order": 20
+          }
+        ]
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "Resizable",
+        "selector": "[data-bs-resizable]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "draggable and keyboard-resizable panes."
+  }
+}

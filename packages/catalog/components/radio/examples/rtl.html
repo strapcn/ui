@@ -1,0 +1,30 @@
+<div id="radio-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="radio-rtl-language">Preview language</label>
+    <select class="form-control" id="radio-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <fieldset class="form-field" data-radio-rtl dir="rtl" lang="ar" style="max-width: 24rem">
+    <legend class="form-label" data-rtl-text="legend">مساحة العمل</legend>
+    <div class="d-grid gap-2">
+      <label class="form-field d-flex align-items-start justify-content-between gap-3" for="radio-rtl-default">
+        <span class="form-field-content">
+          <span class="form-label" data-rtl-text="default">افتراضي</span>
+          <span class="form-text" data-rtl-text="description">المسافة القياسية لمعظم الحالات.</span>
+        </span>
+        <input class="radio" id="radio-rtl-default" type="radio" name="rtl-density" value="default" checked />
+      </label>
+      <div class="form-field">
+        <input class="radio" id="radio-rtl-comfortable" type="radio" name="rtl-density" value="comfortable" />
+        <label for="radio-rtl-comfortable" data-rtl-text="comfortable">مريح</label>
+      </div>
+      <div class="form-field">
+        <input class="radio" id="radio-rtl-compact" type="radio" name="rtl-density" value="compact" />
+        <label for="radio-rtl-compact" data-rtl-text="compact">مضغوط</label>
+      </div>
+    </div>
+  </fieldset>
+</div>

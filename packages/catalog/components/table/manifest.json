@@ -1,0 +1,92 @@
+{
+  "name": "table",
+  "type": "component",
+  "title": "Table",
+  "description": "Present related data with captions, headers and local overflow.",
+  "categories": ["data-display"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "bootstrap": true,
+    "docs": "/components/table",
+    "order": 48
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 440,
+        "align": "start"
+      }
+    },
+    {
+      "id": "footer",
+      "title": "Footer",
+      "html": "examples/footer.html",
+      "preview": {
+        "height": 440,
+        "align": "start"
+      }
+    },
+    {
+      "id": "badges",
+      "title": "Badges",
+      "html": "examples/badges.html",
+      "preview": {
+        "height": 440,
+        "align": "start"
+      }
+    },
+    {
+      "id": "actions",
+      "title": "Actions",
+      "html": "examples/actions.html",
+      "js": "examples/actions.js",
+      "preview": {
+        "height": 440,
+        "align": "start"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 440,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "table",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "controls",
+            "order": 30
+          },
+          {
+            "phase": "components",
+            "order": 640,
+            "mixins": ["example"]
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "captions, headers and local overflow."
+  }
+}

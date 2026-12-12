@@ -1,0 +1,20 @@
+.radius-settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 0.5rem;
+}
+.radius-settings .radius-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.radius-settings .radius-pair input {
+  min-width: 0;
+}
+.radius-settings div > .radius-pair {
+  padding-block-start: 0.5rem;
+}
+.radius-settings [aria-expanded='true'] .radius-expand,
+.radius-settings [aria-expanded='false'] .radius-contract {
+  display: none;
+}

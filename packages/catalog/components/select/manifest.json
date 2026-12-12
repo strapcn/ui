@@ -1,0 +1,114 @@
+{
+  "name": "select",
+  "type": "component",
+  "title": "Select",
+  "description": "Choose one option with a styled list and a native form value.",
+  "categories": ["forms"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/select",
+    "order": 22
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 480,
+        "align": "center"
+      }
+    },
+    {
+      "id": "align-item-with-trigger",
+      "title": "Align Item With Trigger",
+      "html": "examples/align-item-with-trigger.html",
+      "js": "examples/align-item-with-trigger.js",
+      "preview": {
+        "height": 480,
+        "align": "center"
+      }
+    },
+    {
+      "id": "groups",
+      "title": "Groups",
+      "html": "examples/groups.html",
+      "preview": {
+        "height": 480,
+        "align": "center"
+      }
+    },
+    {
+      "id": "scrollable",
+      "title": "Scrollable",
+      "html": "examples/scrollable.html",
+      "preview": {
+        "height": 480,
+        "align": "center"
+      }
+    },
+    {
+      "id": "disabled",
+      "title": "Disabled",
+      "html": "examples/disabled.html",
+      "preview": {
+        "height": 480,
+        "align": "center"
+      }
+    },
+    {
+      "id": "invalid",
+      "title": "Invalid",
+      "html": "examples/invalid.html",
+      "preview": {
+        "height": 480,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 480,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "requires": ["components/menu", "components/input"],
+    "shadcn": "select",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "states",
+            "order": 240
+          }
+        ]
+      },
+      "shared/selection"
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "Select",
+        "selector": "[data-strapcn-select]"
+      }
+    ],
+    "focus": [".form-select"]
+  },
+  "overview": {
+    "summary": "styled single-choice selects."
+  }
+}

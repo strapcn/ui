@@ -1,0 +1,57 @@
+{
+  "name": "testimonials",
+  "type": "block",
+  "title": "Testimonials",
+  "description": "Build trust with customer quotes and ratings.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "three-quote-cards",
+      "title": "Three quote cards",
+      "html": "examples/three-quote-cards.html",
+      "preview": {
+        "height": 560,
+        "align": "start"
+      }
+    },
+    {
+      "id": "featured-customer-story",
+      "title": "Featured customer story",
+      "html": "examples/featured-customer-story.html",
+      "preview": {
+        "height": 560,
+        "align": "start"
+      }
+    },
+    {
+      "id": "centered-quote-with-rating",
+      "title": "Centered quote with rating",
+      "html": "examples/centered-quote-with-rating.html",
+      "preview": {
+        "height": 560,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/testimonials",
+    "order": 44
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "requires": ["components/avatar", "components/card"],
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "quote cards and customer stories.",
+    "order": 31
+  }
+}

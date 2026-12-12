@@ -1,0 +1,94 @@
+{
+  "name": "skeleton",
+  "type": "component",
+  "title": "Skeleton",
+  "description": "Reserve layout for loading content with Placeholder and a local shimmer.",
+  "categories": ["data-display"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/skeleton",
+    "order": 51
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "avatar",
+      "title": "Avatar",
+      "html": "examples/avatar.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "card",
+      "title": "Card",
+      "html": "examples/card.html",
+      "css": "examples/card.css",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "text",
+      "title": "Text",
+      "html": "examples/text.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "form",
+      "title": "Form",
+      "html": "examples/form.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "table",
+      "title": "Table",
+      "html": "examples/table.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    },
+    {
+      "id": "reduced-motion-variant",
+      "title": "Reduced-motion variant",
+      "html": "examples/reduced-motion-variant.html",
+      "preview": {
+        "height": 420,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/placeholder"],
+    "shadcn": "skeleton"
+  },
+  "overview": {
+    "summary": "loading placeholders for reserved content."
+  }
+}

@@ -1,0 +1,29 @@
+---
+import { CircleDot, GitPullRequest, Star } from 'lucide-static';
+import logo from '../../assets/logo.svg';
+import { site } from '../../site.mjs';
+import './contribute.css';
+---
+
+{site.repository && (
+  <section class="home-section home-contribute" aria-labelledby="contribute-title">
+    <div class="home-container">
+      <div class="home-copy">
+        <h2 id="contribute-title">Help shape strapcn.</h2>
+        <p>If strapcn saved you time, give it a star on GitHub. Found a bug or built a fix? Share it with us.</p>
+        <div class="home-actions">
+          <a class="home-button primary" href={site.repository}><span aria-hidden="true" set:html={Star} />Star on GitHub</a>
+          <a class="home-link" href={site.repository + '/issues/new'}><span aria-hidden="true" set:html={CircleDot} />Open an issue</a>
+          <a class="home-link" href={site.repository + '/compare'}><span aria-hidden="true" set:html={GitPullRequest} />Open a pull request</a>
+        </div>
+      </div>
+      <div class="contribute-art" aria-hidden="true">
+        <div class="contribute-stack">
+          <div class="base"></div>
+          <div class="glass"></div>
+          <div class="cap"><img src={logo.src} alt="" width="128" height="128" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

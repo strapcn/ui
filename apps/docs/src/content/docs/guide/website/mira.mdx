@@ -1,0 +1,33 @@
+---
+title: Mira Sen website template
+description: Build a personal portfolio with interactive case studies, a design journal, a printable résumé and a private hiring inbox.
+---
+
+import WebsitePreview from '../../../../components/home/WebsitePreview.astro';
+
+Mira Sen is a personal portfolio built with [strapcn Lite](/guide/cdn/#lite). Clients can try a detail from each project, and hiring teams can review experience, download a résumé and share a role.
+
+[Open Mira Sen](/preview/website/mira/) · [Download the standalone ZIP](/downloads/strapcn-website-mira.zip)
+
+<WebsitePreview slug="mira" />
+
+## Explore the portfolio
+
+- [Filter the work](/preview/website/mira/work/) or [listen to Airtime](/preview/website/mira/work/airtime/) while browsing the programme guide.
+- [Meet Mira](/preview/website/mira/about/) and see how she works. The [résumé](/preview/website/mira/resume/) includes project links, a PDF, print styles and a downloadable contact card.
+- [Try the playground](/preview/website/mira/playground/) to adjust a variable font, check colour contrast and copy the CSS.
+- Search [Working notes](/preview/website/mira/notes/) by topic or title. Each essay includes a before-and-after example, an exercise and a case study. Start with [A shorter checkout](/preview/website/mira/notes/folio/).
+
+## Handle enquiries
+
+The [hiring page](/preview/website/mira/hire/) adapts to projects, website builds, workshops and job offers. Visitors can review, copy or download their brief and open an email draft. The hosted preview uses a reserved email address.
+
+For a private inbox, extract the ZIP and run `node server.mjs` with Node.js 24 or later. Open the address it prints. The server adds a direct submission option and saves enquiries in SQLite. Use `node server.mjs list` to read them privately. The README explains storage, removal and deployment. You handle replies.
+
+## Make it yours
+
+Open `index.html` to use the site offline. Edit `profile.mjs` for contact details, services and experience, `projects.mjs` for case studies and `notes.mjs` for articles. Replace the fictional content, generated photographs and PDF. Run `node build.mjs` to regenerate the pages without installing packages. The print layout can produce a fresh PDF.
+
+Open [Mira Sen in the theme designer](/theme-designer/?template=website/mira), try both colour modes and choose **Export CSS**. Load your stylesheet after `website.css`.
+
+In the [source repository](https://github.com/strapcn/ui/tree/main/examples/website/mira), run `bun run generate` to rebuild the site assets and ZIP together.

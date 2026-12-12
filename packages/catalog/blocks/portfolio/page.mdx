@@ -1,0 +1,47 @@
+---
+title: 'Portfolio'
+description: 'Showcase work with a filterable project gallery.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+## Overview
+
+A portfolio section shows the work rather than describing the studio. Lead with the project, name the category, and add one sentence about the change it made for the people using it.
+
+These examples cover a grid of recent projects, a single case study and a compact list for when you have more work than space. Replace the thumbnails with real screens or photography you are allowed to publish; the case study links open a labeled preview until you connect them.
+
+## Examples
+
+### Project card grid
+
+<Example name="portfolio" id="project-card-grid" />
+
+### Featured case study
+
+<Example name="portfolio" id="featured-case-study" />
+
+### Compact project list
+
+<Example name="portfolio" id="compact-project-list" />
+
+## Composition
+
+Project cards follow one order: image, category, title, outcome sentence, then a single link. That order lets a reader scan the image and the title, and only open the case study when the project is relevant.
+
+- Use `.mk-grid.mk-grid-3` for three projects and a `row` with `col-6 lg:col-3` when you need four.
+- Keep the category in an `.mk-eyebrow` so it reads as metadata rather than a button.
+- The featured study should have one action. Everything else belongs in the surrounding page.
+- The compact list works for six or more projects. Add a second column when the list grows past six rows.
+- Every thumbnail carries the same crop, otherwise the row starts to look uneven.
+
+## Accessibility
+
+- Images describe the project surface, not the file name. A reader who cannot see the thumbnail still learns what the project is.
+- Project titles are headings, so the page outline lists the work even when the grid is long.
+- Each case study link names its project, which keeps the links distinguishable when a screen reader lists them.
+- The featured list uses a plain `<ul>` and check icons that are hidden from assistive technology; the sentence already says what changed.
+- Category text and metadata are `14px` or larger and use the muted color, which meets contrast on both section backgrounds.
+- The compact rows keep a visible divider, and the arrow link has its own accessible name, so the row is reachable by keyboard without making the whole block a link.

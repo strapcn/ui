@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="420mm" viewBox="0 0 594 840" role="img" aria-labelledby="title">
+<title id="title">Jazz at the Yard, editable two-colour gig poster</title>
+<rect width="594" height="840" fill="#b499fc"/>
+<g fill="#141414" font-family="Arial,Helvetica,sans-serif" font-weight="900">
+ <g id="venue" font-size="22"><text x="30" y="51">THE YARD</text><text text-anchor="end" x="564" y="51">FRIDAY 14 MAY</text></g>
+ <path stroke="#141414" stroke-width="4" d="M30 67H564M30 728H564"/>
+ <g id="headline" transform="skewY(-10) translate(0 94)" font-size="238" letter-spacing="-18">
+  <text x="21" y="227" textLength="536" lengthAdjust="spacingAndGlyphs">JAZZ</text>
+  <text x="21" y="410" textLength="536" lengthAdjust="spacingAndGlyphs">JAZZ</text>
+  <text x="21" y="593" textLength="536" lengthAdjust="spacingAndGlyphs">JAZZ</text>
+ </g>
+ <text id="act" x="30" y="790" font-size="49" letter-spacing="-3">Late quartet</text>
+ <g text-anchor="end" font-size="20"><text x="564" y="768">DOORS 8 PM</text><text x="564" y="794">LIVE 9 PM</text></g>
+</g></svg>

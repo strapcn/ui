@@ -1,0 +1,43 @@
+---
+title: 'Table'
+description: 'Present related data with captions, headers and local overflow.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use a table for comparable rows, not page layout. Add a caption, column headers and `scope` so relationships survive without visual styling.
+
+## Basic
+
+The responsive wrapper can scroll locally if columns no longer fit. Keep essential actions keyboard-reachable and avoid hiding data solely to make the table narrower. These rows are static examples; sorting, filtering and persistence require explicit application behavior.
+
+<Example name="table" id="basic" />
+
+## Footer
+
+Use `<tfoot>` for totals or a summary row. Keep the footer cells aligned with the column they summarize, and repeat the meaning in text rather than relying on position alone.
+
+<Example name="table" id="footer" />
+
+## Badges
+
+A badge can carry a state, but keep the state as text. Do not rely on color alone, and keep one status label per row.
+
+<Example name="table" id="badges" />
+
+## Actions
+
+Row actions belong in a real control with an accessible name. A compact menu keeps the row scannable; keep the primary link in the row itself.
+
+<Example name="table" id="actions" />
+
+## Data table
+
+Sorting, filtering, pagination and row selection belong in the [Data table](/components/data-table) pattern. Keep the semantic table markup and add the behavior with real header buttons and a labelled filter.
+
+## RTL
+
+Headers, cells and the caption follow the writing direction. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="table" id="rtl" />

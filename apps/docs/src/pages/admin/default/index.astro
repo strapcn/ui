@@ -1,0 +1,7 @@
+---
+import { templateAssets } from '../../../../build/cdn.mjs';
+import catalog from '../../../data/catalog.json';
+import html from '../../../../../../examples/admin/default/index.html?raw';
+---
+
+<Fragment set:html={templateAssets(html, catalog)} />

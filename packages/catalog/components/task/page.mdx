@@ -1,0 +1,94 @@
+---
+title: 'Task'
+description: 'Show the steps an agent takes, as it takes them.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Task is a piece of work the agent is doing, such as finding the project files or updating a page. Each step, like a search, a read or an edit, appears under the task when the agent takes it.
+
+Task is built with [Trace](/components/trace). The task is a collapsible row, and its steps are a nested trace.
+
+## Task or Plan
+
+Both are a list of steps under a collapsible line. The difference is when the steps are known.
+
+Use [Plan](/components/plan) when the agent decides the steps before it starts. Use Task when the steps come from the work itself, and the agent only knows the next one after it has taken the last.
+
+|               | Plan                                 | Task                                      |
+| ------------- | ------------------------------------ | ----------------------------------------- |
+| Steps         | Every step, from the start           | Each step, once the agent takes it        |
+| Pending steps | Yes, waiting their turn              | None                                      |
+| Title         | The goal and progress: “2 of 4 done” | What the agent is doing, then what it did |
+| Per reply     | One plan                             | One or more tasks, each closing when done |
+
+## Usage
+
+Put what the task found or changed in the summary, and the steps in a nested trace. Add `open` while the task runs so the new steps are visible.
+
+<Example name="task" id="usage" />
+
+A link is a real anchor. In an application it opens the file at the line; here it points back to this section.
+
+## Status
+
+Set the task's status from its steps. Write the title in the present tense while the task runs, and in the past tense once it is done.
+
+| Steps                   | `data-status` | Title                              |
+| ----------------------- | ------------- | ---------------------------------- |
+| A step is still running | `"running"`   | Updating the page metadata         |
+| A step failed           | `"error"`     | Failed to update the page metadata |
+| Every step is done      | none          | Updated the page metadata          |
+
+Put several tasks in one trace. Keep the running task open and close each task once it is done.
+
+<Example name="task" id="status" />
+
+## AI SDK
+
+Stream each task as a data part with its own `id`. The AI SDK replaces a data part with the same `id`, so writing the task again with a new step updates it in place.
+
+- Map each task to a `details` row and each step to a `.strapcn-trace-line`.
+- Render the task title in the present tense while a step is running.
+- Keep the running task open; close it when the last step finishes.
+- Set the summary to `data-status="error"` if a step failed, and say what failed in the title.
+- Render one or more tasks per reply in the same trace.
+
+## Accessibility
+
+- The task is a native `details` element, so it exposes an expanded state and works by keyboard.
+- The summary title is the accessible name. The icon is decorative.
+- Each step uses the element that wraps it: a plain line, a link or a disclosure.
+- State the status in the title as well as with color. “Updating…” is running; “Updated…” is done.
+- Add “(opens in a new tab)” to links that leave the page.
+- The running shimmer stops under reduced motion and forced colors.
+
+## Composition
+
+```text
+Task
+└── Trace
+    └── details.strapcn-trace-entry
+        ├── summary.strapcn-trace-trigger
+        │   └── TraceLine
+        │       ├── TraceIcon
+        │       ├── TraceTitle
+        │       └── TraceChevron
+        └── TraceContent
+            └── Trace
+                ├── TraceLine
+                └── a.strapcn-trace-trigger
+```
+
+| Part                         | Contract                                                               |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| `.strapcn-trace`             | The list of tasks and the list of steps.                               |
+| `.strapcn-trace-entry`       | Native `details` for the task. Add `open` while it runs.               |
+| `.strapcn-trace-trigger`     | The `summary` for the task, or an anchor for a step that opens a file. |
+| `.strapcn-trace-line`        | One task or one step. `data-status` accepts `running` and `error`.     |
+| `.strapcn-trace-title`       | What the task did, or one step.                                        |
+| `.strapcn-trace-description` | A diff stat or count on a step.                                        |
+| `.strapcn-trace-content`     | The nested trace of steps.                                             |
+
+For the full line contract, see [Trace](/components/trace).

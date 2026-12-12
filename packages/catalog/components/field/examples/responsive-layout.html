@@ -1,0 +1,31 @@
+<fieldset class="d-grid gap-3" style="max-width: 34rem">
+  <legend>Profile</legend>
+  <div class="row g-2">
+    <div class="col-12 sm:col-4"><label class="form-label" for="profile-field-name">Name</label></div>
+    <div class="col-12 sm:col-8">
+      <input
+        class="form-control"
+        type="text"
+        name="name"
+        autocomplete="name"
+        id="profile-field-name"
+        aria-describedby="profile-name-hint"
+      />
+      <p class="form-text" id="profile-name-hint">Use your public display name.</p>
+    </div>
+  </div>
+  <div class="row g-2">
+    <div class="col-12 sm:col-4"><label class="form-label" for="profile-field-email">Email</label></div>
+    <div class="col-12 sm:col-8">
+      <input
+        class="form-control"
+        type="email"
+        name="email"
+        autocomplete="email"
+        id="profile-field-email"
+        aria-describedby="profile-email-hint"
+      />
+      <p class="form-text" id="profile-email-hint">Only used for account updates.</p>
+    </div>
+  </div>
+</fieldset>

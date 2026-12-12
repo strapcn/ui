@@ -1,0 +1,42 @@
+---
+title: 'CTA'
+description: 'Ask for one clear next step with a bordered card or a short newsletter form.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A call to action should ask for one thing. The examples below keep a single headline and a single action, give the action room to breathe and use a bordered card instead of a full-color band.
+
+The newsletter form is a local demonstration. It checks that an address was entered and shows a status message without subscribing anyone or storing the address.
+
+## Examples
+
+### Split call-to-action card
+
+<Example name="call-to-action" id="split-call-to-action-card" />
+
+### Newsletter card
+
+<Example name="call-to-action" id="newsletter-card" />
+
+### Call-to-action with a short checklist
+
+<Example name="call-to-action" id="call-to-action-with-a-short-checklist" />
+
+## Composition
+
+Each example is a bordered `mk-card` inside a muted `mk-section-alt` band. The split card pairs a headline with one button, the newsletter card centers a short form, and the checklist card adds three quiet supporting points. Swap in `mk-section` when the card sits between two muted sections.
+
+Keep the headline short enough to read in one pass. If you need more than three supporting points, the page probably needs a feature section instead.
+
+When you reuse the newsletter card, keep the form label, the email input and the status paragraph in that order. The demo script reads the element immediately after the form, so the status message must stay a direct sibling.
+
+## Accessibility
+
+- Give the email input a visible label and `autocomplete="email"`.
+- Keep the status message directly after the form and leave it as `role="status"` so it is announced when it appears.
+- Use one primary action per section and give it a name that describes the next step.
+- Do not claim that a demo form sent or stored anything; the status text explains that it did not.
+- Check that focus styles remain visible on the card background and that the button stays reachable at 390px.

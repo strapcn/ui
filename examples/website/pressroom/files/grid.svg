@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="296mm" height="210mm" viewBox="0 0 840 596" role="img" aria-labelledby="title">
+<title id="title">An editable six-column spread for two A5 pages</title>
+<rect width="840" height="596" fill="#fffdf4"/>
+<g id="cover-photo"><rect x="36" y="84" width="356" height="359" fill="#181818"/><path fill="#a2a2a2" d="M36 248L285 112V443H36Z"/><path fill="#ececec" d="M285 112L392 211V443H285Z"/><path fill="#505050" d="M36 333L285 224V288L36 396Z"/></g>
+<g font-family="Arial,Helvetica,sans-serif" fill="#151515">
+<text x="36" y="60" font-size="15" font-weight="700">04 / OBSERVATIONS</text>
+<text x="36" y="468" font-size="14">Corner study, 4 pm</text>
+<text x="448" y="60" font-size="15" font-weight="700">A WALK IN THE CITY</text>
+<text x="804" y="60" font-size="15" text-anchor="end">05</text>
+<g font-size="62" font-weight="bold" letter-spacing="-3"><text x="448" y="135">The changing</text><text x="448" y="194">street</text></g>
+<path stroke="#e34125" stroke-width="6" d="M448 224H804"/>
+<g font-size="18"><text x="448" y="263">The afternoon light reaches the corner.</text><text x="448" y="288">A shadow climbs the wall, one window</text><text x="448" y="313">at a time.</text></g>
+</g>
+<g id="guides-hide-before-printing" stroke="#df4a28" fill="#f0542612" stroke-width=".8" stroke-dasharray="4 3">
+<rect x="36" y="36" width="108" height="524"/>
+<rect x="160" y="36" width="108" height="524"/>
+<rect x="284" y="36" width="108" height="524"/>
+<rect x="448" y="36" width="108" height="524"/>
+<rect x="572" y="36" width="108" height="524"/>
+<rect x="696" y="36" width="108" height="524"/>
+<path d="M420 0V596"/></g></svg>

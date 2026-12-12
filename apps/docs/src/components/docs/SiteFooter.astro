@@ -1,0 +1,85 @@
+---
+import { ArrowUp, ArrowUpRight, Download } from 'lucide-static';
+import { featuredTemplates } from '../../../build/templates.mjs';
+import catalog from '../../data/catalog.json';
+import { site } from '../../site.mjs';
+import logo from '../../assets/logo.svg';
+import '../../styles/footer.css';
+
+const columns = [
+  {
+    title: 'Explore',
+    links: [
+      ['Get started', '/guide/installation/'],
+      ['Docs', '/guide/introduction/'],
+      ['Components', '/components/'],
+      ['Blocks', '/blocks/']
+    ]
+  },
+  {
+    title: 'Templates & tools',
+    links: [
+      ['All templates', '/guide/templates/'],
+      ...featuredTemplates.map(({ name, type, source }) => [name + ' · ' + type, '/preview' + source]),
+      ['Showcase', '/preview/showcase/'],
+      ['Theme designer', '/theme-designer/']
+    ]
+  },
+  {
+    title: 'Resources',
+    links: [
+      ['CDN guide', '/guide/cdn/'],
+      ['Bootstrap', 'https://getbootstrap.com/'],
+      ['shadcn/ui', 'https://ui.shadcn.com/'],
+      ['Remix Icon', 'https://remixicon.com/']
+    ]
+  }
+];
+if (site.repository) {
+  columns.push({
+    title: 'Contribute',
+    links: [
+      ['Star on GitHub', site.repository],
+      ['Open an issue', site.repository + '/issues/new'],
+      ['Open a pull request', site.repository + '/compare'],
+      ['Contributing guide', site.repository + '/blob/main/CONTRIBUTING.md']
+    ]
+  });
+}
+---
+
+<footer class="docs-footer" id="site-footer">
+  <div class="docs-footer-inner">
+    <nav class="footer-directory" aria-label="Footer">
+      <div class="footer-about">
+        <a class="footer-brand" href="/">
+          <img src={logo.src} alt="" width="36" height="36" />
+          {site.name}
+        </a>
+        <p>{site.description}</p>
+        <a class="footer-download" href={catalog.bundle} download>
+          <span aria-hidden="true" set:html={Download} />Download ZIP
+        </a>
+      </div>
+      {columns.map(({ title, links }) => (
+        <div class="footer-group">
+          <h2>{title}</h2>
+          <ul>
+            {links.map(([label, href]) => (
+              <li><a href={href}>{label}{href.startsWith('https:') && <span aria-hidden="true" set:html={ArrowUpRight} />}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+
+    <div class="footer-meta">
+      <div>
+        <span>Built by <strong>{site.author}</strong></span>
+        <a href="/resources/license/">MIT license</a>
+        <span class="footer-version">v{catalog.version} <small>Beta</small></span>
+      </div>
+      <a class="footer-top" href="#_top">Back to top<span aria-hidden="true" set:html={ArrowUp} /></a>
+    </div>
+  </div>
+</footer>

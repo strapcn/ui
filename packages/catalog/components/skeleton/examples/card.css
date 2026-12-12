@@ -1,0 +1,35 @@
+.skeleton-avatar {
+  width: 3rem;
+  height: 3rem;
+}
+
+.skeleton-line {
+  height: 1rem;
+}
+
+.skeleton-shimmer .placeholder {
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton-shimmer .placeholder::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--bs-fg-body) 12%, transparent), transparent);
+  transform: translateX(-100%);
+  animation: skeleton-shimmer 1.6s infinite;
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer .placeholder::after {
+    content: none;
+    animation: none;
+  }
+}

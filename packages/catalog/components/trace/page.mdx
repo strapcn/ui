@@ -1,0 +1,183 @@
+---
+title: 'Trace'
+description: 'Show an activity sequence with expandable detail, status and links.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A trace is a list of lines. Each line has an icon, a title, an optional description and a status. Wrap a line in a native `details` element to expand detail, in a link to navigate, or in the trigger for a dialog or drawer.
+
+Every line uses the same shape, so reasoning, tool calls, sources and plans look and behave the same. Use a trace for the steps an agent takes; use [Message](/components/message) for its reply and [Marker](/components/marker) for notes between turns.
+
+<Example name="trace" id="reference" />
+
+## Features
+
+- One row for reasoning, tool calls, sources, plans and tasks.
+- Rows that expand, link out, or open a dialog, sheet or drawer.
+- Running, error and pending states, with a shimmer while running.
+- Nested rows, so a summary expands into steps and a step into its output.
+- Keyboard and screen-reader behavior from the element that wraps each row.
+- Customizable styling through classes on every part.
+
+## Built with Trace
+
+| Pattern          | Shows                                                            |
+| ---------------- | ---------------------------------------------------------------- |
+| Chain of Thought | A summary that expands into the steps behind it.                 |
+| Plan             | The steps the agent plans to take, and how far it has got.       |
+| Queue            | The agent's todo list, split into what is left and what is done. |
+| Reasoning        | The agent's thinking as it streams.                              |
+| Sources          | The links the agent used for a reply.                            |
+| Stack Trace      | A failed tool call and its stack frames.                         |
+| Subagent         | A subagent run, with its tool calls and result.                  |
+| Task             | The steps the agent takes, as it takes them.                     |
+| Terminal         | A command the agent runs, with its output as it streams.         |
+| Test Results     | A test run, with its suites and failures.                        |
+| Tool             | A tool call from input to output.                                |
+
+## Composition
+
+```text
+Trace
+└── TraceLine
+    ├── TraceIcon
+    ├── TraceTitle
+    ├── TraceDescription
+    └── TraceIcon
+```
+
+Wrap a line in a `details` element to add detail:
+
+```text
+Trace
+└── details
+    ├── summary
+    │   └── TraceLine
+    └── TraceContent
+```
+
+## Trace Line
+
+A line on its own is plain text. It is not a button and is not a tab stop.
+
+<Example name="trace" id="trace-line" />
+
+## Status
+
+Set `data-status="running"`, `error` or `pending` on a line. Put the state in the title too; color and motion are not the only signal.
+
+<Example name="trace" id="status" />
+
+## Description
+
+Put secondary text such as a diff stat, duration or count in `.strapcn-trace-description` after the title. It does not truncate.
+
+<Example name="trace" id="description" />
+
+## Collapsible
+
+Wrap the line in a `details` element to reveal detail. The summary is the trigger; it keeps Enter and Space behavior without JavaScript.
+
+<Example name="trace" id="collapsible" />
+
+## Open State
+
+Rows start closed. Add `open` to a `details` element to start a row open. A streaming application can keep a row open until the reader toggles it.
+
+<Example name="trace" id="open-state" />
+
+## Link
+
+Wrap a line in an anchor to navigate. Open a new tab with a trailing arrow-up-right icon and a visually hidden note.
+
+<Example name="trace" id="link" />
+
+## Dialog
+
+Wrap a line in the trigger for a native dialog. The dialog owns Escape and focus return.
+
+<Example name="trace" id="dialog" />
+
+## Sheet
+
+Use the same line shape with a drawer trigger. The drawer owns the edge placement, focus and dismissal.
+
+<Example name="trace" id="sheet" />
+
+## Group
+
+Put adjacent rows in one trace. The list supplies the gap and the shared line layout.
+
+<Example name="trace" id="group" />
+
+## Sources
+
+A sources row is a collapsible line whose detail is a nested trace of links.
+
+<Example name="trace" id="sources" />
+
+## Chain of Thought
+
+A chain of thought is a collapsible row with step rows inside. Set the parent title and status from its children.
+
+<Example name="trace" id="chain-of-thought" />
+
+## Commit
+
+A commit is a collapsible row with one line per changed file. Put the change and line counts in the row, and open a diff in a drawer or dialog.
+
+<Example name="trace" id="commit" />
+
+## Whole Turn
+
+A turn has three levels: the turn, a summary and the rows. Text between steps can sit between two trace lists.
+
+<Example name="trace" id="whole-turn" />
+
+## RTL
+
+Rows use logical spacing and the chevron rotates with the writing direction. Code inside a trace keeps its own left-to-right direction.
+
+<Example name="trace" id="rtl" />
+
+## Reasoning
+
+Reasoning parts from an AI SDK are application data. Map each part to a line, set `data-status="running"` while it streams, and put the streamed text in `.strapcn-trace-content`. Keep the line title in the present tense while work is running.
+
+<Example name="trace" id="reasoning" />
+
+## Tool
+
+Tool-call parts use the same shape. Set the status from the call state and put the input, output or error in `.strapcn-trace-content`. Use a nested trace when a tool has several steps.
+
+<Example name="trace" id="tool" />
+
+## Accessibility
+
+A trace adds no roles of its own. The element wrapping a line supplies its semantics.
+
+- A standalone line is plain text: it is not a button and is not a tab stop.
+- A `details` summary is a button with expanded state. A link or dialog trigger takes the behavior of that element.
+- Icons are hidden from assistive technology; the title is the accessible name.
+- Say what happened in the title, such as “Edited trace.tsx”, not just “trace.tsx”.
+- Add “(opens in a new tab)” to links that open a new tab.
+- Running, error and pending states are visible through color and motion; also state them in the title.
+- The shimmer stops under reduced motion and forced colors.
+
+## API Reference
+
+| Part                         | Contract                                                                                                                |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `.strapcn-trace`             | A list of rows. It also styles a link, button or summary that wraps a line.                                             |
+| `.strapcn-trace-line`        | One line. `data-status` accepts `running`, `error` or `pending`. A standalone line is plain text and is not a tab stop. |
+| `.strapcn-trace-icon`        | Decorative icon slot, hidden from assistive technology.                                                                 |
+| `.strapcn-trace-title`       | One-sentence accessible name. It truncates and shimmers while running.                                                  |
+| `.strapcn-trace-description` | Secondary count, duration or diff stat. It does not truncate.                                                           |
+| `.strapcn-trace-entry`       | Native `details` row. Add `open` to start expanded.                                                                     |
+| `.strapcn-trace-trigger`     | Summary, link or button that wraps a line. It supplies the keyboard and focus behavior.                                 |
+| `.strapcn-trace-chevron`     | Decorative chevron; it rotates when the row opens.                                                                      |
+| `.strapcn-trace-content`     | Detail region. Add `.strapcn-trace-text` for pre-wrapped text.                                                          |
+
+Trace has no JavaScript controller. Native `details`, anchors and dialog/drawer triggers provide the behavior.

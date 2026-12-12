@@ -1,0 +1,76 @@
+{
+  "name": "accordion",
+  "type": "component",
+  "title": "Accordion",
+  "description": "Group disclosures with native details and summary.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/accordion",
+    "order": 20
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html"
+    },
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html"
+    },
+    {
+      "id": "multiple",
+      "title": "Multiple",
+      "html": "examples/multiple.html"
+    },
+    {
+      "id": "disabled",
+      "title": "Disabled",
+      "html": "examples/disabled.html"
+    },
+    {
+      "id": "borders",
+      "title": "Borders",
+      "html": "examples/borders.html"
+    },
+    {
+      "id": "card",
+      "title": "Card",
+      "html": "examples/card.html"
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "accordion",
+    "bootstrap": ["accordion"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 430
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "grouped native disclosure panels."
+  }
+}

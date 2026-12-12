@@ -1,0 +1,40 @@
+{
+  "check-radio": {
+    "file": "styles/check-radio.scss",
+    "emit": [
+      {
+        "phase": "controls",
+        "order": 90
+      }
+    ]
+  },
+  "selection": {
+    "file": "styles/selection.scss",
+    "emit": [
+      {
+        "phase": "controls",
+        "order": 110,
+        "mixins": ["shared"]
+      }
+    ]
+  },
+  "calendar-combobox-focus": {
+    "file": "styles/calendar-combobox-focus.scss",
+    "emit": [
+      {
+        "phase": "states",
+        "order": 290,
+        "mixins": ["apply"]
+      }
+    ]
+  },
+  "marketing": {
+    "file": "styles/marketing.scss",
+    "emit": [
+      {
+        "phase": "components",
+        "order": 620
+      }
+    ]
+  }
+}

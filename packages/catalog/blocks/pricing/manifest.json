@@ -1,0 +1,57 @@
+{
+  "name": "pricing",
+  "type": "block",
+  "title": "Pricing",
+  "description": "Compare plans, features and prices.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "three-plans-with-the-middle-tier-emphasized",
+      "title": "Three plans with the middle tier emphasized",
+      "html": "examples/three-plans-with-the-middle-tier-emphasized.html",
+      "preview": {
+        "height": 680,
+        "align": "start"
+      }
+    },
+    {
+      "id": "monthly-and-annual-billing-side-by-side",
+      "title": "Monthly and annual billing side by side",
+      "html": "examples/monthly-and-annual-billing-side-by-side.html",
+      "preview": {
+        "height": 680,
+        "align": "start"
+      }
+    },
+    {
+      "id": "feature-comparison-table",
+      "title": "Feature comparison table",
+      "html": "examples/feature-comparison-table.html",
+      "preview": {
+        "height": 680,
+        "align": "start"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/pricing",
+    "order": 45
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "requires": ["components/table", "components/card", "components/button"],
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "plan cards, billing toggle and comparison table.",
+    "order": 32
+  }
+}

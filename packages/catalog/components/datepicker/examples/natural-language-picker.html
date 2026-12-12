@@ -1,0 +1,26 @@
+<div class="d-grid gap-3" style="width: min(100%, 18rem)">
+  <label class="form-label" for="relative-date">Today or tomorrow</label>
+  <div class="d-flex gap-2">
+    <input id="relative-date" class="form-control" value="tomorrow" /><button
+      class="btn-outline theme-secondary"
+      type="button"
+      id="resolve-date"
+    >
+      Apply
+    </button>
+  </div>
+  <div class="form-field">
+    <label for="picker-resolved">Resolved date</label
+    ><input
+      class="form-control"
+      id="picker-resolved"
+      name="resolved"
+      placeholder="YYYY-MM-DD"
+      data-bs-toggle="datepicker"
+      data-strapcn-calendar
+      data-bs-placement="auto"
+      data-bs-selected-dates="[]"
+    />
+  </div>
+  <p class="form-text" id="relative-result" role="status"></p>
+</div>

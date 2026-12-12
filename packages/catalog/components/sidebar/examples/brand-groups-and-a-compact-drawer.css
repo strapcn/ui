@@ -1,0 +1,37 @@
+.sidebar-chevron {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.sidebar-section[open] .sidebar-chevron {
+  transform: rotate(225deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-chevron {
+    transition: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .app-sidebar.d-flex {
+    display: none !important;
+  }
+
+  [aria-controls='compact-sidebar'] {
+    max-width: 100%;
+    height: auto;
+    white-space: normal;
+  }
+}
+
+@media (min-width: 768px) {
+  [aria-controls='compact-sidebar'] {
+    display: none;
+  }
+}

@@ -1,0 +1,202 @@
+---
+import { ArrowUp, ArrowUpRight, Calendar, FileText, MousePointer2, Search, Sparkles } from 'lucide-static';
+import catalog from '../../data/catalog.json';
+
+const groups = [
+  { id: 'components', title: 'components', count: catalog.components.length, href: '/components/', description: 'Controls, menus, dialogs and forms.' },
+  { id: 'blocks', title: 'blocks', count: catalog.blocks.length, href: '/blocks/', description: 'Headers, pricing tables and page layouts.' },
+  { id: 'ai', title: 'AI elements', count: catalog.components.filter(item => item.categories.includes('ai')).length, href: '/components/#ai-elements', description: 'Chat messages, prompts and tool calls.' }
+];
+---
+
+<div class="library-links">
+  {groups.map(({ id, title, count, href, description }) => (
+    <a href={href} class={id}>
+      <div class="art" aria-hidden="true">
+        {id === 'components' && (
+          <div class="command surface">
+            <div class="search"><span set:html={Search} />Search…<small>⌘ K</small></div>
+            <div class="selected"><span set:html={Calendar} />Calendar</div>
+            <div><span set:html={FileText} />Documents</div>
+            <span class="cursor" set:html={MousePointer2} />
+          </div>
+        )}
+        {id === 'blocks' && (
+          <div class="window surface">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="layout">
+              <div class="headline"><i></i><i></i><i></i></div>
+              <svg viewBox="0 0 100 60" fill="currentColor">
+                <circle cx="72" cy="17" r="7" />
+                <path opacity=".5" d="M0 60 27 32Q31 28 35 32L65 60Z" />
+                <path d="M20 60 58 24Q62 20 66 24L100 60Z" />
+              </svg>
+              <i></i><i></i><i></i>
+            </div>
+          </div>
+        )}
+        {id === 'ai' && (
+          <div class="chat">
+            <div class="prompt">Summarize the report</div>
+            <div class="response surface">
+              <span set:html={Sparkles} />
+              <div><i></i><i></i><i></i></div>
+            </div>
+            <div class="composer surface">Ask a follow-up…<span set:html={ArrowUp} /></div>
+          </div>
+        )}
+      </div>
+      <div class="caption">
+        <h3>{count} {title}<span aria-hidden="true" set:html={ArrowUpRight} /></h3>
+        <p>{description}</p>
+      </div>
+    </a>
+  ))}
+</div>
+
+<style>
+  .library-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.75rem);
+  }
+  a {
+    --accent: var(--tone);
+    --tint: color-mix(in oklab, var(--accent) 16%, var(--docs-bg));
+    container-type: inline-size;
+    background: var(--docs-bg);
+    color: var(--docs-fg);
+    border: 1px solid var(--docs-border);
+    border-radius: 1.125rem;
+    overflow: hidden;
+    text-decoration: none;
+  }
+  .blocks { --accent: light-dark(#007568, #6cd3bf); }
+  .ai { --accent: light-dark(#a7452a, #ffae85); }
+  a:hover {
+    border-color: color-mix(in oklab, var(--accent) 55%, var(--docs-border));
+    box-shadow: 0 12px 28px -18px color-mix(in oklab, var(--accent) 42%, transparent);
+  }
+  .art {
+    display: grid;
+    place-items: center;
+    height: 58cqi;
+    border-bottom: 1px solid var(--docs-border);
+    background:
+      radial-gradient(circle, color-mix(in oklab, var(--accent) 22%, transparent) .75px, transparent 1px) center / 15px 15px,
+      radial-gradient(ellipse at center bottom, var(--tint), color-mix(in oklab, var(--accent) 4%, var(--docs-bg)));
+    font-size: 3.35cqi;
+    font-weight: 520;
+    line-height: 1;
+  }
+  .art :global(.lucide) {
+    height: 1.2em;
+    width: 1.2em;
+  }
+  .surface {
+    border-radius: 1em;
+    background: var(--docs-bg);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 16%, var(--docs-border)),
+      0 0 0 4px color-mix(in oklab, var(--docs-bg) 50%, transparent),
+      0 .9em 1.7em -.65em color-mix(in oklab, var(--accent) 32%, transparent);
+  }
+  .command { width: 62%; padding: .45em; position: relative; }
+  .command div, .composer, .response {
+    display: flex;
+    align-items: center;
+    gap: .7em;
+    padding: .65em .75em;
+  }
+  .command .search {
+    padding-bottom: .9em;
+    border-bottom: 1px solid var(--docs-border);
+    margin-bottom: .4em;
+    color: var(--muted);
+  }
+  small {
+    margin-inline-start: auto;
+    padding: .3em .4em;
+    border-radius: .4em;
+    background: var(--docs-bg-muted);
+  }
+  .selected {
+    background: var(--tint);
+    color: var(--accent);
+    border-radius: .55em;
+  }
+  .cursor {
+    position: absolute;
+    top: 51%;
+    right: 9%;
+    transform: rotate(-8deg);
+    color: var(--docs-bg);
+    font-size: 1.85em;
+    filter: drop-shadow(0 2px 2px #0002);
+  }
+  .cursor :global(svg) { fill: var(--accent); }
+  .window { width: 66%; overflow: hidden; }
+  .bar {
+    display: flex;
+    gap: .25em;
+    padding: .65em .9em;
+    border-bottom: 1px solid var(--docs-border);
+  }
+  i { display: block; background: var(--tint); border-radius: .5em; }
+  .bar i { width: .45em; height: .45em; background: var(--accent); opacity: .55; }
+  .layout {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: .6em;
+    padding: 1em;
+  }
+  .layout > i { grid-column: span 2; height: 2.1em; }
+  .layout svg, .headline { grid-column: span 3; }
+  .layout svg {
+    width: 100%;
+    color: var(--accent);
+    background: var(--tint);
+    border-radius: .5em;
+  }
+  .headline { align-self: center; }
+  .headline i { height: .45em; margin-bottom: .44em; background: var(--docs-fg); }
+  .headline i:nth-child(2), .response i:last-child { width: 72%; }
+  .headline i:last-child { width: 46%; height: 1em; margin: .9em 0 0; background: var(--accent); }
+  .chat { display: grid; width: 68%; gap: 1em; }
+  .prompt {
+    justify-self: end;
+    border-radius: 1em 1em .25em 1em;
+    background: var(--accent);
+    padding: .8em 1em;
+    color: var(--docs-bg);
+    margin-inline-end: .3em;
+  }
+  .response { width: 78%; align-items: start; color: var(--accent); }
+  .response div { flex: 1; padding-block: .25em; }
+  .response i { height: .34em; }
+  .response i + i { margin-top: .4em; }
+  .composer { justify-content: space-between; color: var(--muted); padding: .45em .45em .45em 1em; }
+  .composer span { padding: .45em; border-radius: 50%; background: var(--accent); color: var(--docs-bg); }
+  .caption { padding: clamp(1rem, 7cqi, 1.875rem); }
+  h3 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: clamp(1.125rem, 5.6cqi, 1.5rem);
+    letter-spacing: -.035em;
+    line-height: 1.25;
+    font-weight: 620;
+  }
+  h3 span { color: var(--accent); }
+  h3 :global(svg.lucide) { width: 1em; height: 1em; }
+  p { color: var(--muted); font-size: clamp(.9rem, 4.3cqi, 1rem); line-height: 1.55; margin-top: .55rem; }
+  @media (prefers-reduced-motion: no-preference) {
+    .art > div, h3 span { transition: transform .22s ease; }
+    a:hover .art > div { transform: translateY(-4px); }
+    a:hover h3 span { transform: translate(2px,-2px); }
+  }
+  @media (max-width: 44rem) {
+    .library-links { grid-template-columns: minmax(0, 1fr); }
+    .art { font-size: min(3.35cqi, 1rem); height: min(58cqi, 17rem); }
+    .art > div { max-width: 20rem; }
+  }
+</style>

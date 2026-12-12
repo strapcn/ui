@@ -1,0 +1,43 @@
+---
+title: Roam website template
+description: Build an outdoor shop with product comparisons, saved kits, fit advice, a field journal and an optional stock and order service.
+---
+
+import WebsitePreview from '../../../../components/home/WebsitePreview.astro';
+
+Roam is a 24-page outdoor shop built with [strapcn Lite](/guide/cdn/#lite). Shoppers can put together a kit, compare the equipment, choose delivery and follow up on a repair or order.
+
+[Open Roam](/preview/website/roam/) · [Download the standalone ZIP](/downloads/strapcn-website-roam.zip)
+
+<WebsitePreview slug="roam" />
+
+## Find the right gear
+
+Save a kit on the homepage or open [Shop all](/preview/website/roam/shop/). Filter eight products by category, price, clothing size or availability. Compare up to three items by price, weight, materials and fit. The heart opens a saved list that follows shoppers between pages.
+
+Check the [size guide](/preview/website/roam/size-guide/) against chest and hip measurements. On the [Drift shell](/preview/website/roam/shop/drift/) choose Black and XL to see a sold-out variant, then switch to M and add it to the bag. Try express delivery and check the revised total.
+
+## Publish a field journal
+
+[Field tests & notes](/preview/website/roam/journal/) has a featured story, topic filters and five articles. Read [Sixteen litres or twenty-four?](/preview/website/roam/journal/weekend/), tick off the packing checklist and download a copy. Each story connects to the products it covers. The [workshop](/preview/website/roam/care/) has material-specific care instructions and a repair request.
+
+## Choose an order flow
+
+The preview and static ZIP let customers review an itemised request, save it or open a draft in their email app. Customers send the email themselves. Bag contents and saved gear use browser storage where available. Offline links carry product selections and quantities.
+
+The ZIP also includes an optional Node.js and SQLite service. It validates prices and stock, holds inventory for 72 hours and provides private status links with cancellation for pending requests. The shop handles invoices, payments, dispatch and customer emails separately.
+
+## Set up your shop
+
+Extract the ZIP and open `index.html`. Edit `catalogue.mjs` for products, opening stock, store email, sizing and UK delivery. Update `support.mjs` for your policies and `journal.mjs` for stories. Replace the fictional shop content, example address, colour previews and generated photographs before launch.
+
+Run the following from the extracted folder with Node.js 24 or newer. The first command rebuilds the pages. The second starts the optional order service on `http://127.0.0.1:8080/`.
+
+```sh
+node build.mjs
+node server.mjs
+```
+
+The included README covers private storage, stock keys, order management, publishing and backups. Open [Roam in the theme designer](/theme-designer/?template=website/roam) to try light and dark modes. Link exported styles after `website.css`.
+
+To edit the [repository source](https://github.com/strapcn/ui/tree/main/examples/website/roam), change the files under `examples/website/roam/` and run `bun run generate`. The build includes the shared navigation, theme code, Lite assets and editable modules.

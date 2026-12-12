@@ -1,0 +1,23 @@
+<button class="btn-outline theme-primary" type="button" data-bs-toggle="dialog" data-bs-target="#custom-close-dialog">
+  Share link
+</button>
+<dialog
+  class="dialog"
+  id="custom-close-dialog"
+  style="--bs-dialog-width: 28rem"
+  aria-labelledby="custom-close-title"
+  aria-describedby="custom-close-description"
+>
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="custom-close-title">Share link</h2>
+    <p class="dialog-description" id="custom-close-description">Anyone with this link can open the collection.</p>
+  </div>
+  <div class="dialog-body">
+    <label class="visually-hidden" for="collection-url">Collection link</label>
+    <input class="form-control" id="collection-url" value="https://strapcn.com/components/dialog/" readonly autofocus />
+  </div>
+  <div class="dialog-footer" style="justify-content: flex-start">
+    <button class="btn-solid theme-primary" type="button" data-bs-dismiss="dialog">Close</button>
+  </div>
+  <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close share dialog"></button>
+</dialog>

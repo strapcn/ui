@@ -1,0 +1,8 @@
+---
+import DefaultHero from '@astrojs/starlight/components/Hero.astro';
+import HomeHero from '../home/HomeHero.astro';
+
+const { data } = Astro.locals.starlightRoute.entry;
+---
+
+{Astro.url.pathname === '/' && !data.draft ? <HomeHero /> : <DefaultHero />}

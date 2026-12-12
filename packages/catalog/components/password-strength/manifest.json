@@ -1,0 +1,54 @@
+{
+  "name": "password-strength",
+  "type": "component",
+  "title": "Password strength",
+  "description": "Show a native strength estimate without displaying the phrase.",
+  "categories": ["forms"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/password-strength",
+    "order": 20
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "js": "examples/basic.js",
+      "preview": {
+        "height": 300,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "controls",
+            "order": 190
+          }
+        ]
+      }
+    ],
+    "plugins": [
+      {
+        "name": "Strength",
+        "selector": "[data-bs-strength]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "native strength estimates."
+  }
+}

@@ -1,0 +1,16 @@
+#weight-picker .strapcn-toggle[aria-pressed] {
+  flex-direction: column;
+  width: 4rem;
+  height: 4rem;
+  gap: 0.25rem;
+  border-radius: 0.875rem;
+  font-size: 0.75rem;
+}
+#weight-picker button span[aria-hidden] {
+  font-size: 1.5rem;
+  line-height: 1.5rem;
+}
+#weight-picker button span:last-child {
+  color: var(--bs-fg-2);
+  line-height: 1rem;
+}

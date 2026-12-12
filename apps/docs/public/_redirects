@@ -1,0 +1,19 @@
+# Cloudflare Pages redirects for the old documentation routes.
+# The first matching rule wins; static files are served before redirects.
+
+/docs/components/* /components/:splat/ 301
+/docs/forms/* /components/:splat/ 301
+/docs/ai-elements/base/* /components/:splat/ 301
+/docs/ai-elements/* /components/ 301
+/docs/blocks/* /blocks/:splat/ 301
+/docs/content/tables /components/table/ 301
+/docs/content/typography /guide/ 301
+/docs/getting-started/install /guide/installation/ 301
+/docs/getting-started/* /guide/ 301
+/docs/guides/* /guide/ 301
+/docs/customize/* /guide/ 301
+/docs/components /components/ 301
+/docs/forms /components/ 301
+/docs/blocks /blocks/ 301
+/docs/ai-elements /components/ 301
+/docs /guide/introduction/ 301

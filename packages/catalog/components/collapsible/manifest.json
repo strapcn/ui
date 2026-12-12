@@ -1,0 +1,81 @@
+{
+  "name": "collapsible",
+  "type": "component",
+  "title": "Collapsible",
+  "description": "Reveal secondary content with native details or Collapse.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/collapsible",
+    "order": 51
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Order details",
+      "html": "examples/reference.html",
+      "css": "examples/order.css",
+      "requires": ["components/button"],
+      "preview": {
+        "align": "center"
+      }
+    },
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "css": "examples/basic.css",
+      "requires": ["components/button", "components/card"],
+      "preview": {
+        "align": "center"
+      }
+    },
+    {
+      "id": "settings-panel",
+      "title": "Settings panel",
+      "html": "examples/settings-panel.html",
+      "css": "examples/settings-panel.css",
+      "requires": ["components/button", "components/card", "components/input"],
+      "preview": {
+        "align": "center"
+      }
+    },
+    {
+      "id": "file-tree",
+      "title": "File tree",
+      "html": "examples/file-tree.html",
+      "css": "examples/file-tree.css",
+      "js": "examples/file-tree.js",
+      "requires": ["components/button", "components/card", "components/tab"],
+      "preview": {
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "css": "examples/order.css",
+      "js": "examples/rtl.js",
+      "requires": ["components/button", "components/input", "components/popover"],
+      "preview": {
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "requires": ["components/collapse"],
+    "shadcn": "collapsible"
+  },
+  "overview": {
+    "summary": "native details and Collapse regions."
+  }
+}

@@ -1,0 +1,58 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ---------------------------------------------------------------------
+       Toggle group (shadcn outline toggle)
+       --------------------------------------------------------------------- */
+    .btn-group > .btn-check.btn-outline:not(.btn-sm):not(.btn-lg) {
+      padding-inline: 0.625rem;
+    }
+
+    .btn-group.toggle-group:has(> .btn-check) {
+      gap: 0.5rem;
+    }
+
+    .btn-group.toggle-group:has(> .btn-check) > .btn-check {
+      flex: 0 0 auto;
+      margin-inline-start: 0;
+      border-radius: 0.625rem;
+    }
+
+    @media (max-width: 359.98px) {
+      .btn-group.toggle-group:has(> .btn-check) {
+        gap: 0.25rem;
+      }
+
+      .btn-group.toggle-group:has(> .btn-check) > .btn-check {
+        padding-inline: 0.5rem;
+      }
+    }
+
+    .btn-check.btn-outline:has(input:checked) {
+      --bs-btn-active-bg: var(--bs-bg-1);
+      --bs-btn-active-border-color: var(--bs-border-color);
+      --bs-btn-active-color: var(--bs-fg-body);
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-1);
+      border-color: var(--bs-border-color);
+      box-shadow: none;
+    }
+
+    .btn-check.btn-outline:has(input:checked):hover {
+      background-color: var(--bs-bg-1);
+      border-color: var(--bs-border-color);
+    }
+
+    .btn-check:has(input:disabled) {
+      opacity: 0.5;
+    }
+
+    @media (forced-colors: active) {
+      .btn-check.btn-outline:has(input:checked) {
+        outline: 2px solid CanvasText;
+        outline-offset: -2px;
+      }
+    }
+  }
+}

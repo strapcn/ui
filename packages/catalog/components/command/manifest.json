@@ -1,0 +1,105 @@
+{
+  "name": "command",
+  "type": "component",
+  "title": "Command",
+  "description": "Search and run quick actions with a keyboard-friendly command menu.",
+  "categories": ["overlays"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/command",
+    "order": 37
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "inline",
+      "title": "Inline",
+      "html": "examples/inline.html",
+      "js": "examples/inline.js",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "shortcuts",
+      "title": "Shortcuts",
+      "html": "examples/shortcuts.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "groups",
+      "title": "Groups",
+      "html": "examples/groups.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "scrollable",
+      "title": "Scrollable",
+      "html": "examples/scrollable.html",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "css": "examples/rtl.css",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/dialog"],
+    "shadcn": "command",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "overlays",
+            "order": 360,
+            "mixins": ["base", "surface"]
+          }
+        ]
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "Command",
+        "selector": "[data-bs-command]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "filterable keyboard command palettes."
+  }
+}

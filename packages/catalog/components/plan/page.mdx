@@ -1,0 +1,86 @@
+---
+title: 'Plan'
+description: 'Show the steps an agent plans to take and how far it has got.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Plan is the list of steps the agent decides on before it starts. Each step is done, running or pending, and the title counts how many are done. The summary opens into a nested trace, so a plan reads like the rest of the turn.
+
+Plan is built with [Trace](/components/trace).
+
+Use Plan when the agent knows the steps up front. When the steps come from the work itself, use [Task](/components/task).
+
+## Usage
+
+Put the goal in the summary title and the progress in `.strapcn-trace-description`. Each step is a `.strapcn-trace-line`, and its `data-status` matches its state.
+
+<Example name="plan" id="usage" />
+
+Use a check icon with no status for a finished step, a spinner with `data-status="running"` for the step in progress, and a circle with `data-status="pending"` for a step that is waiting. Write the title in the tense that matches the state.
+
+## Details
+
+Put a short description above the steps, inside `.strapcn-trace-content`. Keep the steps in their own `.strapcn-trace` below it.
+
+<Example name="plan" id="details" />
+
+A button cannot sit inside the `summary`. Put an action next to the trace row in a separate container, and open a dialog or drawer when the action needs more room.
+
+## Progress
+
+When the work advances, update the status on the step and the counts in the description. When all steps are done, remove the running status and title the plan in the past tense.
+
+<Example name="plan" id="progress" />
+
+## AI SDK
+
+Stream the plan as a data part with a fixed `id`. The AI SDK replaces a data part with the same `id`, so the plan updates in place instead of adding a second row.
+
+- Map each plan step to a `.strapcn-trace-line` and its state to `data-status`.
+- Set the summary description from the same list, such as “2 of 4 done”.
+- Keep the summary open while the plan runs, then let the reader decide.
+- If the plan fails, set the failing step to `data-status="error"` and say what failed in its title.
+- When the steps are not known up front, use [Task](/components/task) instead.
+
+## Accessibility
+
+- The plan is a native `details` element. Its summary is a button with an expanded state.
+- Each step states its status in the title, not only through color. “Run the type checker” is pending; “Ran the type checker” is done.
+- The progress count is a description, so the plan still makes sense if it is missing.
+- The icon slot is decorative. The title carries the meaning.
+- The running shimmer stops under reduced motion and forced colors.
+- Keep actions outside the summary. A button inside a summary is invalid and steals the row's own activation.
+
+## Composition
+
+```text
+Plan
+└── Trace
+    └── details.strapcn-trace-entry
+        ├── summary.strapcn-trace-trigger
+        │   └── TraceLine
+        │       ├── TraceIcon
+        │       ├── TraceTitle
+        │       ├── TraceDescription
+        │       └── TraceChevron
+        └── TraceContent
+            ├── p
+            └── Trace
+                ├── TraceLine (done)
+                ├── TraceLine[data-status="running"]
+                └── TraceLine[data-status="pending"]
+```
+
+| Part                         | Contract                                                          |
+| ---------------------------- | ----------------------------------------------------------------- |
+| `.strapcn-trace`             | Root list for the plan and for its steps.                         |
+| `.strapcn-trace-entry`       | Native `details` for the plan. Add `open` to start expanded.      |
+| `.strapcn-trace-trigger`     | The `summary` that owns the expanded state.                       |
+| `.strapcn-trace-line`        | One step, with `data-status="running"`, `"pending"` or `"error"`. |
+| `.strapcn-trace-title`       | The goal on the summary and one step per line.                    |
+| `.strapcn-trace-description` | Progress such as “2 of 4 done” on the summary.                    |
+| `.strapcn-trace-content`     | The plan description and the nested trace of steps.               |
+
+For the full line contract, see [Trace](/components/trace).

@@ -1,0 +1,47 @@
+---
+title: 'Spinner'
+description: 'Pair a native loading indicator with meaningful text.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use `.spinner-border` or `.spinner-grow` for a small loading indicator. Hide the decorative graphic and put the accessible loading message in a status region.
+
+A spinner does not start work or provide progress. Clear it when the task ends and provide a real error path. Keep controls usable where possible; do not disable an entire screen merely to show motion.
+
+## Basic
+
+The spinner is decorative; the status region carries the message. Scale it with `font-size`, because the native spinner is sized in `em`.
+
+<Example name="spinner" id="basic" />
+
+## Button
+
+Put the spinner before the label and keep the button label meaningful. A disabled button can show that work is in progress without inviting another press.
+
+<Example name="spinner" id="button" />
+
+## Badge
+
+A spinner can sit inside a badge to show a short-lived state. Keep the badge text explicit about what is loading.
+
+<Example name="spinner" id="badge" />
+
+## Input Group
+
+Place the spinner in an addon and disable the input until the check finishes. The input keeps its label and the status line explains the wait.
+
+<Example name="spinner" id="input-group" />
+
+## Empty
+
+Use a spinner as the empty state's icon while the first result loads. Switch to the real empty message when the request finishes without data.
+
+<Example name="spinner" id="empty" />
+
+## RTL
+
+Keep the spinner decorative and let the status text follow the language. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="spinner" id="rtl" />

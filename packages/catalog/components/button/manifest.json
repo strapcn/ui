@@ -1,0 +1,185 @@
+{
+  "name": "button",
+  "type": "component",
+  "title": "Button",
+  "description": "Use buttons for actions, with matching variants, sizes and interaction states.",
+  "categories": ["actions"],
+  "requirements": ["strapcn base CSS"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "size",
+      "title": "Size",
+      "html": "examples/size.html",
+      "css": "examples/size.css",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "default",
+      "title": "Default",
+      "html": "examples/default.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "outline",
+      "title": "Outline",
+      "html": "examples/outline.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "secondary",
+      "title": "Secondary",
+      "html": "examples/secondary.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "ghost",
+      "title": "Ghost",
+      "html": "examples/ghost.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "destructive",
+      "title": "Destructive",
+      "html": "examples/destructive.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "link",
+      "title": "Link",
+      "html": "examples/link.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "icon",
+      "title": "Icon",
+      "html": "examples/icon.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "with-icon",
+      "title": "With Icon",
+      "html": "examples/with-icon.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rounded",
+      "title": "Rounded",
+      "html": "examples/rounded.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "spinner",
+      "title": "Spinner",
+      "html": "examples/spinner.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "button-group",
+      "title": "Button Group",
+      "html": "examples/button-group.html",
+      "css": "examples/button-group.css",
+      "js": "examples/button-group.js",
+      "preview": {
+        "height": 480,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "css": "examples/rtl.css",
+      "js": "examples/rtl.js"
+    },
+    {
+      "id": "as-a-link",
+      "title": "As a link",
+      "html": "examples/as-a-link.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "toggle-state",
+      "title": "Toggle state",
+      "html": "examples/toggle-state.html"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/components/button",
+    "previewHeight": 288,
+    "order": 4,
+    "preview": "/previews/components/button/reference.html"
+  },
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "button",
+    "bootstrap": ["buttons"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "controls",
+            "order": 40
+          }
+        ]
+      }
+    ],
+    "plugins": ["Button"],
+    "focus": [".btn-solid", ".btn-outline", ".btn-text"]
+  },
+  "overview": {
+    "summary": "solid, outline, text, icon, size and loading variants."
+  }
+}

@@ -1,0 +1,66 @@
+---
+const preferences: [string, string, boolean][] = [
+  ['Transaction alerts', 'Incoming and outgoing payments.', true],
+  ['Security alerts', 'Sign-ins and changes to your account.', true],
+  ['Goal milestones', 'Progress on your savings goals.', false],
+  ['Market updates', 'Weekly news from your watchlist.', false]
+];
+const usage = [1.2, 2.8, 3.1, 2.4, 3.2, 2.9, 3.2, 3.2];
+const peak = Math.max(...usage);
+---
+
+<div class="showcase-col">
+  <article class="sc-card sc-release">
+    <div class="sc-empty">
+      <span class="sc-empty-icon"><i class="ri-add-line" aria-hidden="true"></i></span>
+      <h3 class="sc-card-title">Distribute Track</h3>
+      <p class="sc-card-desc">Prepare your first release and choose where listeners can discover your work.</p>
+      <button class="sc-btn sc-btn-dark" type="button">Create Release</button>
+    </div>
+  </article>
+  <article class="sc-card sc-analytics">
+    <div class="sc-card-head sc-card-head-row">
+      <div>
+        <h3 class="sc-card-title">Analytics</h3>
+        <p class="sc-card-desc">418.2K Visitors <span class="sc-badge sc-badge-dark">+10%</span></p>
+      </div>
+      <button class="sc-btn sc-btn-outline" type="button">View Analytics</button>
+    </div>
+    <svg viewBox="0 0 400 140" role="img" aria-label="Weekly visitors rose ten percent">
+      <path d="M0 84 72 64 144 74 216 112 288 80 400 78 V144 H0Z" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-opacity=".18" stroke-width="1.5" />
+    </svg>
+  </article>
+  <article class="sc-card sc-notifications">
+    <div class="sc-card-head">
+      <h3 class="sc-card-title">Notifications</h3>
+      <p class="sc-card-desc">Choose which updates reach you by email or push notification.</p>
+    </div>
+    <div class="sc-fields">
+      {preferences.map(([title, detail, checked]) => (
+        <label>
+          <input class="check" type="checkbox" checked={checked} />
+          <span><strong class="sc-label">{title}</strong><span class="sc-note">{detail}</span></span>
+        </label>
+      ))}
+    </div>
+    <button type="button" class="sc-btn sc-btn-dark">Save Preferences</button>
+  </article>
+  <article class="sc-card sc-power">
+    <div class="sc-card-head">
+      <h3 class="sc-card-title">Power Usage</h3>
+      <p class="sc-card-desc">Whole Home</p>
+    </div>
+    <div class="sc-chart" role="img" aria-label="Home energy use from 6 am to 8 pm, first peaking at 2 pm">
+      {usage.map((level, i) => (
+        <div class="sc-chart-column">
+          <span class="sc-bar" style={'--usage:' + level / peak}></span>
+          <span>{['6a','8a','10a','12p','2p','4p','6p','8p'][i]}</span>
+        </div>
+      ))}
+    </div>
+    <div class="sc-power-stats">
+      <div><span>Currently Using</span><strong>3.4 kW</strong></div>
+      <div><span>Solar Gen</span><strong>+1.2 kW</strong></div>
+    </div>
+  </article>
+</div>

@@ -1,0 +1,139 @@
+{
+  "name": "tooltip",
+  "type": "component",
+  "title": "Tooltip",
+  "description": "Add optional context that is available on focus as well as hover.",
+  "categories": ["overlays"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/tooltip",
+    "order": 34
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 360,
+        "align": "center"
+      }
+    },
+    {
+      "id": "side",
+      "title": "Side",
+      "html": "examples/side.html",
+      "preview": {
+        "height": 360,
+        "align": "center"
+      }
+    },
+    {
+      "id": "with-keyboard-shortcut",
+      "title": "With Keyboard Shortcut",
+      "html": "examples/with-keyboard-shortcut.html",
+      "preview": {
+        "height": 360,
+        "align": "center"
+      }
+    },
+    {
+      "id": "disabled-button",
+      "title": "Disabled Button",
+      "html": "examples/disabled-button.html",
+      "preview": {
+        "height": 360,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 360,
+        "align": "center"
+      }
+    },
+    {
+      "id": "with-icon",
+      "title": "With icon",
+      "html": "examples/with-icon.html",
+      "preview": {
+        "height": 360,
+        "align": "center"
+      }
+    },
+    {
+      "id": "long-content",
+      "title": "Long content",
+      "html": "examples/long-content.html",
+      "preview": {
+        "height": 360,
+        "align": "center"
+      }
+    },
+    {
+      "id": "on-a-link",
+      "title": "On a link",
+      "html": "examples/on-a-link.html",
+      "preview": {
+        "height": 360,
+        "align": "center"
+      }
+    },
+    {
+      "id": "formatted-content",
+      "title": "Formatted content",
+      "html": "examples/formatted-content.html",
+      "preview": {
+        "height": 360,
+        "align": "center"
+      }
+    },
+    {
+      "id": "dynamic-initialization",
+      "title": "Dynamic initialization",
+      "html": "examples/dynamic-initialization.html",
+      "js": "examples/dynamic-initialization.js",
+      "preview": {
+        "height": 360,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "tooltip",
+    "bootstrap": ["tooltip"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "overlays",
+            "order": 400,
+            "mixins": ["surface"]
+          }
+        ]
+      }
+    ],
+    "plugins": [
+      {
+        "name": "Tooltip",
+        "selector": "[data-bs-toggle=\"tooltip\"]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "focus and hover context."
+  }
+}

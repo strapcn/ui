@@ -1,0 +1,76 @@
+{
+  "name": "pagination",
+  "type": "component",
+  "title": "Pagination",
+  "description": "Style page controls and implement the actual local page change.",
+  "categories": ["navigation"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/pagination",
+    "order": 26
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "js": "examples/reference.js"
+    },
+    {
+      "id": "simple",
+      "title": "Simple",
+      "html": "examples/simple.html",
+      "js": "examples/simple.js",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "icons-only",
+      "title": "Icons only",
+      "html": "examples/icons-only.html",
+      "js": "examples/icons-only.js",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 260,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "pagination",
+    "bootstrap": ["pagination"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 500
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "page and result controls."
+  }
+}

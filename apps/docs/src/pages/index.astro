@@ -1,0 +1,101 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import {
+  ArrowRight, BookOpen, Boxes, CodeXml,
+  MessageCircleQuestion, Palette, Plus, Scale
+} from 'lucide-static';
+import ThemePreview from '../components/home/ThemePreview.astro';
+import HomeTemplates from '../components/home/HomeTemplates.astro';
+import LibraryLinks from '../components/home/LibraryLinks.astro';
+import InstallPreview from '../components/home/InstallPreview.astro';
+import Contribute from '../components/home/Contribute.astro';
+import { pageTitle } from '../site.mjs';
+
+const faqs = [
+  ['What is strapcn?', 'strapcn brings shadcn-inspired styling to Bootstrap 6. Start with a single control, a page section or a complete template. You can edit the HTML, CSS and JavaScript in your project.'],
+  ['What comes with a template?', 'Each ZIP includes editable HTML, CSS and JavaScript. Website templates include a blog index and individual posts. The admin template includes dashboard, account and settings pages.'],
+  ['Do I need React or Tailwind?', 'No. The examples use plain HTML, CSS and vanilla JavaScript. You can use them in static pages, server-rendered templates or a frontend framework.'],
+  ['Do I need npm to use it?', 'No. Add a matching stylesheet and script from the CDN, then copy the example markup. You can also download the bundle and host the files yourself.'],
+  ['Should I load Bootstrap separately?', 'Each edition includes its Bootstrap 6 foundation. Load one matching pair of strapcn files to avoid duplicate styles and event handlers.'],
+  ['Can I use strapcn in commercial projects?', 'Yes. The MIT license allows commercial use, modification and redistribution. Keep the copyright and license notice with copies or substantial portions of the software.']
+];
+---
+
+<StarlightPage
+  hasSidebar={false}
+  frontmatter={{
+    title: pageTitle(),
+    description: 'Browse shadcn-inspired components, blocks and templates for Bootstrap 6. Preview websites and an admin dashboard, then download the source.',
+    template: 'splash',
+    hero: {}
+  }}
+>
+  <div class="home-page not-content">
+    <HomeTemplates />
+
+    <section class="home-section home-designer" aria-labelledby="home-designer-title">
+      <div class="home-container home-split">
+        <div class="home-copy">
+          <div class="home-label"><span aria-hidden="true" set:html={Palette} />Theme designer</div>
+          <h2 id="home-designer-title">One palette. <br /><em>Two modes.</em></h2>
+          <p>Try a preset in light and dark. Fine-tune colors, type and spacing in the designer, then export CSS for Bootstrap 6 or strapcn.</p>
+          <div class="home-actions">
+            <a class="home-button primary" href="/theme-designer/">Open theme designer<span aria-hidden="true" set:html={ArrowRight} /></a>
+            <a class="home-link" href="/guide/theming/">Theming guide<span aria-hidden="true" set:html={BookOpen} /></a>
+          </div>
+        </div>
+        <ThemePreview />
+      </div>
+    </section>
+
+    <section class="home-section home-library" aria-labelledby="home-library-title">
+      <div class="home-container">
+        <div class="library-heading">
+          <div>
+            <div class="home-label"><span aria-hidden="true" set:html={Boxes} />Library</div>
+            <h2 id="home-library-title">From buttons to <em>layouts.</em></h2>
+          </div>
+          <p>Pick a component, a complete section or an AI interaction. Each example comes with code you can copy and edit.</p>
+        </div>
+        <LibraryLinks />
+      </div>
+    </section>
+
+    <section class="home-section home-install" aria-labelledby="home-install-title">
+      <div class="home-container home-split reverse">
+        <div class="home-copy">
+          <div class="home-label"><span aria-hidden="true" set:html={CodeXml} />Installation</div>
+          <h2 id="home-install-title">Two links. <br /><em>No build step.</em></h2>
+          <p>Choose an edition and paste both tags into your page’s <code>&lt;head&gt;</code>. Each bundle includes Bootstrap 6.</p>
+          <div class="home-actions">
+            <a class="home-button primary" href="/guide/installation/">Get started<span aria-hidden="true" set:html={ArrowRight} /></a>
+            <a class="home-link" href="/guide/cdn/">CDN guide<span aria-hidden="true" set:html={BookOpen} /></a>
+          </div>
+        </div>
+        <InstallPreview />
+      </div>
+    </section>
+
+    <section class="home-section" id="faq" aria-labelledby="home-faq-title">
+      <div class="home-container home-split home-faq">
+        <div class="home-copy">
+          <div class="home-label"><span aria-hidden="true" set:html={MessageCircleQuestion} />FAQ</div>
+          <h2 id="home-faq-title">Common <br /><em>questions.</em></h2>
+          <div class="home-actions">
+            <a class="home-link" href="/guide/introduction/"><span aria-hidden="true" set:html={BookOpen} />Introduction</a>
+            <a class="home-link" href="/resources/license/"><span aria-hidden="true" set:html={Scale} />MIT license</a>
+          </div>
+        </div>
+        <div class="home-questions">
+          {faqs.map(([question, answer], index) => (
+            <details name="home-faq" open={index === 0}>
+              <summary>{question}<span aria-hidden="true" set:html={Plus} /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+    <Contribute />
+  </div>
+</StarlightPage>

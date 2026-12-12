@@ -1,0 +1,6 @@
+@use 'foundation';
+@forward 'bootstrap/scss/bootstrap' with (
+  $badge-tokens: foundation.$badge-tokens,
+  $carousel-tokens: foundation.$carousel-tokens,
+  $drawer-tokens: foundation.$drawer-tokens
+);

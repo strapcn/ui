@@ -1,0 +1,110 @@
+{
+  "name": "attachment",
+  "type": "component",
+  "title": "Attachment",
+  "description": "Show a file or image with its state and independent actions.",
+  "categories": ["ai"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/attachment",
+    "order": 91
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "image",
+      "title": "Image",
+      "html": "examples/image.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "states",
+      "title": "States",
+      "html": "examples/states.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "sizes",
+      "title": "Sizes",
+      "html": "examples/sizes.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "group",
+      "title": "Group",
+      "html": "examples/group.html",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "trigger",
+      "title": "Trigger",
+      "html": "examples/trigger.html",
+      "css": "examples/trigger.css",
+      "js": "examples/trigger.js",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 560,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "details",
+            "order": 730
+          }
+        ]
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "export": "initializeAttachmentActions"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "files with media, metadata and actions."
+  }
+}

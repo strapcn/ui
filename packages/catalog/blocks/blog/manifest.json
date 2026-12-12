@@ -1,0 +1,58 @@
+{
+  "name": "blog",
+  "type": "block",
+  "title": "Blog",
+  "description": "Show a featured story, recent posts and a newsletter signup.",
+  "categories": ["marketing"],
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "featured-story-with-recent-posts",
+      "title": "Featured story with recent posts",
+      "html": "examples/featured-story-with-recent-posts.html",
+      "preview": {
+        "height": 600,
+        "align": "start"
+      }
+    },
+    {
+      "id": "article-grid-with-categories",
+      "title": "Article grid with categories",
+      "html": "examples/article-grid-with-categories.html",
+      "preview": {
+        "height": 600,
+        "align": "start"
+      }
+    },
+    {
+      "id": "newsletter-signup",
+      "title": "Newsletter signup",
+      "html": "examples/newsletter-signup.html",
+      "preview": {
+        "height": 600,
+        "align": "start",
+        "demo": "marketing-forms"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/blog",
+    "order": 50
+  },
+  "runtime": {
+    "edition": "components",
+    "liteCopy": true,
+    "requires": ["components/card", "components/field", "components/input", "components/button"],
+    "styles": ["shared/marketing"]
+  },
+  "overview": {
+    "summary": "featured stories, grids and newsletter.",
+    "order": 37
+  }
+}

@@ -1,0 +1,25 @@
+.marker-action {
+  padding: 0;
+  color: var(--bs-fg-2);
+  font-family: inherit;
+  text-align: start;
+  background: none;
+  border: 0;
+}
+
+a.marker-action {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+button.marker-action {
+  text-decoration: none;
+}
+
+.marker-action:hover {
+  color: var(--bs-fg-body);
+}
+
+[dir='rtl'] .marker-action .ms-auto svg {
+  transform: scaleX(-1);
+}

@@ -1,0 +1,33 @@
+<button class="btn-outline theme-secondary" type="button" data-bs-toggle="drawer" data-bs-target="#filter-sheet">
+  Open filters
+</button>
+<dialog
+  class="drawer drawer-start"
+  id="filter-sheet"
+  aria-labelledby="filter-sheet-title"
+  aria-describedby="filter-sheet-description"
+>
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="filter-sheet-title">Collection filters</h2>
+    <p class="drawer-description" id="filter-sheet-description">
+      Narrow the collection by status before applying the filter.
+    </p>
+  </div>
+  <div class="drawer-body">
+    <div class="form-field">
+      <label class="form-label" for="sheet-status">Status</label>
+      <select class="form-control" id="sheet-status" name="status" autofocus>
+        <option value="">Any status</option>
+        <option value="ready">Label ready</option>
+        <option value="sealed">Awaiting seal</option>
+        <option value="collected">Collected</option>
+      </select>
+    </div>
+    <p class="fg-2 mb-0">Filters in this preview do not change the page.</p>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn-solid theme-primary" type="button" data-bs-dismiss="drawer">Apply filters</button>
+    <button class="btn-outline theme-secondary" type="button" data-bs-dismiss="drawer">Cancel</button>
+  </div>
+  <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close collection filters"></button>
+</dialog>

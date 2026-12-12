@@ -1,0 +1,156 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ==========================================================================
+       Accordion
+       ========================================================================== */
+
+    .accordion {
+      display: block;
+      color: var(--bs-fg-body);
+      background-color: transparent;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .accordion-item {
+      margin: 0;
+      background-color: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--bs-border-color);
+      border-radius: 0;
+    }
+
+    .accordion-item:first-child,
+    .accordion-item:last-child {
+      border-radius: 0;
+    }
+
+    .accordion-item:last-child {
+      border-bottom: 0;
+    }
+
+    .accordion-item[open] {
+      z-index: auto;
+      border-color: var(--bs-border-color);
+    }
+
+    .accordion-header {
+      position: relative;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0.625rem 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.25rem;
+      color: var(--bs-fg-body);
+      text-align: start;
+      text-decoration: none;
+      cursor: default;
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-radius: 0.625rem;
+      transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .accordion-header::after {
+      flex: none;
+      width: 1rem;
+      height: 1rem;
+      margin-block-start: 0.125rem;
+      content: '';
+      background: var(--bs-fg-2);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+      transition: transform 0.2s ease;
+    }
+
+    .accordion-item[open] > .accordion-header {
+      color: var(--bs-fg-body);
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    .accordion-item[open] > .accordion-header::after {
+      transform: rotate(180deg);
+    }
+
+    .accordion-header:focus-visible,
+    .accordion-item[open] > .accordion-header:focus-visible {
+      z-index: 2;
+      border-color: var(--shadcn-ring);
+      outline: 0;
+      box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+    }
+
+    // Native buttons and the runtime can suppress clicks before they reach the parent.
+    .accordion-header[aria-disabled='true'],
+    .accordion-header:disabled {
+      opacity: 0.5;
+    }
+
+    // Browsers can dispatch clicks directly to children of a disabled button.
+    .accordion-header:disabled * {
+      pointer-events: none;
+    }
+
+    .accordion-bordered {
+      overflow: hidden;
+      border: 1px solid var(--bs-border-color);
+      border-radius: 0.875rem;
+    }
+
+    .accordion-bordered > .accordion-item {
+      padding-inline: 1rem;
+    }
+
+    .accordion-body {
+      padding: 0 0 0.625rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      color: var(--bs-fg-body);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .accordion-header {
+        transition: none;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .accordion-header:focus-visible,
+      .accordion-item[open] > .accordion-header:focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 2px;
+      }
+    }
+
+    @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+      .accordion-item {
+        interpolate-size: allow-keywords;
+      }
+
+      details.accordion-item::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+          block-size 0.2s ease-out,
+          content-visibility 0.2s allow-discrete;
+      }
+
+      details.accordion-item[open]::details-content {
+        block-size: auto;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        details.accordion-item::details-content {
+          transition: none;
+        }
+      }
+    }
+  }
+}

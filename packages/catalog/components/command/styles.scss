@@ -1,0 +1,339 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  // Extended component skins and behaviors layered on Bootstrap 6.
+  // Filled by the shadcn-parity component work: command palette, context menu,
+  // hover card and resizable panes.
+  @layer custom {
+    /* ==========================================================================
+       Command palette
+       ========================================================================== */
+
+    .command {
+      width: 100%;
+      max-width: 36rem;
+      overflow: hidden;
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-body);
+      border: 1px solid var(--bs-border-color);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgb(0 0 0 / 8%);
+
+      &:focus-within {
+        border-color: var(--bs-primary-base);
+        box-shadow: 0 0 0 0.2rem var(--bs-primary-focus-ring);
+      }
+    }
+
+    .command-input {
+      display: block;
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font: inherit;
+      font-size: var(--bs-font-size-sm);
+      color: inherit;
+      background-color: transparent;
+      border: 0;
+      outline: 0;
+
+      &::placeholder {
+        color: var(--bs-fg-3);
+      }
+    }
+
+    .command-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      max-height: 18rem;
+      padding: 0.25rem;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-block-start: 1px solid var(--bs-border-color);
+    }
+
+    .command-item {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      width: 100%;
+      padding: 0.5rem 0.625rem;
+      font-size: var(--bs-font-size-sm);
+      color: inherit;
+      text-align: start;
+      cursor: pointer;
+      background-color: transparent;
+      border: 0;
+      border-radius: 8px;
+
+      &:hover {
+        background-color: var(--bs-bg-1);
+      }
+
+      &.active {
+        color: var(--bs-fg-body);
+        background-color: var(--bs-bg-2);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--bs-focus-ring-color);
+        outline-offset: -2px;
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: 0.5;
+      }
+    }
+
+    .command-empty {
+      padding: 1.5rem 1rem;
+      font-size: var(--bs-font-size-sm);
+      color: var(--bs-fg-3);
+      text-align: center;
+    }
+  }
+}
+
+@mixin surface {
+  /* ==========================================================================
+     Command palette
+     ========================================================================== */
+
+  .command {
+    max-width: 24rem;
+    padding: 0.25rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--bs-fg-body);
+    background-color: var(--bs-bg-body);
+    border: 1px solid var(--bs-border-color);
+    border-radius: 0.875rem;
+    box-shadow: none;
+  }
+
+  .command:focus-within {
+    border-color: var(--bs-border-color);
+    box-shadow: none;
+  }
+
+  .command .command-input-wrapper {
+    padding: 0.25rem 0.25rem 0;
+  }
+
+  .command .command-input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 2rem;
+    background-color: light-dark(
+      color-mix(in oklab, var(--bs-border-color) 30%, transparent),
+      color-mix(in oklab, #fff 4.5%, transparent)
+    );
+    border: 1px solid
+      light-dark(
+        color-mix(in oklab, var(--bs-border-color) 30%, transparent),
+        color-mix(in oklab, #fff 4.5%, transparent)
+      );
+    border-radius: 0.625rem;
+  }
+
+  .command .command-input-group .command-input {
+    width: 100%;
+    height: 100%;
+    padding-block: 0;
+    padding-inline: 1.875rem 0.5rem;
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    background-color: transparent;
+    background-image: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .command .command-input:focus-visible {
+    outline: none;
+  }
+
+  .command .command-input::placeholder {
+    color: var(--bs-fg-body);
+    opacity: 0.5;
+  }
+
+  .command .command-input-icon {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0.5rem;
+    display: inline-flex;
+    width: 1rem;
+    height: 1rem;
+    margin-block: auto;
+    color: var(--bs-fg-2);
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .command .command-input-icon > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .command .command-input {
+    width: calc(100% - 0.5rem);
+    height: 2rem;
+    padding-block: 0;
+    padding-inline: 0.5rem;
+    margin: 0.25rem 0.25rem 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    background-color: light-dark(
+      color-mix(in oklab, var(--bs-border-color) 30%, transparent),
+      color-mix(in oklab, #fff 4.5%, transparent)
+    );
+    border: 1px solid
+      light-dark(
+        color-mix(in oklab, var(--bs-border-color) 30%, transparent),
+        color-mix(in oklab, #fff 4.5%, transparent)
+      );
+    border-radius: 0.5rem;
+  }
+
+  .command .command-list {
+    gap: 0;
+    max-height: 18rem;
+    padding: 0.25rem;
+    scroll-padding-block: 0.25rem;
+    scrollbar-width: none;
+    border: 0;
+  }
+
+  .command .command-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .command .command-list:has([data-command-group]) {
+    padding: 0;
+  }
+
+  .command :is(.command-group, [data-command-group]) {
+    padding: 0.25rem;
+  }
+
+  .command .command-group-label {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    color: var(--bs-fg-2);
+  }
+
+  .command .command-separator {
+    flex: none;
+    height: 1px;
+    margin-inline: -0.25rem;
+    background-color: var(--bs-border-color);
+  }
+
+  .command .command-item {
+    gap: 0.5rem;
+    padding: 0.375rem 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    cursor: default;
+    user-select: none;
+    border-radius: 0.375rem;
+  }
+
+  /* Pointer selection is owned by the component so only one row is active. */
+  .command .command-item:hover:not(.active) {
+    background-color: transparent;
+  }
+
+  .command .command-item > svg {
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
+  }
+
+  .command .command-shortcut {
+    margin-inline-start: auto;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--bs-fg-2);
+    letter-spacing: 0.1em;
+  }
+
+  .command .command-item:is(.active, :hover) .command-shortcut {
+    color: var(--bs-fg-body);
+  }
+
+  /* stylelint-disable @stylistic/selector-pseudo-class-parentheses-space-inside -- Prettier wraps this selector. */
+
+  .command .command-item:is(:disabled, .disabled, [aria-disabled='true'], [data-disabled='true']) {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+  /* stylelint-enable @stylistic/selector-pseudo-class-parentheses-space-inside */
+
+  .command [hidden] {
+    display: none;
+  }
+
+  .command .command-empty {
+    padding: 1.5rem 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--bs-fg-body);
+  }
+
+  .dialog.command-dialog {
+    --bs-dialog-width: 24rem;
+    --bs-dialog-padding: 0;
+    --bs-dialog-bg: var(--bs-bg-body);
+    --bs-dialog-border-width: 0px;
+    --bs-dialog-border-radius: 0.875rem;
+    --bs-dialog-inner-border-radius: 0.875rem;
+    --bs-dialog-box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 10%));
+    --bs-dialog-transition-duration: 0.1s;
+
+    inset-block-start: 33.333%;
+    inset-block-end: auto;
+    gap: 0;
+    padding: 0;
+    margin-block: 0;
+    overflow: hidden;
+  }
+
+  .dialog.command-dialog:not(.dialog-instant) {
+    transform: scale(0.95);
+  }
+
+  .dialog.command-dialog[open]:not(.hiding) {
+    transform: none;
+  }
+
+  @starting-style {
+    .dialog.command-dialog[open]:not(.dialog-instant) {
+      transform: scale(0.95);
+    }
+  }
+
+  .dialog.command-dialog .command {
+    width: 100%;
+    max-width: none;
+    border: 0;
+    border-radius: inherit;
+  }
+
+  .dialog.command-dialog .command-item {
+    border-radius: 0.625rem;
+  }
+
+  .dialog.command-dialog .command:focus-within {
+    border-color: transparent;
+  }
+}

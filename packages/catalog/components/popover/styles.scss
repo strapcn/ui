@@ -1,0 +1,80 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin surface {
+  /* ==========================================================================
+     Popover
+     ========================================================================== */
+
+  // Bootstrap's .popover display rule must not expose a closed native popover.
+  .popover-interactive:not(:popover-open) {
+    display: none;
+  }
+
+  // A global reduced-motion reset can make inherited visibility transition on
+  // descendants; skip transitions for the opening frame so focus can land.
+  .popover-interactive.strapcn-open-no-motion,
+  .popover-interactive.strapcn-open-no-motion * {
+    transition: none !important;
+  }
+
+  .popover,
+  body > .popover {
+    --overlay-surface: var(--bs-card-bg, light-dark(#fff, #171717));
+    --overlay-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+    --bs-popover-max-width: 18rem;
+    --bs-popover-bg: var(--overlay-surface);
+    --bs-popover-border-width: 1px;
+    --bs-popover-border-color: var(--bs-border-color);
+    --bs-popover-border-radius: 0.5rem;
+    --bs-popover-inner-border-radius: calc(0.5rem - 1px);
+    --bs-popover-box-shadow: var(--overlay-shadow-md);
+    --bs-popover-header-padding-x: 0;
+    --bs-popover-header-padding-y: 0;
+    --bs-popover-header-font-size: 0.875rem;
+    --bs-popover-header-bg: transparent;
+    --bs-popover-body-padding-x: 0;
+    --bs-popover-body-padding-y: 0;
+    --bs-popover-body-color: var(--bs-fg-2);
+
+    padding: 1rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .popover .popover-header,
+  body > .popover .popover-header {
+    padding: 0;
+    margin-bottom: 0.25rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--bs-fg-body);
+    background-color: transparent;
+    border: 0;
+  }
+
+  .popover .popover-body,
+  body > .popover .popover-body {
+    padding: 0;
+    line-height: 1.25rem;
+  }
+
+  /* Shadcn popovers have no arrow. */
+  .popover .popover-arrow,
+  body > .popover .popover-arrow {
+    display: none;
+  }
+
+  .popover.popover-interactive {
+    width: 20rem;
+    max-width: calc(100vw - 1rem);
+    max-height: calc(100vh - 1rem);
+    padding: 0.625rem;
+    overflow: auto;
+    color: var(--bs-fg-body);
+    border: 0;
+    border-radius: 0.625rem;
+    box-shadow:
+      0 0 0 1px var(--bs-border-color-translucent),
+      var(--overlay-shadow-md);
+  }
+}

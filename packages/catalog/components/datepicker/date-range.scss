@@ -1,0 +1,13 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin trigger {
+  @layer custom {
+    .btn-outline.strapcn-date-range-trigger:not(.btn-xs):not(.btn-sm):not(.btn-lg) {
+      justify-content: flex-start;
+      width: min(15rem, 100%);
+      padding-inline-start: 0.5rem;
+      font-weight: 400;
+      font-variant-numeric: normal;
+    }
+  }
+}

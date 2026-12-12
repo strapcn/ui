@@ -1,0 +1,91 @@
+---
+title: 'Calendar'
+description: 'Select a date from an inline native Datepicker calendar.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Use `data-bs-toggle="datepicker"` and `data-bs-inline="true"` to mount a calendar automatically. When you need dynamic options such as a date limit, initialize the picker in JavaScript with `inline: true`. Add `data-strapcn-calendar` and initialize `CalendarPresentation` after creating the picker. Otherwise automatic setup can create an instance before your options are available. Give the hidden input a name to include the selected date in a form.
+
+Use an inline calendar in a booking panel, filter bar or narrow screen where a popup would be clipped. Use the [Datepicker](/components/datepicker) popup when the field should stay compact.
+
+## Basic
+
+The Datepicker appends its native calendar inside the labelled container. This example limits dates to the current year and the preceding 100 years. Selecting a date updates the hidden input and emits `change.bs.datepicker`; the application reads the ISO date from `FormData`.
+
+<Example name="calendar" id="basic" />
+
+## Range Calendar
+
+Set `data-bs-selection-mode="multiple-ranged"` and `data-bs-display-months-count="2"` for a two-month range. Each end writes an ISO date to its own hidden field for the form.
+
+<Example name="calendar" id="range-calendar" />
+
+## Month and Year Selector
+
+Use `data-strapcn-calendar-caption="static"` when the month and year should be a plain caption. Omit the attribute to keep the month and year pickers, or use `"dropdown"` for native selects.
+
+<Example name="calendar" id="month-and-year-selector" />
+
+## Booked dates
+
+Use `dateMin` and `dateMax` to show the bookable window. Dates outside the window are disabled; the application still owns availability and server validation.
+
+<Example name="calendar" id="booked-dates" />
+
+## RTL
+
+Set `dir="rtl"` and a matching locale on the calendar. Switch languages to check Arabic, Hebrew and English.
+
+<Example name="calendar" id="rtl" />
+
+## Presets
+
+Choose a relative date with a button or select a day in the calendar. Calculate the day in local time to avoid a date shift near midnight.
+
+<Example name="calendar" id="presets" />
+
+## Date and time picker
+
+Combine the inline calendar with a labeled native time field. Submit the calendar date and local time as separate values.
+
+<Example name="calendar" id="date-and-time-picker" />
+
+## Custom cell size
+
+Scope your CSS to this calendar so larger targets do not change the rest of the date pickers on the page. The cells shrink to fit narrow screens.
+
+<Example name="calendar" id="custom-cell-size" />
+
+## Week numbers
+
+Copy the CSS and JavaScript to add ISO week labels beside the grid. Each week starts on Monday. The script recalculates the labels when the month changes. The hidden field still submits the selected date.
+
+<Example name="calendar" id="week-numbers" />
+
+## Limits
+
+Presets and time fields are separate controls. The calendar grid uses Gregorian dates. Changing the locale affects the language and formatting, but does not provide a Jalali or Hijri calendar. Apply any booking rules on the server as well.
+
+## Anatomy and states
+
+The calendar shows a month and year header, weekday labels, and a grid of date buttons. The selected date uses the active treatment, today has a distinct background, and unavailable dates are disabled. Month and year controls change the visible period without changing the selection.
+
+The inline form is always open; there is no popup state to manage. Keep its container labelled and leave room for the month grid instead of forcing it into a fixed-height card. On very small screens, verify that the grid and its controls remain reachable.
+
+The optional `data-strapcn-calendar` presentation shortens visible weekday labels while retaining their full accessible names. Combined characters remain intact. Set `data-strapcn-calendar-caption="dropdown"` on a single-month calendar to use native month and year selects. Supply localized names with `data-strapcn-calendar-month-label` and `data-strapcn-calendar-year-label`; otherwise the underlying calendar's control labels are used. The select options respect the calendar's date limits, and changing the visible month does not change the selected date.
+
+Set `data-strapcn-calendar-caption="static"` when previous and next month buttons should be the only month navigation controls, as in the compact [Datepicker](/components/datepicker) example. Omit the caption attribute to keep the underlying month and year buttons. Dropdowns fall back to those buttons if the calendar engine does not expose the navigation state required by this presentation or if multiple months are displayed.
+
+## Accessibility
+
+Give the calendar container a group name with `aria-labelledby` or `aria-label`. The generated grid provides its own roles and arrow-key movement. Check Tab order, Page Up/Page Down, Home/End, date selection and the focus ring in every browser you support.
+
+Because an inline calendar is not a text input, announce the result in a separate `role="status"` region. Keep the hidden input's `name` stable so the selected ISO date reaches the form. Date limits and availability still need real application validation.
+
+## Related
+
+- [Datepicker](/components/datepicker)
+- [Field](/components/field)
+- [Form control](/components/input/)

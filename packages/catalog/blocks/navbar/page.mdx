@@ -1,0 +1,42 @@
+---
+title: 'Navbar'
+description: 'Give a marketing site a compact header with links and search.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A marketing navbar carries three things: the brand, a short set of destinations and one action. Everything else belongs in a menu or the footer.
+
+These examples use Acme's sample pages. The search field checks the visible navigation labels locally, so it reports a match without leaving the page or calling a service.
+
+## Examples
+
+### Header with search and menu
+
+<Example name="navbar" id="header-with-search-and-menu" />
+
+### Header with a primary action
+
+<Example name="navbar" id="header-with-a-primary-action" />
+
+### Slim documentation header
+
+<Example name="navbar" id="slim-documentation-header" />
+
+## Usage
+
+Use the first header on a marketing site that needs search: the drawer holds the links and the search field on small screens, and the same dialog expands into a single row on wide screens. Give every page its own drawer and title IDs so multiple headers on one page keep working.
+
+Keep the link count low. Four visible destinations plus one menu is enough for most marketing sites, and the extra action stays outside the navigation list so it is easy to find.
+
+The slim header suits documentation and support pages, where the visitor needs a way back to the product more than a full menu.
+
+## Accessibility
+
+- Label each navbar with `aria-label` and give every drawer a heading referenced by `aria-labelledby`.
+- Keep the drawer toggle a `<button>` with `aria-controls` and a clear name such as "Open navigation and search".
+- Use `aria-expanded` on menu buttons; the menu component updates it when the menu opens and closes.
+- Label the search field with visible text and keep the result in a `role="status"` element directly after the form.
+- Return focus to the toggle when the drawer closes, and keep real links for navigation so they work without JavaScript.

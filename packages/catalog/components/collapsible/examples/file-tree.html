@@ -1,0 +1,172 @@
+<div class="card card-sm collapsible-tree">
+  <svg class="d-none" aria-hidden="true">
+    <symbol id="tree-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"></path></symbol>
+    <symbol id="tree-folder" viewBox="0 0 24 24">
+      <path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"></path>
+    </symbol>
+    <symbol id="tree-file" viewBox="0 0 24 24">
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6"></path>
+    </symbol>
+  </svg>
+  <div class="card-header">
+    <div class="nav nav-pills strapcn-tabs-list w-100" role="tablist" aria-label="File view">
+      <button
+        type="button"
+        id="tree-tab-explorer"
+        class="nav-link active"
+        role="tab"
+        data-bs-toggle="tab"
+        data-bs-target="#tree-files"
+        aria-selected="true"
+        aria-controls="tree-files"
+      >
+        Explorer
+      </button>
+      <button
+        type="button"
+        id="tree-tab-outline"
+        class="nav-link"
+        role="tab"
+        data-bs-toggle="tab"
+        data-bs-target="#tree-files"
+        aria-selected="false"
+        aria-controls="tree-files"
+        tabindex="-1"
+      >
+        Outline
+      </button>
+    </div>
+  </div>
+  <div class="card-body tree-list active show" id="tree-files" role="tabpanel" aria-labelledby="tree-tab-explorer">
+    <details>
+      <summary class="btn-text btn-sm">
+        <svg class="file-tree-chevron" aria-hidden="true"><use href="#tree-chevron"></use></svg
+        ><svg aria-hidden="true"><use href="#tree-folder"></use></svg><span dir="ltr">components</span>
+      </summary>
+      <div class="tree-list">
+        <details>
+          <summary class="btn-text btn-sm">
+            <svg class="file-tree-chevron" aria-hidden="true"><use href="#tree-chevron"></use></svg
+            ><svg aria-hidden="true"><use href="#tree-folder"></use></svg><span dir="ltr">ui</span>
+          </summary>
+          <div class="tree-list">
+            <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">button.tsx</span>
+            </button>
+            <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">card.tsx</span>
+            </button>
+            <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">dialog.tsx</span>
+            </button>
+            <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">input.tsx</span>
+            </button>
+            <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">select.tsx</span>
+            </button>
+            <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">table.tsx</span>
+            </button>
+          </div>
+        </details>
+        <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">login-form.tsx</span>
+        </button>
+        <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">register-form.tsx</span>
+        </button>
+      </div>
+    </details>
+    <details>
+      <summary class="btn-text btn-sm">
+        <svg class="file-tree-chevron" aria-hidden="true"><use href="#tree-chevron"></use></svg
+        ><svg aria-hidden="true"><use href="#tree-folder"></use></svg><span dir="ltr">lib</span>
+      </summary>
+      <div class="tree-list">
+        <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">utils.ts</span>
+        </button>
+        <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">cn.ts</span>
+        </button>
+        <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">api.ts</span>
+        </button>
+      </div>
+    </details>
+    <details>
+      <summary class="btn-text btn-sm">
+        <svg class="file-tree-chevron" aria-hidden="true"><use href="#tree-chevron"></use></svg
+        ><svg aria-hidden="true"><use href="#tree-folder"></use></svg><span dir="ltr">hooks</span>
+      </summary>
+      <div class="tree-list">
+        <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">use-media-query.ts</span>
+        </button>
+        <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">use-debounce.ts</span>
+        </button>
+        <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">use-local-storage.ts</span>
+        </button>
+      </div>
+    </details>
+    <details>
+      <summary class="btn-text btn-sm">
+        <svg class="file-tree-chevron" aria-hidden="true"><use href="#tree-chevron"></use></svg
+        ><svg aria-hidden="true"><use href="#tree-folder"></use></svg><span dir="ltr">types</span>
+      </summary>
+      <div class="tree-list">
+        <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">index.d.ts</span>
+        </button>
+        <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">api.d.ts</span>
+        </button>
+      </div>
+    </details>
+    <details>
+      <summary class="btn-text btn-sm">
+        <svg class="file-tree-chevron" aria-hidden="true"><use href="#tree-chevron"></use></svg
+        ><svg aria-hidden="true"><use href="#tree-folder"></use></svg><span dir="ltr">public</span>
+      </summary>
+      <div class="tree-list">
+        <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">favicon.ico</span>
+        </button>
+        <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+          <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">logo.svg</span>
+        </button>
+        <details>
+          <summary class="btn-text btn-sm">
+            <svg class="file-tree-chevron" aria-hidden="true"><use href="#tree-chevron"></use></svg
+            ><svg aria-hidden="true"><use href="#tree-folder"></use></svg><span dir="ltr">images</span>
+          </summary>
+          <span class="visually-hidden">Empty folder</span>
+        </details>
+      </div>
+    </details>
+    <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+      <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">app.tsx</span>
+    </button>
+    <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+      <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">layout.tsx</span>
+    </button>
+    <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+      <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">globals.css</span>
+    </button>
+    <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+      <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">package.json</span>
+    </button>
+    <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+      <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">tsconfig.json</span>
+    </button>
+    <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+      <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">README.md</span>
+    </button>
+    <button class="btn-text btn-sm btn-link-style" type="button" aria-pressed="false">
+      <svg aria-hidden="true"><use href="#tree-file"></use></svg><span dir="ltr">.gitignore</span>
+    </button>
+  </div>
+</div>

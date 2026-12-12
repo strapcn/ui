@@ -1,0 +1,40 @@
+---
+title: 'Features'
+description: 'Explain what Acme does with a restrained feature grid or list.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Feature sections work best when they explain outcomes instead of listing capabilities. Each example below pairs a short title with one concrete sentence, keeps icons quiet and lets the copy carry the meaning.
+
+The sample content describes Acme, an AI workspace for product teams. Adjust the names and claims to match your product.
+
+## Examples
+
+### Three-column feature grid
+
+<Example name="features" id="three-column-feature-grid" />
+
+### Split feature list with one action
+
+<Example name="features" id="split-feature-list-with-one-action" />
+
+### Connected features in one card
+
+<Example name="features" id="connected-features-in-one-card" />
+
+## Composition
+
+The grid example uses `mk-grid mk-grid-3` with bordered cards and a 40px icon tile. The split example puts a single action beside a stacked list of `mk-card` rows. The connected example keeps three features inside one card, separated by `mk-rule`.
+
+Pick the layout that matches how much detail each feature needs. Keep card copy to one or two sentences and avoid mixing more than two card styles on one page.
+
+## Accessibility
+
+- Icons are decorative and marked with `aria-hidden="true"`; the feature name carries the meaning.
+- Use a heading for each feature and keep the order consistent with the visual order.
+- The icon tile should never be the only way to tell features apart.
+- Keep card text readable at 390px and let the grid collapse to one column.
+- If a card links somewhere, make the whole target name descriptive rather than wrapping it in "Read more".

@@ -1,0 +1,4 @@
+{
+  "styles": ["documentation-sidebar/styles.css"],
+  "behavior": "documentation-sidebar/behavior.js"
+}

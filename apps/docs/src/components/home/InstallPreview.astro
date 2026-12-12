@@ -1,0 +1,180 @@
+---
+import { CodeXml, Copy } from 'lucide-static';
+import catalog from '../../data/catalog.json';
+
+const editions = (['full', 'components', 'lite'] as const).map(id => {
+  const { stem, css, js } = catalog.editions[id];
+  const url = catalog.baseUrl + '/' + stem;
+  const snippet = `<link rel="stylesheet"
+  href="${url}.min.css" />
+
+<script defer
+  src="${url}.min.js"></script>`;
+  return {
+    id, name: id[0].toUpperCase() + id.slice(1),
+    size: ((css.gzip + js.gzip) / 1024).toFixed(1),
+    tokens: snippet.split(/("[^"]*"|link|script|rel|href|defer|src)/g).map((part, index) => {
+      if (index % 2 === 0) return { text: part };
+      if (part.startsWith('"')) {
+        const split = part.lastIndexOf('/') + 1;
+        return { type: 'value', text: part.slice(0, split) || part, file: split ? part.slice(split) : '' };
+      }
+      return { type: part === 'link' || part === 'script' ? 'tag' : 'attr', text: part };
+    })
+  };
+});
+---
+
+<div class="install-preview">
+  <div class="file">
+    <span aria-hidden="true" set:html={CodeXml} />index.html
+    <button type="button">
+      <span aria-hidden="true" set:html={Copy} />
+      <span role="status">Copy</span>
+    </button>
+  </div>
+  <div class="editions" role="radiogroup" aria-label="CDN edition">
+    {editions.map(({ id, name, tokens, size }, i) => (
+      <div class="edition">
+        <label>
+          <input type="radio" name="home-edition" value={id} checked={i === 0} />
+          {name}
+        </label>
+        <div class="snippet">
+          <pre tabindex="0" aria-label={name + ' CDN tags'}><code>{tokens.map(({ type, text, file }) =>
+            type ? <span class={type}>{text}{file && <wbr />}{file}</span> : text
+          )}</code></pre>
+          <div class="stats">
+            <span>strapcn v{catalog.version}</span>
+            <span>{size} KiB gzipped</span>
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const panel = document.querySelector<HTMLElement>('.install-preview')!;
+  const button = panel.querySelector('button')!;
+  const status = button.querySelector('[role=status]')!;
+  let timer: number;
+  function reset() {
+    window.clearTimeout(timer);
+    status.textContent = 'Copy';
+  }
+  panel.addEventListener('change', reset);
+  button.addEventListener('click', async () => {
+    const code = panel.querySelector<HTMLElement>('.edition:has(:checked) code')!;
+    reset();
+    try {
+      await navigator.clipboard.writeText(code.textContent!.trim());
+      status.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      status.textContent = 'Copy selection';
+    }
+    timer = window.setTimeout(reset, 2600);
+  });
+</script>
+
+<style>
+  .install-preview {
+    --line: #ffffff20;
+    --dim: #b6b6c9;
+    container-type: inline-size;
+    border-radius: 1.125rem;
+    background: #17171e;
+    color: #efeff6;
+    border: 1px solid #36363d;
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--tone) 10%, transparent),
+      0 28px 65px -30px color-mix(in oklab, var(--tone) 44%, transparent);
+  }
+  .file, .stats, button {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+  }
+  .file {
+    min-height: 3.875rem;
+    padding: .65rem 3.5cqi;
+    border-bottom: 1px solid var(--line);
+    font-size: .875rem;
+    font-weight: 550;
+  }
+  .file > span { color: #b5a9ff; }
+  button {
+    background: #ffffff08;
+    color: inherit;
+    padding: .5rem .75rem;
+    margin-inline-start: auto;
+    border: 1px solid var(--line);
+    border-radius: .55rem;
+    cursor: pointer;
+    font: inherit;
+    font-size: .8125rem;
+  }
+  button :global(.lucide) { width: .94rem; height: .94rem; }
+  button:hover { background: #ffffff15; }
+  .editions {
+    display: grid;
+    grid-template-columns: auto auto auto minmax(0,1fr);
+    padding: 1.5rem 4cqi 0;
+    gap: .125rem;
+  }
+  .edition { display: contents; }
+  label {
+    grid-row: 1;
+    position: relative;
+    display: grid;
+    place-items: center;
+    border-radius: .5rem;
+    min-height: 2.25rem;
+    font-size: .875rem;
+    padding-inline: clamp(.625rem, 2cqi, 1rem);
+    font-weight: 520;
+    color: var(--dim);
+    cursor: pointer;
+  }
+  label:hover { color: white; }
+  label:has(:checked) { color: #fff; background: #363641; }
+  input { position: absolute; opacity: 0; margin: 0; }
+  .install-preview :is(button, pre):focus-visible,
+  label:has(:focus-visible) { outline: 2px solid #b8aaff; outline-offset: 2px; }
+  .snippet { display: none; grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+  .edition:has(:checked) .snippet { display: block; }
+  pre, code {
+    white-space: break-spaces;
+    overflow-wrap: anywhere;
+    color: inherit;
+    font: 500 clamp(.8125rem, 2.3cqi, 1.0625rem) / 1.85 var(--sl-font-mono, monospace);
+    letter-spacing: -.025em;
+    background: none;
+    padding: 0;
+  }
+  pre { padding-block: clamp(1.5rem, 5cqi, 2.5rem); }
+  .tag { color: #ff99b3; }
+  .attr { color: #bdb2ff; }
+  .value { color: #91e4ce; }
+  .stats {
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-block: 1.1rem;
+    font-size: clamp(.75rem, 2.15cqi, .875rem);
+    color: var(--dim);
+    font-variant-numeric: tabular-nums;
+  }
+  @container (max-width: 22rem) {
+    .editions { grid-template-columns: 1fr auto 1fr; }
+    label { font-size: .8125rem; }
+    button { padding: .5rem; }
+    button span:first-child { display: none; }
+  }
+  @container (max-width: 19rem) {
+    pre, code { font-size: .75rem; letter-spacing: -.04em; }
+  }
+</style>

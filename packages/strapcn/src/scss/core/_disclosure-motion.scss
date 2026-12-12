@@ -1,0 +1,10 @@
+@mixin apply {
+  @layer custom {
+    @media (prefers-reduced-motion: reduce) {
+      .accordion-header::after,
+      :is(.collapsible-chevron, .collapse-chevron) {
+        transition: none;
+      }
+    }
+  }
+}

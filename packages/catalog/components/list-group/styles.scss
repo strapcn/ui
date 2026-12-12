@@ -1,0 +1,32 @@
+// Component styles are emitted in the order declared by the library entrypoint.
+
+@mixin base {
+  @layer custom {
+    /* ==========================================================================
+       List group
+       ========================================================================== */
+
+    .list-group {
+      --list-group-border-radius: 0.625rem;
+      --list-group-item-padding-x: 0.75rem;
+      --list-group-item-padding-y: 0.5rem;
+      --list-group-active-color: var(--bs-fg-body);
+      --list-group-active-bg: var(--bs-bg-1);
+      --list-group-active-border-color: var(--bs-border-color);
+
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    .list-group-item {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+
+    .list-group-item-action:not(.active):hover,
+    .list-group-item-action:not(.active):focus {
+      color: var(--bs-fg-body);
+      background-color: var(--bs-bg-1);
+    }
+  }
+}

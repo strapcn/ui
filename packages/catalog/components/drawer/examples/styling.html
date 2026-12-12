@@ -1,0 +1,29 @@
+<div class="d-flex flex-wrap gap-2">
+  <button
+    class="btn-outline theme-secondary"
+    type="button"
+    data-bs-toggle="drawer"
+    data-bs-target="#drawer-translucent"
+  >
+    Translucent
+  </button>
+  <button class="btn-outline theme-secondary" type="button" data-bs-toggle="drawer" data-bs-target="#drawer-sheet">
+    Sheet variant
+  </button>
+</div>
+<dialog class="drawer drawer-end drawer-translucent" id="drawer-translucent" aria-labelledby="drawer-translucent-title">
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="drawer-translucent-title">Translucent</h2>
+    <p class="drawer-description">The surface uses a blur and reduced opacity.</p>
+    <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close translucent drawer"></button>
+  </div>
+  <div class="drawer-body"><p class="mb-0">Use translucent panels over content that should stay visible.</p></div>
+</dialog>
+<dialog class="drawer drawer-sheet" id="drawer-sheet" aria-labelledby="drawer-sheet-title">
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="drawer-sheet-title">Sheet variant</h2>
+    <p class="drawer-description">A flush bottom sheet with a capped width on larger screens.</p>
+    <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close sheet variant"></button>
+  </div>
+  <div class="drawer-body"><p class="mb-0">The sheet stays attached to the bottom edge.</p></div>
+</dialog>

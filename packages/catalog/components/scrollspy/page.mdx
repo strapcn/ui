@@ -1,0 +1,13 @@
+---
+title: 'Scrollspy'
+description: 'Track sections in a scrollable region with native ScrollSpy.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+The scroll region points to a nav whose links target real section IDs. Native ScrollSpy uses IntersectionObserver to mark the active link; it is not a document router.
+
+Give the region a name and keyboard access, and keep its height bounded. Call `refresh()` after changing the observed sections. Links should remain useful without active-state styling.
+
+<Example name="scrollspy" id="reference" />

@@ -1,0 +1,42 @@
+{
+  "name": "signup-03",
+  "type": "block",
+  "title": "Signup 03",
+  "description": "A branded card on a muted surface with paired password fields.",
+  "categories": ["authentication"],
+  "requirements": ["strapcn Full CSS", "strapcn Full JavaScript"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/blocks/signup-03",
+    "preview": "/previews/blocks/signup-03.html",
+    "previewHeight": 640,
+    "order": 8
+  },
+  "examples": [
+    {
+      "id": "default",
+      "title": "Default",
+      "html": "examples/default.html",
+      "preview": {
+        "legacyPath": true,
+        "align": "center",
+        "height": 640,
+        "demo": "authentication"
+      }
+    }
+  ],
+  "runtime": {
+    "edition": "full",
+    "family": "signup",
+    "legacyAssets": true
+  },
+  "overview": {
+    "summary": "a muted sign-up card.",
+    "order": 8
+  }
+}

@@ -1,0 +1,85 @@
+---
+title: 'Queue'
+description: 'Show the agent’s todo list, split into what is left and what is done.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Queue is the agent's todo list. Todos sit in two sections, To do and Completed, and the icon on each todo shows its status. The agent updates the list as it works, so a todo moves from one section to the other when it is done.
+
+Queue is built with [Trace](/components/trace). Each section is a collapsible row, and its content is a nested trace of todos.
+
+## Usage
+
+Use one section for work that is left and one for work that is done. Put the count in the section title and the todos in a nested trace.
+
+<Example name="queue" id="usage" />
+
+A todo moves between sections; it is not duplicated. Keep the section titles in the same order and let the count change as the list changes.
+
+## Descriptions
+
+A todo with a description is a collapsible row that opens to show it. A todo without one stays a plain `.strapcn-trace-line`.
+
+<Example name="queue" id="descriptions" />
+
+The description belongs in the todo's own content. Do not put it in the title, where it would compete with the task name.
+
+## Progress
+
+Mark the todo in progress with `data-status="running"` only while the chat streams. When the agent stops, remove the status so the title stops shimmering.
+
+<Example name="queue" id="progress" />
+
+## AI SDK
+
+The agent writes its todos with a tool, such as `writeTodos`. Each call sends the whole list, so render the last call and skip one whose input is still streaming.
+
+| Todo status   | Section   | Icon               | `data-status`                      |
+| ------------- | --------- | ------------------ | ---------------------------------- |
+| `pending`     | To do     | `ri-circle-line`   | none                               |
+| `in_progress` | To do     | `ri-loader-4-line` | `"running"` while the chat streams |
+| `completed`   | Completed | `ri-check-line`    | none                               |
+
+- Map each todo to a `.strapcn-trace-line`.
+- Recompute both section counts from the same list.
+- Do not keep a todo in both sections during a move.
+- Remove the running status when the chat stops.
+
+## Accessibility
+
+- Each section is a native `details` element with an expanded state and keyboard behavior.
+- The todo text is the accessible name; the status icon is decorative.
+- The section title states the count and the state, so the list does not rely on icons alone.
+- A todo with a description is a disclosure; a todo without one is plain text and not a tab stop.
+- Running is written in the title as well as shown with color and motion.
+- The shimmer stops under reduced motion and forced colors.
+
+## Composition
+
+```text
+Queue
+└── Trace
+    ├── details.strapcn-trace-entry
+    │   ├── summary.strapcn-trace-trigger
+    │   │   └── TraceLine
+    │   └── TraceContent
+    │       └── Trace
+    │           ├── TraceLine
+    │           └── details.strapcn-trace-entry
+    │               ├── summary.strapcn-trace-trigger
+    │               └── TraceContent
+    └── details.strapcn-trace-entry (Completed)
+```
+
+| Part                     | Contract                                                      |
+| ------------------------ | ------------------------------------------------------------- |
+| `.strapcn-trace`         | Root list and the list inside each section.                   |
+| `.strapcn-trace-entry`   | Native `details` for a section or a todo with a description.  |
+| `.strapcn-trace-trigger` | The `summary` for a section or a described todo.              |
+| `.strapcn-trace-line`    | One todo. `data-status="running"` marks the todo in progress. |
+| `.strapcn-trace-title`   | The todo text, or the count on a section.                     |
+| `.strapcn-trace-content` | The section's todo list, or a todo's description.             |
+
+For the full line contract, see [Trace](/components/trace).

@@ -1,0 +1,27 @@
+.product-details {
+  border-radius: var(--bs-radius-5);
+}
+
+.product-details[open] {
+  background: light-dark(var(--bs-bg-1), color-mix(in oklab, var(--bs-bg-1) 50%, transparent));
+}
+
+.product-details summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.product-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.product-details[open] svg {
+  transform: rotate(180deg);
+}
+
+.product-description {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  padding: 0 0.625rem 0.625rem;
+}

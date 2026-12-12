@@ -1,0 +1,25 @@
+<div class="d-grid gap-3" style="max-width: 20rem">
+  <div class="form-field">
+    <label for="control-disabled-select">Disabled</label>
+    <select class="form-control" id="control-disabled-select" disabled>
+      <option value="">Disabled</option>
+      <option value="apple">Apple</option>
+    </select>
+  </div>
+  <div class="form-field">
+    <label for="control-invalid-select">Invalid</label>
+    <select
+      class="form-control"
+      id="control-invalid-select"
+      aria-invalid="true"
+      aria-describedby="control-invalid-select-error"
+    >
+      <option value="">Error state</option>
+      <option value="apple">Apple</option>
+      <option value="banana">Banana</option>
+    </select>
+    <p class="form-text mb-0" id="control-invalid-select-error" style="color: var(--bs-danger-fg)">
+      Choose an available option.
+    </p>
+  </div>
+</div>

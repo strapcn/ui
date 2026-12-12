@@ -1,0 +1,27 @@
+<div id="switch-rtl-example">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
+    <label for="switch-rtl-language">Preview language</label>
+    <select class="form-control" id="switch-rtl-language" style="width: 12rem; max-width: 100%" disabled>
+      <option value="en">English</option>
+      <option value="ar" lang="ar" selected>Arabic (العربية)</option>
+      <option value="he" lang="he">Hebrew (עברית)</option>
+    </select>
+  </div>
+  <div class="d-grid gap-3" data-switch-rtl dir="rtl" lang="ar" style="max-width: 24rem">
+    <label class="form-field d-flex align-items-start justify-content-between gap-3" for="switch-rtl-unchecked">
+      <span class="form-field-content">
+        <span class="form-label" data-rtl-text="unchecked">وضع الطيران</span>
+        <span class="form-text" data-rtl-text="description">يوقف جميع الاتصالات اللاسلكية.</span>
+      </span>
+      <span class="switch"><input id="switch-rtl-unchecked" type="checkbox" role="switch" /></span>
+    </label>
+    <div class="form-field">
+      <span class="switch"><input id="switch-rtl-checked" type="checkbox" role="switch" checked /></span>
+      <label for="switch-rtl-checked" data-rtl-text="checked">مشاركة عبر الأجهزة</label>
+    </div>
+    <div class="form-field">
+      <span class="switch"><input id="switch-rtl-disabled" type="checkbox" role="switch" checked disabled /></span>
+      <label for="switch-rtl-disabled" data-rtl-text="disabled">تفعيل الإشعارات</label>
+    </div>
+  </div>
+</div>

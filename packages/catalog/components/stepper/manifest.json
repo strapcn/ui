@@ -1,0 +1,48 @@
+{
+  "name": "stepper",
+  "type": "component",
+  "title": "Stepper",
+  "description": "Show workflow position with the native CSS-only Stepper.",
+  "categories": ["data-display"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "bootstrap": true,
+    "docs": "/components/stepper",
+    "order": 47
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 300,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 630
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "CSS-only workflow position."
+  }
+}

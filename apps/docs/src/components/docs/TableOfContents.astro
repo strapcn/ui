@@ -1,0 +1,26 @@
+---
+import TocList from './TocList.astro';
+
+const { toc } = Astro.locals.starlightRoute;
+---
+
+{toc && (
+  <starlight-toc data-min-h={toc.minHeadingLevel} data-max-h={toc.maxHeadingLevel}>
+    <nav aria-labelledby="starlight__on-this-page">
+      <p id="starlight__on-this-page" class="docs-toc-title">
+        {Astro.locals.t('tableOfContents.onThisPage')}
+      </p>
+      <TocList toc={toc.items} />
+    </nav>
+  </starlight-toc>
+)}
+
+<style>
+  .docs-toc-title {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--docs-fg);
+  }
+</style>

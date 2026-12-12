@@ -1,0 +1,59 @@
+---
+title: CDN and self-hosting
+description: Choose a strapcn edition and copy its versioned CSS and JavaScript.
+---
+
+import EditionInstall from '../../../components/catalog/EditionInstall.astro';
+import catalog from '../../../data/catalog.json';
+
+Choose one pair for the whole page. Every edition includes its Bootstrap foundation. The snippets use [jsDelivr](https://www.jsdelivr.com/package/npm/strapcn) to serve an exact [npm release](https://www.npmjs.com/package/strapcn) with SHA-384 integrity checks. Keep the CSS and JavaScript from the same build.
+
+The edition badges below each component or block title show which bundles include all the examples on that page.
+
+## Full
+
+Use Full for every component and block, including AI, complete sidebar layouts, login and signup. Existing `dist/blocks/` URLs remain available for previously copied pages.
+
+<EditionInstall edition="full" showCatalog />
+
+## Components
+
+Use Components for the complete Bootstrap stack, all supported shadcn/ui equivalents, and the marketing blocks. This includes Command, Sidebar, Calendar and Data Table.
+
+<EditionInstall edition="components" showCatalog />
+
+## Lite
+
+Use Lite for public websites and landing pages. It includes responsive utilities, navigation, overlays, basic tables, and form controls. See the [Forma website template](/guide/website/forma/) for a 15-page example with a carousel, project gallery and contact form. [Pip & Play](/guide/website/pip-and-play/) uses Lite for a play centre with a timetable, age filters and an enquiry form.
+
+<EditionInstall edition="lite" showCatalog />
+
+### Use marketing blocks with Lite
+
+On a [marketing block page](/blocks/hero/), select **View Code** to copy the HTML and **Lite CSS**. Add the CSS after the Lite stylesheet once per site. It covers all 16 marketing blocks and their icons. For the [Team carousel](/blocks/team/), also copy the **Lite JS** tab and load it after the markup.
+
+For self-hosting, the same copyable assets are available as `dist/blocks/marketing.css` and `dist/blocks/team.js` in the full ZIP.
+
+## Self-hosting
+
+Download the <a href={catalog.bundle}>full ZIP</a> and copy its `dist/` directory to your server. Reference your chosen files at that location. Use the matching RTL CSS for a right-to-left page. Each edition shares its JS between directions.
+
+The archive includes component and block markup. Replace sample destinations and images with your own and connect forms to your own endpoints. Preview-only confirmations run in the documentation. Use unique versioned URLs for long-lived caches. To install this same release from npm, run <code>npm install --save-exact strapcn@{catalog.version}</code>.
+
+For example, put `index.html` next to `dist/` in the extracted folder. This page uses Full. For RTL, set `dir="rtl"` and the appropriate language on `<html>` and change the stylesheet to `strapcn.rtl.min.css`.
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My first component</title>
+    <link rel="stylesheet" href="./dist/strapcn.min.css" />
+    <script defer src="./dist/strapcn.min.js"></script>
+  </head>
+  <body>
+    <button type="button" class="btn-solid theme-primary" data-bs-toggle="button" aria-pressed="false">Pin</button>
+  </body>
+</html>
+```

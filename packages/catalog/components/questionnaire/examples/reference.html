@@ -1,0 +1,197 @@
+<form
+  class="strapcn-questionnaire mx-auto"
+  id="questionnaire-example"
+  data-strapcn-questionnaire
+  data-strapcn-shortcuts="letters"
+  style="max-width: 28rem"
+>
+  <div
+    class="strapcn-questionnaire-progress"
+    data-strapcn-questionnaire-progress
+    role="progressbar"
+    aria-label="Questionnaire progress"
+    aria-live="polite"
+    aria-valuemin="1"
+    hidden
+  ></div>
+  <fieldset
+    class="strapcn-questionnaire-item"
+    data-strapcn-question
+    data-strapcn-required
+    aria-describedby="questionnaire-direction-description"
+  >
+    <legend class="strapcn-questionnaire-title">What should the team work on next?</legend>
+    <p class="strapcn-questionnaire-description" id="questionnaire-direction-description">
+      Choose one direction or describe another task.
+    </p>
+    <div class="strapcn-questionnaire-choices">
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice>
+        <input type="radio" name="direction" value="timeline" />
+        <span class="strapcn-questionnaire-indicator" aria-hidden="true"></span>
+        <span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Activity timeline</span
+          ><span class="strapcn-questionnaire-choice-description">Show work and its results in one place.</span></span
+        >
+        <span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true">A</span>
+      </label>
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice>
+        <input type="radio" name="direction" value="approvals" />
+        <span class="strapcn-questionnaire-indicator" aria-hidden="true"></span>
+        <span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Approval checkpoints</span
+          ><span class="strapcn-questionnaire-choice-description">Pause for a decision when it is needed.</span></span
+        >
+        <span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true">B</span>
+      </label>
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice>
+        <input type="radio" name="direction" value="handoffs" />
+        <span class="strapcn-questionnaire-indicator" aria-hidden="true"></span>
+        <span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Team handoffs</span
+          ><span class="strapcn-questionnaire-choice-description"
+            >Make assignments and outcomes easier to follow.</span
+          ></span
+        >
+        <span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true">C</span>
+      </label>
+      <input
+        class="strapcn-questionnaire-input"
+        data-strapcn-questionnaire-input
+        type="text"
+        name="direction"
+        aria-label="Another task"
+        placeholder="Describe another task…"
+      />
+    </div>
+    <p
+      class="strapcn-questionnaire-error"
+      id="questionnaire-direction-error"
+      data-strapcn-questionnaire-error
+      role="alert"
+      hidden
+    ></p>
+  </fieldset>
+  <fieldset
+    class="strapcn-questionnaire-item"
+    data-strapcn-question
+    aria-describedby="questionnaire-updates-description"
+  >
+    <legend class="strapcn-questionnaire-title">What should updates include?</legend>
+    <p class="strapcn-questionnaire-description" id="questionnaire-updates-description">
+      Select any details, or skip this question.
+    </p>
+    <div class="strapcn-questionnaire-choices">
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="checkbox" name="updates" value="progress" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Progress</span></span
+        ><span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true"
+          >A</span
+        ></label
+      >
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="checkbox" name="updates" value="decisions" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Decisions</span></span
+        ><span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true"
+          >B</span
+        ></label
+      >
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="checkbox" name="updates" value="risks" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Risks</span></span
+        ><span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true"
+          >C</span
+        ></label
+      >
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="checkbox" name="updates" value="next" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Next steps</span></span
+        ><span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true"
+          >D</span
+        ></label
+      >
+    </div>
+    <p
+      class="strapcn-questionnaire-error"
+      id="questionnaire-updates-error"
+      data-strapcn-questionnaire-error
+      role="alert"
+      hidden
+    ></p>
+  </fieldset>
+  <fieldset
+    class="strapcn-questionnaire-item"
+    data-strapcn-question
+    data-strapcn-required
+    aria-describedby="questionnaire-start-description"
+  >
+    <legend class="strapcn-questionnaire-title">When should work begin?</legend>
+    <p class="strapcn-questionnaire-description" id="questionnaire-start-description">Choose the best time to start.</p>
+    <div class="strapcn-questionnaire-choices">
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="radio" name="start" value="now" required /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Start now</span></span
+        ><span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true"
+          >A</span
+        ></label
+      >
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="radio" name="start" value="next-cycle" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Next development cycle</span></span
+        ><span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true"
+          >B</span
+        ></label
+      >
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="radio" name="start" value="backlog" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Add it to the backlog</span></span
+        ><span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true"
+          >C</span
+        ></label
+      >
+    </div>
+    <p
+      class="strapcn-questionnaire-error"
+      id="questionnaire-start-error"
+      data-strapcn-questionnaire-error
+      role="alert"
+      hidden
+    ></p>
+  </fieldset>
+  <div class="strapcn-questionnaire-actions">
+    <button class="btn-outline theme-secondary" type="button" data-strapcn-questionnaire-previous hidden>
+      Previous
+    </button>
+    <button class="btn-text theme-secondary" type="button" data-strapcn-questionnaire-skip hidden>Skip</button>
+    <button class="btn-solid theme-primary" type="button" data-strapcn-questionnaire-next hidden>Next</button>
+    <button class="btn-solid theme-primary" type="submit" data-strapcn-questionnaire-submit>Save plan</button>
+  </div>
+  <output class="strapcn-questionnaire-description" role="status"></output>
+</form>

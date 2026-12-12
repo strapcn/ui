@@ -1,0 +1,51 @@
+<div
+  id="bubble-popover-example"
+  class="chat-bubble-group"
+  style="
+    width: 24rem;
+    max-width: 100%;
+    gap: 1rem;
+    padding-block: 3rem;
+    --bs-chat-bubble-primary-bg: light-dark(#1447e6, #193cb8);
+    --bs-chat-bubble-primary-fg: #eff6ff;
+  "
+>
+  <div class="chat-bubble" data-align="end"><div class="chat-bubble-content">Run the build script.</div></div>
+  <div class="chat-bubble" data-variant="destructive">
+    <div class="chat-bubble-content">Failed to run the command.</div>
+    <div class="chat-bubble-reactions">
+      <button
+        class="btn-text theme-secondary btn-icon btn-xs rounded-pill"
+        type="button"
+        aria-label="Show error details"
+        data-bs-toggle="interactive-popover"
+        data-bs-placement="bottom"
+        data-bs-target="#bubble-error-details"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4M12 8h.01"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div
+    id="bubble-error-details"
+    class="popover popover-interactive bubble-detail-popover"
+    popover="manual"
+    role="dialog"
+    aria-labelledby="bubble-error-title"
+    aria-describedby="bubble-error-description"
+  >
+    <h2 class="popover-header" id="bubble-error-title">Command failed with exit code 1</h2>
+    <p class="popover-body" id="bubble-error-description">ENOENT: no such file or directory, open bun.lock</p>
+  </div>
+</div>

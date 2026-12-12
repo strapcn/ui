@@ -1,0 +1,156 @@
+{
+  "name": "avatar",
+  "type": "component",
+  "title": "Avatar",
+  "description": "Represent a person or team with an image, initials fallback, status badge and group.",
+  "categories": ["data-display"],
+  "requirements": ["strapcn base CSS", "strapcn base JavaScript for image fallback"],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "meta": {
+    "docs": "/components/avatar",
+    "previewHeight": 440,
+    "order": 2
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "reference",
+      "title": "Reference",
+      "html": "examples/reference.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "badge",
+      "title": "Badge",
+      "html": "examples/badge.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "badge-with-icon",
+      "title": "Badge with Icon",
+      "html": "examples/badge-with-icon.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "avatar-group",
+      "title": "Avatar Group",
+      "html": "examples/avatar-group.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "avatar-group-count",
+      "title": "Avatar Group Count",
+      "html": "examples/avatar-group-count.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "avatar-group-with-icon",
+      "title": "Avatar Group with Icon",
+      "html": "examples/avatar-group-with-icon.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "sizes",
+      "title": "Sizes",
+      "html": "examples/sizes.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "dropdown",
+      "title": "Dropdown",
+      "html": "examples/dropdown.html",
+      "css": "examples/dropdown.css",
+      "js": "examples/dropdown.js",
+      "preview": {
+        "height": 360,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js"
+    },
+    {
+      "id": "bootstrap-features",
+      "title": "Bootstrap features",
+      "html": "examples/bootstrap-features.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    },
+    {
+      "id": "dynamic-images",
+      "title": "Dynamic images",
+      "html": "examples/dynamic-images.html",
+      "preview": {
+        "height": 288,
+        "align": "center"
+      }
+    }
+  ],
+  "runtime": {
+    "edition": "lite",
+    "shadcn": "avatar",
+    "bootstrap": ["avatar"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 550
+          }
+        ]
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "global": "Avatar",
+        "selector": "[data-strapcn-avatar]",
+        "refresh": "update"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "images, initials, status badges and groups."
+  }
+}

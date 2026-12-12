@@ -1,0 +1,93 @@
+{
+  "name": "menubar",
+  "type": "component",
+  "title": "Menubar",
+  "description": "Compose a horizontal row of native menus with real keyboard behavior.",
+  "categories": ["layout"],
+  "requirements": ["strapcn base CSS", "strapcn base JavaScript"],
+  "meta": {
+    "docs": "/components/menubar",
+    "order": 52
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html",
+      "preview": {
+        "height": 400,
+        "align": "center"
+      }
+    },
+    {
+      "id": "checkboxes-and-radio",
+      "title": "Checkboxes and radio",
+      "html": "examples/checkboxes-and-radio.html",
+      "preview": {
+        "height": 400,
+        "align": "center"
+      }
+    },
+    {
+      "id": "submenu",
+      "title": "Submenu",
+      "html": "examples/submenu.html",
+      "preview": {
+        "height": 400,
+        "align": "center"
+      }
+    },
+    {
+      "id": "icons",
+      "title": "Icons",
+      "html": "examples/icons.html",
+      "preview": {
+        "height": 400,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 400,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "requires": ["components/menu"],
+    "shadcn": "menubar",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "overlays",
+            "order": 340
+          }
+        ]
+      }
+    ],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "export": "initializeMenubar",
+        "selector": "[data-strapcn-menubar]"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "a horizontal row of native menus."
+  }
+}

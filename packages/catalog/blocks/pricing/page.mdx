@@ -1,0 +1,46 @@
+---
+title: 'Pricing'
+description: 'Compare plans, features and prices.'
+editUrl: false
+tableOfContents: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+A pricing block has one job: make the difference between plans obvious without turning the page into a spreadsheet. The examples below use thin borders, one emphasized tier and sentence-case copy, so the decision stays calm even when a plan includes a long feature list.
+
+Prices, seat limits and feature names are sample content for Acme, an AI workspace for product teams. Replace them with your real offer, and keep the billing terms next to the action so nobody has to guess what they are agreeing to.
+
+## Examples
+
+### Three plans with the middle tier emphasized
+
+The recommended plan is marked with a slightly heavier border and a text label rather than a colored fill. Each card is a flex column, so the actions line up even when the feature lists differ in length.
+
+<Example name="pricing" id="three-plans-with-the-middle-tier-emphasized" />
+
+### Monthly and annual billing side by side
+
+When a single plan carries both billing periods, show them as two cards and let the copy explain the difference. The annual card takes the emphasis because it is the option you want people to see first.
+
+<Example name="pricing" id="monthly-and-annual-billing-side-by-side" />
+
+### Feature comparison table
+
+For buyers who need detail, a comparison table keeps every difference in one place. The table sits in a bordered card and scrolls on its own at narrow widths instead of pushing the page sideways.
+
+<Example name="pricing" id="feature-comparison-table" />
+
+## Composition
+
+Place the plan grid on `.mk-section` and keep one `.mk-card` per plan, with `.mk-card-pad` for spacing. The recommended plan takes `.border-2` and a `.mk-eyebrow` label instead of a colored fill, so the emphasis survives both color modes. Make each card a `d-flex flex-column` and keep the action near the top of the card when the feature lists differ in length.
+
+Prices read better as one paragraph: the amount, the period and the unit together. Keep the billing note below the grid rather than repeating it inside every card, and point links at your own checkout or sales page.
+
+## Accessibility
+
+- Give each block one `h2` and use `h3` for plan names, so the outline matches the visual grouping.
+- Keep the billing period in text; do not rely on a toggle that hides the actual amount.
+- Give every action an accessible name that includes the plan, for example `Choose example Pro plan`, so a list of links stays understandable out of context.
+- Do not signal the recommended plan with border weight alone. The text label makes the same point.
+- Use `<th scope="col">` and `<th scope="row">` in the comparison table, give the table a caption, and add hidden text for icon-only cells.

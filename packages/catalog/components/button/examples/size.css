@@ -1,0 +1,11 @@
+.button-size-examples {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+}
+@media (min-width: 40rem) {
+  .button-size-examples {
+    flex-direction: row;
+  }
+}

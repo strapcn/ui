@@ -1,0 +1,16 @@
+---
+import { BookOpen } from 'lucide-static';
+import logo from '../../assets/logo.svg';
+import '../../styles/tools.css';
+
+const { docs, title, class: className } = Astro.props;
+---
+
+<nav class:list={['tool-nav', className]} aria-label="Main navigation">
+  <a class="tool-brand" href="/" aria-label="Home" title="strapcn home">
+    <img src={logo.src} width="32" height="32" alt="" /><span>strapcn</span>
+  </a>
+  <a class="tool-docs" href={docs} aria-label="Docs" title={title}>
+    <span aria-hidden="true" set:html={BookOpen} /><span>Docs</span>
+  </a>
+</nav>

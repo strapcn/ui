@@ -1,0 +1,36 @@
+---
+title: Oliva website template
+description: Build a restaurant website with a seasonal menu, private dining estimates, reservations, visitor information and a printable recipe book.
+---
+
+import WebsitePreview from '../../../../components/home/WebsitePreview.astro';
+
+Oliva is a neighbourhood trattoria website built with [strapcn Lite](/guide/cdn/#lite). It brings the menu, kitchen story, private dining, visiting information and a seasonal recipe book together.
+
+[Open Oliva](/preview/website/oliva/) · [Download the standalone ZIP](/downloads/strapcn-website-oliva.zip)
+
+<WebsitePreview slug="oliva" />
+
+## Plan a meal
+
+Filter the [food menu](/preview/website/oliva/menu/) by service and dietary preference. Save dishes with the heart beside their names, check the total and download a list. The [drinks list](/preview/website/oliva/drinks/) includes wine pairings and alcohol-free choices.
+
+Choose a sharing menu in [Private dining](/preview/website/oliva/dining/), adjust the guest count and add drinks. The estimate and selections carry into the table request. [Visit](/preview/website/oliva/visit/) shows the next seven days of service, directions, access and a downloadable contact card.
+
+## Cook at home
+
+The [recipe book](/preview/website/oliva/recipes/) is Oliva’s blog. Search six articles by ingredient, season and cooking time. Try [Spring pea risotto](/preview/website/oliva/recipes/risotto/), change the number of servings, save the shopping list, check off the method and print a kitchen copy.
+
+## Take reservations
+
+The [static form](/preview/website/oliva/reserve/) checks service times and party size, then prepares a request for the visitor to review and send by email.
+
+For direct submissions, extract the ZIP and run `node server.mjs` with Node.js 24 or newer. Visit `http://127.0.0.1:8080/`, send a test request and save its private link. Run `node server.mjs list` in another terminal. Staff confirm requests against capacity, and guests can check or cancel using their link. Follow up with guests by email. The included README explains capacity settings, staff commands and private SQLite storage.
+
+## Customise the site
+
+Replace the example venue, contact details, hours, menus, pricing, generated photos and access information before publishing. Edit `restaurant.mjs`, `menu.mjs` and `recipes.mjs` and run `node build.mjs` in the extracted directory. The HTML pages work offline with their original assets and folders.
+
+Open [Oliva in the theme designer](/theme-designer/?template=website/oliva), try both colour modes and export CSS. Load the stylesheet after `website.css`.
+
+From the [repository source](https://github.com/strapcn/ui/tree/main/examples/website/oliva), run `bun run generate` to rebuild the site and ZIP.

@@ -1,0 +1,858 @@
+<svg
+  aria-hidden="true"
+  style="position: absolute; width: 0; height: 0; overflow: hidden"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <symbol id="special-panel" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+    <path d="M9 3v18"></path>
+  </symbol>
+  <symbol id="special-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol>
+  <symbol id="special-folder" viewBox="0 0 24 24">
+    <path d="M3 19V5a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+  </symbol>
+  <symbol id="special-file" viewBox="0 0 24 24">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6"></path>
+  </symbol>
+  <symbol id="special-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="8"></circle>
+    <path d="m21 21-4.3-4.3"></path>
+  </symbol>
+  <symbol id="special-inbox" viewBox="0 0 24 24"><path d="M4 4h16l2 10v5H2v-5Zm-2 10h6l2 3h4l2-3h6"></path></symbol>
+  <symbol id="special-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Zm0 0L11 13"></path></symbol>
+  <symbol id="special-trash" viewBox="0 0 24 24">
+    <path d="M4 7h16M10 11v6m4-6v6M5 7l1 13h12l1-13M9 7V4h6v3"></path>
+  </symbol>
+  <symbol id="special-sliders" viewBox="0 0 24 24">
+    <path d="M4 7h9m4 0h3M4 17h3m4 0h9"></path>
+    <circle cx="15" cy="7" r="2"></circle>
+    <circle cx="9" cy="17" r="2"></circle>
+  </symbol>
+  <symbol id="special-file-text" viewBox="0 0 24 24">
+    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8m-8 4h8"></path>
+  </symbol>
+  <symbol id="special-link" viewBox="0 0 24 24">
+    <path
+      d="M10 13a5 5 0 0 0 7.1.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7M14 11a5 5 0 0 0-7.1-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"
+    ></path>
+  </symbol>
+  <symbol id="special-copy" viewBox="0 0 24 24">
+    <rect x="8" y="8" width="13" height="13" rx="2"></rect>
+    <path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path>
+  </symbol>
+  <symbol id="special-forward" viewBox="0 0 24 24"><path d="m15 4 5 5-5 5M20 9H9a5 5 0 0 0-5 5v5"></path></symbol>
+  <symbol id="special-undo" viewBox="0 0 24 24"><path d="m9 14-5-5 5-5M4 9h11a5 5 0 0 1 5 5v5"></path></symbol>
+  <symbol id="special-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 4 4 5-7"></path></symbol>
+  <symbol id="special-archive" viewBox="0 0 24 24">
+    <path d="M7 3h10M5 7h14M5 17h14M7 21h10"></path>
+    <rect x="3" y="7" width="18" height="10" rx="2"></rect>
+  </symbol>
+  <symbol id="special-bell" viewBox="0 0 24 24">
+    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"></path>
+  </symbol>
+  <symbol id="special-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-7 7 7-7 7 7"></path></symbol>
+  <symbol id="special-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m-7-7 7 7 7-7"></path></symbol>
+  <symbol id="special-sparkles" viewBox="0 0 24 24">
+    <path
+      d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9ZM19 14l.8 2.2L22 17l-2.2.8L19 20l-.8-2.2L16 17l2.2-.8Z"
+    ></path>
+  </symbol>
+  <symbol id="special-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3Zm6 10v-6h6v6"></path></symbol>
+  <symbol id="special-command" viewBox="0 0 24 24">
+    <path d="M18 8a3 3 0 1 0-3-3v14a3 3 0 1 0 3-3H5a3 3 0 1 0 3 3V5a3 3 0 1 0-3 3Z"></path>
+  </symbol>
+  <symbol id="special-star" viewBox="0 0 24 24">
+    <path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"></path>
+  </symbol>
+  <symbol id="special-calendar-icon" viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+    <path d="M16 3v4M8 3v4M3 10h18"></path>
+  </symbol>
+  <symbol id="special-blocks" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+  </symbol>
+  <symbol id="special-help" viewBox="0 0 24 24">
+    <path d="M12 18h.01M9.1 9a3 3 0 1 1 5.8 1c-.5 1-2.9 1.6-2.9 3"></path>
+    <circle cx="12" cy="12" r="10"></circle>
+  </symbol>
+</svg>
+<div class="special-block special-block--15" data-special-block data-variant="15">
+  <dialog class="special-nav" id="special-nav" aria-labelledby="special-nav-title" tabindex="-1" open>
+    <h2 class="special-sr" id="special-nav-title">Workspace navigation</h2>
+    <button class="special-sr special-close" type="button" data-special-close>Close navigation</button>
+    <div class="special-workspace-header">
+      <div class="special-menu-wrap">
+        <button
+          class="special-workspace-team"
+          type="button"
+          data-bs-toggle="menu"
+          data-bs-placement="bottom-start"
+          aria-label="Select workspace"
+          aria-expanded="false"
+        >
+          <span class="special-mini-logo"
+            ><svg class="special-icon" aria-hidden="true"><use href="#special-command"></use></svg></span
+          ><strong data-special-team>Acme Inc</strong><span aria-hidden="true">⌄</span>
+        </button>
+        <div class="menu special-menu" aria-label="Teams">
+          <button type="button" class="menu-item" data-special-team-choice="Acme Inc">Acme Inc</button
+          ><button type="button" class="menu-item" data-special-team-choice="Acme Corp.">Acme Corp.</button
+          ><button type="button" class="menu-item" data-special-team-choice="Evil Corp.">Evil Corp.</button>
+        </div>
+      </div>
+      <nav aria-label="Main">
+        <a class="special-row" href="?page=search" data-special-page="Search"
+          ><svg class="special-icon" aria-hidden="true"><use href="#special-search"></use></svg>Search</a
+        ><a class="special-row" href="?page=ask-ai" data-special-page="Ask AI"
+          ><svg class="special-icon" aria-hidden="true"><use href="#special-sparkles"></use></svg>Ask AI</a
+        ><a class="special-row is-active" href="?page=home" data-special-page="Home"
+          ><svg class="special-icon" aria-hidden="true"><use href="#special-home"></use></svg>Home</a
+        ><a class="special-row" href="?page=inbox" data-special-page="Inbox"
+          ><svg class="special-icon" aria-hidden="true"><use href="#special-inbox"></use></svg>Inbox</a
+        >
+      </nav>
+    </div>
+    <nav class="special-workspace-scroll" aria-label="Workspace pages">
+      <div class="special-workspace-group">
+        <div class="special-group-label">Favorites</div>
+        <div class="special-favorite special-menu-wrap">
+          <a
+            class="special-row"
+            href="?page=project-management-task-tracking"
+            data-special-page="Project Management &amp; Task Tracking"
+            ><span aria-hidden="true">📊</span
+            ><span class="special-truncate">Project Management &amp; Task Tracking</span></a
+          ><button
+            class="special-hover-action"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="right-start"
+            aria-label="More options for Project Management &amp; Task Tracking"
+            aria-expanded="false"
+          >
+            •••
+          </button>
+          <div class="menu special-menu">
+            <button type="button" class="menu-item" data-special-action="Open: Project Management &amp; Task Tracking">
+              Open</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Share: Project Management &amp; Task Tracking"
+            >
+              Share</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Remove from favorites: Project Management &amp; Task Tracking"
+            >
+              Remove from favorites
+            </button>
+          </div>
+        </div>
+        <div class="special-favorite special-menu-wrap">
+          <a
+            class="special-row"
+            href="?page=family-recipe-collection-meal-planning"
+            data-special-page="Family Recipe Collection &amp; Meal Planning"
+            ><span aria-hidden="true">🍳</span
+            ><span class="special-truncate">Family Recipe Collection &amp; Meal Planning</span></a
+          ><button
+            class="special-hover-action"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="right-start"
+            aria-label="More options for Family Recipe Collection &amp; Meal Planning"
+            aria-expanded="false"
+          >
+            •••
+          </button>
+          <div class="menu special-menu">
+            <button
+              type="button"
+              class="menu-item"
+              data-special-action="Open: Family Recipe Collection &amp; Meal Planning"
+            >
+              Open</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Share: Family Recipe Collection &amp; Meal Planning"
+            >
+              Share</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Remove from favorites: Family Recipe Collection &amp; Meal Planning"
+            >
+              Remove from favorites
+            </button>
+          </div>
+        </div>
+        <div class="special-favorite special-menu-wrap">
+          <a
+            class="special-row"
+            href="?page=fitness-tracker-workout-routines"
+            data-special-page="Fitness Tracker &amp; Workout Routines"
+            ><span aria-hidden="true">💪</span
+            ><span class="special-truncate">Fitness Tracker &amp; Workout Routines</span></a
+          ><button
+            class="special-hover-action"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="right-start"
+            aria-label="More options for Fitness Tracker &amp; Workout Routines"
+            aria-expanded="false"
+          >
+            •••
+          </button>
+          <div class="menu special-menu">
+            <button type="button" class="menu-item" data-special-action="Open: Fitness Tracker &amp; Workout Routines">
+              Open</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Share: Fitness Tracker &amp; Workout Routines"
+            >
+              Share</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Remove from favorites: Fitness Tracker &amp; Workout Routines"
+            >
+              Remove from favorites
+            </button>
+          </div>
+        </div>
+        <div class="special-favorite special-menu-wrap">
+          <a class="special-row" href="?page=book-notes-reading-list" data-special-page="Book Notes &amp; Reading List"
+            ><span aria-hidden="true">📚</span><span class="special-truncate">Book Notes &amp; Reading List</span></a
+          ><button
+            class="special-hover-action"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="right-start"
+            aria-label="More options for Book Notes &amp; Reading List"
+            aria-expanded="false"
+          >
+            •••
+          </button>
+          <div class="menu special-menu">
+            <button type="button" class="menu-item" data-special-action="Open: Book Notes &amp; Reading List">
+              Open</button
+            ><button type="button" class="menu-item" data-special-action="Share: Book Notes &amp; Reading List">
+              Share</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Remove from favorites: Book Notes &amp; Reading List"
+            >
+              Remove from favorites
+            </button>
+          </div>
+        </div>
+        <div class="special-favorite special-menu-wrap">
+          <a
+            class="special-row"
+            href="?page=sustainable-gardening-tips-plant-care"
+            data-special-page="Sustainable Gardening Tips &amp; Plant Care"
+            ><span aria-hidden="true">🌱</span
+            ><span class="special-truncate">Sustainable Gardening Tips &amp; Plant Care</span></a
+          ><button
+            class="special-hover-action"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="right-start"
+            aria-label="More options for Sustainable Gardening Tips &amp; Plant Care"
+            aria-expanded="false"
+          >
+            •••
+          </button>
+          <div class="menu special-menu">
+            <button
+              type="button"
+              class="menu-item"
+              data-special-action="Open: Sustainable Gardening Tips &amp; Plant Care"
+            >
+              Open</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Share: Sustainable Gardening Tips &amp; Plant Care"
+            >
+              Share</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Remove from favorites: Sustainable Gardening Tips &amp; Plant Care"
+            >
+              Remove from favorites
+            </button>
+          </div>
+        </div>
+        <div class="special-favorite special-menu-wrap">
+          <a
+            class="special-row"
+            href="?page=language-learning-progress-resources"
+            data-special-page="Language Learning Progress &amp; Resources"
+            ><span aria-hidden="true">🗣️</span
+            ><span class="special-truncate">Language Learning Progress &amp; Resources</span></a
+          ><button
+            class="special-hover-action"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="right-start"
+            aria-label="More options for Language Learning Progress &amp; Resources"
+            aria-expanded="false"
+          >
+            •••
+          </button>
+          <div class="menu special-menu">
+            <button
+              type="button"
+              class="menu-item"
+              data-special-action="Open: Language Learning Progress &amp; Resources"
+            >
+              Open</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Share: Language Learning Progress &amp; Resources"
+            >
+              Share</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Remove from favorites: Language Learning Progress &amp; Resources"
+            >
+              Remove from favorites
+            </button>
+          </div>
+        </div>
+        <div class="special-favorite special-menu-wrap">
+          <a
+            class="special-row"
+            href="?page=home-renovation-ideas-budget-tracker"
+            data-special-page="Home Renovation Ideas &amp; Budget Tracker"
+            ><span aria-hidden="true">🏠</span
+            ><span class="special-truncate">Home Renovation Ideas &amp; Budget Tracker</span></a
+          ><button
+            class="special-hover-action"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="right-start"
+            aria-label="More options for Home Renovation Ideas &amp; Budget Tracker"
+            aria-expanded="false"
+          >
+            •••
+          </button>
+          <div class="menu special-menu">
+            <button
+              type="button"
+              class="menu-item"
+              data-special-action="Open: Home Renovation Ideas &amp; Budget Tracker"
+            >
+              Open</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Share: Home Renovation Ideas &amp; Budget Tracker"
+            >
+              Share</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Remove from favorites: Home Renovation Ideas &amp; Budget Tracker"
+            >
+              Remove from favorites
+            </button>
+          </div>
+        </div>
+        <div class="special-favorite special-menu-wrap">
+          <a
+            class="special-row"
+            href="?page=personal-finance-investment-portfolio"
+            data-special-page="Personal Finance &amp; Investment Portfolio"
+            ><span aria-hidden="true">💰</span
+            ><span class="special-truncate">Personal Finance &amp; Investment Portfolio</span></a
+          ><button
+            class="special-hover-action"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="right-start"
+            aria-label="More options for Personal Finance &amp; Investment Portfolio"
+            aria-expanded="false"
+          >
+            •••
+          </button>
+          <div class="menu special-menu">
+            <button
+              type="button"
+              class="menu-item"
+              data-special-action="Open: Personal Finance &amp; Investment Portfolio"
+            >
+              Open</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Share: Personal Finance &amp; Investment Portfolio"
+            >
+              Share</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Remove from favorites: Personal Finance &amp; Investment Portfolio"
+            >
+              Remove from favorites
+            </button>
+          </div>
+        </div>
+        <div class="special-favorite special-menu-wrap">
+          <a
+            class="special-row"
+            href="?page=movie-tv-show-watchlist-with-reviews"
+            data-special-page="Movie &amp; TV Show Watchlist with Reviews"
+            ><span aria-hidden="true">🎬</span
+            ><span class="special-truncate">Movie &amp; TV Show Watchlist with Reviews</span></a
+          ><button
+            class="special-hover-action"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="right-start"
+            aria-label="More options for Movie &amp; TV Show Watchlist with Reviews"
+            aria-expanded="false"
+          >
+            •••
+          </button>
+          <div class="menu special-menu">
+            <button
+              type="button"
+              class="menu-item"
+              data-special-action="Open: Movie &amp; TV Show Watchlist with Reviews"
+            >
+              Open</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Share: Movie &amp; TV Show Watchlist with Reviews"
+            >
+              Share</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Remove from favorites: Movie &amp; TV Show Watchlist with Reviews"
+            >
+              Remove from favorites
+            </button>
+          </div>
+        </div>
+        <div class="special-favorite special-menu-wrap">
+          <a
+            class="special-row"
+            href="?page=daily-habit-tracker-goal-setting"
+            data-special-page="Daily Habit Tracker &amp; Goal Setting"
+            ><span aria-hidden="true">✅</span
+            ><span class="special-truncate">Daily Habit Tracker &amp; Goal Setting</span></a
+          ><button
+            class="special-hover-action"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="right-start"
+            aria-label="More options for Daily Habit Tracker &amp; Goal Setting"
+            aria-expanded="false"
+          >
+            •••
+          </button>
+          <div class="menu special-menu">
+            <button type="button" class="menu-item" data-special-action="Open: Daily Habit Tracker &amp; Goal Setting">
+              Open</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Share: Daily Habit Tracker &amp; Goal Setting"
+            >
+              Share</button
+            ><button
+              type="button"
+              class="menu-item"
+              data-special-action="Remove from favorites: Daily Habit Tracker &amp; Goal Setting"
+            >
+              Remove from favorites
+            </button>
+          </div>
+        </div>
+        <button class="special-row special-muted" type="button" data-special-action="More favorites">
+          •••&#x3000;More
+        </button>
+      </div>
+      <div class="special-workspace-group">
+        <div class="special-group-label">Workspaces</div>
+        <div class="special-workspace-item">
+          <a class="special-row" href="?page=personal-life-management" data-special-page="Personal Life Management"
+            ><span aria-hidden="true">🏠</span><span class="special-truncate">Personal Life Management</span></a
+          ><button
+            class="special-workspace-expand"
+            type="button"
+            aria-label="Toggle Personal Life Management"
+            aria-expanded="false"
+            aria-controls="special-workspace-0"
+            data-workspace-expand
+          >
+            <svg class="special-icon" aria-hidden="true"><use href="#special-chevron"></use></svg></button
+          ><button
+            class="special-workspace-add"
+            type="button"
+            aria-label="Add page to Personal Life Management"
+            data-special-action="Add page to Personal Life Management"
+          >
+            ＋
+          </button>
+          <ul id="special-workspace-0" class="special-workspace-sublist" hidden>
+            <li>
+              <a
+                class="special-row"
+                href="?page=daily-journal-reflection"
+                data-special-page="Daily Journal &amp; Reflection"
+                >📄 <span class="special-truncate">Daily Journal &amp; Reflection</span></a
+              >
+            </li>
+            <li>
+              <a
+                class="special-row"
+                href="?page=health-wellness-tracker"
+                data-special-page="Health &amp; Wellness Tracker"
+                >📄 <span class="special-truncate">Health &amp; Wellness Tracker</span></a
+              >
+            </li>
+            <li>
+              <a
+                class="special-row"
+                href="?page=personal-growth-learning-goals"
+                data-special-page="Personal Growth &amp; Learning Goals"
+                >📄 <span class="special-truncate">Personal Growth &amp; Learning Goals</span></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="special-workspace-item">
+          <a class="special-row" href="?page=professional-development" data-special-page="Professional Development"
+            ><span aria-hidden="true">💼</span><span class="special-truncate">Professional Development</span></a
+          ><button
+            class="special-workspace-expand"
+            type="button"
+            aria-label="Toggle Professional Development"
+            aria-expanded="false"
+            aria-controls="special-workspace-1"
+            data-workspace-expand
+          >
+            <svg class="special-icon" aria-hidden="true"><use href="#special-chevron"></use></svg></button
+          ><button
+            class="special-workspace-add"
+            type="button"
+            aria-label="Add page to Professional Development"
+            data-special-action="Add page to Professional Development"
+          >
+            ＋
+          </button>
+          <ul id="special-workspace-1" class="special-workspace-sublist" hidden>
+            <li>
+              <a
+                class="special-row"
+                href="?page=career-objectives-milestones"
+                data-special-page="Career Objectives &amp; Milestones"
+                >📄 <span class="special-truncate">Career Objectives &amp; Milestones</span></a
+              >
+            </li>
+            <li>
+              <a
+                class="special-row"
+                href="?page=skill-acquisition-training-log"
+                data-special-page="Skill Acquisition &amp; Training Log"
+                >📄 <span class="special-truncate">Skill Acquisition &amp; Training Log</span></a
+              >
+            </li>
+            <li>
+              <a
+                class="special-row"
+                href="?page=networking-contacts-events"
+                data-special-page="Networking Contacts &amp; Events"
+                >📄 <span class="special-truncate">Networking Contacts &amp; Events</span></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="special-workspace-item">
+          <a class="special-row" href="?page=creative-projects" data-special-page="Creative Projects"
+            ><span aria-hidden="true">🎨</span><span class="special-truncate">Creative Projects</span></a
+          ><button
+            class="special-workspace-expand"
+            type="button"
+            aria-label="Toggle Creative Projects"
+            aria-expanded="false"
+            aria-controls="special-workspace-2"
+            data-workspace-expand
+          >
+            <svg class="special-icon" aria-hidden="true"><use href="#special-chevron"></use></svg></button
+          ><button
+            class="special-workspace-add"
+            type="button"
+            aria-label="Add page to Creative Projects"
+            data-special-action="Add page to Creative Projects"
+          >
+            ＋
+          </button>
+          <ul id="special-workspace-2" class="special-workspace-sublist" hidden>
+            <li>
+              <a
+                class="special-row"
+                href="?page=writing-ideas-story-outlines"
+                data-special-page="Writing Ideas &amp; Story Outlines"
+                >📄 <span class="special-truncate">Writing Ideas &amp; Story Outlines</span></a
+              >
+            </li>
+            <li>
+              <a class="special-row" href="?page=art-design-portfolio" data-special-page="Art &amp; Design Portfolio"
+                >📄 <span class="special-truncate">Art &amp; Design Portfolio</span></a
+              >
+            </li>
+            <li>
+              <a
+                class="special-row"
+                href="?page=music-composition-practice-log"
+                data-special-page="Music Composition &amp; Practice Log"
+                >📄 <span class="special-truncate">Music Composition &amp; Practice Log</span></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="special-workspace-item">
+          <a class="special-row" href="?page=home-management" data-special-page="Home Management"
+            ><span aria-hidden="true">🏡</span><span class="special-truncate">Home Management</span></a
+          ><button
+            class="special-workspace-expand"
+            type="button"
+            aria-label="Toggle Home Management"
+            aria-expanded="false"
+            aria-controls="special-workspace-3"
+            data-workspace-expand
+          >
+            <svg class="special-icon" aria-hidden="true"><use href="#special-chevron"></use></svg></button
+          ><button
+            class="special-workspace-add"
+            type="button"
+            aria-label="Add page to Home Management"
+            data-special-action="Add page to Home Management"
+          >
+            ＋
+          </button>
+          <ul id="special-workspace-3" class="special-workspace-sublist" hidden>
+            <li>
+              <a
+                class="special-row"
+                href="?page=household-budget-expense-tracking"
+                data-special-page="Household Budget &amp; Expense Tracking"
+                >📄 <span class="special-truncate">Household Budget &amp; Expense Tracking</span></a
+              >
+            </li>
+            <li>
+              <a
+                class="special-row"
+                href="?page=home-maintenance-schedule-tasks"
+                data-special-page="Home Maintenance Schedule &amp; Tasks"
+                >📄 <span class="special-truncate">Home Maintenance Schedule &amp; Tasks</span></a
+              >
+            </li>
+            <li>
+              <a
+                class="special-row"
+                href="?page=family-calendar-event-planning"
+                data-special-page="Family Calendar &amp; Event Planning"
+                >📄 <span class="special-truncate">Family Calendar &amp; Event Planning</span></a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="special-workspace-item">
+          <a class="special-row" href="?page=travel-adventure" data-special-page="Travel &amp; Adventure"
+            ><span aria-hidden="true">🧳</span><span class="special-truncate">Travel &amp; Adventure</span></a
+          ><button
+            class="special-workspace-expand"
+            type="button"
+            aria-label="Toggle Travel &amp; Adventure"
+            aria-expanded="false"
+            aria-controls="special-workspace-4"
+            data-workspace-expand
+          >
+            <svg class="special-icon" aria-hidden="true"><use href="#special-chevron"></use></svg></button
+          ><button
+            class="special-workspace-add"
+            type="button"
+            aria-label="Add page to Travel &amp; Adventure"
+            data-special-action="Add page to Travel &amp; Adventure"
+          >
+            ＋
+          </button>
+          <ul id="special-workspace-4" class="special-workspace-sublist" hidden>
+            <li>
+              <a
+                class="special-row"
+                href="?page=trip-planning-itineraries"
+                data-special-page="Trip Planning &amp; Itineraries"
+                >📄 <span class="special-truncate">Trip Planning &amp; Itineraries</span></a
+              >
+            </li>
+            <li>
+              <a
+                class="special-row"
+                href="?page=travel-bucket-list-inspiration"
+                data-special-page="Travel Bucket List &amp; Inspiration"
+                >📄 <span class="special-truncate">Travel Bucket List &amp; Inspiration</span></a
+              >
+            </li>
+            <li>
+              <a
+                class="special-row"
+                href="?page=travel-journal-photo-gallery"
+                data-special-page="Travel Journal &amp; Photo Gallery"
+                >📄 <span class="special-truncate">Travel Journal &amp; Photo Gallery</span></a
+              >
+            </li>
+          </ul>
+        </div>
+        <button class="special-row special-muted" type="button" data-special-action="More workspaces">
+          •••&#x3000;More
+        </button>
+      </div>
+      <div class="special-workspace-group special-secondary">
+        <a class="special-row" href="?page=calendar" data-special-page="Calendar"
+          ><svg class="special-icon" aria-hidden="true"><use href="#special-calendar-icon"></use></svg>Calendar</a
+        ><a class="special-row" href="?page=settings" data-special-page="Settings"
+          ><svg class="special-icon" aria-hidden="true"><use href="#special-sliders"></use></svg>Settings</a
+        ><a class="special-row" href="?page=templates" data-special-page="Templates"
+          ><svg class="special-icon" aria-hidden="true"><use href="#special-blocks"></use></svg>Templates</a
+        ><a class="special-row" href="?page=trash" data-special-page="Trash"
+          ><svg class="special-icon" aria-hidden="true"><use href="#special-trash"></use></svg>Trash</a
+        ><a class="special-row" href="?page=help" data-special-page="Help"
+          ><svg class="special-icon" aria-hidden="true"><use href="#special-help"></use></svg>Help</a
+        >
+      </div>
+    </nav>
+  </dialog>
+  <main class="special-main">
+    <button
+      class="strapcn-sidebar-rail"
+      type="button"
+      data-strapcn-sidebar-rail
+      tabindex="-1"
+      aria-label="Toggle sidebar from edge"
+      aria-controls="special-nav"
+      aria-expanded="true"
+    ></button>
+    <header class="special-topbar">
+      <button
+        type="button"
+        class="special-toggle"
+        data-special-toggle
+        aria-label="Toggle sidebar"
+        aria-controls="special-nav"
+        aria-expanded="true"
+      >
+        <svg class="special-icon" aria-hidden="true"><use href="#special-panel"></use></svg></button
+      ><span class="special-divider" aria-hidden="true"></span>
+      <nav class="special-breadcrumb" aria-label="Breadcrumb">
+        <span data-special-title aria-current="page">Project Management &amp; Task Tracking</span>
+      </nav>
+    </header>
+    <section class="special-content special-content--15">
+      <h1 class="special-sr" data-special-heading>Project Management &amp; Task Tracking</h1>
+      <div class="special-page-skeleton" aria-hidden="true">
+        <div></div>
+        <div></div>
+      </div>
+      <p class="special-status" role="status" data-special-status></p>
+    </section>
+  </main>
+  <aside class="special-right-calendar" aria-label="Calendar">
+    <div class="special-calendar-header special-menu-wrap">
+      <button
+        class="special-user"
+        type="button"
+        data-bs-toggle="menu"
+        data-bs-placement="right-start"
+        aria-label="User menu"
+        aria-expanded="false"
+      >
+        <span class="special-avatar"><img src="https://ui.shadcn.com/avatars/shadcn.jpg" alt="" /><span>CN</span></span
+        ><span><strong>shadcn</strong><small>m@example.com</small></span
+        ><span aria-hidden="true">⌃<br />⌄</span>
+      </button>
+      <div class="menu special-menu">
+        <button type="button" class="menu-item" data-special-action="Account">Account</button
+        ><button type="button" class="menu-item" data-special-action="Billing">Billing</button
+        ><button type="button" class="menu-item" data-special-action="Notifications">Notifications</button
+        ><button type="button" class="menu-item" data-special-action="Log out">Log out</button>
+      </div>
+    </div>
+    <div class="special-calendar-scroll">
+      <section class="special-calendar" aria-label="Choose a date">
+        <div class="special-calendar-toolbar">
+          <button type="button" aria-label="Previous month" data-calendar-prev>‹</button
+          ><strong id="special-calendar-month" data-calendar-month></strong
+          ><button type="button" aria-label="Next month" data-calendar-next>›</button>
+        </div>
+        <div
+          class="special-calendar-grid"
+          role="grid"
+          aria-labelledby="special-calendar-month"
+          data-calendar-grid
+        ></div>
+      </section>
+      <details class="special-calendar-group" open>
+        <summary class="special-row">
+          My Calendars<svg class="special-icon" aria-hidden="true"><use href="#special-chevron"></use></svg>
+        </summary>
+        <div>
+          <label class="special-row special-calendar-option"
+            ><input type="checkbox" checked data-calendar-filter />Personal</label
+          ><label class="special-row special-calendar-option"
+            ><input type="checkbox" checked data-calendar-filter />Work</label
+          ><label class="special-row special-calendar-option"
+            ><input type="checkbox" data-calendar-filter />Family</label
+          >
+        </div>
+      </details>
+      <details class="special-calendar-group">
+        <summary class="special-row">
+          Favorites<svg class="special-icon" aria-hidden="true"><use href="#special-chevron"></use></svg>
+        </summary>
+        <div>
+          <label class="special-row special-calendar-option"
+            ><input type="checkbox" checked data-calendar-filter />Holidays</label
+          ><label class="special-row special-calendar-option"
+            ><input type="checkbox" checked data-calendar-filter />Birthdays</label
+          >
+        </div>
+      </details>
+      <details class="special-calendar-group">
+        <summary class="special-row">
+          Other<svg class="special-icon" aria-hidden="true"><use href="#special-chevron"></use></svg>
+        </summary>
+        <div>
+          <label class="special-row special-calendar-option"
+            ><input type="checkbox" checked data-calendar-filter />Travel</label
+          ><label class="special-row special-calendar-option"
+            ><input type="checkbox" checked data-calendar-filter />Reminders</label
+          ><label class="special-row special-calendar-option"
+            ><input type="checkbox" data-calendar-filter />Deadlines</label
+          >
+        </div>
+      </details>
+    </div>
+    <div class="special-calendar-footer">
+      <button class="special-row" type="button" data-special-action="New calendar">＋&#x3000;New Calendar</button>
+    </div>
+  </aside>
+</div>

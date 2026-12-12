@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowRight, Blocks, BookOpen, Box, ChevronDown, LayoutTemplate, Palette } from 'lucide-static';
+import StarLink from './StarLink.astro';
+import admin from '../../assets/admin-hero/graphite-light.webp';
+import darkAdmin from '../../assets/admin-hero/graphite-dark.webp';
+import { featuredTemplates } from '../../../build/templates.mjs';
+import catalog from '../../data/catalog.json';
+
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/*-desktop-*.webp', { eager: true });
+const shot = (type: string, slug: string, mode: string) => type === 'Admin'
+  ? (mode === 'dark' ? darkAdmin : admin)
+  : shots[`../../assets/${slug}-desktop-${mode}.webp`].default;
+
+interface Props {
+  mobile?: boolean;
+}
+
+const { mobile = false } = Astro.props;
+const path = Astro.url.pathname;
+const sections = [
+  { label: 'Docs', href: '/guide/introduction/', active: path.startsWith('/guide/') || path.startsWith('/resources/'), icon: BookOpen },
+  { label: 'Components', href: '/components/', active: path.startsWith('/components/'), icon: Box },
+  { label: 'Blocks', href: '/blocks/', active: path.startsWith('/blocks/'), icon: Blocks }
+];
+
+---
+
+<nav class={mobile ? 'docs-mobile-links' : 'docs-topbar-links'} aria-label="Main navigation">
+  {sections.map(({ label, href, active, icon }) => (
+    <a href={href} aria-current={active ? 'page' : undefined}>
+      {mobile && <span aria-hidden="true" set:html={icon} />}{label}
+    </a>
+  ))}
+  {mobile ? (
+    !Astro.locals.starlightRoute.hasSidebar && <a href="/guide/templates/"><span aria-hidden="true" set:html={LayoutTemplate} />Templates</a>
+  ) : <details class="docs-templates">
+    <summary>
+      Templates<span class="docs-caret" aria-hidden="true" set:html={ChevronDown} />
+    </summary>
+    <div class="docs-templates-list">
+      {featuredTemplates.map(({ name, type, slug, source, pages, label }) => (
+        <a href={`/preview${source}`} aria-label={label}>
+          <span class="docs-template-shot">
+            <Image src={shot(type, slug, 'light')} width={448} alt="" loading="lazy" />
+            <Image src={shot(type, slug, 'dark')} width={448} alt="" loading="lazy" />
+          </span>
+          <span class="docs-template-title">{name}</span>
+          <small>{type} · {pages} pages</small>
+          <span class="docs-template-arrow" aria-hidden="true" set:html={ArrowRight} />
+        </a>
+      ))}
+      <a class="docs-all-templates" href="/guide/templates/">Browse all templates <span aria-hidden="true" set:html={ArrowRight} /></a>
+    </div>
+  </details>}
+  <a href="/theme-designer/">{mobile && <span aria-hidden="true" set:html={Palette} />}Designer</a>
+</nav>
+
+{mobile && (
+  <div class="docs-mobile-actions">
+    <a class="docs-mobile-version" href="/resources/changelog/">v{catalog.version} Beta</a>
+    <StarLink />
+  </div>
+)}

@@ -1,0 +1,82 @@
+---
+title: 'Test Results'
+description: 'Show a test run by the agent, with its suites and failures.'
+editUrl: false
+---
+
+import Example from '../../../components/catalog/Example.astro';
+
+Test Results is a test run by the agent. The summary line counts what passed and failed. Open it to see each suite, its tests, and the error for each failure.
+
+Test Results is built with [Trace](/components/trace) and [Code Block](/components/code-block). The run and each suite are collapsible rows; tests are lines inside them.
+
+## Usage
+
+Put the counts in the summary title and set `data-status="error"` when anything failed. Open the run and each failing test so the error is visible.
+
+<Example name="test-results" id="usage" />
+
+A skipped test is not a failure. Use a neutral icon and the word “Skipped” in the title; do not set `data-status="error"`.
+
+## Suites
+
+Group tests by file. Each suite is a collapsible line with a `Trace` of its tests. Open the suites that have a failure.
+
+<Example name="test-results" id="suites" />
+
+## Clean Run
+
+A run with no failures has no error status. Keep the counts in the title and a duration in the description; open the suites only when the reader wants the detail.
+
+<Example name="test-results" id="clean-run" />
+
+## AI SDK
+
+Run the tests as a tool and render its output. The tool states map the same way as in [Tool](/components/tool#states).
+
+- Count the tests and failures from the same result.
+- Set the run to `data-status="error"` when a test failed.
+- Open the run and the failing suites; leave clean suites closed.
+- Put each failure's message and stack in a small destructive code block.
+- Show skipped tests with a neutral icon and the word “Skipped”.
+- Keep the test name in the title and the file name in the suite line.
+
+## Accessibility
+
+- The run and each suite are native `details` elements with expanded state and keyboard behavior.
+- The summary counts are the accessible name, so the result is readable without opening anything.
+- Failure and skipped states are written in the title, not only shown with color or icons.
+- A test without an error is plain text; a test with an error is a disclosure.
+- The error output is a focusable `pre`, so it can be scrolled by keyboard.
+- The shimmer stops under reduced motion and forced colors.
+
+## Composition
+
+```text
+Test Results
+└── Trace
+    └── details.strapcn-trace-entry (run)
+        ├── summary.strapcn-trace-trigger
+        │   └── TraceLine
+        └── TraceContent
+            └── Trace
+                └── details.strapcn-trace-entry (suite)
+                    ├── summary.strapcn-trace-trigger
+                    └── TraceContent
+                        └── Trace
+                            ├── TraceLine (passed or skipped)
+                            └── details.strapcn-trace-entry (failed test)
+                                └── CodeBlock
+```
+
+| Part                         | Contract                                                         |
+| ---------------------------- | ---------------------------------------------------------------- |
+| `.strapcn-trace`             | The run, its suites and the tests inside each suite.             |
+| `.strapcn-trace-entry`       | Native `details` for the run, a suite or a failed test.          |
+| `.strapcn-trace-trigger`     | The `summary` that owns the expanded state.                      |
+| `.strapcn-trace-line`        | A run, suite or test. `data-status="error"` marks a failure.     |
+| `.strapcn-trace-title`       | Counts on the run, the file on a suite, the test name on a test. |
+| `.strapcn-trace-description` | A test count or duration.                                        |
+| `.strapcn-trace-content`     | The nested suites, the tests, or a failure's output.             |
+
+For the full contracts, see [Trace](/components/trace) and [Code Block](/components/code-block).

@@ -1,0 +1,73 @@
+<div class="contains-inline">
+  <nav class="navbar md:navbar-expand bg-body px-3 px-lg-4" aria-label="Acme product navigation">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2 me-7" href="/">
+        <img src="/assets/images/logo.svg" alt="" width="28" height="28" aria-hidden="true" />
+        <span class="fw-semibold">Acme</span>
+      </a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="drawer"
+        data-bs-target="#docs-section-nav-2-navbarNav"
+        aria-controls="docs-section-nav-2-navbarNav"
+        aria-label="Open product navigation"
+      >
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog
+        class="drawer drawer-end"
+        id="docs-section-nav-2-navbarNav"
+        aria-labelledby="docs-section-nav-2-navbarNavTitle"
+      >
+        <div class="drawer-header">
+          <h2 class="drawer-title" id="docs-section-nav-2-navbarNavTitle">Product navigation</h2>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="drawer"
+            aria-label="Close product navigation"
+          ></button>
+        </div>
+        <div class="drawer-body mt-5 md:mt-0">
+          <ul class="navbar-nav me-auto nav">
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="/">Overview</a></li>
+            <li class="nav-item"><a class="nav-link" href="/blocks/features">Features</a></li>
+            <li class="nav-item"><a class="nav-link" href="/blocks/pricing">Pricing</a></li>
+            <li class="nav-item"><a class="nav-link" href="/blocks/portfolio">Customers</a></li>
+            <li class="nav-item">
+              <button
+                class="nav-link"
+                type="button"
+                data-bs-toggle="menu"
+                id="docs-section-nav-2-navbarDropdown"
+                aria-expanded="false"
+              >
+                Company<span class="nav-caret" aria-hidden="true"></span>
+              </button>
+              <div class="menu" aria-labelledby="docs-section-nav-2-navbarDropdown">
+                <a class="menu-item" href="/blocks/about-us">About Acme</a>
+                <a class="menu-item" href="/blocks/?source=navbar&amp;topic=careers">Careers</a>
+                <a class="menu-item" href="/blocks/contact">Contact</a>
+              </div>
+            </li>
+          </ul>
+          <div class="d-flex flex-column gap-2 mt-4 md:mt-0 md:d-none">
+            <a class="btn-outline theme-secondary rounded-pill px-4" href="/blocks/?source=navbar&amp;topic=profile"
+              >Sign in</a
+            >
+            <a class="btn-solid theme-primary rounded-pill px-4" href="/blocks/?source=navbar&amp;topic=general"
+              >Start free</a
+            >
+          </div>
+        </div>
+      </dialog>
+      <div class="d-none md:d-flex align-items-center gap-3 ms-3">
+        <a class="btn-text rounded-pill px-3" href="/blocks/?source=navbar&amp;topic=profile">Sign in</a>
+        <a class="btn-solid theme-primary rounded-pill px-4" href="/blocks/?source=navbar&amp;topic=general"
+          >Start free</a
+        >
+      </div>
+    </div>
+  </nav>
+</div>

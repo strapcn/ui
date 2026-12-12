@@ -1,0 +1,17 @@
+#calendar-weeks [data-vc='content'] {
+  padding-inline-start: 1.625rem;
+}
+#calendar-weeks [data-week-number] {
+  position: relative;
+}
+#calendar-weeks [data-week-number]::before {
+  position: absolute;
+  inset-inline-start: -1.625rem;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  width: 1.5rem;
+  content: attr(data-week-number);
+  color: var(--bs-fg-2);
+  font-size: 0.75rem;
+  text-align: center;
+}

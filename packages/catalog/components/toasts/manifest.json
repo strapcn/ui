@@ -1,0 +1,75 @@
+{
+  "name": "toasts",
+  "type": "component",
+  "title": "Toasts",
+  "description": "Announce a brief result without moving keyboard focus.",
+  "categories": ["overlays"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/toasts",
+    "order": 33
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "basic",
+      "title": "Basic",
+      "html": "examples/basic.html"
+    },
+    {
+      "id": "types",
+      "title": "Types",
+      "html": "examples/types.html"
+    },
+    {
+      "id": "action",
+      "title": "Action",
+      "html": "examples/action.html",
+      "js": "examples/action.js"
+    },
+    {
+      "id": "promise",
+      "title": "Promise",
+      "html": "examples/promise.html",
+      "js": "examples/promise.js"
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js"
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "shadcn": "toast",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "overlays",
+            "order": 390,
+            "mixins": ["surface"]
+          }
+        ]
+      }
+    ],
+    "plugins": ["Toast"],
+    "behavior": [
+      {
+        "file": "behavior.js",
+        "export": "initializeToastTriggers"
+      }
+    ]
+  },
+  "overview": {
+    "summary": "brief nonmodal status messages."
+  }
+}

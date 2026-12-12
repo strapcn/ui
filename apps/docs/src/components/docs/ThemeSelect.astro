@@ -1,0 +1,91 @@
+---
+import { Sun, Moon, Monitor, Check } from 'lucide-static';
+
+const themes = [
+  { value: 'light', label: 'Light', icon: Sun },
+  { value: 'dark', label: 'Dark', icon: Moon },
+  { value: 'auto', label: 'Auto', icon: Monitor }
+];
+---
+
+<details class="docs-theme-picker" data-theme-picker data-theme-current="auto">
+  <summary class="docs-theme-toggle" aria-label="Color theme: Auto" aria-haspopup="menu">
+    {themes.map(({ value, icon }) => (
+      <span data-theme-icon={value} aria-hidden="true" set:html={icon} />
+    ))}
+  </summary>
+  <div class="docs-theme-menu" role="menu" aria-label="Color theme">
+    <span class="docs-menu-label">Color theme</span>
+    {themes.map(({ value, label, icon }) => (
+      <button type="button" class="docs-theme-option" role="menuitemradio" data-theme-option={value} aria-checked={value === 'auto' ? 'true' : 'false'}>
+        <span aria-hidden="true" set:html={icon} />
+        {label}
+        <span class="docs-theme-check" aria-hidden="true" set:html={Check} />
+      </button>
+    ))}
+  </div>
+</details>
+
+<script>
+  const pickers = [
+    ...document.querySelectorAll<HTMLDetailsElement>('[data-theme-picker]')
+  ];
+
+  if (pickers.length) {
+    const root = document.documentElement;
+    const media = matchMedia('(prefers-color-scheme: light)');
+    const labels = { light: 'Light', dark: 'Dark', auto: 'Auto' };
+    const storageKey = 'starlight-theme';
+
+    const readTheme = () => {
+      const stored = localStorage.getItem(storageKey);
+      return stored === 'light' || stored === 'dark' ? stored : 'auto';
+    };
+
+    const resolveTheme = (theme: string) =>
+      theme === 'auto' ? (media.matches ? 'light' : 'dark') : theme;
+
+    const sync = (theme: string) => {
+      for (const picker of pickers) {
+        picker.dataset.themeCurrent = theme;
+        for (const option of picker.querySelectorAll<HTMLElement>('[data-theme-option]')) {
+          option.setAttribute(
+            'aria-checked',
+            String(option.dataset.themeOption === theme)
+          );
+        }
+        picker
+          .querySelector('summary')
+          ?.setAttribute(
+            'aria-label',
+            `Color theme: ${labels[theme as keyof typeof labels]}`
+          );
+      }
+    };
+
+    const apply = (theme: string, persist = true) => {
+      root.dataset.theme = resolveTheme(theme);
+      if (persist) localStorage.setItem(storageKey, theme === 'auto' ? '' : theme);
+      sync(theme);
+    };
+
+    apply(readTheme(), false);
+
+    for (const picker of pickers) {
+      picker.addEventListener('click', (event) => {
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        const option = target.closest<HTMLElement>('[data-theme-option]');
+        if (!option) return;
+
+        apply(option.dataset.themeOption ?? 'auto');
+        picker.open = false;
+        picker.querySelector<HTMLElement>('summary')?.focus();
+      });
+    }
+
+    media.addEventListener('change', () => {
+      if (readTheme() === 'auto') apply('auto', false);
+    });
+  }
+</script>

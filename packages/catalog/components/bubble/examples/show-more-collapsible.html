@@ -1,0 +1,36 @@
+<div class="chat-bubble-group" style="width: 24rem; max-width: 100%; gap: 2rem; padding-block: 3rem">
+  <div class="chat-bubble" data-variant="muted"><div class="chat-bubble-content">How can I help you today?</div></div>
+  <div class="chat-bubble" data-variant="muted" data-align="end">
+    <div class="chat-bubble-content">
+      <div class="bubble-more-wrapper">
+        <div class="bubble-more-short">
+          The accessibility review found two focus states that were visually too subtle in dark mode. I checked the
+          dialog, menu, and drawer paths because each one renders focusable control...
+        </div>
+        <details class="bubble-more">
+          <summary>
+            <span class="bubble-more-open">Show more</span><span class="bubble-more-close">Show less</span
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </summary>
+          <div class="bubble-more-full">
+            The accessibility review found two focus states that were visually too subtle in dark mode. I checked the
+            dialog, menu, and drawer paths because each one renders focusable controls inside a layered surface. The
+            dialog and drawer are fine. The menu needs the hover and focus tokens split so keyboard focus stays visible
+            when the pointer is not involved. I also recommend keeping the change in the style file instead of the
+            primitive so the other themes can choose their own focus treatment later.
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</div>

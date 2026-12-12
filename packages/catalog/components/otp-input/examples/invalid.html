@@ -1,0 +1,18 @@
+<div class="d-grid gap-3" style="max-width: 24rem">
+  <div class="otp otp-connected otp-spaced" data-bs-otp data-bs-length="6" data-bs-groups="[2,2,2]">
+    <input
+      type="text"
+      inputmode="numeric"
+      autocomplete="one-time-code"
+      minlength="6"
+      maxlength="6"
+      value="000000"
+      aria-label="Invalid verification code"
+      aria-invalid="true"
+      aria-describedby="otp-invalid-error"
+    />
+  </div>
+  <p class="form-text mb-0" id="otp-invalid-error" style="color: var(--bs-danger-fg)">
+    Invalid code. Please try again.
+  </p>
+</div>

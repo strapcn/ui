@@ -1,0 +1,39 @@
+<div class="card card-sm" style="width: 100%; max-width: 20rem">
+  <div class="card-header">
+    <h3 class="card-title">Radius</h3>
+    <p class="card-description">Set the corner radius of the element.</p>
+  </div>
+  <div class="card-body radius-settings">
+    <div class="radius-pair">
+      <input class="form-control" type="text" aria-label="Radius X" value="0" placeholder="0" />
+      <input class="form-control" type="text" aria-label="Radius Y" value="0" placeholder="0" />
+    </div>
+    <button
+      type="button"
+      class="btn-outline btn-icon"
+      aria-label="Toggle additional radii"
+      data-bs-toggle="collapse"
+      data-bs-target="#extra-radii"
+      aria-controls="extra-radii"
+      aria-expanded="false"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path class="radius-expand" d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3m0 8v3q0 2-2 2h-3m-8 0H5q-2 0-2-2v-3"></path>
+        <path class="radius-contract" d="M3 8h3q2 0 2-2V3m8 0v3q0 2 2 2h3m0 8h-3q-2 0-2 2v3m-8 0v-3q0-2-2-2H3"></path>
+      </svg>
+    </button>
+    <div class="collapse" id="extra-radii">
+      <div class="radius-pair">
+        <input class="form-control" type="text" aria-label="Additional radius X" value="0" placeholder="0" />
+        <input class="form-control" type="text" aria-label="Additional radius Y" value="0" placeholder="0" />
+      </div>
+    </div>
+  </div>
+</div>

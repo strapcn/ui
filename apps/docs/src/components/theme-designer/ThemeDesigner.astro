@@ -1,0 +1,175 @@
+---
+import {
+  Sun, Moon, Palette, Undo2, Redo2, Shuffle, FileCode2, ChevronLeft, ChevronRight, Search, SwatchBook,
+  PanelsTopLeft, PanelLeft, PanelRight, SlidersHorizontal, Maximize2, Minimize2, Pipette, ChevronDown,
+  Info, Download, Copy, X, Braces
+} from 'lucide-static';
+import { templates } from '../../../build/templates.mjs';
+import ToolNav from '../docs/ToolNav.astro';
+import { fromPreset, presets, roles } from './theme.mjs';
+import './designer.css';
+
+const initial = fromPreset();
+const modes = [['Light', Sun], ['Dark', Moon]];
+const groups = Map.groupBy(templates, (item) => item.type);
+---
+
+<strapcn-theme-designer class="td-designer" aria-busy="true">
+  <div class="td-toolbar tool-bar" role="group" aria-label="Theme controls">
+    <ToolNav class="td-nav" docs="/guide/introduction/" title="Documentation" />
+    <label class="td-theme-picker">
+      <span aria-hidden="true" set:html={Palette} />
+      <select data-preset aria-label="Starting theme">
+        {Object.entries(presets).map(([id, preset]) => <option value={id}>{preset.name}</option>)}
+      </select>
+    </label>
+    <div class="td-swatches" role="group" aria-label="Edit a palette color">
+      {['primary-base','secondary-base','bg-body','fg-body','border-color'].map(role =>
+        <button type="button" data-swatch={'--bs-' + role} title={roles[role]} aria-label={'Edit ' + roles[role]}
+          style={'--swatch:' + initial.colors[role].light}></button>)}
+    </div>
+    <div class="td-views" role="group" aria-label="Preview controls">
+      <button type="button" class="tool-icon td-panel-toggle" data-panel-toggle="library" aria-controls="td-library"
+        aria-label="Token library" title="Toggle token library" aria-expanded="true"><span aria-hidden="true" set:html={PanelLeft} /></button>
+      <label class="td-theme-picker td-template-picker">
+        <span aria-hidden="true" set:html={PanelsTopLeft} />
+        <select data-template aria-label="Preview template">
+          {Array.from(groups, ([type, items]) => (
+            <optgroup label={type + ' templates'}>
+              {items.map(({ source, edition, label, name }) => (
+                <option value={source} data-edition={edition} data-label={label}>
+                  {type === 'Admin' ? name + ' admin' : name}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+      <button type="button" class="tool-icon td-panel-toggle" data-panel-toggle="inspector" aria-controls="td-inspector"
+        aria-label="Inspector" title="Toggle inspector" aria-expanded="true"><span aria-hidden="true" set:html={PanelRight} /></button>
+      <button type="button" class="td-expand tool-icon" data-expand aria-pressed="false" aria-label="Expand preview" title="Expand preview">
+        <span aria-hidden="true" set:html={Maximize2} /><span aria-hidden="true" set:html={Minimize2} />
+      </button>
+    </div>
+    <fieldset class="td-mode tool-segment">
+      <legend class="td-sr">Preview appearance</legend>
+      {modes.map(([mode, icon]) => (
+        <label title={mode + ' preview'}>
+          <input type="radio" aria-label={mode} name="designer-mode" value={mode.toLowerCase()} checked={mode === 'Light'}/>
+          <span aria-hidden="true" set:html={icon} /><span class="td-mode-name">{mode}</span>
+        </label>
+      ))}
+    </fieldset>
+    <div class="td-actions">
+      <div class="td-history">
+        <button type="button" class="tool-icon" aria-label="Undo change" title="Undo change" data-undo disabled><span aria-hidden="true" set:html={Undo2} /></button>
+        <button type="button" class="tool-icon" aria-label="Redo change" title="Redo change" data-redo disabled><span aria-hidden="true" set:html={Redo2} /></button>
+      </div>
+      <button type="button" class="tool-button td-shuffle" data-shuffle disabled aria-label="Shuffle theme"
+        title="Generate a palette, typography, controls and shadows. Applied edits stay in place.">
+        <span aria-hidden="true" set:html={Shuffle} /><span>Shuffle<span class="td-long"> theme</span></span>
+      </button>
+      <button class="tool-button tool-primary" type="button" data-export disabled aria-label="Export CSS" title="Export CSS">
+        <span aria-hidden="true" set:html={FileCode2} /><span>Export<span class="td-long"> CSS</span></span>
+      </button>
+    </div>
+  </div>
+  <div class="td-notice" data-boot-status role="status"></div>
+  <noscript><p class="td-notice">Enable JavaScript to generate themes and edit variables.</p></noscript>
+
+  <div class="td-grid">
+    <section id="td-library" class="td-panel td-library" aria-labelledby="td-library-title">
+      <div class="td-head">
+        <h2 id="td-library-title"><span aria-hidden="true" set:html={SwatchBook} />Token library</h2>
+        <span class="td-count" data-total></span>
+      </div>
+      <div class="td-filters">
+        <label class="td-search">
+          <span aria-hidden="true" set:html={Search} />
+          <input type="search" aria-label="Search tokens" placeholder="Search tokens…" data-search autocomplete="off" />
+        </label>
+        <select data-group aria-label="Token group"><option value="">All groups</option></select>
+        <label class="td-pinned"><input data-only-edits type="checkbox" /> Edited only <span data-edit-count>0</span></label>
+      </div>
+      <div class="td-results" data-results aria-label="Matching tokens"></div>
+      <div class="td-pagination">
+        <button type="button" class="tool-icon" aria-label="Previous token page" data-prev disabled><span aria-hidden="true" set:html={ChevronLeft} /></button>
+        <output data-results-count aria-live="polite"></output>
+        <button type="button" class="tool-icon" aria-label="Next token page" data-next disabled><span aria-hidden="true" set:html={ChevronRight} /></button>
+      </div>
+    </section>
+
+    <section class="td-panel td-preview" aria-label="Live preview">
+      <iframe data-theme-frame title="Live template preview"></iframe>
+      <div class="td-readings" role="group" aria-label="Text contrast ratios">
+        {['primary','secondary','body'].map(role => (
+          <div>
+            <span class="td-letter" aria-hidden="true" data-sample={role}>Aa</span>
+            <span>{role === 'body' ? 'Body text' : role === 'primary' ? 'Primary' : 'Secondary'}<strong data-reading={role}>—</strong></span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="td-inspector" class="td-panel td-inspector" aria-labelledby="td-inspector-title">
+      <div class="td-head">
+        <h2 id="td-inspector-title"><span aria-hidden="true" set:html={SlidersHorizontal} />Inspector</h2>
+        <span class="td-pin-state" data-pin-state></span>
+      </div>
+      <div class="td-edit-body">
+        <p class="td-group-label" data-selected-group></p>
+        <h3 data-token-name>--bs-primary-base</h3>
+        <label class="td-label">Apply to<select data-edit-mode><option value="both">Both modes</option><option value="light">Light only</option><option value="dark">Dark only</option></select></label>
+        <label class="td-label" for="td-value">CSS value</label>
+        <div class="td-value-line">
+          <label class="td-color" title="Choose token color">
+            <input type="color" aria-label="Choose token color" data-picker hidden />
+            <span data-color-code></span><span aria-hidden="true" set:html={Pipette} />
+          </label>
+          <textarea id="td-value" rows="3" data-value autocomplete="off" spellcheck="false"></textarea>
+        </div>
+        <div class="td-edit-actions">
+          <button class="tool-button tool-primary td-apply" type="button" data-apply>Apply value</button>
+          <button class="td-text-action" type="button" data-clear disabled>Revert edit</button>
+          <button class="td-text-action" type="button" data-reset-token hidden>Reset token</button>
+        </div>
+        <p class="td-feedback" data-feedback role="status"></p>
+        <details class="td-details">
+          <summary><span aria-hidden="true" set:html={Braces} />Bootstrap definition<span aria-hidden="true" set:html={ChevronDown} /></summary>
+          <p>Example value</p><code data-default></code>
+          <p>Override selectors</p><code data-selectors></code>
+          <div class="td-references">
+            <a href="/guide/theming/">Theming guide</a>
+            <a href="https://getbootstrap.com/docs/6.0/getting-started/css-variables/">Bootstrap CSS variables</a>
+          </div>
+        </details>
+        <div class="td-note"><span aria-hidden="true" set:html={Info} /><p data-token-note>Applied edits stay when you shuffle.</p></div>
+      </div>
+    </section>
+  </div>
+  <dialog class="td-export" aria-labelledby="td-export-title">
+    <div class="td-head">
+      <h2 id="td-export-title"><span aria-hidden="true" set:html={FileCode2} />Export theme</h2>
+      <form method="dialog"><button class="tool-icon" type="submit" aria-label="Close export"><span aria-hidden="true" set:html={X} /></button></form>
+    </div>
+    <div class="td-dialog-body">
+      <label class="td-export-for">Export for
+        <select data-export-target>
+          <option value="strapcn">Selected template</option>
+          <option value="bootstrap">Bootstrap 6 only</option>
+        </select>
+      </label>
+      <p data-export-help></p>
+      <label for="td-source" class="td-sr">Theme CSS</label><textarea id="td-source" data-css readonly spellcheck="false"></textarea>
+      <div class="td-actions">
+        <a class="tool-button" data-download download><span aria-hidden="true" set:html={Download} />Download CSS</a>
+        <button class="tool-button tool-primary" type="button" data-copy><span aria-hidden="true" set:html={Copy} />Copy CSS</button>
+      </div>
+      <p class="td-feedback" role="status" data-copy-status></p>
+    </div>
+  </dialog>
+</strapcn-theme-designer>
+
+<script>
+  import './designer.js';
+</script>

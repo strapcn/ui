@@ -1,0 +1,359 @@
+<svg
+  aria-hidden="true"
+  style="position: absolute; width: 0; height: 0; overflow: hidden"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <symbol id="ws-terminal" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+    <path d="m7 8 3 3-3 3m5 1h4"></path>
+  </symbol>
+  <symbol id="ws-bot" viewBox="0 0 24 24">
+    <path d="M12 8V4H8M4 14H2m20 0h-2"></path>
+    <rect x="4" y="8" width="16" height="12" rx="2"></rect>
+    <path d="M9 13v2m6-2v2"></path>
+  </symbol>
+  <symbol id="ws-book" viewBox="0 0 24 24">
+    <path d="M12 7c-3-3-6-3-9-2v13c3-1 6-1 9 2 3-3 6-3 9-2V5c-3-1-6-1-9 2Zm0 0v13"></path>
+  </symbol>
+  <symbol id="ws-settings" viewBox="0 0 24 24">
+    <path d="M4 7h9m4 0h3M4 17h3m4 0h9"></path>
+    <circle cx="15" cy="7" r="2"></circle>
+    <circle cx="9" cy="17" r="2"></circle>
+  </symbol>
+  <symbol id="ws-frame" viewBox="0 0 24 24"><path d="M5 2v20M19 2v20M2 5h20M2 19h20"></path></symbol>
+  <symbol id="ws-chart" viewBox="0 0 24 24">
+    <path d="M12 2v10h10A10 10 0 1 1 12 2Zm4 .8A10 10 0 0 1 21.2 8H16Z"></path>
+  </symbol>
+  <symbol id="ws-map" viewBox="0 0 24 24">
+    <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Zm6-3v15m6-12v15"></path>
+  </symbol>
+  <symbol id="ws-support" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10"></circle>
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="m4.9 4.9 4.3 4.3m5.6 5.6 4.3 4.3m0-14.2-4.3 4.3m-5.6 5.6-4.3 4.3"></path>
+  </symbol>
+  <symbol id="ws-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Zm0 0L11 13"></path></symbol>
+  <symbol id="ws-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></symbol>
+  <symbol id="ws-panel" viewBox="0 0 24 24">
+    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+    <path d="M9 3v18"></path>
+  </symbol>
+  <symbol id="ws-search" viewBox="0 0 24 24">
+    <circle cx="11" cy="11" r="8"></circle>
+    <path d="m21 21-4.3-4.3"></path>
+  </symbol>
+</svg>
+<div class="workspace-block workspace-block--08" data-workspace-block data-variant="08">
+  <dialog class="workspace-nav" id="workspace-nav" aria-labelledby="workspace-nav-title" tabindex="-1" open>
+    <h2 class="workspace-sr" id="workspace-nav-title">Workspace navigation</h2>
+    <button type="button" class="workspace-sr workspace-close" data-workspace-close>Close navigation</button>
+    <div class="workspace-header">
+      <a
+        class="workspace-brand"
+        href="?topic=workspace"
+        data-workspace-link
+        data-group="Workspace"
+        data-label="Acme Inc"
+        ><span class="workspace-logo" aria-hidden="true">⌘</span
+        ><span class="workspace-brand-text"><strong>Acme Inc</strong><small>Enterprise</small></span></a
+      >
+    </div>
+    <nav class="workspace-scroll" aria-label="Workspace">
+      <div class="workspace-group workspace-platform">
+        <div class="workspace-group-label">Platform</div>
+        <div class="workspace-disclosure">
+          <a
+            class="workspace-row workspace-parent"
+            href="?topic=playground"
+            data-workspace-link
+            data-group="Platform"
+            data-label="Playground"
+          >
+            <svg class="workspace-icon" aria-hidden="true"><use href="#ws-terminal"></use></svg
+            ><span class="workspace-row-text">Playground</span>
+          </a>
+          <button
+            class="workspace-disclosure-toggle"
+            type="button"
+            aria-label="Toggle Playground"
+            aria-expanded="true"
+            aria-controls="workspace-sub-0"
+            data-workspace-disclosure
+          >
+            <svg class="workspace-chevron" aria-hidden="true"><use href="#ws-chevron"></use></svg>
+          </button>
+          <ul class="workspace-sublist" id="workspace-sub-0">
+            <li>
+              <a href="?topic=history" data-workspace-link data-group="Playground" data-label="History">History</a>
+            </li>
+            <li>
+              <a href="?topic=starred" data-workspace-link data-group="Playground" data-label="Starred">Starred</a>
+            </li>
+            <li>
+              <a href="?topic=settings" data-workspace-link data-group="Playground" data-label="Settings">Settings</a>
+            </li>
+          </ul>
+        </div>
+        <div class="workspace-disclosure">
+          <a
+            class="workspace-row workspace-parent"
+            href="?topic=models"
+            data-workspace-link
+            data-group="Platform"
+            data-label="Models"
+          >
+            <svg class="workspace-icon" aria-hidden="true"><use href="#ws-bot"></use></svg
+            ><span class="workspace-row-text">Models</span>
+          </a>
+          <button
+            class="workspace-disclosure-toggle"
+            type="button"
+            aria-label="Toggle Models"
+            aria-expanded="false"
+            aria-controls="workspace-sub-1"
+            data-workspace-disclosure
+          >
+            <svg class="workspace-chevron" aria-hidden="true"><use href="#ws-chevron"></use></svg>
+          </button>
+          <ul class="workspace-sublist" id="workspace-sub-1" hidden>
+            <li>
+              <a href="?topic=genesis" data-workspace-link data-group="Models" data-label="Genesis">Genesis</a>
+            </li>
+            <li>
+              <a href="?topic=explorer" data-workspace-link data-group="Models" data-label="Explorer">Explorer</a>
+            </li>
+            <li>
+              <a href="?topic=quantum" data-workspace-link data-group="Models" data-label="Quantum">Quantum</a>
+            </li>
+          </ul>
+        </div>
+        <div class="workspace-disclosure">
+          <a
+            class="workspace-row workspace-parent"
+            href="?topic=documentation"
+            data-workspace-link
+            data-group="Platform"
+            data-label="Documentation"
+          >
+            <svg class="workspace-icon" aria-hidden="true"><use href="#ws-book"></use></svg
+            ><span class="workspace-row-text">Documentation</span>
+          </a>
+          <button
+            class="workspace-disclosure-toggle"
+            type="button"
+            aria-label="Toggle Documentation"
+            aria-expanded="false"
+            aria-controls="workspace-sub-2"
+            data-workspace-disclosure
+          >
+            <svg class="workspace-chevron" aria-hidden="true"><use href="#ws-chevron"></use></svg>
+          </button>
+          <ul class="workspace-sublist" id="workspace-sub-2" hidden>
+            <li>
+              <a href="?topic=introduction" data-workspace-link data-group="Documentation" data-label="Introduction"
+                >Introduction</a
+              >
+            </li>
+            <li>
+              <a href="?topic=get-started" data-workspace-link data-group="Documentation" data-label="Get Started"
+                >Get Started</a
+              >
+            </li>
+            <li>
+              <a href="?topic=tutorials" data-workspace-link data-group="Documentation" data-label="Tutorials"
+                >Tutorials</a
+              >
+            </li>
+            <li>
+              <a href="?topic=changelog" data-workspace-link data-group="Documentation" data-label="Changelog"
+                >Changelog</a
+              >
+            </li>
+          </ul>
+        </div>
+        <div class="workspace-disclosure">
+          <a
+            class="workspace-row workspace-parent"
+            href="?topic=settings"
+            data-workspace-link
+            data-group="Platform"
+            data-label="Settings"
+          >
+            <svg class="workspace-icon" aria-hidden="true"><use href="#ws-settings"></use></svg
+            ><span class="workspace-row-text">Settings</span>
+          </a>
+          <button
+            class="workspace-disclosure-toggle"
+            type="button"
+            aria-label="Toggle Settings"
+            aria-expanded="false"
+            aria-controls="workspace-sub-3"
+            data-workspace-disclosure
+          >
+            <svg class="workspace-chevron" aria-hidden="true"><use href="#ws-chevron"></use></svg>
+          </button>
+          <ul class="workspace-sublist" id="workspace-sub-3" hidden>
+            <li>
+              <a href="?topic=general" data-workspace-link data-group="Settings" data-label="General">General</a>
+            </li>
+            <li><a href="?topic=team" data-workspace-link data-group="Settings" data-label="Team">Team</a></li>
+            <li>
+              <a href="?topic=billing" data-workspace-link data-group="Settings" data-label="Billing">Billing</a>
+            </li>
+            <li>
+              <a href="?topic=limits" data-workspace-link data-group="Settings" data-label="Limits">Limits</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="workspace-group workspace-projects">
+        <div class="workspace-group-label">Projects</div>
+        <div class="workspace-project workspace-menu-container">
+          <a
+            class="workspace-row"
+            href="?topic=design-engineering"
+            data-workspace-link
+            data-group="Projects"
+            data-label="Design Engineering"
+            ><svg class="workspace-icon" aria-hidden="true"><use href="#ws-frame"></use></svg
+            ><span class="workspace-row-text">Design Engineering</span></a
+          >
+          <button
+            class="workspace-project-more"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="right-start"
+            aria-label="More options for Design Engineering"
+            aria-expanded="false"
+          >
+            •••
+          </button>
+          <div class="menu workspace-menu" aria-label="Design Engineering actions">
+            <button type="button" class="menu-item" data-demo-action="View Design Engineering">View Project</button
+            ><button type="button" class="menu-item" data-demo-action="Share Design Engineering">Share Project</button
+            ><button type="button" class="menu-item" data-demo-action="Delete Design Engineering">
+              Delete Project
+            </button>
+          </div>
+        </div>
+        <div class="workspace-project workspace-menu-container">
+          <a
+            class="workspace-row"
+            href="?topic=sales-marketing"
+            data-workspace-link
+            data-group="Projects"
+            data-label="Sales &amp; Marketing"
+            ><svg class="workspace-icon" aria-hidden="true"><use href="#ws-chart"></use></svg
+            ><span class="workspace-row-text">Sales &amp; Marketing</span></a
+          >
+          <button
+            class="workspace-project-more"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="right-start"
+            aria-label="More options for Sales &amp; Marketing"
+            aria-expanded="false"
+          >
+            •••
+          </button>
+          <div class="menu workspace-menu" aria-label="Sales &amp; Marketing actions">
+            <button type="button" class="menu-item" data-demo-action="View Sales &amp; Marketing">View Project</button
+            ><button type="button" class="menu-item" data-demo-action="Share Sales &amp; Marketing">
+              Share Project</button
+            ><button type="button" class="menu-item" data-demo-action="Delete Sales &amp; Marketing">
+              Delete Project
+            </button>
+          </div>
+        </div>
+        <div class="workspace-project workspace-menu-container">
+          <a class="workspace-row" href="?topic=travel" data-workspace-link data-group="Projects" data-label="Travel"
+            ><svg class="workspace-icon" aria-hidden="true"><use href="#ws-map"></use></svg
+            ><span class="workspace-row-text">Travel</span></a
+          >
+          <button
+            class="workspace-project-more"
+            type="button"
+            data-bs-toggle="menu"
+            data-bs-placement="right-start"
+            aria-label="More options for Travel"
+            aria-expanded="false"
+          >
+            •••
+          </button>
+          <div class="menu workspace-menu" aria-label="Travel actions">
+            <button type="button" class="menu-item" data-demo-action="View Travel">View Project</button
+            ><button type="button" class="menu-item" data-demo-action="Share Travel">Share Project</button
+            ><button type="button" class="menu-item" data-demo-action="Delete Travel">Delete Project</button>
+          </div>
+        </div>
+        <button class="workspace-row" type="button" data-demo-action="More projects">
+          <span class="workspace-icon" aria-hidden="true">•••</span><span class="workspace-row-text">More</span>
+        </button>
+      </div>
+      <div class="workspace-group workspace-secondary">
+        <a class="workspace-row" href="?topic=support" data-workspace-link data-group="Workspace" data-label="Support"
+          ><svg class="workspace-icon" aria-hidden="true"><use href="#ws-support"></use></svg><span>Support</span></a
+        ><a
+          class="workspace-row"
+          href="?topic=feedback"
+          data-workspace-link
+          data-group="Workspace"
+          data-label="Feedback"
+          ><svg class="workspace-icon" aria-hidden="true"><use href="#ws-send"></use></svg><span>Feedback</span></a
+        >
+      </div>
+    </nav>
+    <div class="workspace-footer workspace-menu-container">
+      <button
+        class="workspace-brand"
+        type="button"
+        data-bs-toggle="menu"
+        data-bs-placement="right-end"
+        aria-expanded="false"
+        aria-label="User menu"
+      >
+        <span class="workspace-avatar"
+          ><img src="https://ui.shadcn.com/avatars/shadcn.jpg" alt="" /><span>CN</span></span
+        ><span class="workspace-brand-text"><strong>shadcn</strong><small>m@example.com</small></span
+        ><span class="workspace-brand-arrow" aria-hidden="true">⌃<br />⌄</span>
+      </button>
+      <div class="menu workspace-menu" aria-label="User actions">
+        <button type="button" class="menu-item" data-demo-action="Upgrade to Pro">Upgrade to Pro</button
+        ><button type="button" class="menu-item" data-demo-action="Account">Account</button
+        ><button type="button" class="menu-item" data-demo-action="Billing">Billing</button
+        ><button type="button" class="menu-item" data-demo-action="Notifications">Notifications</button
+        ><button type="button" class="menu-item" data-demo-action="Log out">Log out</button>
+      </div>
+    </div>
+  </dialog>
+  <main class="workspace-main">
+    <header class="workspace-topbar">
+      <button
+        class="workspace-toggle"
+        type="button"
+        data-workspace-toggle
+        aria-label="Toggle sidebar"
+        aria-expanded="true"
+        aria-controls="workspace-nav"
+      >
+        <svg class="workspace-icon" aria-hidden="true"><use href="#ws-panel"></use></svg>
+      </button>
+      <span class="workspace-divider" aria-hidden="true"></span>
+      <nav class="workspace-breadcrumb" aria-label="Breadcrumb">
+        <span class="workspace-crumb-parent" data-workspace-group>Build Your Application</span
+        ><svg class="workspace-crumb-parent workspace-icon" aria-hidden="true"><use href="#ws-chevron"></use></svg
+        ><span aria-current="page" data-workspace-current>Data Fetching</span>
+      </nav>
+    </header>
+    <section class="workspace-content">
+      <h1 class="workspace-sr" data-workspace-title>Data Fetching</h1>
+      <div class="workspace-cards" aria-hidden="true">
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+      <div class="workspace-canvas" aria-hidden="true"></div>
+      <p class="workspace-status" role="status" data-workspace-status></p>
+    </section>
+  </main>
+</div>

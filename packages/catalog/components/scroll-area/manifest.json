@@ -1,0 +1,67 @@
+{
+  "name": "scroll-area",
+  "type": "component",
+  "title": "Scroll area",
+  "description": "Bound a region with native overflow, a focus target and quiet scrollbars.",
+  "categories": ["data-display"],
+  "requirements": ["strapcn base CSS"],
+  "meta": {
+    "docs": "/components/scroll-area",
+    "order": 46
+  },
+  "page": "page.mdx",
+  "examples": [
+    {
+      "id": "vertical",
+      "title": "Vertical",
+      "html": "examples/vertical.html",
+      "preview": {
+        "height": 480,
+        "align": "center"
+      }
+    },
+    {
+      "id": "horizontal",
+      "title": "Horizontal",
+      "html": "examples/horizontal.html",
+      "preview": {
+        "height": 480,
+        "align": "center"
+      }
+    },
+    {
+      "id": "rtl",
+      "title": "RTL",
+      "html": "examples/rtl.html",
+      "js": "examples/rtl.js",
+      "preview": {
+        "height": 480,
+        "align": "center"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "README.md",
+      "type": "readme"
+    }
+  ],
+  "runtime": {
+    "edition": "components",
+    "shadcn": "scroll-area",
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [
+          {
+            "phase": "components",
+            "order": 670
+          }
+        ]
+      }
+    ]
+  },
+  "overview": {
+    "summary": "bounded native overflow regions."
+  }
+}
