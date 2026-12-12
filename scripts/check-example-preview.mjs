@@ -90,14 +90,21 @@ export async function checkExamplePreview(page, origin) {
   assert.equal(await frame.locator('#full-name').inputValue(), '');
   await checkLocation(contact);
 
-  for (const width of [1200, 1024, 801, 800, 688, 416, 390, 320]) {
+  for (const width of [1200, 1025, 1024, 801, 800, 688, 416, 390, 320]) {
     await page.setViewportSize({ width, height: 844 });
-    const fits = await page.evaluate(() => {
+    const { fits, toolbarWidth } = await page.evaluate(() => {
       const bar = document.querySelector('header');
       const frame = document.querySelector('iframe').getBoundingClientRect();
-      return bar.scrollWidth <= innerWidth && frame.top === bar.offsetHeight && frame.bottom === innerHeight;
+      const fits = bar.scrollWidth <= innerWidth && frame.top === bar.offsetHeight && frame.bottom === innerHeight;
+      // Simulate the larger intrinsic input width of wider system fonts.
+      const url = document.querySelector('#url');
+      url.size = 40;
+      const toolbarWidth = bar.scrollWidth;
+      url.removeAttribute('size');
+      return { fits, toolbarWidth };
     });
     assert.ok(fits, 'Preview toolbar and frame fit at ' + width);
+    assert.ok(toolbarWidth <= width, 'A wider address field fits at ' + width);
   }
   await size('Tablet').tap();
   await checkWidth('Tablet', 768);

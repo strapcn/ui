@@ -10,6 +10,8 @@ body {
   margin: 0;
   height: 100dvh;
   display: grid;
+  /* Let the address field shrink even when its native width exceeds the available space. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   background: var(--docs-bg);
   color: var(--docs-fg);
