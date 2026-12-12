@@ -671,7 +671,7 @@ try {
     await copied(['combobox/multiple'], 'components', (contents) => `<form>${contents}</form>`);
     const control = page.locator('.combobox-control');
     await control.evaluate((el) => {
-      const picker = window.StrapCN.Combobox.getInstance(el);
+      const picker = window.strapcn.Combobox.getInstance(el);
       picker.add('svelte');
       picker.remove('next');
       picker.add('next');
@@ -689,7 +689,7 @@ try {
     await page.waitForFunction(() => document.querySelectorAll('.chip').length === 1);
     assert.deepEqual(await values(), ['next']);
     await control.evaluate((el) => {
-      const { Combobox, ComboboxEmpty } = window.StrapCN;
+      const { Combobox, ComboboxEmpty } = window.strapcn;
       const picker = Combobox.getInstance(el);
       ComboboxEmpty.getInstance(el).dispose();
       if (picker._getSelectedItems !== Combobox.prototype._getSelectedItems)

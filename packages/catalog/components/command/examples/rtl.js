@@ -61,6 +61,6 @@ language.addEventListener('change', () => {
   input.setAttribute('aria-label', text.label);
   command.querySelector('[data-command-empty]').textContent = text.empty;
   status.textContent = text.status;
-  StrapCN.Command.getOrCreateInstance(command).filter();
+  strapcn.Command.getOrCreateInstance(command).filter();
 });
 language.disabled = false;

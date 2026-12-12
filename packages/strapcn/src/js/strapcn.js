@@ -8,7 +8,7 @@ export function start(bootstrap, adapters, bindings, enhancements) {
   }
   if (bootstrap.Tooltip) bootstrap.Tooltip.Default.offset = [0, 4];
   window.bootstrap = bootstrap;
-  window.StrapCN = { ...bootstrap, ...adapters, init };
+  window.strapcn = { ...bootstrap, ...adapters, init };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => init(), { once: true });
   } else {

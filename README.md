@@ -28,11 +28,11 @@ The docs publish `/llms.txt` and `/llms-full.txt` for machine-readable discovery
 
 ## Admin template
 
-[Preview the dashboard](https://strapcn.com/admin/) or [download the standalone ZIP](https://strapcn.com/downloads/strapcn-admin.zip). Open the extracted `index.html` to explore the dashboard, tables, chats, auth screens and theme settings. See [the example guide](examples/admin/README.md) for source files and demo limitations.
+[Preview the dashboard](https://strapcn.com/preview/admin/) or [download the standalone ZIP](https://strapcn.com/downloads/strapcn-admin.zip). Open the extracted `index.html` to explore the dashboard, tables, chats, auth screens and theme settings. See [the example guide](examples/admin/README.md) for source files and demo limitations.
 
 ## Website template
 
-[Preview Forma](https://strapcn.com/website/) or [download the website ZIP](https://strapcn.com/downloads/strapcn-website.zip). Open `index.html` for a 15-page studio site built with strapcn Lite. It includes a filterable portfolio, services, journal and email draft form. See the [website guide](examples/website/README.md) to customize it.
+[Preview Forma](https://strapcn.com/preview/website/) or [download the website ZIP](https://strapcn.com/downloads/strapcn-website.zip). Open `index.html` for a 15-page studio site built with strapcn Lite. It includes a filterable portfolio, services, journal and email draft form. See the [website guide](examples/website/README.md) to customize it.
 
 ## Development
 

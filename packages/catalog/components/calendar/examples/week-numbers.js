@@ -1,7 +1,7 @@
 const host = document.getElementById('calendar-weeks');
-StrapCN.Datepicker.getOrCreateInstance(host, { inline: true, firstWeekday: 1 });
+strapcn.Datepicker.getOrCreateInstance(host, { inline: true, firstWeekday: 1 });
 host.setAttribute('data-strapcn-calendar', '');
-StrapCN.CalendarPresentation.getOrCreateInstance(host);
+strapcn.CalendarPresentation.getOrCreateInstance(host);
 
 function labelWeeks() {
   for (const row of host.querySelectorAll('[data-vc-dates="row"]')) {

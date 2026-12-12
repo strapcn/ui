@@ -64,8 +64,8 @@ const Admin = (() => {
       bio: 'Building accessible interfaces with Bootstrap.'
     },
     font: 'Inter',
-    team: 'StrapCN Admin',
-    teams: ['StrapCN Admin', 'Acme Inc.', 'Northwind'],
+    team: 'strapcn Admin',
+    teams: ['strapcn Admin', 'Acme Inc.', 'Northwind'],
     hidden: [],
     connected: ['GitHub', 'Slack'],
     unread: ['Olivia Martin', 'Jackson Lee', 'Isabella Nguyen'],

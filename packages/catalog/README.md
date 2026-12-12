@@ -1,4 +1,4 @@
-# StrapCN catalog
+# strapcn catalog
 
 Each component or block has one authoring directory. The compiler and docs generator both read its `manifest.json` through `catalog.mjs`.
 
@@ -40,7 +40,7 @@ Choose the smallest supported edition. Lite covers websites and landing pages. C
 
 A local SCSS file exposes `@mixin base`. It runs in the components phase at order 500 by default. Use a descriptor such as `{ "file": "styles.scss", "emit": [{ "phase": "states", "order": 250, "mixins": ["editable"] }] }` for rules that need a particular position. The compiler loads selected modules and emits their mixins in cascade order. The phases are foundation, controls, states, overlays, components, details and overrides. Put a genuinely shared style in `shared/styles/` and reference its key from `shared/styles.json`. `runtime.bootstrap` selects upstream Sass for Lite. `runtime.focus` and `runtime.selection` extend the shared control selectors for their edition.
 
-A behavior with `export` and `selector` mounts the named function on each matching element. Omit the selector for a root initializer. A behavior with `global` and `selector` exposes a default-exported class through `window.StrapCN` and mounts it using `getOrCreateInstance`. Make repeated `StrapCN.init(root)` calls safe. `runtime.plugins` selects Bootstrap constructors by name and can supply a mount selector. Example-specific JavaScript stays alongside its HTML.
+A behavior with `export` and `selector` mounts the named function on each matching element. Omit the selector for a root initializer. A behavior with `global` and `selector` exposes a default-exported class through `window.strapcn` and mounts it using `getOrCreateInstance`. Make repeated `strapcn.init(root)` calls safe. `runtime.plugins` selects Bootstrap constructors by name and can supply a mount selector. Example-specific JavaScript stays alongside its HTML.
 
 Marketing blocks can set `runtime.liteCopy` when their component dependencies are all in Lite. Their shared styles and icons are exported as `dist/blocks/marketing.css`. When an example needs its block’s JavaScript, set `liteScript: true` on that example and declare a named root initializer in `runtime.behavior`. The docs expose the built assets in the example’s code tabs.
 

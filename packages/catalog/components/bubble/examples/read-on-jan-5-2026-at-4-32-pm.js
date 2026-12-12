@@ -1,6 +1,6 @@
 const trigger = document.querySelector('#bubble-tooltip-example [data-bs-toggle="tooltip"]');
 const configureTooltip = () => {
-  const Tooltip = window.StrapCN?.Tooltip;
+  const Tooltip = window.strapcn?.Tooltip;
   if (!Tooltip) return;
   Tooltip.getInstance(trigger)?.dispose();
   Tooltip.getOrCreateInstance(trigger, {

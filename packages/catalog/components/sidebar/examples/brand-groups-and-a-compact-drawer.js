@@ -24,7 +24,7 @@ const observer = new ResizeObserver(() => {
   };
   if (drawer.open) {
     drawer.addEventListener('hidden.bs.drawer', focusLink, { once: true });
-    StrapCN.Drawer.getInstance(drawer)?.hide();
+    strapcn.Drawer.getInstance(drawer)?.hide();
   } else {
     focusLink();
   }

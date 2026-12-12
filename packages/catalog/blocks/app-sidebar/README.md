@@ -8,4 +8,4 @@ Load the Full stylesheet and deferred script, then copy the block markup. Replac
 
 ## Requirements
 
-- StrapCN Full CSS and JavaScript.
+- strapcn Full CSS and JavaScript.

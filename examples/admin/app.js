@@ -80,7 +80,7 @@
         <section><h2>Pages</h2>${group('Auth', 'shield-check', auth)}${group('Errors', 'bug', errors)}</section>
         <section><h2>Other</h2>${group('Settings', 'settings', Admin.sections)}${visible(help) ? navLink(help) : ''}</section>
       </nav>
-      <section class="resource"><h2>Resources</h2><a href="https://strapcn.com/blocks/" target="_blank" rel="noopener" title="StrapCN blocks">${icon('package')}<span>StrapCN blocks</span>${icon('arrow-up-right', 14)}</a></section>
+      <section class="resource"><h2>Resources</h2><a href="https://strapcn.com/blocks/" target="_blank" rel="noopener" title="strapcn blocks">${icon('package')}<span>strapcn blocks</span>${icon('arrow-up-right', 14)}</a></section>
       <button type="button" data-action="profile" class="account" title="My account" aria-label="My account">${profile()}${icon('chevrons-up-down')}</button>
     </aside>`;
   }
@@ -105,7 +105,7 @@
     const page = pages[current()] || pages['404'];
     popup.close();
     modal.close();
-    document.title = page.title + ' | StrapCN Admin';
+    document.title = page.title + ' | strapcn Admin';
     const content = `<main id="main" tabindex="-1">${page.render()}</main>`;
     $('#app').innerHTML = page.standalone
       ? content

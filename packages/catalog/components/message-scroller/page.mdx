@@ -74,7 +74,7 @@ Read `atEnd` and `following` from the update event. The button displays the firs
 
 Give the root `data-bs-message-scroller` and provide a labeled, focusable viewport, a content element, and a button marked `data-message-scroller-latest`. `data-bs-auto-follow="true"` opts into following while the viewport is at the end. `data-bs-initial="start"`, `"end"`, or `"last-anchor"` selects the opening position; omit it to preserve the browser's initial position. With `last-anchor`, the last marked turn opens near the top when it has enough following content, otherwise the scroller opens at the end. The viewport is a region, and the content can use `role="log"` with additions announced politely. Avoid announcing every streamed character: use `aria-busy` and a separate concise status when a response completes.
 
-For programmatic navigation, use `StrapCN.MessageScroller.getOrCreateInstance(root)`. `scrollToEnd()` returns to the latest message and resumes following; `pause()` stops following; `scrollToMessage(id)` moves to a mounted row with a matching `data-message-id`. Wrap a **synchronous** prepend operation in `preservePosition(() => ...)` to keep the same content under the reader. Call `dispose()` before removing the component permanently.
+For programmatic navigation, use `strapcn.MessageScroller.getOrCreateInstance(root)`. `scrollToEnd()` returns to the latest message and resumes following; `pause()` stops following; `scrollToMessage(id)` moves to a mounted row with a matching `data-message-id`. Wrap a **synchronous** prepend operation in `preservePosition(() => ...)` to keep the same content under the reader. Call `dispose()` before removing the component permanently.
 
 ## Turn anchors and saved views
 

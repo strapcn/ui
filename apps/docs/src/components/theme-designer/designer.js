@@ -240,7 +240,7 @@ function start(root, catalog) {
       (website ? 'strapcn-lite' : target) +
       '.css';
     get('export-help').textContent = website
-      ? 'Load this CSS after strapcn Lite to use the website preview’s theme.'
+      ? 'In Forma, load this CSS after website.css on each page. For other sites, load it after strapcn Lite.'
       : target === 'bootstrap'
         ? 'Load this CSS after Bootstrap 6. It uses the native Bootstrap variable names.'
         : 'Load this CSS after a strapcn edition. The export connects Bootstrap variables to the edition’s component styles.';

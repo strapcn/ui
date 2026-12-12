@@ -15,7 +15,7 @@ Move overflowing native navigation items into a More menu.
 </div>
 ```
 
-Native NavOverflow measures the available width and moves excess items into its menu; the real links remain reachable. Use the More button with the keyboard. `update()` recalculates after application changes, and `StrapCN.init(wrapper)` initializes a late-mounted wrapper.
+Native NavOverflow measures the available width and moves excess items into its menu; the real links remain reachable. Use the More button with the keyboard. `update()` recalculates after application changes, and `strapcn.init(wrapper)` initializes a late-mounted wrapper.
 
 ## Examples
 

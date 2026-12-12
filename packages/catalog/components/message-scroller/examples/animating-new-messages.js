@@ -1,6 +1,6 @@
 const root = document.getElementById('thread-animating-new-messages');
 const host = root.querySelector('[data-bs-message-scroller]');
-const scroller = StrapCN.MessageScroller.getOrCreateInstance(host);
+const scroller = strapcn.MessageScroller.getOrCreateInstance(host);
 const output = root.querySelector('output');
 
 const content = host.querySelector('[data-message-scroller-content]');

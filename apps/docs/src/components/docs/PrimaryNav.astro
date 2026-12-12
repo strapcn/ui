@@ -1,18 +1,63 @@
 ---
+import { Image } from 'astro:assets';
+import { ArrowRight, Blocks, BookOpen, Box, ChevronDown, Download, LayoutTemplate, Palette } from 'lucide-static';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import admin from '../../assets/admin-hero/iris-light.webp';
+import darkAdmin from '../../assets/admin-hero/iris-dark.webp';
+import website from '../../assets/website-desktop-light.webp';
+import darkWebsite from '../../assets/website-desktop-dark.webp';
+import catalog from '../../data/catalog.json';
+
 interface Props {
   mobile?: boolean;
 }
 
 const { mobile = false } = Astro.props;
 const path = Astro.url.pathname;
+const sections = [
+  { label: 'Docs', href: '/guide/introduction/', active: path.startsWith('/guide/') || path.startsWith('/resources/'), icon: BookOpen },
+  { label: 'Components', href: '/components/', active: path.startsWith('/components/'), icon: Box },
+  { label: 'Blocks', href: '/blocks/', active: path.startsWith('/blocks/'), icon: Blocks }
+];
+const templates = [
+  { label: 'Admin template', href: '/preview/admin/', pages: 26, light: admin, dark: darkAdmin },
+  { label: 'Website template', href: '/preview/website/', pages: 15, light: website, dark: darkWebsite }
+];
 ---
 
-<nav class={mobile ? "docs-mobile-links" : "docs-topbar-links"} aria-label="Main navigation">
-  <a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a>
-  <a href="/guide/introduction/" aria-current={path.startsWith('/guide') ? 'page' : undefined}>Docs</a>
-  <a href="/components/" aria-current={path.startsWith('/components') ? 'page' : undefined}>Components</a>
-  <a href="/blocks/" aria-current={path.startsWith('/blocks') ? 'page' : undefined}>Blocks</a>
-  <a href="/admin/" aria-label="Admin template">Admin<span> template</span></a>
-  <a href="/website/" aria-label="Website template">Website<span> template</span></a>
-  <a href="/theme-designer/">Designer</a>
+<nav class={mobile ? 'docs-mobile-links' : 'docs-topbar-links'} aria-label="Main navigation">
+  {sections.map(({ label, href, active, icon }) => (
+    <a href={href} aria-current={active ? 'page' : undefined}>
+      {mobile && <span aria-hidden="true" set:html={icon} />}{label}
+    </a>
+  ))}
+  <details class="docs-templates">
+    <summary>
+      {mobile && <span aria-hidden="true" set:html={LayoutTemplate} />}Templates<span class="docs-caret" aria-hidden="true" set:html={ChevronDown} />
+    </summary>
+    <div class="docs-templates-list">
+      {templates.map(({ label, href, pages, light, dark }) => (
+        <a href={href} aria-label={label}>
+          <span class="docs-template-shot">
+            <Image src={light} width={448} alt="" loading="lazy" />
+            <Image src={dark} width={448} alt="" loading="lazy" />
+          </span>
+          <span class="docs-template-title">{label}</span>
+          <small>{pages} pages</small>
+          <span class="docs-template-arrow" aria-hidden="true" set:html={ArrowRight} />
+        </a>
+      ))}
+    </div>
+  </details>
+  <a href="/theme-designer/">{mobile && <span aria-hidden="true" set:html={Palette} />}Designer</a>
 </nav>
+
+{mobile && (
+  <div class="docs-mobile-actions">
+    <div class="docs-social"><SocialIcons /></div>
+    <a class="docs-mobile-version" href="/resources/changelog/">v{catalog.version} Beta</a>
+    <a class="docs-download" href={catalog.bundle} download aria-label="Download ZIP">
+      <span aria-hidden="true" set:html={Download} />Download
+    </a>
+  </div>
+)}

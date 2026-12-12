@@ -1,90 +1,21 @@
 ﻿---
-import catalog from '../data/catalog.json';
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import {
+  ArrowRight, ArrowUpRight, BookOpen, Boxes, CodeXml, Download,
+  MessageCircleQuestion, PanelsTopLeft, Palette, Plus, Scale
+} from 'lucide-static';
 import ThemePreview from '../components/home/ThemePreview.astro';
 import WebsitePreview from '../components/home/WebsitePreview.astro';
+import LibraryLinks from '../components/home/LibraryLinks.astro';
+import InstallPreview from '../components/home/InstallPreview.astro';
 import { pageTitle } from '../site.mjs';
-import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-
-const features = [
-  {
-    icon: 'ri-links-line',
-    title: 'CDN-first',
-    body: 'Two CDN links. No npm install, no Node.js, no build step. Pin a version and copy the markup.',
-    href: '/guide/cdn/',
-    label: 'Read the CDN guide'
-  },
-  {
-    icon: 'ri-code-s-slash-line',
-    title: 'Bootstrap 6',
-    body: 'Native Bootstrap components, utilities and browser behavior. No Tailwind, no React.',
-    href: '/guide/introduction/',
-    label: 'Read the approach'
-  },
-  {
-    icon: 'ri-shield-check-line',
-    title: 'MIT licensed',
-    body: 'The whole project is MIT. Copy it, change it, ship it, keep the notice.',
-    href: '/resources/license/',
-    label: 'Read the license'
-  },
-  {
-    icon: 'ri-grid-line',
-    title: catalog.components.length + ' components',
-    body: 'Buttons, forms, overlays, charts and navigation built on native HTML with accessible defaults.',
-    href: '/components/',
-    label: 'Browse components'
-  },
-  {
-    icon: 'ri-layout-masonry-line',
-    title: catalog.blocks.length + ' blocks',
-    body: 'Authentication, sidebars, marketing sections and complete page layouts that fit together.',
-    href: '/blocks/',
-    label: 'Browse blocks'
-  },
-  {
-    icon: 'ri-palette-line',
-    title: 'Themeable tokens',
-    body: 'Light, dark and system modes with semantic CSS variables. Override a few tokens and the system follows.',
-    href: '/theme-designer/',
-    label: 'Open theme designer'
-  }
-];
-
-const categories = [
-  ['Components', catalog.components.length + ' components', '/components/', 'ri-grid-line'],
-  ['Blocks', catalog.blocks.length + ' layouts', '/blocks/', 'ri-layout-masonry-line'],
-  ['AI elements', catalog.components.filter(item => item.categories.includes('ai')).length + ' patterns', '/components/#ai-elements', 'ri-sparkling-2-line'],
-  ['CDN install', 'Two links', '/guide/cdn/', 'ri-links-line'],
-  ['Theming', 'Tokens and dark mode', '/guide/theming/', 'ri-palette-line'],
-  ['License', 'MIT', '/resources/license/', 'ri-shield-check-line']
-];
 
 const faqs = [
-  {
-    question: 'What is strapcn?',
-    answer:
-      'strapcn is a Bootstrap 6 component system with shadcn-inspired styling, documentation and templates. The components are native HTML, CSS and small vanilla scripts, so you can copy the markup into any project.'
-  },
-  {
-    question: 'Is this a React component library?',
-    answer:
-      'No. The examples are plain HTML, CSS and small native scripts. The guides show Astro and Bootstrap usage, while the component patterns apply to any server-rendered or static project.'
-  },
-  {
-    question: 'Do I need npm to use it?',
-    answer:
-      'No. Add the matching CSS and JavaScript from our CDN, then copy the example code. You can also self-host the files from the ZIP.'
-  },
-  {
-    question: 'Does it work with Bootstrap 6?',
-    answer:
-      'Yes. The layout, utilities and forms use Bootstrap 6 as the foundation, with strapcn adding the visual language, accessible states and documented compositions.'
-  },
-  {
-    question: 'What license is strapcn under?',
-    answer:
-      'MIT. You can use it in commercial and personal projects, modify it, and redistribute it. Keep the copyright and license notice with substantial portions of the code.'
-  }
+  ['What is strapcn?', 'strapcn brings shadcn-inspired styling to Bootstrap 6. Start with a single control, a page section or a complete template. You can edit the HTML, CSS and JavaScript in your project.'],
+  ['Do I need React or Tailwind?', 'No. The examples use plain HTML, CSS and vanilla JavaScript. You can use them in static pages, server-rendered templates or a frontend framework.'],
+  ['Do I need npm to use it?', 'No. Add a matching stylesheet and script from the CDN, then copy the example markup. You can also download the bundle and host the files yourself.'],
+  ['Should I load Bootstrap separately?', 'Each edition includes its Bootstrap 6 foundation. Load one matching pair of strapcn files to avoid duplicate styles and event handlers.'],
+  ['Can I use strapcn in commercial projects?', 'Yes. The MIT license allows commercial use, modification and redistribution. Keep the copyright and license notice with copies or substantial portions of the software.']
 ];
 ---
 
@@ -97,136 +28,88 @@ const faqs = [
     hero: {}
   }}
 >
-  <div class="home-page">
-    <section class="home-section home-section-muted" id="website-template" aria-labelledby="home-website-title">
-      <div class="home-container home-website">
-        <WebsitePreview />
-        <div class="home-install-copy">
-          <span class="home-eyebrow">Website template</span>
-          <h2 id="home-website-title">Meet Forma</h2>
-          <p>A 15-page studio website built with strapcn Lite and plain HTML. Explore six projects, read the journal and try the contact form.</p>
-          <div class="website-actions">
-            <a class="home-btn home-btn-solid home-btn-lg" href="/website/">Open demo<i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>
-            <a class="home-btn home-btn-lg" href="/downloads/strapcn-website.zip" download><i class="ri-download-2-line" aria-hidden="true"></i>Download ZIP</a>
-            <a href="/guide/website-template/">Guide</a>
+  <div class="home-page not-content">
+    <section class="home-section home-website" id="website-template" aria-labelledby="home-website-title">
+      <div class="home-container home-split reverse">
+        <div class="home-copy">
+          <div class="home-label"><span aria-hidden="true" set:html={PanelsTopLeft} />Website template</div>
+          <h2 id="home-website-title">Meet <em>Forma.</em></h2>
+          <p>A 15-page studio website built with <a href="/guide/cdn/#lite">strapcn Lite</a>. Explore six projects, read the journal and try the contact form. Every page is plain HTML.</p>
+          <div class="home-actions">
+            <a class="home-button primary" href="/preview/website/">Open demo<span aria-hidden="true" set:html={ArrowUpRight} /></a>
+            <a class="home-button" href="/downloads/strapcn-website.zip" download><span aria-hidden="true" set:html={Download} />Download ZIP</a>
+            <a class="home-link" href="/guide/website-template/">Guide<span aria-hidden="true" set:html={ArrowRight} /></a>
           </div>
+        </div>
+        <div class="forma-art">
+          <svg class="forma-lines" viewBox="0 0 1000 620" fill="none" stroke="currentColor" aria-hidden="true">
+            {Array.from({ length: 36 }, (_, i) => (
+              <path d={`M-60 ${395+i*7} L${292+i*3} ${12+i*3.5} L${532+i*8} ${160+i*5} L${730+i*4} ${65+i*3.5} L1090 ${302+i*4}`} />
+            ))}
+          </svg>
+          <WebsitePreview />
         </div>
       </div>
     </section>
-    <section class="home-section" aria-labelledby="home-designer-title">
-      <div class="home-container home-install">
-        <div class="home-install-copy">
-          <span class="home-eyebrow">Theme designer</span>
-          <h2 id="home-designer-title">See your theme in light and dark</h2>
-          <p>
-            Shuffle a theme, then fine-tune colors, typography and spacing on live components.
-            Export the CSS for Bootstrap 6 or strapcn.
-          </p>
-          <a class="home-btn home-btn-solid home-btn-lg" href="/theme-designer/">
-            Open theme designer<i class="ri-arrow-right-line" aria-hidden="true"></i>
-          </a>
+
+    <section class="home-section home-designer" aria-labelledby="home-designer-title">
+      <div class="home-container home-split">
+        <div class="home-copy">
+          <div class="home-label"><span aria-hidden="true" set:html={Palette} />Theme designer</div>
+          <h2 id="home-designer-title">One palette. <br /><em>Two modes.</em></h2>
+          <p>Try a preset in light and dark. Fine-tune colors, type and spacing in the designer, then export CSS for Bootstrap 6 or strapcn.</p>
+          <div class="home-actions">
+            <a class="home-button primary" href="/theme-designer/">Open theme designer<span aria-hidden="true" set:html={ArrowRight} /></a>
+            <a class="home-link" href="/guide/theming/">Theming guide<span aria-hidden="true" set:html={BookOpen} /></a>
+          </div>
         </div>
         <ThemePreview />
       </div>
     </section>
 
-    <section class="home-section">
+    <section class="home-section home-library" aria-labelledby="home-library-title">
       <div class="home-container">
-        <div class="home-section-head">
-          <span class="home-eyebrow">Why strapcn</span>
-          <h2>Everything you need to ship</h2>
-          <p>Start with a component or compose a block. Everything uses the same tokens and the same CDN build.</p>
-        </div>
-        <div class="home-grid home-grid-3">
-          {features.map((feature) => (
-            <a class="home-feature" href={feature.href}>
-              <span class="home-icon"><i class={feature.icon} aria-hidden="true"></i></span>
-              <h3>{feature.title}</h3>
-              <p>{feature.body}</p>
-              <span class="home-feature-link">
-                {feature.label}
-                <i class="ri-arrow-right-line" aria-hidden="true"></i>
-              </span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="home-section home-section-muted">
-      <div class="home-container">
-        <div class="home-section-head">
-          <span class="home-eyebrow">Start here</span>
-          <h2>Browse by category</h2>
-          <p>Jump straight to the part of the system you need.</p>
-        </div>
-        <div class="home-grid home-grid-3">
-          {categories.map(([title, count, href, icon]) => (
-            <a class="home-category" href={href}>
-              <span class="home-icon"><i class={icon} aria-hidden="true"></i></span>
-              <span>
-                <strong>{title}</strong>
-                <small>{count}</small>
-              </span>
-              <i class="ri-arrow-right-line" aria-hidden="true"></i>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="home-section">
-      <div class="home-container">
-        <div class="home-cta">
+        <div class="library-heading">
           <div>
-            <span class="home-eyebrow">Ready to build</span>
-            <h2>Start with native HTML. Keep the behavior.</h2>
-            <p>Read the guide, copy a component, then ship. No package manager required.</p>
+            <div class="home-label"><span aria-hidden="true" set:html={Boxes} />Library</div>
+            <h2 id="home-library-title">From buttons to <em>layouts.</em></h2>
           </div>
+          <p>Pick a component, a complete section or an AI interaction. Each example comes with code you can copy and edit.</p>
+        </div>
+        <LibraryLinks />
+      </div>
+    </section>
+
+    <section class="home-section home-install" aria-labelledby="home-install-title">
+      <div class="home-container home-split reverse">
+        <div class="home-copy">
+          <div class="home-label"><span aria-hidden="true" set:html={CodeXml} />Installation</div>
+          <h2 id="home-install-title">Two links. <br /><em>No build step.</em></h2>
+          <p>Choose an edition and paste both tags into your page’s <code>&lt;head&gt;</code>. Each bundle includes Bootstrap 6.</p>
           <div class="home-actions">
-            <a class="home-btn home-btn-solid home-btn-lg" href="/guide/installation/">Get started</a>
-            <a class="home-btn home-btn-lg" href="/guide/introduction/">Read the guide</a>
+            <a class="home-button primary" href="/guide/installation/">Get started<span aria-hidden="true" set:html={ArrowRight} /></a>
+            <a class="home-link" href="/guide/cdn/">CDN guide<span aria-hidden="true" set:html={BookOpen} /></a>
           </div>
         </div>
+        <InstallPreview />
       </div>
     </section>
 
-    <section class="home-section home-section-muted">
-      <div class="home-container home-install">
-        <div class="home-install-copy">
-          <span class="home-eyebrow">CDN-first</span>
-          <h2>Two links. No build step.</h2>
-          <p>
-            Pin an exact version, add the stylesheet and script, then copy the markup. The docs publish the SRI hashes.
-            npm is optional.
-          </p>
-          <a class="home-feature-link" href="/guide/cdn/">Read the CDN guide<i class="ri-arrow-right-line" aria-hidden="true"></i></a>
-        </div>
-        <div class="home-code-card">
-          <div class="home-code-head">
-            <span>HTML</span>
-            <span>StrapCN CDN &middot; v{catalog.version}</span>
+    <section class="home-section" id="faq" aria-labelledby="home-faq-title">
+      <div class="home-container home-split home-faq">
+        <div class="home-copy">
+          <div class="home-label"><span aria-hidden="true" set:html={MessageCircleQuestion} />FAQ</div>
+          <h2 id="home-faq-title">Common <br /><em>questions.</em></h2>
+          <div class="home-actions">
+            <a class="home-link" href="/guide/introduction/"><span aria-hidden="true" set:html={BookOpen} />Introduction</a>
+            <a class="home-link" href="/resources/license/"><span aria-hidden="true" set:html={Scale} />MIT license</a>
           </div>
-          <pre><code><span class="home-code-tag">&lt;link</span> <span class="home-code-attr">rel</span>=<span class="home-code-string">"stylesheet"</span>
-      <span class="home-code-attr">href</span>=<span class="home-code-string">"{catalog.baseUrl}/strapcn.min.css"</span><span class="home-code-tag">&gt;</span>
-<span class="home-code-tag">&lt;script</span> <span class="home-code-attr">src</span>=<span class="home-code-string">"{catalog.baseUrl}/strapcn.min.js"</span> <span class="home-code-attr">defer</span><span class="home-code-tag">&gt;&lt;/script&gt;</span></code></pre>
-          <p class="home-code-note">Pin the version. Copy the HTML. Own the result.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="home-section" id="faq">
-      <div class="home-container home-faq-layout">
-        <div class="home-section-head">
-          <span class="home-eyebrow">FAQ</span>
-          <h2>Common questions</h2>
-          <p>Short answers about the project, the components and the templates.</p>
-        </div>
-        <div class="home-faq">
-          {faqs.map((faq, index) => (
-            <details class="home-faq-item" name="home-faq" open={index === 0}>
-              <summary>{faq.question}</summary>
-              <div class="home-faq-body">{faq.answer}</div>
+        <div class="home-questions">
+          {faqs.map(([question, answer], index) => (
+            <details name="home-faq" open={index === 0}>
+              <summary>{question}<span aria-hidden="true" set:html={Plus} /></summary>
+              <p>{answer}</p>
             </details>
           ))}
         </div>

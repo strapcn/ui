@@ -18,7 +18,7 @@ Copy an example from `examples/`, or start with the basic markup:
 </button>
 ```
 
-Keep the trigger named and focusable. The tooltip supplements the label and must not carry essential instructions. Tooltips are initialized by `StrapCN.init()`.
+Keep the trigger named and focusable. The tooltip supplements the label and must not carry essential instructions. Tooltips are initialized by `strapcn.init()`.
 
 ## Examples
 

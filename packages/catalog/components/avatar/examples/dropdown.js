@@ -25,7 +25,7 @@ trigger.addEventListener('hide.bs.menu', (event) => {
 menu.addEventListener('keydown', (event) => {
   if (event.key === 'Tab') {
     trigger.focus({ preventScroll: true });
-    StrapCN.Menu.getInstance(trigger)?.hide();
+    strapcn.Menu.getInstance(trigger)?.hide();
     return;
   }
   if (event.target !== menu || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;

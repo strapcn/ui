@@ -1,32 +1,28 @@
 ---
-// Starlight's native theme selector opens the browser's unstyled option list.
-// This replacement keeps Starlight's storage/theme contract but renders a
-// compact docs dropdown that matches the rest of the topbar.
+import { Sun, Moon, Monitor, Check } from 'lucide-static';
+
+const themes = [
+  { value: 'light', label: 'Light', icon: Sun },
+  { value: 'dark', label: 'Dark', icon: Moon },
+  { value: 'auto', label: 'Auto', icon: Monitor }
+];
 ---
 
 <details class="docs-theme-picker" data-theme-picker data-theme-current="auto">
   <summary class="docs-theme-toggle" aria-label="Color theme: Auto" aria-haspopup="menu">
-    <i class="ri-sun-line docs-theme-icon" data-theme-icon="light" aria-hidden="true"></i>
-    <i class="ri-moon-line docs-theme-icon" data-theme-icon="dark" aria-hidden="true"></i>
-    <i class="ri-computer-line docs-theme-icon" data-theme-icon="auto" aria-hidden="true"></i>
+    {themes.map(({ value, icon }) => (
+      <span data-theme-icon={value} aria-hidden="true" set:html={icon} />
+    ))}
   </summary>
   <div class="docs-theme-menu" role="menu" aria-label="Color theme">
     <span class="docs-menu-label">Color theme</span>
-    <button type="button" class="docs-theme-option" role="menuitemradio" data-theme-option="light" aria-checked="false">
-      <i class="ri-sun-line" aria-hidden="true"></i>
-      <span>Light</span>
-      <i class="ri-check-line docs-theme-check" aria-hidden="true"></i>
-    </button>
-    <button type="button" class="docs-theme-option" role="menuitemradio" data-theme-option="dark" aria-checked="false">
-      <i class="ri-moon-line" aria-hidden="true"></i>
-      <span>Dark</span>
-      <i class="ri-check-line docs-theme-check" aria-hidden="true"></i>
-    </button>
-    <button type="button" class="docs-theme-option" role="menuitemradio" data-theme-option="auto" aria-checked="true">
-      <i class="ri-computer-line" aria-hidden="true"></i>
-      <span>Auto</span>
-      <i class="ri-check-line docs-theme-check" aria-hidden="true"></i>
-    </button>
+    {themes.map(({ value, label, icon }) => (
+      <button type="button" class="docs-theme-option" role="menuitemradio" data-theme-option={value} aria-checked={value === 'auto' ? 'true' : 'false'}>
+        <span aria-hidden="true" set:html={icon} />
+        {label}
+        <span class="docs-theme-check" aria-hidden="true" set:html={Check} />
+      </button>
+    ))}
   </div>
 </details>
 
@@ -90,24 +86,6 @@
 
     media.addEventListener('change', () => {
       if (readTheme() === 'auto') apply('auto', false);
-    });
-
-    document.addEventListener('click', (event) => {
-      const target = event.target;
-      for (const picker of pickers) {
-        if (picker.open && target instanceof Node && !picker.contains(target)) {
-          picker.open = false;
-        }
-      }
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape') return;
-      for (const picker of pickers) {
-        if (!picker.open) continue;
-        picker.open = false;
-        picker.querySelector<HTMLElement>('summary')?.focus();
-      }
     });
   }
 </script>

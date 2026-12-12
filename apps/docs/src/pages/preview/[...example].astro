@@ -1,0 +1,146 @@
+---
+import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
+import { routes } from '../../../../../examples/website/site.mjs';
+import { pageTitle } from '../../site.mjs';
+import catalog from '../../data/catalog.json';
+import { previewPath } from '../../components/preview/paths.mjs';
+import logo from '../../assets/logo.svg';
+import book from 'lucide-static/icons/book-open.svg?raw';
+import chevrons from 'lucide-static/icons/chevrons-up-down.svg?raw';
+import refresh from 'lucide-static/icons/rotate-cw.svg?raw';
+import globe from 'lucide-static/icons/globe.svg?raw';
+import phone from 'lucide-static/icons/smartphone.svg?raw';
+import tablet from 'lucide-static/icons/tablet.svg?raw';
+import monitor from 'lucide-static/icons/monitor.svg?raw';
+import copy from 'lucide-static/icons/copy.svg?raw';
+import check from 'lucide-static/icons/check.svg?raw';
+import external from 'lucide-static/icons/arrow-up-right.svg?raw';
+import search from 'lucide-static/icons/search.svg?raw';
+import '../../styles/docs-tokens.css';
+import '../../components/preview/preview.css';
+
+export function getStaticPaths() {
+  // Only build viewers for known examples. The address field never supplies a frame URL.
+  const demos = [
+    { name: 'Admin template', source: '/admin/', docs: '/guide/admin-template/' },
+    { name: 'Website template', source: '/website/', docs: '/guide/website-template/' },
+    { name: 'Component showcase', source: '/showcase/', docs: '/components/' }
+  ];
+  const variants = import.meta.glob<{ id: string; title: string }[]>('../../data/items/blocks/*.json', {
+    eager: true, import: 'default'
+  });
+  const blocks = catalog.blocks.flatMap((item) =>
+    item.examples.map((example, index) => ({
+      name: item.examples.length > 1 ? `${item.title} · ${index + 1}` : item.title,
+      description: item.examples.length > 1
+        ? variants[`../../data/items/blocks/${item.name}.json`].find(({ id }) => id === example.id)?.title
+        : undefined,
+      source: example.preview,
+      docs: `/blocks/${item.name}/`
+    }))
+  );
+  const groups = [{ title: 'Examples', items: demos }, { title: 'Blocks', items: blocks }];
+  return [...demos, ...blocks].flatMap((demo) => {
+    const sources = demo.source === '/website/'
+      ? routes.map((slug) => slug ? `/website/${slug}/` : '/website/')
+      : [demo.source];
+    return sources.map((source) => ({
+      params: { example: previewPath(source).slice('/preview/'.length, -1) },
+      props: { demo, source, groups }
+    }));
+  });
+}
+
+const { demo, source, groups } = Astro.props;
+const sizes = [
+  { name: 'Mobile', width: 390, icon: phone },
+  { name: 'Tablet', width: 768, icon: tablet },
+  { name: 'Full', width: 0, icon: monitor }
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{pageTitle(demo.name + ' preview')}</title>
+    <ThemeProvider />
+  </head>
+  <body data-pagefind-ignore="all">
+    <header aria-label="Example preview">
+      <nav aria-label="Site navigation">
+        <a class="home" href="/" aria-label="Home" title="strapcn home">
+          <img src={logo.src} width="26" height="26" alt="" />
+          <span>Home</span>
+        </a>
+        <a href={demo.docs} aria-label="Docs" title={`${demo.name} documentation`}>
+          <span aria-hidden="true" set:html={book} />Docs
+        </a>
+      </nav>
+
+      <button id="switch" type="button" popovertarget="examples" aria-label={`Switch example, ${demo.name}`}>
+        <span>{demo.name}</span>
+        <span aria-hidden="true" set:html={chevrons} />
+      </button>
+      <nav id="examples" aria-label="Examples" popover>
+        <label>
+          <span aria-hidden="true" set:html={search} />
+          <input type="search" placeholder="Find an example…" aria-label="Find an example" autocomplete="off" autofocus />
+        </label>
+        <div class="results">
+          {groups.map(({ title, items }) => (
+            <section>
+              <h2>{title}</h2>
+              {items.map((item) => (
+                <a href={previewPath(item.source)} aria-current={item.source === demo.source ? 'page' : undefined}>
+                  <span>{item.name}{'description' in item && item.description && <small>{item.description}</small>}</span>
+                  {item.source === demo.source && <span aria-hidden="true" set:html={check} />}
+                </a>
+              ))}
+            </section>
+          ))}
+          <p role="status" hidden>No matching examples</p>
+        </div>
+      </nav>
+
+      <div class="browser">
+        <button id="refresh" type="button" title="Reload preview" aria-label="Reload preview">
+          <span aria-hidden="true" set:html={refresh} />
+        </button>
+        <div class="address">
+          <span aria-hidden="true" set:html={globe} />
+          <input id="url" type="url" readonly aria-label="Current address" value={source} />
+          <button id="copy" type="button" title="Copy address" aria-label="Copy address">
+            <span aria-hidden="true" set:html={copy} />
+            <span aria-hidden="true" set:html={check} />
+          </button>
+          <output role="status"></output>
+        </div>
+        <div class="sizes" role="radiogroup" aria-label="Preview width">
+          {sizes.map(({ name, width, icon }) => (
+            <label title={width ? `${name} (${width}px)` : 'Full width'}>
+              <input type="radio" name="width" value={width} aria-label={name} checked={!width} />
+              <span aria-hidden="true" set:html={icon} />
+              <span class="size-name">{name}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+      <a id="open" href={source} target="_blank" rel="noopener noreferrer" aria-label="Open in new tab" title="Open in new tab">
+        <span>Open in new tab</span>
+        <span aria-hidden="true" set:html={external} />
+      </a>
+    </header>
+    <main>
+      <iframe title={demo.name} data-source={source}></iframe>
+      <noscript><a href={source}>Open {demo.name}</a></noscript>
+    </main>
+    <script>
+      import '../../components/preview/preview.js';
+    </script>
+  </body>
+</html>

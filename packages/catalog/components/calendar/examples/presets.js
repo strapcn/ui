@@ -1,4 +1,4 @@
-const picker = StrapCN.Datepicker.getOrCreateInstance(document.getElementById('calendar-presets'));
+const picker = strapcn.Datepicker.getOrCreateInstance(document.getElementById('calendar-presets'));
 for (const button of document.querySelectorAll('#date-presets [data-days]')) {
   button.addEventListener('click', () => {
     const day = new Date();

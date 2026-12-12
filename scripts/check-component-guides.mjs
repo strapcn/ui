@@ -107,7 +107,7 @@ try {
       '</script></body></html>';
     await page.goto(consumer);
     check(
-      await page.evaluate(() => Boolean(window.StrapCN && document.querySelector('link').sheet)),
+      await page.evaluate(() => Boolean(window.strapcn && document.querySelector('link').sheet)),
       'Blocked install for ' + edition
     );
     if (name === 'datepicker') {

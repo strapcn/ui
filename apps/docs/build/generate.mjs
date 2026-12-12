@@ -1,7 +1,6 @@
 import { readdir, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { iconDirectory } from '../../../packages/strapcn/build/icons.mjs';
 import { readCatalog } from '../../../packages/catalog/catalog.mjs';
 import { materializeReleases } from './releases.mjs';
 import { fullDownload } from './download.mjs';
@@ -69,19 +68,7 @@ for (const [name, asset] of [
   const source = bootstrapAsset(asset).replace(/\/\*# sourceMappingURL=[^*]+\*\/|\/\/# sourceMappingURL=[^\n]+/g, '');
   await output(path.join(publicDir, 'theme-designer', name), source);
 }
-const iconFonts = path.join(iconDirectory, 'fonts');
-const iconCss = await readFile(path.join(iconFonts, 'remixicon.css'), 'utf8');
-await output(
-  path.join(publicDir, 'theme-designer/remixicon.css'),
-  iconCss.replace(
-    /@font-face\s*\{[^}]+\}/,
-    '@font-face { font-family: remixicon; src: url(./remixicon.woff2) format("woff2"); font-display: swap; }'
-  )
-);
-await output(
-  path.join(publicDir, 'theme-designer/remixicon.woff2'),
-  await readFile(path.join(iconFonts, 'remixicon.woff2'))
-);
+await prune(path.join(publicDir, 'theme-designer'), keep);
 await output(path.join(publicDir, 'previews/preview.css'), previewCss);
 for (const item of items) {
   for (const example of item.examples) {

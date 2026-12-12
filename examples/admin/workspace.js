@@ -153,7 +153,7 @@
     title: 'Help Center',
     render: () => `${heading('Help Center', 'Find your way around the admin template.')}
     <section class="help-list">${questions.map(([q, a]) => `<details><summary>${q}${icon('chevron-right')}</summary><p>${a}</p></details>`).join('')}
-    <a href="https://strapcn.com/guide/introduction/" target="_blank" rel="noopener">StrapCN documentation ${icon('external-link', 14)}</a></section>`
+    <a href="https://strapcn.com/guide/introduction/" target="_blank" rel="noopener">strapcn documentation ${icon('external-link', 14)}</a></section>`
   };
   const auth = {
     'sign-in': ['Sign in', 'Enter your email and password to preview the dashboard.', 'Sign in'],
@@ -162,7 +162,7 @@
     'forgot-password': ['Forgot password', 'Enter a sample email to preview the recovery flow.', 'Continue'],
     otp: ['Two-factor authentication', 'Enter the six-digit demo code 123456.', 'Verify']
   };
-  const brand = `<a class="auth-brand" href="#dashboard"><img src="${Admin.logo}" width="28" height="28" alt="">StrapCN Admin</a>`;
+  const brand = `<a class="auth-brand" href="#dashboard"><img src="${Admin.logo}" width="28" height="28" alt="">strapcn Admin</a>`;
   for (const [route, [title, description, button]] of Object.entries(auth)) {
     const split = route === 'sign-in-2',
       otp = route === 'otp',

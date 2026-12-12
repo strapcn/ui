@@ -1,49 +1,100 @@
 ---
+import { ArrowRight, ArrowUp, ArrowUpRight, Download } from 'lucide-static';
 import catalog from '../../data/catalog.json';
-import { site as siteConfig } from '../../site.mjs';
+import { site } from '../../site.mjs';
 import logo from '../../assets/logo.svg';
+import '../../styles/footer.css';
+
+const columns = [
+  {
+    title: 'Explore',
+    links: [
+      ['Home', '/'],
+      ['Docs', '/guide/introduction/'],
+      ['Components', '/components/'],
+      ['Blocks', '/blocks/']
+    ]
+  },
+  {
+    title: 'Templates & tools',
+    links: [
+      ['Admin template', '/preview/admin/'],
+      ['Website template', '/preview/website/'],
+      ['Showcase', '/preview/showcase/'],
+      ['Theme designer', '/theme-designer/']
+    ]
+  },
+  {
+    title: 'Resources',
+    links: [
+      ['CDN guide', '/guide/cdn/'],
+      ['Bootstrap', 'https://getbootstrap.com/'],
+      ['shadcn/ui', 'https://ui.shadcn.com/'],
+      ['Remix Icon', 'https://remixicon.com/']
+    ]
+  },
+  {
+    title: 'Community',
+    links: [
+      ...(site.repository ? [['Report an issue', site.repository + '/issues']] : []),
+      ['Bootstrap discussions', 'https://github.com/twbs/bootstrap/discussions'],
+      ['Bootstrap issues', 'https://github.com/twbs/bootstrap/issues'],
+      ['Remix Icon repository', 'https://github.com/Remix-Design/RemixIcon']
+    ]
+  }
+];
 ---
 
-<footer class="docs-footer">
+<footer class="docs-footer" id="site-footer">
   <div class="docs-footer-inner">
-    <div class="docs-footer-about">
-      <a class="docs-footer-brand" href="/">
-        <img src={logo.src} alt="" width="32" height="32" />
-        <span>strapcn</span>
-      </a>
-      <p>Built by {siteConfig.author} with Bootstrap and a shadcn-inspired design system.</p>
-      <p><a href="/resources/license/">View license</a>.</p>
-      <p>Currently v{catalog.version} <span class="docs-footer-beta">Beta</span>.</p>
-    </div>
-    <div class="docs-footer-column">
-      <h2>Links</h2>
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/guide/introduction/">Docs</a></li>
-        <li><a href="/blocks/">Blocks</a></li>
-        <li><a href="/admin/">Admin template</a></li>
-        <li><a href="/website/">Website template</a></li>
-        <li><a href="/showcase/">Showcase</a></li>
-        <li><a href="/components/">Components</a></li>
-        <li><a href="/theme-designer/">Theme designer</a></li>
-        <li><a href={`/downloads/strapcn-${catalog.version}.zip`}>Download bundle</a></li>
-      </ul>
-    </div>
-    <div class="docs-footer-column">
-      <h2>Projects</h2>
-      <ul>
-        <li><a href="https://getbootstrap.com/">Bootstrap</a></li>
-        <li><a href="https://ui.shadcn.com/">shadcn/ui</a></li>
-        <li><a href="https://remixicon.com/">Remix Icon</a></li>
-      </ul>
-    </div>
-    <div class="docs-footer-column">
-      <h2>Community</h2>
-      <ul>
-        <li><a href="https://github.com/twbs/bootstrap/discussions">Bootstrap discussions</a></li>
-        <li><a href="https://github.com/twbs/bootstrap/issues">Bootstrap issues</a></li>
-        <li><a href="https://github.com/Remix-Design/RemixIcon">Remix Icon repository</a></li>
-      </ul>
+    <section class="footer-cta" aria-labelledby="footer-title">
+      <div class="footer-copy">
+        <h2 id="footer-title">Build with <em>strapcn.</em></h2>
+        <p>Get <strong>{catalog.components.length} components</strong> and <strong>{catalog.blocks.length} blocks</strong> in one download.</p>
+        <div class="footer-actions">
+          <a href={catalog.bundle} download><span aria-hidden="true" set:html={Download} />Download ZIP</a>
+          <a href="/guide/installation/">Get started<span aria-hidden="true" set:html={ArrowRight} /></a>
+        </div>
+      </div>
+      <div class="footer-art" aria-hidden="true">
+        <div class="footer-stack">
+          <div class="base"></div>
+          <div class="glass"></div>
+          <div class="cap"><img src={logo.src} alt="" width="128" height="128" /></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="footer-directory" aria-label="Footer">
+      <div class="footer-about">
+        <a class="footer-brand" href="/">
+          <img src={logo.src} alt="" width="36" height="36" />
+          {site.name}
+        </a>
+        <p>{site.description}</p>
+        {site.repository && <a class="footer-source" href={site.repository}>
+          <i class="ri-github-fill" aria-hidden="true"></i>GitHub<span aria-hidden="true" set:html={ArrowUpRight} />
+        </a>}
+      </div>
+      {columns.map(({ title, links }) => (
+        <div class="footer-group">
+          <h2>{title}</h2>
+          <ul>
+            {links.map(([label, href]) => (
+              <li><a href={href}>{label}{href.startsWith('https:') && <span aria-hidden="true" set:html={ArrowUpRight} />}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+
+    <div class="footer-meta">
+      <div>
+        <span>Built by <strong>{site.author}</strong></span>
+        <a href="/resources/license/">MIT license</a>
+        <span class="footer-version">v{catalog.version} <small>Beta</small></span>
+      </div>
+      <a class="footer-top" href="#_top">Back to top<span aria-hidden="true" set:html={ArrowUp} /></a>
     </div>
   </div>
 </footer>

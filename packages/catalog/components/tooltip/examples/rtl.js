@@ -20,12 +20,12 @@ language.addEventListener('change', () => {
   root.lang = lang;
   root.dir = rtl ? 'rtl' : 'ltr';
   buttons.forEach((button, index) => {
-    StrapCN.Tooltip.getInstance(button)?.dispose();
+    strapcn.Tooltip.getInstance(button)?.dispose();
     button.textContent = labels[lang][index];
     if (button.dataset.side === 'inline-start') button.dataset.bsPlacement = rtl ? 'right' : 'left';
     if (button.dataset.side === 'inline-end') button.dataset.bsPlacement = rtl ? 'left' : 'right';
     button.dataset.bsTitle = title[lang];
-    StrapCN.init(button);
+    strapcn.init(button);
   });
 });
 language.disabled = false;

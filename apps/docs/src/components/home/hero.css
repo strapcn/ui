@@ -1,6 +1,6 @@
 /* Keep the dashboard in the first screen and let the ribbons run to the viewport edge. */
 .home-hero {
-  --hero-ink: light-dark(#5543bb, #b8aaff);
+  --hero-ink: var(--docs-ink);
   --hero-line: color-mix(in oklab, var(--hero-ink) 20%, var(--docs-border));
   position: relative;
   isolation: isolate;

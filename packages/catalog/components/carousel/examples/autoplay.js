@@ -1,5 +1,5 @@
 const pauseAutoplay = (root) => {
-  const instance = StrapCN.Carousel.getInstance(root);
+  const instance = strapcn.Carousel.getInstance(root);
   if (!instance) return;
   instance.pause();
   instance._playing = false;
@@ -7,7 +7,7 @@ const pauseAutoplay = (root) => {
 };
 const initAutoplay = () => {
   document.querySelectorAll('.carousel[data-bs-autoplay="true"]').forEach((root) => {
-    const instance = StrapCN.Carousel.getOrCreateInstance(root);
+    const instance = strapcn.Carousel.getOrCreateInstance(root);
     const control = root.querySelector('.carousel-control-play-pause');
     const syncState = () => {
       const paused = !root.classList.contains('carousel-playing');

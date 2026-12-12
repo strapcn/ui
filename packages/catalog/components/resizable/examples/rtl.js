@@ -35,7 +35,7 @@ let percent = 50;
 const renderStatus = () => {
   status.textContent = translations[language.value].status + ': ' + percent.toFixed(1) + '%';
 };
-StrapCN.Resizable.getOrCreateInstance(group);
+strapcn.Resizable.getOrCreateInstance(group);
 group.addEventListener('resize.bs.resizable', (event) => {
   percent = event.percent;
   renderStatus();

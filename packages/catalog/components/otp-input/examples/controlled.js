@@ -1,6 +1,6 @@
 const wrapper = document.querySelector('#otp-controlled');
 const output = document.querySelector('#otp-controlled-value');
-const otp = StrapCN.OtpInput.getOrCreateInstance(wrapper);
+const otp = strapcn.OtpInput.getOrCreateInstance(wrapper);
 const sync = () => {
   output.textContent = 'Value: ' + (otp.getValue() || 'empty');
 };

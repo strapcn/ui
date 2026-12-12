@@ -1,6 +1,6 @@
 const trigger = document.querySelector('#promise-toast-trigger');
 const element = document.querySelector('#promise-toast');
-const toast = StrapCN.Toast.getOrCreateInstance(element, { autohide: false });
+const toast = strapcn.Toast.getOrCreateInstance(element, { autohide: false });
 element.addEventListener('hidden.bs.toast', () => {
   if (document.activeElement === document.body || element.contains(document.activeElement)) trigger.focus();
 });

@@ -1,7 +1,7 @@
 const form = document.getElementById('survey-resume');
 const saved = { source: 'notes', index: 1 };
 form.elements.source.value = saved.source;
-StrapCN.Questionnaire.getOrCreateInstance(form).goTo(saved.index, { focus: false });
+strapcn.Questionnaire.getOrCreateInstance(form).goTo(saved.index, { focus: false });
 form.addEventListener('submit', (event) => {
   if (event.defaultPrevented) return;
   event.preventDefault();

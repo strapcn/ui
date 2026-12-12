@@ -14,12 +14,12 @@ language.addEventListener('change', () => {
   root.lang = lang;
   root.dir = rtl ? 'rtl' : 'ltr';
   buttons.forEach((button, index) => {
-    StrapCN.InteractivePopover.getInstance(button)?.dispose();
+    strapcn.InteractivePopover.getInstance(button)?.dispose();
     button.textContent = labels[lang][index];
     if (button.dataset.side === 'inline-start') button.dataset.bsPlacement = rtl ? 'right' : 'left';
     if (button.dataset.side === 'inline-end') button.dataset.bsPlacement = rtl ? 'left' : 'right';
     const panel = root.querySelector(button.dataset.bsTarget);
-    StrapCN.init(button);
+    strapcn.init(button);
     panel.lang = lang;
     panel.dir = root.dir;
     panel.querySelector('h3').textContent = title[lang];

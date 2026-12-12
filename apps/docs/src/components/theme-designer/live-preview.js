@@ -12,7 +12,7 @@ export function livePreview(root, setMode) {
   let state = { css: '', mode: 'light', target: 'bootstrap' };
 
   function color(name) {
-    if (!doc) return;
+    if (!doc?.defaultView) return;
     probe.style.color = 'var(' + name + ')';
     const resolved = doc.defaultView.getComputedStyle(probe).color;
     pixel.clearRect(0, 0, 1, 1);
@@ -40,7 +40,7 @@ export function livePreview(root, setMode) {
     }
   }
   function paint() {
-    if (!doc) return;
+    if (!doc || doc !== frame.contentDocument) return;
     if (doc.documentElement.dataset.bsTheme !== state.mode) {
       doc.documentElement.dataset.bsTheme = state.mode;
       doc.dispatchEvent(new Event('designer-mode'));
@@ -48,16 +48,17 @@ export function livePreview(root, setMode) {
     if (style.textContent !== state.css) style.textContent = state.css;
     readings();
   }
-  function connect() {
+  function connect(event) {
     const incoming = frame.contentDocument;
     if (
-      incoming?.readyState !== 'complete' ||
+      !incoming ||
+      (event?.type !== 'website-ready' && incoming.readyState !== 'complete') ||
       incoming.documentElement.dataset.framework !== state.target ||
       incoming === doc
     )
       return;
     doc = incoming;
-    doc.addEventListener('admin-mode', () => {
+    doc.addEventListener(state.target === 'lite' ? 'website-mode' : 'admin-mode', () => {
       if (doc === incoming) setMode(doc.documentElement.dataset.bsTheme);
     });
     style = doc.createElement('style');
@@ -66,17 +67,21 @@ export function livePreview(root, setMode) {
     doc.body.append(probe);
     paint();
   }
+  // Forma navigates between real pages. Reapply the draft before the photos finish loading.
+  frame.addEventListener('website-ready', connect);
   frame.addEventListener('load', connect);
   connect();
   return {
     color,
     update(next) {
       state = { ...state, ...next };
-      const src = '/theme-designer/preview/' + state.target + '/';
+      const src = state.target === 'lite' ? '/website/' : '/theme-designer/preview/' + state.target + '/';
       if (frame.getAttribute('src') !== src) {
         doc = undefined;
         frame.title =
-          state.target === 'lite' ? 'Live theme on a strapcn Lite website' : 'Live theme on the admin template';
+          state.target === 'lite'
+            ? 'Live theme on the Forma website (strapcn Lite)'
+            : 'Live theme on the admin template';
         frame.setAttribute('src', src);
       } else {
         paint();

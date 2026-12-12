@@ -1,4 +1,5 @@
 :root {
+  --docs-ink: light-dark(#5543bb, #b8aaff);
   --docs-bg: #fff;
   --docs-bg-subtle: #fafafa;
   --docs-bg-muted: #f4f4f5;

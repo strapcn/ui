@@ -15,7 +15,7 @@
     xl: 1140px,
     2xl: 1320px
   ),
-  // Preserve Bootstrap's defaults while accepting Strapcn's documented overrides.
+  // Preserve Bootstrap's defaults while accepting strapcn's documented overrides.
   $aspect-ratios: (
     'auto': var(--bs-ratio, auto),
     '1x1': var(--bs-ratio, #{'1 / 1'}),

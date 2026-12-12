@@ -59,7 +59,7 @@ const render = () => {
     item.textContent = text[item.dataset.rtlValue];
   });
   // Refresh the visible chip, its accessible name and the dismiss control together.
-  StrapCN.Combobox.getInstance(control)?.update();
+  strapcn.Combobox.getInstance(control)?.update();
 };
 language.addEventListener('change', render);
 render();

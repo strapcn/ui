@@ -28,7 +28,7 @@ Set `data-bs-selected-dates` on the trigger before loading the bundle. This init
 
 <Example name="datepicker" id="range-picker" />
 
-Use `data-strapcn-date-range` around a Datepicker and its `data-strapcn-range-start` and `data-strapcn-range-end` inputs. Give each input a distinct `name`; their values are ISO dates. The adapter updates both fields after a completed range and restores the initial range on form reset. Set `data-strapcn-range-stack` to keep two months visible in a vertical layout on smaller screens, and `data-strapcn-range-stay-open` to keep the calendar open after a completed selection. Localize the selected-day announcement with `data-strapcn-range-selected-label`. After changing the Datepicker programmatically with `setSelectedDates()`, call `StrapCN.DateRange.getOrCreateInstance(wrapper).update()` to synchronize the fields. Validate allowed dates and required ranges on the server.
+Use `data-strapcn-date-range` around a Datepicker and its `data-strapcn-range-start` and `data-strapcn-range-end` inputs. Give each input a distinct `name`; their values are ISO dates. The adapter updates both fields after a completed range and restores the initial range on form reset. Set `data-strapcn-range-stack` to keep two months visible in a vertical layout on smaller screens, and `data-strapcn-range-stay-open` to keep the calendar open after a completed selection. Localize the selected-day announcement with `data-strapcn-range-selected-label`. After changing the Datepicker programmatically with `setSelectedDates()`, call `strapcn.DateRange.getOrCreateInstance(wrapper).update()` to synchronize the fields. Validate allowed dates and required ranges on the server.
 
 ## Input
 

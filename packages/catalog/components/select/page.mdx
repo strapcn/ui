@@ -56,7 +56,7 @@ The native select remains the source of truth, so normal `FormData`, disabled fi
 
 For a compact trigger, set `data-strapcn-select-trigger-label` on an `option`. The trigger displays that text while the list keeps the full option label and the form submits the original value. Without JavaScript, the native select still displays the full option label.
 
-Use `StrapCN.Select.getOrCreateInstance(wrapper)` to access `show()`, `hide()`, `getValue()`, `setValue(value)`, `update()` and `dispose()`. The component observes option and disabled-attribute changes. After assigning `select.value` directly, dispatch a `change` event or call `update()` to refresh the presentation. `setValue()` refuses disabled options and emits native `input` and `change` events when the value changes.
+Use `strapcn.Select.getOrCreateInstance(wrapper)` to access `show()`, `hide()`, `getValue()`, `setValue(value)`, `update()` and `dispose()`. The component observes option and disabled-attribute changes. After assigning `select.value` directly, dispatch a `change` event or call `update()` to refresh the presentation. `setValue()` refuses disabled options and emits native `input` and `change` events when the value changes.
 
 This component supports a single choice. Use a native `select multiple` for multiple values, or [Combobox](/components/combobox) for searchable or multiple selections. The popup aligns the selected item with the trigger when space permits and stays within the viewport. Set `data-strapcn-select-placement="edge"` on the wrapper to place it below the trigger, flipping above when needed.
 

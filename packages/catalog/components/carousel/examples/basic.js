@@ -9,4 +9,4 @@ const sync = () => {
 };
 root.addEventListener('slid.bs.carousel', sync);
 sync();
-StrapCN.Carousel.getOrCreateInstance(root);
+strapcn.Carousel.getOrCreateInstance(root);

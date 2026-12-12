@@ -1,4 +1,4 @@
-// After bun run generate, run node scripts/capture-admin-previews.mjs to refresh the homepage.
+// After bun run generate, run node scripts/capture-admin-previews.mjs to refresh the guides and homepage.
 import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -32,21 +32,31 @@ try {
   });
   await page.goto('http://localhost/admin/');
   await page.locator('.chart').waitFor();
-  await page.addStyleTag({ url: './theme.css' });
   await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
-  const style = await page.addStyleTag({ content: ' ' });
-  for (const id of Object.keys(presets)) {
-    await style.evaluate((el, css) => (el.textContent = css), themeCss(fromPreset(id), catalog, 'strapcn'));
+  async function capture(id) {
     for (const mode of ['light', 'dark']) {
       await page.evaluate(async (theme) => {
         Admin.change({ theme });
         await document.fonts.ready;
       }, mode);
       const image = await page.screenshot({ animations: 'disabled' });
+      if (!id) {
+        await sharp(image)
+          .png()
+          .toFile(fileURLToPath(new URL(`../admin-${mode}.png`, assets)));
+        continue;
+      }
       await sharp(image)
         .webp({ lossless: true, effort: 5 })
         .toFile(fileURLToPath(new URL(`${id}-${mode}.webp`, assets)));
     }
+  }
+  await capture();
+  await page.addStyleTag({ url: './theme.css' });
+  const style = await page.addStyleTag({ content: ' ' });
+  for (const id of Object.keys(presets)) {
+    await style.evaluate((el, css) => (el.textContent = css), themeCss(fromPreset(id), catalog, 'strapcn'));
+    await capture(id);
   }
 } finally {
   await browser.close();

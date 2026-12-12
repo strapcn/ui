@@ -1,5 +1,6 @@
 ---
 import { Code } from '@astrojs/starlight/components';
+import { previewPath } from '../preview/paths.mjs';
 import catalog from '../../data/catalog.json';
 import marketing from '../../data/marketing.json';
 const details = import.meta.glob('../../data/items/*/*.json', {import:'default'});
@@ -89,7 +90,7 @@ const peek = example.html.split('\n').slice(0, 7).join('\n');
             <path d="M21 3v6h-6"></path>
           </svg>
         </button>
-        <a class="docs-preview-open" href={example.preview} target="_blank" rel="noopener noreferrer" aria-label="Open preview in a new tab">
+        <a class="docs-preview-open" href={item.type === 'block' ? previewPath(example.preview) : example.preview} target="_blank" rel="noopener noreferrer" aria-label="Open preview in a new tab">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <path d="M15 3h6v6"></path>
             <path d="M10 14 21 3"></path>
@@ -129,7 +130,7 @@ const peek = example.html.split('\n').slice(0, 7).join('\n');
         <p class="docs-example__guide" data-copy-guide={previewId}>
           Load <a href={`/guide/cdn/#${edition}`}>{editionLabel}{edition !== 'full' && ' or higher'}</a> once per page.
           {' '}Copy the HTML into the body.
-          {example.css && ' Add the CSS after the StrapCN stylesheet.'}
+          {example.css && ' Add the CSS after the strapcn stylesheet.'}
           {example.js && ' Copy the JavaScript into a script after the markup.'}
           {example.demo && ' Demo responses run only in the preview.'}
           {' '}<a href="/guide/installation/#copy-an-example">Setup instructions</a>

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { checkExamplePreview } from './check-example-preview.mjs';
 
 const docs = new URL('../apps/docs/', import.meta.url);
 const require = createRequire(new URL('package.json', docs));
@@ -32,14 +33,63 @@ try {
   const opened = pane.and(page.locator(':popover-open'));
   const primaryLinks = pane.getByRole('navigation', { name: 'Main navigation' });
   const desktopLinks = header.getByRole('navigation', { name: 'Main navigation' });
-  const expectedLinks = ['Home', 'Docs', 'Components', 'Blocks', 'Admin template', 'Website template', 'Designer'];
+  const expectedLinks = ['Docs', 'Components', 'Blocks', 'Designer'];
   const main = page.locator('.main-frame');
+  const footer = page.locator('.docs-footer');
+  const brandLink = header.getByRole('link', { name: 'strapcn', exact: true });
+  const mobileTemplates = primaryLinks.locator('summary');
+  const desktopTemplates = desktopLinks.locator('summary');
+  const version = header.locator('.docs-version summary');
+  const download = footer.getByRole('link', { name: 'Download ZIP' });
+
+  async function checkNavigation(nav) {
+    assert.equal(await brandLink.getAttribute('href'), '/');
+    assert.equal(await nav.locator('a[href="/"]').count(), 0);
+    assert.deepEqual(
+      (await nav.getByRole('link').allInnerTexts()).map((label) => label.trim()),
+      expectedLinks
+    );
+    assert.equal((await nav.locator('summary').innerText()).trim(), 'Templates');
+    assert.equal(await nav.getByRole('link', { name: 'Designer' }).getAttribute('href'), '/theme-designer/');
+  }
+
+  async function checkTemplates(nav) {
+    const links = nav.locator('details').getByRole('link');
+    assert.equal(await links.count(), 2);
+    for (const [label, href] of [
+      ['Admin template', '/preview/admin/'],
+      ['Website template', '/preview/website/']
+    ]) {
+      const link = nav.getByRole('link', { name: label, exact: true });
+      assert.equal(await link.getAttribute('href'), href);
+      assert.equal(await link.locator('.docs-template-title').innerText(), label);
+      const image = link.locator('img:visible');
+      await image.evaluate((img) => img.decode());
+      assert.ok(await image.evaluate((img) => img.naturalWidth > 0 && img.naturalWidth <= 500));
+      const box = await link.boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= page.viewportSize().width);
+      assert.ok(await link.evaluate((el) => el.scrollWidth <= el.clientWidth), 'Template names fit');
+    }
+  }
+
+  async function checkActions(container) {
+    const action = container.getByRole('link', { name: 'Download ZIP', exact: true });
+    assert.ok(await action.isVisible());
+    assert.ok(await action.evaluate((el) => el.hasAttribute('download')));
+    assert.equal(await action.getAttribute('href'), await download.getAttribute('href'));
+    assert.equal(
+      await container.getByRole('link', { name: 'GitHub', exact: true }).getAttribute('href'),
+      'https://github.com/strapcn/ui'
+    );
+    assert.equal(await theme.locator('svg:visible').count(), 1, 'Theme icon works without an external font');
+  }
 
   for (const width of [320, 390, 768, 799]) {
     await page.setViewportSize({ width, height: 844 });
     for (const route of ['/', '/guide/introduction/']) {
       await page.goto(origin + route);
       await menu.waitFor({ state: 'visible' });
+      assert.equal(await brandLink.count(), 1, 'The home link announces the brand once');
       const boxes = await Promise.all([search, theme, menu].map((control) => control.boundingBox()));
       assert.ok(
         boxes.every((box) => box?.width === 44 && box.height === 44),
@@ -58,13 +108,14 @@ try {
       await menu.tap();
       await opened.waitFor({ state: 'visible' });
       await menu.and(page.locator('[aria-expanded=true]')).waitFor();
-      assert.deepEqual(await primaryLinks.getByRole('link').allTextContents(), expectedLinks);
-      assert.equal(await primaryLinks.getByRole('link', { name: 'Admin template' }).getAttribute('href'), '/admin/');
-      assert.equal(
-        await primaryLinks.getByRole('link', { name: 'Website template' }).getAttribute('href'),
-        '/website/'
-      );
-      assert.equal(await primaryLinks.getByRole('link', { name: 'Designer' }).getAttribute('href'), '/theme-designer/');
+      await checkNavigation(primaryLinks);
+      await checkActions(pane.locator('.docs-mobile-actions'));
+      await mobileTemplates.tap();
+      await checkTemplates(primaryLinks);
+      await primaryLinks.getByRole('link', { name: 'Website template' }).press('Escape');
+      assert.ok(await opened.isVisible(), 'First Escape keeps the mobile drawer open');
+      assert.ok(await mobileTemplates.evaluate((el) => document.activeElement === el));
+      await checkNavigation(primaryLinks);
       await pane.getByRole('link', { name: 'Components', exact: true }).waitFor();
       assert.equal((await pane.getByRole('link', { name: 'Introduction', exact: true }).count()) > 0, route !== '/');
       await main.and(page.locator('[inert]')).waitFor();
@@ -73,33 +124,34 @@ try {
       await opened.waitFor({ state: 'hidden' });
       await menu.and(page.locator(':focus')).waitFor({ state: 'attached' });
       await main.and(page.locator('[inert]')).waitFor({ state: 'detached' });
+      await footer.getByRole('link', { name: 'Back to top' }).tap();
+      await page.waitForFunction(() => document.querySelector('.main-frame').scrollTop === 0);
     }
   }
 
   await menu.press('Enter');
   await opened.waitFor({ state: 'visible' });
+  await mobileTemplates.tap();
   await page.setViewportSize({ width: 800, height: 844 });
   await menu.waitFor({ state: 'hidden' });
   await main.and(page.locator('[inert]')).waitFor({ state: 'detached' });
   await desktopLinks.getByRole('link', { name: 'Blocks' }).waitFor();
-  assert.deepEqual(await desktopLinks.getByRole('link').allTextContents(), expectedLinks);
-  assert.equal(await desktopLinks.getByRole('link', { name: 'Designer' }).getAttribute('href'), '/theme-designer/');
-  assert.equal(
-    await page.locator('.docs-footer').getByRole('link', { name: 'Theme designer' }).getAttribute('href'),
-    '/theme-designer/'
-  );
+  await checkNavigation(desktopLinks);
+  await checkActions(header);
+  assert.equal(await footer.getByRole('link', { name: 'Theme designer' }).getAttribute('href'), '/theme-designer/');
   await pane.getByRole('link', { name: 'Introduction', exact: true }).waitFor();
 
-  assert.equal(
-    await page.locator('.docs-footer').getByRole('link', { name: 'Admin template' }).getAttribute('href'),
-    '/admin/'
-  );
-  assert.equal(
-    await page.locator('.docs-footer').getByRole('link', { name: 'Website template' }).getAttribute('href'),
-    '/website/'
-  );
-  for (const width of [800, 880, 960, 992, 1024, 1101, 1280, 1440, 1920]) {
+  assert.equal(await footer.getByRole('link', { name: 'Admin template' }).getAttribute('href'), '/preview/admin/');
+  assert.equal(await footer.getByRole('link', { name: 'Website template' }).getAttribute('href'), '/preview/website/');
+  assert.equal(await footer.getByRole('link', { name: 'Get started' }).getAttribute('href'), '/guide/installation/');
+  const [bundle] = await Promise.all([page.waitForEvent('download'), download.click()]);
+  assert.match(bundle.suggestedFilename(), /^strapcn-\d+\.\d+\.\d+\.zip$/);
+  assert.equal(await bundle.failure(), null);
+  await footer.getByRole('link', { name: 'Back to top' }).press('Enter');
+  await page.waitForFunction(() => document.querySelector('.main-frame').scrollTop === 0);
+  for (const width of [800, 880, 912, 960, 992, 1024, 1072, 1101, 1216, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: 844 });
+    assert.equal(await brandLink.count(), 1, 'The desktop home link announces the brand once');
     const brand = header.locator('.docs-topbar-brand .site-title span');
     assert.ok(await brand.evaluate((el) => el.scrollWidth <= el.clientWidth), width + 'px brand fits');
     const navBox = await desktopLinks.boundingBox();
@@ -109,21 +161,70 @@ try {
     assert.ok(navBox.x + navBox.width < searchBox.x, width + 'px navigation clears search');
     assert.ok(gap > 0 && gap <= 16, width + 'px search stays beside the action buttons');
     assert.ok(actions.x + actions.width <= width, width + 'px actions fit');
+    await desktopTemplates.click();
+    await checkTemplates(desktopLinks);
+    await desktopTemplates.click();
   }
+  await version.press('ArrowDown');
+  const setup = header.getByRole('link', { name: 'Installation guide' });
+  assert.ok(await setup.evaluate((el) => el === document.activeElement));
+  await page.keyboard.press('End');
+  assert.ok(await header.getByRole('link', { name: 'Changelog' }).evaluate((el) => el === document.activeElement));
+  await page.keyboard.press('Escape');
+  assert.ok(await version.evaluate((el) => el === document.activeElement));
+  assert.ok(await setup.isHidden());
+  await theme.press('ArrowUp');
+  assert.ok(await header.getByRole('menuitemradio', { name: 'Auto' }).evaluate((el) => el === document.activeElement));
+  await page.keyboard.press('ArrowDown');
+  assert.ok(await header.getByRole('menuitemradio', { name: 'Light' }).evaluate((el) => el === document.activeElement));
+  await page.keyboard.press('Escape');
+  assert.ok(await theme.evaluate((el) => el === document.activeElement));
+  const adminLink = desktopLinks.getByRole('link', { name: 'Admin template' });
+  const websiteLink = desktopLinks.getByRole('link', { name: 'Website template' });
+  await desktopTemplates.press('ArrowDown');
+  assert.ok(await adminLink.evaluate((el) => el === document.activeElement));
+  await page.keyboard.press('ArrowDown');
+  assert.ok(await websiteLink.evaluate((el) => el === document.activeElement));
+  await page.keyboard.press('ArrowLeft');
+  assert.ok(await adminLink.evaluate((el) => el === document.activeElement));
+  await page.keyboard.press('ArrowRight');
+  assert.ok(await websiteLink.evaluate((el) => el === document.activeElement));
+  await page.keyboard.press('Escape');
+  assert.ok(await desktopTemplates.evaluate((el) => el === document.activeElement));
+  await checkNavigation(desktopLinks);
+  await desktopTemplates.press('Enter');
+  await page.keyboard.press('Tab');
+  assert.ok(await adminLink.evaluate((el) => el === document.activeElement));
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await checkNavigation(desktopLinks);
+  await desktopTemplates.click();
+  await page.locator('.docs-toc-title').click();
+  await checkNavigation(desktopLinks);
+  await desktopTemplates.click();
   await desktopLinks.getByRole('link', { name: 'Website template' }).click();
-  await page.waitForURL('**/website/');
-  await page.locator('#featured .carousel-item.active img').waitFor();
-  await page.goto(origin + '/');
+  await page.waitForURL('**/preview/website/');
+  await page.frameLocator('iframe').locator('#featured .carousel-item.active img').waitFor();
+  await page.goto(origin + '/guide/introduction/');
+  await brandLink.click();
+  await page.waitForURL(origin + '/');
+  await desktopTemplates.click();
   await desktopLinks.getByRole('link', { name: 'Admin template' }).click();
-  await page.waitForURL('**/admin/');
-  await page.getByRole('heading', { name: 'Dashboard', exact: true }).waitFor();
-  assert.equal(await page.locator('.metric').count(), 4);
+  await page.waitForURL('**/preview/admin/');
+  const dashboard = page.frameLocator('iframe');
+  await dashboard.getByRole('heading', { name: 'Dashboard', exact: true }).waitFor();
+  assert.equal(await dashboard.locator('.metric').count(), 4);
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(origin + '/');
+  await menu.tap();
+  await mobileTemplates.tap();
+  await primaryLinks.getByRole('link', { name: 'Designer' }).tap();
+  await page.waitForURL('**/theme-designer/');
+  await page.goto(origin + '/');
   const website = page.locator('#website-template');
   assert.equal(await website.locator('a[download]').getAttribute('href'), '/downloads/strapcn-website.zip');
-  assert.equal(await website.getByRole('link', { name: 'Open demo' }).getAttribute('href'), '/website/');
+  assert.equal(await website.getByRole('link', { name: 'Open demo' }).getAttribute('href'), '/preview/website/');
   await website.getByRole('link', { name: 'Guide' }).tap();
   await page.waitForURL('**/guide/website-template/');
   await page.getByRole('heading', { name: 'Website template', exact: true }).waitFor();
@@ -135,7 +236,7 @@ try {
   await feature.getByRole('button', { name: 'Dark preview' }).tap();
   await feature.locator('img[src*="tide-dark"]').waitFor();
   assert.equal(await feature.locator('a[download]').getAttribute('href'), '/downloads/strapcn-admin.zip');
-  assert.equal(await feature.getByRole('link', { name: 'Open demo' }).getAttribute('href'), '/admin/');
+  assert.equal(await feature.getByRole('link', { name: 'Open demo' }).getAttribute('href'), '/preview/admin/');
   await feature.getByRole('link', { name: 'Guide' }).tap();
   await page.waitForURL('**/guide/admin-template/');
   await page.getByRole('heading', { name: 'Admin template', exact: true }).waitFor();
@@ -166,6 +267,7 @@ try {
   assert.equal(await menu.isVisible(), true);
 
   console.log('Mobile header: menu, alignment, focus, tablet resize, search results and theme switching passed.');
+  await checkExamplePreview(page, origin);
 } finally {
   await browser?.close();
   await server.stop();

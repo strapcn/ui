@@ -260,7 +260,7 @@ export function renderSite(route, { base, title = (name) => name } = {}) {
       <footer><div class="wrap">
       ${route === 'contact' ? '' : `<div class="invitation"><h2>Have a project <em>in mind?</em></h2>${contact}</div>`}
       <div class="sitemap">${brand}<nav aria-label="Footer">${nav}</nav><a href="mailto:${studio.email}">${studio.email}</a></div>
-      <div class="legal"><span>© 2026 ${studio.name} Architecture</span><span>${studio.location}</span>${base ? '<a href="/guide/website-template/">Website template by strapcn ↗</a>' : ''}</div>
+      <div class="legal"><span>© 2026 ${studio.name} Architecture</span><span>${studio.location}</span>${base ? '<a href="/guide/website-template/" target="_top">Website template by strapcn ↗</a>' : ''}</div>
       </div></footer>
     </body>
   </html>`;

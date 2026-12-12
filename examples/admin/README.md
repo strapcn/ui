@@ -1,4 +1,4 @@
-# StrapCN Admin
+# strapcn Admin
 
 Open `index.html` in the extracted download. You can also serve the directory with any static server. No runtime dependencies, account or API keys are needed. In a source checkout, run `bun install` and `bun run dev` at the repository root and visit `/admin/`. The docs build supplies the local assets and creates `apps/docs/public/downloads/strapcn-admin.zip`.
 

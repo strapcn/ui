@@ -56,11 +56,11 @@ Bootstrap's `data-bs-toggle="popover"` API remains available for short, noninter
 
 ## JavaScript and lifecycle
 
-Both forms are initialized by `StrapCN.init(root)`, including when the root is the trigger itself. For a panel inserted later, initialize its trigger after both trigger and surface have entered the document:
+Both forms are initialized by `strapcn.init(root)`, including when the root is the trigger itself. For a panel inserted later, initialize its trigger after both trigger and surface have entered the document:
 
 ```js
 const trigger = document.querySelector('[data-bs-toggle="interactive-popover"]');
-const popover = StrapCN.InteractivePopover.getOrCreateInstance(trigger);
+const popover = strapcn.InteractivePopover.getOrCreateInstance(trigger);
 popover.show();
 popover.hide();
 // Before permanently removing the trigger or panel:

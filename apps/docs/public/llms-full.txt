@@ -1349,7 +1349,7 @@ Wrap a real single-select in `.strapcn-select` with `data-strapcn-select`:
 
 The native select keeps its label, name, options, disabled state and validation. Without JavaScript it remains usable.
 
-Use `StrapCN.Select.getOrCreateInstance(wrapper)` for `show()`, `hide()`, `getValue()`, `setValue(value)` and `update()`.
+Use `strapcn.Select.getOrCreateInstance(wrapper)` for `show()`, `hide()`, `getValue()`, `setValue(value)` and `update()`.
 
 ## Examples
 
@@ -1851,7 +1851,7 @@ Copy an example from `examples/`, or start with the basic markup:
 </div>
 ```
 
-Components and Full wire up `data-show-toast` triggers. You can also show a toast from application code with `StrapCN.Toast.getOrCreateInstance(element).show()`. Keep the live region present before showing the message.
+Components and Full wire up `data-show-toast` triggers. You can also show a toast from application code with `strapcn.Toast.getOrCreateInstance(element).show()`. Keep the live region present before showing the message.
 
 ## Examples
 
@@ -1900,7 +1900,7 @@ Copy an example from `examples/`, or start with the basic markup:
 </button>
 ```
 
-Keep the trigger named and focusable. The tooltip supplements the label and must not carry essential instructions. Tooltips are initialized by `StrapCN.init()`.
+Keep the trigger named and focusable. The tooltip supplements the label and must not carry essential instructions. Tooltips are initialized by `strapcn.init()`.
 
 ## Examples
 
@@ -2382,7 +2382,7 @@ Components and Full include local sorting and filtering. Copy the [complete exam
 </section>
 ```
 
-Each sortable header updates its `aria-sort` state. The filter operates on the rows of its own table and the status region announces the visible row count. Call `StrapCN.init(root)` after inserting a new table into the page. Connect large or remote datasets to your own server-side sorting and pagination.
+Each sortable header updates its `aria-sort` state. The filter operates on the rows of its own table and the status region announces the visible row count. Call `strapcn.init(root)` after inserting a new table into the page. Connect large or remote datasets to your own server-side sorting and pagination.
 
 ## Examples
 
@@ -3045,7 +3045,7 @@ Move overflowing native navigation items into a More menu.
 </div>
 ```
 
-Native NavOverflow measures the available width and moves excess items into its menu; the real links remain reachable. Use the More button with the keyboard. `update()` recalculates after application changes, and `StrapCN.init(wrapper)` initializes a late-mounted wrapper.
+Native NavOverflow measures the available width and moves excess items into its menu; the real links remain reachable. Use the More button with the keyboard. `update()` recalculates after application changes, and `strapcn.init(wrapper)` initializes a late-mounted wrapper.
 
 ## Examples
 
@@ -4437,7 +4437,7 @@ Load the Full stylesheet and deferred script, then copy the block markup. Replac
 
 ## Requirements
 
-- StrapCN Full CSS and JavaScript.
+- strapcn Full CSS and JavaScript.
 
 # Login 01
 

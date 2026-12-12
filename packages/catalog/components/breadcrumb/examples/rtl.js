@@ -10,7 +10,7 @@ const labels = {
     current: 'Breadcrumb',
     documentation: 'Documentation',
     themes: 'Themes',
-    strapcn: 'StrapCN'
+    strapcn: 'strapcn'
   },
   ar: {
     dir: 'rtl',

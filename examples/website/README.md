@@ -9,6 +9,7 @@ Forma is a 15-page static HTML website built with [strapcn Lite](https://strapcn
 - Edit the HTML in each folder to replace the text and links. The files in `projects/` and `journal/` include the detail pages.
 - Replace the WebP images in `images/` and update their alt text. The originals are 1672 × 941 pixels.
 - Keep `assets/strapcn.lite.min.css` and `assets/strapcn.lite.min.js` together. Lite includes the carousel, accordion and form controls. Edit the color tokens at the top of `website.css`. The theme switch saves a preference under `forma-mode` where browser storage is available.
+- To [design a theme](https://strapcn.com/theme-designer/), choose **Website** and try your changes across Forma’s pages. Export the CSS and link it after `website.css` in each HTML file.
 - The form prepares an email draft. It does not submit or store inquiries. Replace every occurrence of `hello@forma.example` with your address before publishing. For server delivery, replace the submit handler in `website.js` and connect your own endpoint with server-side validation.
 - Replace the sample brand and project details. Keep the included license files and notices.
 

@@ -19,7 +19,7 @@ Copy an example from `examples/`, or start with the basic markup:
 </div>
 ```
 
-Components and Full wire up `data-show-toast` triggers. You can also show a toast from application code with `StrapCN.Toast.getOrCreateInstance(element).show()`. Keep the live region present before showing the message.
+Components and Full wire up `data-show-toast` triggers. You can also show a toast from application code with `strapcn.Toast.getOrCreateInstance(element).show()`. Keep the live region present before showing the message.
 
 ## Examples
 

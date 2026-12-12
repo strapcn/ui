@@ -1,5 +1,5 @@
 const form = document.getElementById('survey-controlled');
-const survey = StrapCN.Questionnaire.getOrCreateInstance(form);
+const survey = strapcn.Questionnaire.getOrCreateInstance(form);
 form.querySelector('[data-restart]').addEventListener('click', () => survey.goTo(0));
 form.addEventListener('submit', (event) => {
   if (event.defaultPrevented) return;

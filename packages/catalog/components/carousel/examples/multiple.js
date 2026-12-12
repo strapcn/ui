@@ -1,1 +1,1 @@
-StrapCN.Carousel.getOrCreateInstance('#multi-carousel');
+strapcn.Carousel.getOrCreateInstance('#multi-carousel');

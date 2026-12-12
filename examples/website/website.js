@@ -2,11 +2,8 @@
 const mode = document.querySelector('#mode');
 const system = matchMedia('(prefers-color-scheme: dark)');
 const query = new URLSearchParams(location.search);
+const designer = window.frameElement?.closest('iframe[data-theme-frame]');
 let preference;
-try {
-  preference = localStorage.getItem('forma-mode');
-} catch {}
-if (location.protocol === 'file:' && ['light', 'dark'].includes(query.get('mode'))) preference = query.get('mode');
 
 function paintMode() {
   const theme = preference || (system.matches ? 'dark' : 'light');
@@ -23,13 +20,31 @@ function paintMode() {
 }
 mode.addEventListener('click', () => {
   preference = document.documentElement.dataset.bsTheme === 'dark' ? 'light' : 'dark';
+  paintMode();
+  if (designer) {
+    document.dispatchEvent(new Event('website-mode'));
+    return;
+  }
   try {
     localStorage.setItem('forma-mode', preference);
   } catch {}
-  paintMode();
 });
-system.addEventListener('change', paintMode);
-paintMode();
+if (designer) {
+  // The editor owns the preview mode. Keep the standalone site's preference separate.
+  document.documentElement.dataset.framework = 'lite';
+  document.addEventListener('designer-mode', () => {
+    preference = document.documentElement.dataset.bsTheme;
+    paintMode();
+  });
+  designer.dispatchEvent(new Event('website-ready'));
+} else {
+  try {
+    preference = localStorage.getItem('forma-mode');
+  } catch {}
+  if (location.protocol === 'file:' && ['light', 'dark'].includes(query.get('mode'))) preference = query.get('mode');
+  system.addEventListener('change', paintMode);
+  paintMode();
+}
 
 for (const trigger of document.querySelectorAll('[data-open]')) {
   const dialog = document.getElementById(trigger.dataset.open);
@@ -68,7 +83,7 @@ if (carousel) {
     carousel.querySelector('.track span').style.width = ((index + 1) / slides.length) * 100 + '%';
   };
   carousel.addEventListener('slid.bs.carousel', update);
-  StrapCN.Carousel.getOrCreateInstance(carousel);
+  strapcn.Carousel.getOrCreateInstance(carousel);
 }
 
 const filters = document.querySelectorAll('[data-filter]');

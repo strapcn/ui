@@ -468,8 +468,10 @@ try {
   check('homepage opens with admin', await page.locator('.home-hero #admin-template').count(), 1);
   check('homepage gallery removed', await page.locator('iframe[src*="showcase"]').count(), 0);
   await page.locator('.hero-screen').click();
-  await page.waitForURL('**/admin/');
-  check('preview opens the dashboard', await page.locator('.metric').count(), 4);
+  await page.waitForURL('**/preview/admin/');
+  const metrics = page.frameLocator('iframe').locator('.metric');
+  await metrics.first().waitFor();
+  check('preview opens the dashboard', await metrics.count(), 4);
   for (const [example, height, padding] of [
     ['checkpoint/basic', 24, 10],
     ['bubble/reactions', 24, 10],

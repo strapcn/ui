@@ -20,30 +20,92 @@ export async function verifyShowcaseBrowser(origin) {
     assert.match(await hero.locator('h1').innerText(), /shadcn style\.\s+Bootstrap 6\./);
     assert.match(await hero.locator('p').innerText(), /\d+ components and \d+ blocks into plain HTML/);
     assert.equal(await hero.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
-    for (const width of [2560, 1920, 1440, 1280, 1024, 961, 960, 768, 561, 560, 390, 360, 320]) {
+    assert.equal(await page.locator('.home-section > .home-container').count(), 5);
+    assert.equal(await page.locator('.docs-footer .footer-cta').count(), 1);
+    for (const width of [2560, 2048, 1920, 1440, 1280, 1024, 961, 960, 850, 768, 561, 560, 390, 360, 320]) {
       await page.setViewportSize({ width, height: 844 });
       const layout = await hero.evaluate(async (root) => {
         await document.fonts.ready;
         const frame = root.closest('.main-frame');
         const heading = root.querySelector('h1');
         const screen = root.querySelector('.hero-screen').getBoundingClientRect();
+        const hero = root.getBoundingClientRect();
+        const brand = document.querySelector('.docs-topbar-brand').getBoundingClientRect();
+        const actions = document.querySelector('.docs-topbar-actions').getBoundingClientRect();
+        const sections = frame.querySelectorAll('.home-container, .docs-footer-inner');
         return {
+          centerOffset: Math.abs(hero.left + hero.right - frame.clientWidth),
+          headerOffset: Math.max(Math.abs(brand.left - hero.left), Math.abs(actions.right - hero.right)),
+          misaligned: [...sections]
+            .filter((section) => {
+              const box = section.getBoundingClientRect();
+              return Math.abs(box.left - hero.left) > 1 || Math.abs(box.right - hero.right) > 1;
+            })
+            .map((section) => section.parentElement.className),
           lines: Math.round(heading.clientHeight / parseFloat(getComputedStyle(heading).lineHeight)),
           previewVisible: screen.top < innerHeight && screen.right <= frame.clientWidth,
-          overflow: [frame, ...root.querySelectorAll('.hero-copy,.hero-links,.hero-bar')]
+          overflow: [
+            frame,
+            ...frame.querySelectorAll(
+              '.hero-copy,.hero-links,.hero-bar,.home-actions,.theme-preview,.library-links,.install-preview,.snippet pre,.footer-actions,.footer-directory,.footer-group,.footer-meta'
+            )
+          ]
             .filter((el) => el.scrollWidth > el.clientWidth + 1)
             .map((el) => el.className)
         };
       });
       assert.equal(layout.lines, 2, width + ' keeps the hero heading on two lines');
-      assert.deepEqual(layout.overflow, [], width + ' keeps the hero and controls within their columns');
+      assert.ok(layout.centerOffset <= 1, width + ' centers the homepage');
+      if (width > 960) assert.ok(layout.headerOffset <= 1, width + ' aligns the header with the hero');
+      assert.deepEqual(layout.misaligned, [], width + ' aligns the sections and footer with the hero');
+      assert.deepEqual(layout.overflow, [], width + ' keeps homepage controls within their columns');
       assert.ok(layout.previewVisible, width + ' keeps the admin preview in the first screen');
     }
+    const footerInk = () => page.locator('#footer-title em').evaluate((el) => getComputedStyle(el).color);
+    const initialInk = await footerInk();
     await hero.getByRole('radio', { name: 'Iris' }).press('ArrowRight');
+    assert.notEqual(await footerInk(), initialInk);
+    assert.equal(await footerInk(), await hero.locator('h1 span').evaluate((el) => getComputedStyle(el).color));
+    assert.equal(
+      await footerInk(),
+      await page.locator('.docs-version summary').evaluate((el) => getComputedStyle(el).color)
+    );
     await hero.getByRole('button', { name: 'Dark preview' }).click();
     await preview.evaluate((el) => el.decode());
     assert.match(await preview.getAttribute('src'), /tide-dark/);
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+    const theme = page.locator('.theme-preview');
+    const tide = theme.getByRole('radio', { name: 'Tide' });
+    assert.ok(await tide.isChecked());
+    await tide.press('ArrowRight');
+    assert.match(await preview.getAttribute('src'), /clay-dark/);
+    const modes = await theme
+      .locator('.comparison:visible .sample')
+      .evaluateAll((els) => els.map((el) => getComputedStyle(el).colorScheme));
+    assert.deepEqual(modes, ['light', 'dark']);
+
+    // Test the copy action without touching the system clipboard.
+    await page.evaluate(() => {
+      navigator.clipboard.writeText = async (text) => {
+        window.copiedSnippet = text;
+      };
+    });
+    const install = page.locator('.install-preview');
+    for (const [name, stem] of [
+      ['Full', 'strapcn'],
+      ['Components', 'strapcn.components'],
+      ['Lite', 'strapcn.lite']
+    ]) {
+      await install.getByText(name, { exact: true }).click();
+      const snippet = await install.locator('code:visible').textContent();
+      assert.ok(snippet.includes('/' + stem + '.min.css"') && snippet.includes('/' + stem + '.min.js"'), name);
+      await install.getByRole('button').click();
+      assert.equal(await page.evaluate(() => window.copiedSnippet), snippet.trim());
+    }
+    const questions = page.locator('.home-questions');
+    await questions.locator('summary').nth(1).press('Enter');
+    assert.equal(await questions.locator('details[open]').count(), 1);
+    assert.ok(await questions.locator('details').nth(1).locator('p').isVisible());
 
     for (const width of [2560, 2048, 1900, 1440, 1400, 1280, 1024, 768]) {
       await page.setViewportSize({ width, height: 960 });

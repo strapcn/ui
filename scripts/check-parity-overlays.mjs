@@ -319,7 +319,7 @@ try {
     modal.innerHTML =
       '<button id="dynamic-first">First</button><input type="radio" name="choice"><input id="chosen-radio" type="radio" name="choice" checked><button id="dynamic-last">Last</button>';
     document.body.append(modal);
-    window.StrapCN.init(modal);
+    window.strapcn.init(modal);
     modal.showModal();
   });
   await page.locator('#dynamic-first').focus();

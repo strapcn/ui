@@ -21,7 +21,7 @@ Wrap a real single-select in `.strapcn-select` with `data-strapcn-select`:
 
 The native select keeps its label, name, options, disabled state and validation. Without JavaScript it remains usable.
 
-Use `StrapCN.Select.getOrCreateInstance(wrapper)` for `show()`, `hide()`, `getValue()`, `setValue(value)` and `update()`.
+Use `strapcn.Select.getOrCreateInstance(wrapper)` for `show()`, `hide()`, `getValue()`, `setValue(value)` and `update()`.
 
 ## Examples
 

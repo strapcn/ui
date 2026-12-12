@@ -1,7 +1,7 @@
 const root = document.querySelector('#range-rtl-example');
 const language = root.querySelector('#range-rtl-language');
 const group = root.querySelector('[data-range-rtl]');
-const range = StrapCN.Range.getOrCreateInstance('#range-rtl');
+const range = strapcn.Range.getOrCreateInstance('#range-rtl');
 const translations = {
   en: { dir: 'ltr', label: 'Price range', value: '25 - 50' },
   ar: { dir: 'rtl', label: 'نطاق السعر', value: '25 - 50' },

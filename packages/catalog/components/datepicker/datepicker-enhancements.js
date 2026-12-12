@@ -11,7 +11,7 @@ export function initializeDatepickerEnhancements(root = document) {
     const display = trigger.querySelector('[data-bs-datepicker-display]');
     if (!display) continue;
     initialized.add(trigger);
-    const instance = window.StrapCN?.Datepicker?.getInstance(trigger);
+    const instance = window.strapcn?.Datepicker?.getInstance(trigger);
     const placeholder = (instance && instance._displayPlaceholder) || display.textContent.trim();
     const sync = () => trigger.toggleAttribute('data-empty', display.textContent.trim() === placeholder);
     sync();

@@ -9,28 +9,29 @@
   --bs-primary-base: light-dark(#1d2420, #f6f5ee);
   --bs-primary-bg: var(--bs-primary-base);
   --bs-primary-contrast: light-dark(#fff, #171b18);
+  --bs-primary-fg: #dd622f;
   --bs-bg-body: light-dark(#faf9f6, #141714);
+  --bs-bg-1: light-dark(#eeeee8, #212621);
   --bs-fg-body: light-dark(#1b201c, #f5f4ee);
   --bs-border-color: light-dark(#d9dbd3, #383f38);
   --bs-body-font-family: Inter, system-ui, sans-serif;
+  --bs-body-line-height: 1.55;
+  --bs-radius-7: clamp(0.85rem, 1.35vw, 1.5rem);
   --paper: var(--bs-bg-body);
   --ink: var(--bs-fg-body);
   --sub: color-mix(in srgb, var(--ink) 68%, var(--paper));
-  --soft: light-dark(#eeeee8, #212621);
+  --soft: var(--bs-bg-1);
   --rule: var(--bs-border-color);
-  --accent: #dd622f;
+  --accent: var(--bs-primary-fg);
   --edge: clamp(0.875rem, 2.15vw, 2.75rem);
-  --radius: clamp(0.85rem, 1.35vw, 1.5rem);
+  --radius: var(--bs-radius-7);
   --space: clamp(3.75rem, 7.4vw, 8rem);
   --gutter: clamp(1.5rem, 5.9vw, 6.5rem);
 }
 body.strapcn {
   background: var(--paper);
   color: var(--ink);
-  font:
-    400 1rem/1.55 Inter,
-    system-ui,
-    sans-serif;
+  font: 400 1rem/var(--bs-body-line-height) var(--bs-body-font-family);
   margin: 0;
   letter-spacing: -0.017em;
 }
@@ -90,6 +91,7 @@ h1,
 h2,
 h3 {
   color: inherit;
+  font-family: var(--bs-heading-font-family, inherit);
   text-wrap: balance;
 }
 h1 {
@@ -146,8 +148,8 @@ p {
   white-space: nowrap;
 }
 .action.btn-solid {
-  color: var(--bs-primary-contrast);
-  background: var(--bs-primary-bg);
+  color: var(--bs-btn-color, var(--bs-primary-contrast));
+  background: var(--bs-btn-bg, var(--bs-primary-bg));
   border-color: transparent;
 }
 .action.btn-solid:hover {
@@ -340,8 +342,8 @@ nav a[aria-current]:after {
   font-size: 1.08em;
 }
 .feature .action {
-  color: #19211c;
-  background: #fff;
+  color: var(--bs-btn-color, #19211c);
+  background: var(--bs-btn-bg, #fff);
   margin-top: clamp(1.8rem, 2.5vw, 2.65rem);
   min-height: 3.07rem;
   gap: 1.32rem;

@@ -20,6 +20,7 @@ const pages = htmlFiles
       route !== 'index.html' &&
       route !== 'admin/index.html' &&
       !route.startsWith('website/') &&
+      !route.startsWith('preview/') &&
       route !== 'theme-designer/index.html' &&
       !route.startsWith('theme-designer/preview/') &&
       !route.startsWith('404/') &&

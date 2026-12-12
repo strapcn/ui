@@ -72,7 +72,7 @@ Bootstrap also provides `.avatar-status`, contextual theme classes, and `.avatar
 
 ## Dynamic images
 
-Call `StrapCN.init(root)` after inserting an avatar or replacing its native image. Existing avatars also observe direct image replacements and changes to `src`, `srcset`, and `sizes`. If the image cannot load, or JavaScript is unavailable, the initials remain visible.
+Call `strapcn.init(root)` after inserting an avatar or replacing its native image. Existing avatars also observe direct image replacements and changes to `src`, `srcset`, and `sizes`. If the image cannot load, or JavaScript is unavailable, the initials remain visible.
 
 <Example name="avatar" id="dynamic-images" />
 
@@ -82,7 +82,7 @@ Call `StrapCN.init(root)` after inserting an avatar or replacing its native imag
 | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
 | `.avatar` and `.avatar-img`                            | The avatar container and its full-size image.                                                   |
 | `.avatar-fallback`                                     | Initials shown while the image is unavailable.                                                  |
-| `data-strapcn-avatar`                                  | Enhance a native image and fallback; call `StrapCN.init(root)` for dynamically inserted markup. |
+| `data-strapcn-avatar`                                  | Enhance a native image and fallback; call `strapcn.init(root)` for dynamically inserted markup. |
 | `.avatar-sm`, `.avatar-lg`, `.avatar-xs`, `.avatar-xl` | Choose a size; the default is 32 pixels.                                                        |
 | `.avatar-badge`                                        | Place a small indicator at the logical end of the avatar.                                       |
 | `.avatar-group` and `.avatar-group-count`              | Overlap related avatars and optionally show a remaining count.                                  |

@@ -87,7 +87,7 @@ async function load(html, name = 'lite', options = {}) {
   requests.clear();
   await page.goto(origin + '/fixture', { waitUntil: 'load' });
   const state = await page.evaluate(() => ({
-    init: typeof window.StrapCN?.init,
+    init: typeof window.strapcn?.init,
     color: getComputedStyle(document.documentElement).getPropertyValue('--bs-fg-body').trim()
   }));
   assert.equal(state.init, 'function');
@@ -216,8 +216,8 @@ async function verify() {
     assert.equal(await toggle.evaluate((el) => document.activeElement === el), true);
     const available = await page.evaluate(() => ({
       calendar: !!window.bootstrap.Datepicker,
-      table: !!window.StrapCN.DataTable,
-      chat: !!window.StrapCN.MessageScroller
+      table: !!window.strapcn.DataTable,
+      chat: !!window.strapcn.MessageScroller
     }));
     assert.deepEqual(available, { calendar: name !== 'lite', table: name !== 'lite', chat: name === 'full' });
   }
@@ -345,7 +345,7 @@ async function verify() {
     );
     const range = page.locator('.form-range');
     assert.equal(await range.getAttribute('data-range-thumbs'), '2');
-    assert.equal(await range.evaluate((el) => typeof window.StrapCN.Range.getInstance(el).getValues), 'function');
+    assert.equal(await range.evaluate((el) => typeof window.strapcn.Range.getInstance(el).getValues), 'function');
     assert.ok(await range.evaluate((el) => parseFloat(getComputedStyle(el, '::after').width) > 0));
     await range.locator('input').first().focus();
     await page.keyboard.press('End');
@@ -360,7 +360,7 @@ async function verify() {
       host.innerHTML =
         '<div class="form-range"><input class="form-range-input" type="range" value="20"><input class="form-range-input" type="range" value="70"></div>';
       new window.bootstrap.Range(host.firstElementChild, { bubble: true, formatter: (value) => `Reading ${value}` });
-      window.StrapCN.init(host);
+      window.strapcn.init(host);
     });
     const bubble = page.locator('.form-range-bubble');
     assert.equal(await bubble.locator('.tooltip-inner').textContent(), 'Reading 20');
@@ -468,8 +468,8 @@ async function verify() {
       const host = document.createElement('section');
       host.innerHTML = html;
       document.body.append(host);
-      window.StrapCN.init(host);
-      window.StrapCN.init(host);
+      window.strapcn.init(host);
+      window.strapcn.init(host);
     }, table);
     const second = page.locator('[data-strapcn-data-table]').nth(1);
     await second.locator('thead button').first().click();
@@ -550,7 +550,7 @@ async function verify() {
       if (!first) {
         for (const name of legacy) await page.addScriptTag({ url: origin + '/dist/blocks/' + name + '.js' });
       }
-      await page.evaluate(() => window.StrapCN.init(document));
+      await page.evaluate(() => window.strapcn.init(document));
       const toggle = page.locator('[data-workspace-toggle]');
       const initial = await toggle.getAttribute('aria-expanded');
       await toggle.click();
@@ -616,7 +616,7 @@ async function verify() {
   await load(sidebar + sidebar + '<div id="unrelated-shell" class="app-shell"></div>', 'full');
   assert.equal(await page.locator('#unrelated-shell').evaluate((el) => getComputedStyle(el).display), 'block');
   await page.addScriptTag({ url: origin + '/dist/blocks/app-sidebar.js' });
-  await page.evaluate(() => window.StrapCN.init(document));
+  await page.evaluate(() => window.strapcn.init(document));
   const shells = page.locator('[data-app-sidebar]');
   assert.equal(await shells.first().evaluate((e) => getComputedStyle(e).display), 'flex');
   await shells.nth(1).locator('[data-sidebar-toggle]').click();

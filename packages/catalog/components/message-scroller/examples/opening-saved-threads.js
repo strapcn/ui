@@ -1,6 +1,6 @@
 const root = document.getElementById('thread-opening-saved-threads');
 const host = root.querySelector('[data-bs-message-scroller]');
-const scroller = StrapCN.MessageScroller.getOrCreateInstance(host);
+const scroller = strapcn.MessageScroller.getOrCreateInstance(host);
 const output = root.querySelector('output');
 
 root.querySelector('[data-action]').addEventListener('click', () => {

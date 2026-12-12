@@ -2,7 +2,7 @@ const form = document.querySelector('#form-calendar-range');
 const host = form.querySelector('#calendar-range-host');
 const start = form.querySelector('[data-range-start]');
 const end = form.querySelector('[data-range-end]');
-const picker = StrapCN.Datepicker.getOrCreateInstance(host, {
+const picker = strapcn.Datepicker.getOrCreateInstance(host, {
   inline: true,
   selectionMode: 'multiple-ranged',
   displayMonthsCount: 2

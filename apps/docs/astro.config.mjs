@@ -58,7 +58,8 @@ export default defineConfig({
       description: siteConfig.description,
       logo: {
         src: './src/assets/logo.svg',
-        alt: siteConfig.name
+        // The adjacent site title already names the home link.
+        alt: ''
       },
       favicon: '/favicon.svg',
       social: siteConfig.repository ? [{ icon: 'github', label: 'GitHub', href: siteConfig.repository }] : [],
@@ -131,7 +132,7 @@ export default defineConfig({
         {
           label: 'Resources',
           items: [
-            { label: 'Component showcase', link: '/showcase/' },
+            { label: 'Component showcase', link: '/preview/showcase/' },
             { label: 'Changelog', slug: 'resources/changelog' },
             { label: 'Contributing', slug: 'resources/contributing' },
             { label: 'License', slug: 'resources/license' },

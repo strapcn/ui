@@ -1,1 +1,1 @@
-StrapCN.Carousel.getOrCreateInstance('#gap-carousel');
+strapcn.Carousel.getOrCreateInstance('#gap-carousel');

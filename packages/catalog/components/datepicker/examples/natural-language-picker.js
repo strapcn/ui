@@ -1,5 +1,5 @@
 const field = document.getElementById('relative-date');
-const picker = StrapCN.Datepicker.getOrCreateInstance(document.getElementById('picker-resolved'));
+const picker = strapcn.Datepicker.getOrCreateInstance(document.getElementById('picker-resolved'));
 const result = document.getElementById('relative-result');
 document.getElementById('resolve-date').addEventListener('click', () => {
   const value = field.value.trim().toLowerCase();

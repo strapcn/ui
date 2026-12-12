@@ -29,7 +29,7 @@ for (const group of document.querySelectorAll('[data-toggle-group]:not([data-rea
       if (!buttons.includes(chosen)) return;
       setCurrent(chosen);
       for (const other of buttons) {
-        if (other !== chosen && other.ariaPressed === 'true') StrapCN.Button.getOrCreateInstance(other).toggle();
+        if (other !== chosen && other.ariaPressed === 'true') strapcn.Button.getOrCreateInstance(other).toggle();
       }
     });
   }

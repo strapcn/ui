@@ -1,7 +1,7 @@
 const root = document.querySelector('#carousel-rtl-example');
 const language = root.querySelector('#carousel-rtl-language');
 const carousel = root.querySelector('#rtl-carousel');
-StrapCN.Carousel.getOrCreateInstance(carousel);
+strapcn.Carousel.getOrCreateInstance(carousel);
 const translations = {
   en: {
     dir: 'ltr',

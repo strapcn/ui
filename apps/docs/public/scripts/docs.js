@@ -192,7 +192,7 @@
           const frame = document.activeElement;
           if (!frame?.matches('iframe[data-preview-iframe]')) return;
           const doc = frame.contentDocument;
-          const api = doc?.defaultView?.StrapCN;
+          const api = doc?.defaultView?.strapcn;
           if (!api) return;
           for (const trigger of doc.querySelectorAll('[data-bs-toggle="menu"][aria-expanded="true"]')) {
             api.Menu?.getInstance(trigger)?.hide();
