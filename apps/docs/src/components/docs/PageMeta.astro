@@ -3,13 +3,15 @@ import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import EditLink from 'virtual:starlight/components/EditLink';
 import LastUpdated from 'virtual:starlight/components/LastUpdated';
+import { CircleDot } from 'lucide-static';
 import { editionNames } from '../../../../../packages/catalog/catalog.mjs';
 import catalog from '../../data/catalog.json';
 import { site } from '../../site.mjs';
 import PageMetaBadges from './PageMetaBadges.astro';
 
 const pathname = Astro.url.pathname.replace(/^\/+|\/+$/g, '');
-const [section, slug] = pathname.split('/');
+const [section, ...parts] = pathname.split('/');
+const slug = parts.join('/') || undefined;
 const item =
   section === 'components' || section === 'blocks'
     ? catalog[section].find(({ name }) => name === slug)
@@ -47,6 +49,7 @@ const badges = pageEdition
     ]
   : [{ id: section, ...categoryBadge }];
 const repository = site.repository;
+const issueBody = encodeURIComponent(`Page: ${new URL(Astro.url.pathname, site.url).href}\n\n`);
 
 let repoRoot = process.cwd();
 while (!existsSync(join(repoRoot, 'packages/catalog')) && dirname(repoRoot) !== repoRoot) {
@@ -72,6 +75,9 @@ if (repository && (section === 'components' || section === 'blocks') && slug) {
   <LastUpdated />
   {viewUrl && (
     <span class="docs-page-meta-links" data-pagefind-ignore>
+      <a href={`${repository}/issues/new?body=${issueBody}`} title="Report a problem with this page on GitHub">
+        <span aria-hidden="true" set:html={CircleDot} />Report issue
+      </a>
       <EditLink />
       <a href={viewUrl} rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

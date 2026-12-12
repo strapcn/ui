@@ -15,8 +15,9 @@ License: MIT
 
 - Introduction — https://strapcn.com/guide/introduction/
 - Installation — https://strapcn.com/guide/installation/
-- Admin template — https://strapcn.com/guide/admin-template/ (demo: https://strapcn.com/preview/admin/, ZIP: https://strapcn.com/downloads/strapcn-admin.zip)
-- Website template — https://strapcn.com/guide/website-template/ (demo: https://strapcn.com/preview/website/, ZIP: https://strapcn.com/downloads/strapcn-website.zip)
+- Default admin template — https://strapcn.com/guide/admin/default/ (demo: https://strapcn.com/preview/admin/default/, ZIP: https://strapcn.com/downloads/strapcn-admin-default.zip)
+- Forma website template — https://strapcn.com/guide/website/forma/ (demo: https://strapcn.com/preview/website/forma/, ZIP: https://strapcn.com/downloads/strapcn-website-forma.zip)
+- Pip & Play website template — https://strapcn.com/guide/website/pip-and-play/ (demo: https://strapcn.com/preview/website/pip-and-play/, ZIP: https://strapcn.com/downloads/strapcn-website-pip-and-play.zip)
 - CDN and self-hosting — https://strapcn.com/guide/cdn/
 - Theming — https://strapcn.com/guide/theming/
 - RTL — https://strapcn.com/guide/rtl/

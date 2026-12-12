@@ -15,24 +15,29 @@ The product is **CDN-first and copy-paste**:
 ## Repository layout
 
 ```text
-apps/docs                 Astro + Starlight documentation and download generation
-examples/admin            Standalone Bootstrap admin template and demo data
-examples/website          Multi-page studio website, images and shared layouts
-packages/catalog          Component and block manifests, examples, styles and behaviors
-packages/strapcn          Package source and built assets
+apps/docs                       Astro + Starlight documentation and download generation
+examples/admin/default          Standalone Bootstrap admin template and demo data
+examples/website/forma          Multi-page studio website, images and shared layouts
+examples/website/pip-and-play   Play centre website, timetable and enquiries
+packages/catalog                Component and block manifests, examples, styles and behaviors
+packages/strapcn                Package source and built assets
 ```
 
 One release offers Full (`strapcn.min.*`), Components (`strapcn.components.min.*`), and Lite (`strapcn.lite.min.*`). Use one matching CSS/JS pair. If you use marketing blocks with Lite, copy the [optional block styles and scripts](https://strapcn.com/guide/cdn/#use-marketing-blocks-with-lite). The generated `dist/editions.json` lists the minimum edition for each example and the compressed sizes of each pair.
 
 The docs publish `/llms.txt` and `/llms-full.txt` for machine-readable discovery.
 
-## Admin template
+## Default admin template
 
-[Preview the dashboard](https://strapcn.com/preview/admin/) or [download the standalone ZIP](https://strapcn.com/downloads/strapcn-admin.zip). Open the extracted `index.html` to explore the dashboard, tables, chats, auth screens and theme settings. See [the example guide](examples/admin/README.md) for source files and demo limitations.
+[Preview the dashboard](https://strapcn.com/preview/admin/default/) or [download the standalone ZIP](https://strapcn.com/downloads/strapcn-admin-default.zip). Open the extracted `index.html` to explore the dashboard, tables, chats, auth screens and theme settings. See [the example guide](examples/admin/default/README.md) for source files and demo limitations.
 
-## Website template
+## Website templates
 
-[Preview Forma](https://strapcn.com/preview/website/) or [download the website ZIP](https://strapcn.com/downloads/strapcn-website.zip). Open `index.html` for a 15-page studio site built with strapcn Lite. It includes a filterable portfolio, services, journal and email draft form. See the [website guide](examples/website/README.md) to customize it.
+[Preview Forma](https://strapcn.com/preview/website/forma/) or [download the website ZIP](https://strapcn.com/downloads/strapcn-website-forma.zip). Open `index.html` for a 15-page studio site built with strapcn Lite. It includes a filterable portfolio, services, journal and email draft form. See the [website guide](examples/website/forma/README.md) to customize it.
+
+[Preview Pip & Play](https://strapcn.com/preview/website/pip-and-play/) or [download the play centre ZIP](https://strapcn.com/downloads/strapcn-website-pip-and-play.zip). Its six pages use strapcn Lite for age filters, weekly classes, birthday parties and email enquiries. See the [play centre guide](examples/website/pip-and-play/README.md).
+
+To add another website, put its files in a new `examples/website/<slug>/` directory and register its renderer and preview details in [templates.mjs](apps/docs/build/templates.mjs). Add a matching guide under `apps/docs/src/content/docs/guide/website/`. Run `bun run generate` and `node scripts/capture-website-previews.mjs` before building the docs. The template list drives the hosted pages, previews, ZIP files and navigation.
 
 ## Development
 

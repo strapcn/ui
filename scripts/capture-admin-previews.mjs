@@ -23,14 +23,14 @@ try {
   // Use the same HTML and generated assets as the docs, without starting a server.
   await page.route('**/*', (route) => {
     const url = new URL(route.request().url());
-    if (url.origin !== 'http://localhost' || !url.pathname.startsWith('/admin/')) return route.abort();
+    if (url.origin !== 'http://localhost' || !url.pathname.startsWith('/admin/default/')) return route.abort();
     const file =
-      url.pathname === '/admin/'
-        ? new URL('../examples/admin/index.html', import.meta.url)
+      url.pathname === '/admin/default/'
+        ? new URL('../examples/admin/default/index.html', import.meta.url)
         : new URL('public' + url.pathname, docs);
     return route.fulfill({ path: fileURLToPath(file) });
   });
-  await page.goto('http://localhost/admin/');
+  await page.goto('http://localhost/admin/default/');
   await page.locator('.chart').waitFor();
   await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
   async function capture(id) {

@@ -1,3 +1,4 @@
+import { defaultAdmin } from './templates.mjs';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -36,8 +37,8 @@ async function iconSet() {
 }
 
 export async function buildAdmin({ rootDir, publicDir, distDir }) {
-  const source = path.join(rootDir, 'examples/admin');
-  const target = path.join(publicDir, 'admin');
+  const source = path.join(rootDir, 'examples/admin', defaultAdmin.slug);
+  const target = path.join(publicDir, 'admin', defaultAdmin.slug);
   const zip = new JSZip();
   const keep = new Set();
   async function add(name, contents, publish = true) {
@@ -76,7 +77,7 @@ export async function buildAdmin({ rootDir, publicDir, distDir }) {
     await add(file, await readFile(path.join(rootDir, file)), false);
   await prune(target, keep);
   await writeChanged(
-    path.join(publicDir, 'downloads/strapcn-admin.zip'),
+    path.join(publicDir, 'downloads', defaultAdmin.archive),
     await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' })
   );
 }

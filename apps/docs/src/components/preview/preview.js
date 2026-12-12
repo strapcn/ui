@@ -48,6 +48,7 @@ function fitAddress() {
     address.value = standalone.pathname + standalone.search + standalone.hash;
     address.scrollLeft = address.scrollWidth;
   }
+  address.classList.toggle('cropped', address.scrollLeft > 0);
 }
 new ResizeObserver(fitAddress).observe(address);
 
@@ -66,7 +67,7 @@ function sync() {
 frame.addEventListener('load', () => {
   if (!frame.contentDocument) return;
   sync();
-  // Admin routes change in-place. Forma loads a new document for each page.
+  // Admin routes change in-place. Website templates load a new document for each page.
   frame.contentWindow.addEventListener('hashchange', sync);
   frame.contentWindow.addEventListener('popstate', sync);
 });
@@ -139,6 +140,14 @@ window.addEventListener('resize', () => {
 });
 search.addEventListener('input', filter);
 chooser.addEventListener('keydown', (event) => {
+  if (event.isComposing) return;
+  if (event.key === 'Escape') {
+    // Search fields can consume the first Escape to clear their value.
+    event.preventDefault();
+    chooser.hidePopover();
+    trigger.focus();
+    return;
+  }
   const results = links.filter((link) => !link.hidden);
   if (event.key === 'Enter' && event.target === search) results[0]?.click();
   if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;

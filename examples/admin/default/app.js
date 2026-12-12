@@ -177,8 +177,9 @@
             field('team', 'Workspace name'),
             'Create',
             (values) => {
-              if (!state.teams.includes(values.team)) state.teams.push(values.team);
-              select(values.team);
+              const team = Admin.workspaceName(values.team);
+              if (!state.teams.includes(team)) state.teams.push(team);
+              select(team);
             }
           );
         else select(state.teams[choice]);

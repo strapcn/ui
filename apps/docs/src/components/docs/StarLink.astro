@@ -1,0 +1,11 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { site } from '../../site.mjs';
+---
+
+{site.repository && (
+  <a class="docs-star" href={site.repository} aria-label="Star on GitHub" title="Star strapcn on GitHub">
+    <Icon name="github" size="1.125rem" />
+    <span>Star<span class="docs-star-suffix"> on GitHub</span></span>
+  </a>
+)}

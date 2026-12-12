@@ -1,14 +1,18 @@
 ---
-import desktop from '../../assets/website-desktop-light.webp';
-import phone from '../../assets/website-phone-light.webp';
-import darkDesktop from '../../assets/website-desktop-dark.webp';
-import darkPhone from '../../assets/website-phone-dark.webp';
+import { websites } from '../../../build/templates.mjs';
+
+const { slug = 'forma' } = Astro.props;
+const website = websites.find((site) => site.slug === slug);
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/*-*.webp', { eager: true });
+const previews = ['desktop-light', 'desktop-dark', 'phone-light', 'phone-dark'].map((size) =>
+  shots[`../../assets/${slug}-${size}.webp`].default
+);
 ---
 
-<a href="/preview/website/" class="website-preview" aria-label="Open the Forma website demo">
-  {[desktop, darkDesktop, phone, darkPhone].map((image, i) =>
+<a href={'/preview' + website.source} class="website-preview" aria-label={`Open the ${website.name} website demo`}>
+  {previews.map((image, i) =>
     <img class:list={[i < 2 ? 'desktop' : 'phone', i % 2 ? 'dark' : 'light']} width={image.width} height={image.height}
-      loading="lazy" decoding="async" src={image.src} alt={i<2 ? 'Forma website with a featured hillside home' : 'Project gallery on mobile'} />
+      loading="lazy" decoding="async" src={image.src} alt={website.name + (i < 2 ? ' home page' : ' mobile layout')} />
   )}
 </a>
 

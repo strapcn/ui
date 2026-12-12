@@ -2,7 +2,11 @@
 
 ## Admin example
 
-The Bootstrap implementation in `examples/admin` adapts the design of [Shadcn Admin](https://github.com/satnaing/shadcn-admin), copyright 2024 Sat Naing. The [MIT license](examples/admin/LICENSE-shadcn-admin.txt) is included in the admin download. The archive also includes notices for Inter (SIL OFL 1.1), Lucide (ISC and MIT) and Remix Icon in its `assets` directory.
+The Bootstrap implementation in `examples/admin/default` adapts the design of [Shadcn Admin](https://github.com/satnaing/shadcn-admin), copyright 2024 Sat Naing. The [MIT license](examples/admin/default/LICENSE-shadcn-admin.txt) is included in the admin download. The archive also includes notices for Inter (SIL OFL 1.1), Lucide (ISC and MIT) and Remix Icon in its `assets` directory.
+
+## Website templates
+
+Both website archives include Inter. Pip & Play also includes Fredoka. Each archive contains the relevant SIL Open Font License files and Remix Icon notice in its `assets` directory. The eight play centre photographs are generated illustrations of a fictional venue.
 
 ## Geist
 

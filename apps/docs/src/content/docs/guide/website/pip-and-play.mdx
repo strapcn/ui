@@ -1,0 +1,45 @@
+---
+title: Pip & Play website template
+description: A six-page play centre website built with strapcn Lite. Filter classes by age, browse weekly sessions and prepare a visit enquiry.
+---
+
+import WebsitePreview from '../../../../components/home/WebsitePreview.astro';
+
+Pip & Play is a fictional play centre for ages 1–6. This [strapcn Lite](/guide/cdn/#lite) website gives families a way to explore the space, compare activities and ask about a visit.
+
+[Open the demo](/preview/website/pip-and-play/) · [Download the standalone ZIP](/downloads/strapcn-website-pip-and-play.zip)
+
+<WebsitePreview slug="pip-and-play" />
+
+## Try a first visit
+
+1. Start on the [home page](/preview/website/pip-and-play/) or read [Our space](/preview/website/pip-and-play/space/) for arrival instructions, opening hours and access.
+2. Open [Classes](/preview/website/pip-and-play/classes/), choose **Age 2** and expand **What to bring**. The list only shows sessions that include that age.
+3. Choose a day in the [timetable](/preview/website/pip-and-play/timetable/) and select **Enquire**. The [visit form](/preview/website/pip-and-play/visit/) carries over the session and suggests the next matching day.
+4. Change the number of children to see the estimate. [Birthday parties](/preview/website/pip-and-play/parties/) use a flat price for up to 12 children.
+
+Use the preview bar to compare mobile, tablet and full widths. The moon button changes the site’s colour mode.
+
+## Run it offline
+
+Extract the full ZIP and open `index.html`. The six HTML pages use relative links. Keep `assets/`, `images/`, `website.css` and `website.js` together. The archive includes both Lite files, local Fredoka and Inter fonts, the drawings, eight generated photographs and the licence files.
+
+## Customise the centre
+
+Edit the HTML directly or use the [source folder](https://github.com/strapcn/ui/tree/main/examples/website/pip-and-play). Run `bun run dev` from the repository root and open `/website/pip-and-play/`. Run `bun run generate` to rebuild the ZIP.
+
+| File                    | What to change                                                                                     |
+| ----------------------- | -------------------------------------------------------------------------------------------------- |
+| `content.mjs`           | Centre details, prices, classes, ages and weekly schedules. Sunday is day 0 and Saturday is day 6. |
+| `site.mjs`              | Navigation, open play times, party packages, page layouts and image descriptions.                  |
+| `art.mjs` and `images/` | The logo, decorative drawings and fictional venue photos.                                          |
+| `website.css`           | The palette, typography and responsive layouts. Load this after `strapcn.lite.min.css`.            |
+| `website.js`            | Age and day filters, visit dates, group size limits and email drafts.                              |
+
+## Connect enquiries
+
+**Prepare email** creates a draft in the browser. The demo uses a reserved `.example` address. It does not send or store requests, check availability, book a place or take payment.
+
+Replace the centre details and email before publishing. For confirmed reservations, connect a booking service and check dates, capacity and prices on the server.
+
+For a portfolio or studio site, explore [Forma](/guide/website/forma/).

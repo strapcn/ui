@@ -269,6 +269,7 @@ html:not([data-has-hero]) main .docs-page-meta > p {
 
 html:not([data-has-hero]) main .docs-page-meta-links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.125rem;
   margin-inline-start: auto;

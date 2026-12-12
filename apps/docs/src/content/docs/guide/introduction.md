@@ -28,8 +28,14 @@ You can [use the CDN or host the files yourself](/guide/cdn/). Both options work
 
 - 95 components, including 27 AI element patterns
 - 43 blocks for navigation, authentication and marketing
-- 590 examples across components and blocks
-- A standalone [admin template](/guide/admin-template/) with 26 pages, including dashboards, data tables, chats and settings
-- A [website template](/guide/website-template/) with 15 pages, including a portfolio, services, journal and contact form
+- 651 examples across components and blocks
+- A standalone [Default admin template](/guide/admin/default/) with 26 pages, including dashboards, data tables, chats and settings
+- [Forma](/guide/website/forma/) for studios and [Pip & Play](/guide/website/pip-and-play/) for play centres, both built with strapcn Lite
 
 Browse the [component catalog](/components/) and [block catalog](/blocks/).
+
+## Contribute on GitHub
+
+If you use strapcn, [star the repository](https://github.com/strapcn/ui) to find it again. To report a problem, use **Report issue** beside the page title. It includes the page URL. Add the example name, your browser, and the steps to reproduce the problem.
+
+For a fix, a new example, or a docs correction, follow the [contributing guide](https://github.com/strapcn/ui/blob/main/CONTRIBUTING.md) and [open a pull request](https://github.com/strapcn/ui/compare) from your branch.

@@ -54,6 +54,8 @@ const Admin = (() => {
   const logo = new URL('./assets/strapcn.svg', document.currentScript.src).href;
   const preview = document.documentElement.hasAttribute('data-admin-preview');
   const key = 'strapcn-admin-v1';
+  const adminName = 'strapcn Admin';
+  const workspaceName = (team) => (/^strapcn admin$/i.test(team) ? adminName : team);
   const defaults = { theme: 'system', sidebar: 'inset', layout: 'default', direction: 'ltr' };
   const demo = {
     preferences: { ...defaults, theme: preview ? document.documentElement.dataset.bsTheme : defaults.theme },
@@ -64,8 +66,8 @@ const Admin = (() => {
       bio: 'Building accessible interfaces with Bootstrap.'
     },
     font: 'Inter',
-    team: 'strapcn Admin',
-    teams: ['strapcn Admin', 'Acme Inc.', 'Northwind'],
+    team: adminName,
+    teams: [adminName, 'Acme Inc.', 'Northwind'],
     hidden: [],
     connected: ['GitHub', 'Slack'],
     unread: ['Olivia Martin', 'Jackson Lee', 'Isabella Nguyen'],
@@ -85,6 +87,15 @@ const Admin = (() => {
       localStorage.setItem(key, JSON.stringify(state));
     } catch {
       notify('Storage unavailable. Changes will last for this session.');
+    }
+  }
+  // Stored workspaces predate the lowercase brand. Keep the user's active team and all other demo data.
+  if (!preview) {
+    const teams = Array.isArray(state.teams) ? state.teams : demo.teams;
+    if (teams.some((team) => workspaceName(team) !== team) || workspaceName(state.team) !== state.team) {
+      state.teams = [...new Set(teams.map(workspaceName))];
+      state.team = workspaceName(state.team);
+      save();
     }
   }
   const system = matchMedia('(prefers-color-scheme: dark)');
@@ -225,6 +236,7 @@ const Admin = (() => {
     field,
     notify,
     save,
+    workspaceName,
     state,
     apply,
     defaults,

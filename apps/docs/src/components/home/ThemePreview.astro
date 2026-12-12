@@ -12,10 +12,10 @@ const curve = 'M0 96 C18 96 19 69 34 69 S56 86 71 86 S92 50 109 50 S131 63 143 6
 ---
 
 <div class="theme-preview" role="radiogroup" aria-label="Preview a theme preset">
-  {samples.map(({ id, name, primary, style }, index) => (
+  {samples.map(({ id, name, primary, style }) => (
     <div class="preset" style={style}>
       <label>
-        <input type="radio" name="home-theme" value={id} checked={index === 0} />
+        <input type="radio" name="home-theme" value={id} checked={id === 'graphite'} />
         {name}
       </label>
       <div class="comparison">
@@ -52,22 +52,6 @@ const curve = 'M0 96 C18 96 19 69 34 69 S56 86 71 86 S92 50 109 50 S131 63 143 6
     </div>
   ))}
 </div>
-
-<script>
-  const group = document.querySelector<HTMLElement>('.theme-preview')!;
-  const hero = document.querySelector<HTMLElement>('.home-hero')!;
-  function syncPreset() {
-    const selected = hero.querySelector<HTMLInputElement>('[name="admin-preset"]:checked')!;
-    const radio = group.querySelector<HTMLInputElement>(`input[value="${selected.value}"]`)!;
-    radio.checked = true;
-  }
-  group.addEventListener('change', (event) => {
-    const preset = (event.target as HTMLInputElement).value;
-    hero.querySelector<HTMLInputElement>(`[name="admin-preset"][value="${preset}"]`)!.click();
-  });
-  hero.addEventListener('change', syncPreset);
-  syncPreset();
-</script>
 
 <style>
   .theme-preview {

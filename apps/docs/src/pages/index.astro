@@ -1,14 +1,16 @@
-﻿---
+---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import {
-  ArrowRight, ArrowUpRight, BookOpen, Boxes, CodeXml, Download,
+  ArrowRight, ArrowUpRight, BookOpen, Boxes, CodeXml,
   MessageCircleQuestion, PanelsTopLeft, Palette, Plus, Scale
 } from 'lucide-static';
 import ThemePreview from '../components/home/ThemePreview.astro';
 import WebsitePreview from '../components/home/WebsitePreview.astro';
 import LibraryLinks from '../components/home/LibraryLinks.astro';
 import InstallPreview from '../components/home/InstallPreview.astro';
-import { pageTitle } from '../site.mjs';
+import Contribute from '../components/home/Contribute.astro';
+import { pageTitle, site } from '../site.mjs';
+import { websites } from '../../build/templates.mjs';
 
 const faqs = [
   ['What is strapcn?', 'strapcn brings shadcn-inspired styling to Bootstrap 6. Start with a single control, a page section or a complete template. You can edit the HTML, CSS and JavaScript in your project.'],
@@ -29,17 +31,26 @@ const faqs = [
   }}
 >
   <div class="home-page not-content">
-    <section class="home-section home-website" id="website-template" aria-labelledby="home-website-title">
+    <section class="home-section home-website" id="website-template" aria-label="Website templates">
       <div class="home-container home-split reverse">
         <div class="home-copy">
-          <div class="home-label"><span aria-hidden="true" set:html={PanelsTopLeft} />Website template</div>
-          <h2 id="home-website-title">Meet <em>Forma.</em></h2>
-          <p>A 15-page studio website built with <a href="/guide/cdn/#lite">strapcn Lite</a>. Explore six projects, read the journal and try the contact form. Every page is plain HTML.</p>
-          <div class="home-actions">
-            <a class="home-button primary" href="/preview/website/">Open demo<span aria-hidden="true" set:html={ArrowUpRight} /></a>
-            <a class="home-button" href="/downloads/strapcn-website.zip" download><span aria-hidden="true" set:html={Download} />Download ZIP</a>
-            <a class="home-link" href="/guide/website-template/">Guide<span aria-hidden="true" set:html={ArrowRight} /></a>
+          <div class="home-label"><span aria-hidden="true" set:html={PanelsTopLeft} />Website templates</div>
+          <div class="website-choices" role="radiogroup" aria-label="Website template">
+            {websites.map(({ name, slug }, index) => (
+              <label><input type="radio" name="website" value={slug} checked={index === 0} />{name}</label>
+            ))}
           </div>
+          {websites.map(({ name, slug, source, pages, description }) => (
+            <div data-website={slug}>
+              <h2>Meet <em>{name}.</em></h2>
+              <p>{description} All {pages} pages use <a href="/guide/cdn/#lite">strapcn Lite</a>.</p>
+              <div class="home-actions">
+                <a class="home-button primary" href={'/preview' + source}>Open demo<span aria-hidden="true" set:html={ArrowUpRight} /></a>
+                {site.repository && <a class="home-button" href={site.repository + '/tree/main/examples' + source.slice(0, -1)}>View source<span aria-hidden="true" set:html={ArrowUpRight} /></a>}
+                <a class="home-link" href={'/guide' + source}>Guide<span aria-hidden="true" set:html={ArrowRight} /></a>
+              </div>
+            </div>
+          ))}
         </div>
         <div class="forma-art">
           <svg class="forma-lines" viewBox="0 0 1000 620" fill="none" stroke="currentColor" aria-hidden="true">
@@ -47,7 +58,7 @@ const faqs = [
               <path d={`M-60 ${395+i*7} L${292+i*3} ${12+i*3.5} L${532+i*8} ${160+i*5} L${730+i*4} ${65+i*3.5} L1090 ${302+i*4}`} />
             ))}
           </svg>
-          <WebsitePreview />
+          {websites.map(({ slug }) => <div data-website={slug}><WebsitePreview slug={slug} /></div>)}
         </div>
       </div>
     </section>
@@ -115,5 +126,20 @@ const faqs = [
         </div>
       </div>
     </section>
+    <Contribute />
   </div>
 </StarlightPage>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('#website-template')!;
+  function selectWebsite() {
+    const choice = gallery.querySelector<HTMLInputElement>('input:checked')!;
+    gallery.dataset.selected = choice.value;
+    for (const panel of gallery.querySelectorAll<HTMLElement>('[data-website]')) {
+      panel.hidden = panel.dataset.website !== choice.value;
+    }
+  }
+  gallery.addEventListener('change', selectWebsite);
+  window.addEventListener('pageshow', selectWebsite);
+  selectWebsite();
+</script>

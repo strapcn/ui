@@ -1,3 +1,4 @@
+import { templates } from './templates.mjs';
 import { writeChanged as writeFile } from './files.mjs';
 import path from 'node:path';
 export async function writeLlms(items, { siteUrl, siteDescription, siteName, publicDir, version, baseUrl, coverage }) {
@@ -22,8 +23,10 @@ export async function writeLlms(items, { siteUrl, siteDescription, siteName, pub
     '',
     `- Introduction — ${site}/guide/introduction/`,
     `- Installation — ${site}/guide/installation/`,
-    `- Admin template — ${site}/guide/admin-template/ (demo: ${site}/preview/admin/, ZIP: ${site}/downloads/strapcn-admin.zip)`,
-    `- Website template — ${site}/guide/website-template/ (demo: ${site}/preview/website/, ZIP: ${site}/downloads/strapcn-website.zip)`,
+    ...templates.map(
+      ({ label, source, docs, archive }) =>
+        `- ${label} — ${site}${docs} (demo: ${site}/preview${source}, ZIP: ${site}/downloads/${archive})`
+    ),
     `- CDN and self-hosting — ${site}/guide/cdn/`,
     `- Theming — ${site}/guide/theming/`,
     `- RTL — ${site}/guide/rtl/`,

@@ -54,9 +54,15 @@ console.log(`showcase: ${cards} cards, ${columns} columns, ${navigation} navigat
 function checkHome(html) {
   assert.doesNotMatch(html, /<iframe[^>]*showcase/);
   assert.match(html, /id="admin-template"/);
-  assert.match(html, /href="\/downloads\/strapcn-admin\.zip"/);
+  assert.match(html, /href="\/preview\/admin\/default\/"/);
+  assert.match(html, /id="contribute-title"/);
 }
 checkHome(readFileSync('apps/docs/dist/index.html', 'utf8'));
+for (const name of ['admin/default', 'website/forma', 'website/pip-and-play']) {
+  const guide = readFileSync(`apps/docs/dist/guide/${name}/index.html`, 'utf8');
+  assert.ok(guide.includes(`href="/downloads/strapcn-${name.replace('/', '-')}.zip"`));
+  assert.doesNotMatch(guide, /id="contribute-title"/);
+}
 
 const root = new URL('../apps/docs/', import.meta.url);
 const require = createRequire(new URL('package.json', root));
@@ -77,7 +83,7 @@ try {
   const showcase = await fetch(origin + '/showcase/', { signal: AbortSignal.timeout(15000) });
   assert.equal(showcase.status, 200);
   assert.equal((await showcase.text()).match(/<article class="sc-card\b/g)?.length, cards);
-  const admin = await fetch(origin + '/admin/', { signal: AbortSignal.timeout(15000) });
+  const admin = await fetch(origin + '/admin/default/', { signal: AbortSignal.timeout(15000) });
   assert.equal(admin.status, 200, 'Admin must load in the development server');
   assert.match(await admin.text(), /src="\.\/app\.js"/);
   await verifyShowcaseBrowser(origin);

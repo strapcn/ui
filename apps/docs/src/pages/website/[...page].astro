@@ -1,12 +1,17 @@
 ---
-import { renderSite, routes } from '../../../../../examples/website/site.mjs';
+import { websites } from '../../../build/templates.mjs';
 import { pageTitle } from '../../site.mjs';
 
 export function getStaticPaths() {
-  return routes.map((slug) => ({ params: { page: slug || undefined } }));
+  return websites.flatMap(({ slug, routes }) => routes.map((route) => ({
+    params: { page: route ? `${slug}/${route}` : slug },
+    props: { slug, route }
+  })));
 }
 
-const html = renderSite(Astro.params.page || '', { base: '/website/', title: pageTitle });
+const { slug, route } = Astro.props;
+const { renderSite, source } = websites.find((site) => site.slug === slug);
+const html = renderSite(route, { base: source, title: pageTitle });
 ---
 
 <Fragment set:html={html} />

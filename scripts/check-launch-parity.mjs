@@ -468,7 +468,7 @@ try {
   check('homepage opens with admin', await page.locator('.home-hero #admin-template').count(), 1);
   check('homepage gallery removed', await page.locator('iframe[src*="showcase"]').count(), 0);
   await page.locator('.hero-screen').click();
-  await page.waitForURL('**/preview/admin/');
+  await page.waitForURL('**/preview/admin/default/');
   const metrics = page.frameLocator('iframe').locator('.metric');
   await metrics.first().waitFor();
   check('preview opens the dashboard', await metrics.count(), 4);

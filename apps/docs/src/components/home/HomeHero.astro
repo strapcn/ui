@@ -1,5 +1,7 @@
 ---
 import catalog from '../../data/catalog.json';
+import { site } from '../../site.mjs';
+import { Star } from 'lucide-static';
 import { presets } from '../theme-designer/theme.mjs';
 import BrandKeys from './BrandKeys.astro';
 import './hero.css';
@@ -10,7 +12,7 @@ const themes = Object.entries(presets).map(([id, preset]) => ({
   id, name: preset.name, color: preset.colors['primary-base'],
   light: image(id, 'light'), dark: image(id, 'dark')
 }));
-const first = themes[0].light;
+const initial = themes.find(({ id }) => id === 'graphite')!;
 ---
 
 <div class="home-hero">
@@ -22,10 +24,10 @@ const first = themes[0].light;
       Two CDN links. No build step.
     </p>
     <div class="hero-actions">
+      {site.repository && <a href={site.repository}><span aria-hidden="true" set:html={Star} />Star on GitHub</a>}
       <a href="/guide/installation/">Get started
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
       </a>
-      <a href="/components/">View components</a>
     </div>
   </div>
 
@@ -49,9 +51,9 @@ const first = themes[0].light;
         </h2>
         <span class="hero-pages">26 pages</span>
         <div class="hero-swatches" role="radiogroup" aria-label="Admin preview theme">
-          {themes.map(({ id, name, color, light, dark }, i) => (
+          {themes.map(({ id, name, color, light, dark }) => (
             <label title={name} style={{ '--swatch': `light-dark(${color.light}, ${color.dark})` }}>
-              <input type="radio" name="admin-preset" checked={i === 0} value={id} aria-label={name}
+              <input type="radio" name="admin-preset" checked={id === initial.id} value={id} aria-label={name}
                 data-light={light.src} data-dark={dark.src} />
             </label>
           ))}
@@ -61,31 +63,29 @@ const first = themes[0].light;
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
         </button>
       </div>
-      <a class="hero-screen" href="/preview/admin/" aria-label="Open the strapcn admin dashboard">
-        <img src={first.src} alt="Admin dashboard with monthly revenue, recent sales and navigation" width={first.width} height={first.height} fetchpriority="high" />
+      <a class="hero-screen" href="/preview/admin/default/" aria-label="Open the strapcn admin dashboard">
+        <img src={initial.light.src} alt="Admin dashboard with monthly revenue, recent sales and navigation" width={initial.light.width} height={initial.light.height} fetchpriority="high" />
       </a>
       <div class="hero-links">
-        <a href="/preview/admin/">Open demo
+        <a href="/preview/admin/default/">Open demo
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
         </a>
-        <a href="/guide/admin-template/">Guide</a>
-        <a href="/downloads/strapcn-admin.zip" download>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
-          Download ZIP
-        </a>
+        <a href="/guide/admin/default/">Guide</a>
+        {site.repository && <a href={site.repository + '/tree/main/examples/admin/default'}>
+          View source
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+        </a>}
       </div>
     </div>
   </section>
 </div>
 
 <script>
-  const hero = document.querySelector<HTMLElement>('.home-hero')!;
+  const hero = document.querySelector<HTMLElement>('#admin-template')!;
   const mode = hero.querySelector<HTMLButtonElement>('.hero-mode')!;
   const dashboard = hero.querySelector<HTMLImageElement>('.hero-screen img')!;
   function paint(dark: boolean) {
     const selected = hero.querySelector<HTMLInputElement>('[name=admin-preset]:checked')!;
-    const swatch = selected.closest('label')!.style.getPropertyValue('--swatch');
-    document.documentElement.style.setProperty('--docs-ink', swatch);
     dashboard.src = dark ? selected.dataset.dark! : selected.dataset.light!;
     mode.setAttribute('aria-pressed', String(dark));
     mode.title = dark ? 'Preview in light mode' : 'Preview in dark mode';

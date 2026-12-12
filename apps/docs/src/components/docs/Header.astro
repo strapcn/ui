@@ -1,11 +1,11 @@
 ---
 import Search from 'virtual:starlight/components/Search';
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
-import SocialIcons from 'virtual:starlight/components/SocialIcons';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
-import { BookOpen, ChevronDown, Cloud, Download, History, Menu, X } from 'lucide-static';
+import { BookOpen, ChevronDown, Cloud, History, Menu, X } from 'lucide-static';
 import catalog from '../../data/catalog.json';
 import PrimaryNav from './PrimaryNav.astro';
+import StarLink from './StarLink.astro';
 
 const resources = [
   { label: 'Installation guide', href: '/guide/installation/', icon: BookOpen },
@@ -37,11 +37,8 @@ const resources = [
 
     <div class="docs-topbar-search"><Search /></div>
     <div class="docs-topbar-actions">
-      <div class="docs-social"><SocialIcons /></div>
       <ThemeSelect />
-      <a class="docs-download" href={catalog.bundle} download aria-label="Download ZIP" title={`Download strapcn v${catalog.version} (ZIP)`}>
-        <span aria-hidden="true" set:html={Download} /><span>Download</span>
-      </a>
+      <StarLink />
       <button
         class="docs-menu-toggle"
         type="button"

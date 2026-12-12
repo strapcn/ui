@@ -1,5 +1,11 @@
 :root {
-  --docs-ink: light-dark(#5543bb, #b8aaff);
+  --docs-bar-height: 68px;
+  --docs-control-height: 36px;
+  --docs-control-radius: 0.625rem;
+  --docs-brand-size: 2rem;
+  --docs-brand-font: 1.26rem;
+  --docs-nav-fg: color-mix(in srgb, var(--docs-fg-muted) 64%, var(--docs-fg));
+  --docs-ink: var(--docs-fg);
   --docs-bg: #fff;
   --docs-bg-subtle: #fafafa;
   --docs-bg-muted: #f4f4f5;

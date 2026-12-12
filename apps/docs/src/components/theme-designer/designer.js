@@ -38,6 +38,24 @@ function start(root, catalog) {
     dialog = root.querySelector('dialog');
   const list = tokenLibrary(root, catalog, chooseToken);
   let stagedValue = '';
+  const expand = get('expand');
+  function expandPreview(open) {
+    root.toggleAttribute('data-expanded', open);
+    expand.setAttribute('aria-pressed', String(open));
+    expand.title = open ? 'Show editing panels' : 'Expand preview';
+  }
+  expand.addEventListener('click', () => {
+    expandPreview(!root.hasAttribute('data-expanded'));
+    // Keep keyboard control of the preview in browsers that don't focus buttons on click.
+    expand.focus({ preventScroll: true });
+  });
+  matchMedia('(min-width: 60rem)').addEventListener('change', () => expandPreview(false));
+  root.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !event.isComposing && !dialog.open && root.hasAttribute('data-expanded')) {
+      expandPreview(false);
+      expand.focus();
+    }
+  });
   function save() {
     try {
       localStorage.setItem(storageKey, JSON.stringify({ ...theme, mode, target, website }));
@@ -46,6 +64,7 @@ function start(root, catalog) {
     }
   }
   function panel(id) {
+    expandPreview(false);
     root.dataset.panel = id;
     root.querySelector('[name="designer-panel"][value="' + id + '"]').checked = true;
   }
@@ -55,7 +74,7 @@ function start(root, catalog) {
     const editedScope = edits?.both ? 'both' : modes.find((entry) => edits?.[entry]);
     scope.value = forMode || edits?.[mode] ? mode : (editedScope ?? 'both');
     panel('inspector');
-    list(name, theme.edits ?? {});
+    list(name, theme.edits, base);
     inspector();
     const box = root.querySelector('.td-inspector');
     if (box.getBoundingClientRect().top > window.innerHeight - 100) box.scrollIntoView({ block: 'nearest' });
@@ -82,6 +101,9 @@ function start(root, catalog) {
     value.removeAttribute('aria-invalid');
     get('feedback').textContent = '';
     get('token-name').textContent = name;
+    for (const swatch of root.querySelectorAll('[data-swatch]')) {
+      swatch.setAttribute('aria-current', String(swatch.dataset.swatch === name));
+    }
     get('selected-group').textContent = token.group;
     get('pin-state').textContent = editLabel(overrides);
     get('default').textContent = token.value || 'Inherited from the component or browser';
@@ -97,10 +119,11 @@ function start(root, catalog) {
     updatePicker();
   }
   function updatePicker() {
-    if (!picker.hidden && value.value === stagedValue) {
-      const color = scopedValue(stagedValue, mode);
-      picker.value = /^#[\da-f]{6}$/i.test(color) ? color : (preview.color(name)?.hex ?? picker.value);
-    }
+    if (picker.hidden) return;
+    const color = scopedValue(value.value.trim(), mode);
+    if (/^#[\da-f]{6}$/i.test(color)) picker.value = color;
+    else if (value.value === stagedValue) picker.value = preview.color(name)?.hex ?? picker.value;
+    get('color-code').textContent = picker.value;
   }
   get('theme-frame').addEventListener('load', updatePicker);
   function renderPreview() {
@@ -129,7 +152,7 @@ function start(root, catalog) {
     get('undo').disabled = !past.length;
     get('redo').disabled = !future.length;
     renderPreview();
-    list(name, theme.edits);
+    list(name, theme.edits, base);
     inspector();
   }
   function commit(next) {
@@ -171,6 +194,7 @@ function start(root, catalog) {
   value.addEventListener('input', () => {
     value.removeAttribute('aria-invalid');
     get('feedback').textContent = '';
+    updatePicker();
   });
   value.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && !event.shiftKey) {
@@ -180,6 +204,7 @@ function start(root, catalog) {
   });
   picker.addEventListener('input', () => {
     value.value = picker.value;
+    get('color-code').textContent = picker.value;
   });
   picker.addEventListener('change', () => {
     value.value = picker.value;
@@ -272,7 +297,7 @@ async function load(root) {
     if (!response.ok) throw new Error('Catalog unavailable');
     start(root, await response.json());
   } catch (error) {
-    console.error('Theme generator initialization failed.', error);
+    console.error('Theme designer initialization failed.', error);
     const status = root.querySelector('[data-boot-status]');
     status.textContent = 'The token library could not load. ';
     const retry = document.createElement('button');

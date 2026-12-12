@@ -1,14 +1,12 @@
 ---
 import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
-import { routes } from '../../../../../examples/website/site.mjs';
+import { templates, websites } from '../../../build/templates.mjs';
 import { pageTitle } from '../../site.mjs';
 import catalog from '../../data/catalog.json';
 import { previewPath } from '../../components/preview/paths.mjs';
-import logo from '../../assets/logo.svg';
-import book from 'lucide-static/icons/book-open.svg?raw';
-import chevrons from 'lucide-static/icons/chevrons-up-down.svg?raw';
+import ToolNav from '../../components/docs/ToolNav.astro';
+import { ChevronDown, LayoutDashboard, PanelsTopLeft, Blocks, Grid2x2 } from 'lucide-static';
 import refresh from 'lucide-static/icons/rotate-cw.svg?raw';
-import globe from 'lucide-static/icons/globe.svg?raw';
 import phone from 'lucide-static/icons/smartphone.svg?raw';
 import tablet from 'lucide-static/icons/tablet.svg?raw';
 import monitor from 'lucide-static/icons/monitor.svg?raw';
@@ -22,8 +20,9 @@ import '../../components/preview/preview.css';
 export function getStaticPaths() {
   // Only build viewers for known examples. The address field never supplies a frame URL.
   const demos = [
-    { name: 'Admin template', source: '/admin/', docs: '/guide/admin-template/' },
-    { name: 'Website template', source: '/website/', docs: '/guide/website-template/' },
+    ...templates.map(({ label, name, type, source, docs }) => ({
+      name: label, title: type === 'Admin' ? name + ' admin' : name, type, source, docs
+    })),
     { name: 'Component showcase', source: '/showcase/', docs: '/components/' }
   ];
   const variants = import.meta.glob<{ id: string; title: string }[]>('../../data/items/blocks/*.json', {
@@ -41,8 +40,9 @@ export function getStaticPaths() {
   );
   const groups = [{ title: 'Examples', items: demos }, { title: 'Blocks', items: blocks }];
   return [...demos, ...blocks].flatMap((demo) => {
-    const sources = demo.source === '/website/'
-      ? routes.map((slug) => slug ? `/website/${slug}/` : '/website/')
+    const website = websites.find((site) => site.source === demo.source);
+    const sources = website
+      ? website.routes.map((slug) => demo.source + (slug ? slug + '/' : ''))
       : [demo.source];
     return sources.map((source) => ({
       params: { example: previewPath(source).slice('/preview/'.length, -1) },
@@ -52,6 +52,8 @@ export function getStaticPaths() {
 }
 
 const { demo, source, groups } = Astro.props;
+const glyph = (item: typeof demo) => item.type === 'Admin' ? LayoutDashboard :
+  item.type === 'Website' ? PanelsTopLeft : item.source === '/showcase/' ? Grid2x2 : Blocks;
 const sizes = [
   { name: 'Mobile', width: 390, icon: phone },
   { name: 'Tablet', width: 768, icon: tablet },
@@ -67,24 +69,17 @@ const sizes = [
     <meta name="color-scheme" content="light dark" />
     <meta name="robots" content="noindex, follow" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" />
     <title>{pageTitle(demo.name + ' preview')}</title>
     <ThemeProvider />
   </head>
   <body data-pagefind-ignore="all">
-    <header aria-label="Example preview">
-      <nav aria-label="Site navigation">
-        <a class="home" href="/" aria-label="Home" title="strapcn home">
-          <img src={logo.src} width="26" height="26" alt="" />
-          <span>Home</span>
-        </a>
-        <a href={demo.docs} aria-label="Docs" title={`${demo.name} documentation`}>
-          <span aria-hidden="true" set:html={book} />Docs
-        </a>
-      </nav>
-
-      <button id="switch" type="button" popovertarget="examples" aria-label={`Switch example, ${demo.name}`}>
-        <span>{demo.name}</span>
-        <span aria-hidden="true" set:html={chevrons} />
+    <header class="tool-bar" aria-label="Example preview">
+      <ToolNav docs={demo.docs} title={`${demo.name} documentation`} />
+      <button id="switch" type="button" popovertarget="examples" title={`Switch example, ${demo.name}`} aria-label={`Switch example, ${demo.name}`}>
+        <span aria-hidden="true" set:html={glyph(demo)} />
+        <span>{demo.title ?? demo.name}</span>
+        <span aria-hidden="true" set:html={ChevronDown} />
       </button>
       <nav id="examples" aria-label="Examples" popover>
         <label>
@@ -97,6 +92,7 @@ const sizes = [
               <h2>{title}</h2>
               {items.map((item) => (
                 <a href={previewPath(item.source)} aria-current={item.source === demo.source ? 'page' : undefined}>
+                  <span class="example-kind" aria-hidden="true" set:html={glyph(item)} />
                   <span>{item.name}{'description' in item && item.description && <small>{item.description}</small>}</span>
                   {item.source === demo.source && <span aria-hidden="true" set:html={check} />}
                 </a>
@@ -108,19 +104,18 @@ const sizes = [
       </nav>
 
       <div class="browser">
-        <button id="refresh" type="button" title="Reload preview" aria-label="Reload preview">
-          <span aria-hidden="true" set:html={refresh} />
-        </button>
         <div class="address">
-          <span aria-hidden="true" set:html={globe} />
+          <button id="refresh" class="tool-icon" type="button" title="Reload preview" aria-label="Reload preview">
+            <span aria-hidden="true" set:html={refresh} />
+          </button>
           <input id="url" type="url" readonly aria-label="Current address" value={source} />
-          <button id="copy" type="button" title="Copy address" aria-label="Copy address">
+          <button id="copy" class="tool-icon" type="button" title="Copy address" aria-label="Copy address">
             <span aria-hidden="true" set:html={copy} />
             <span aria-hidden="true" set:html={check} />
           </button>
           <output role="status"></output>
         </div>
-        <div class="sizes" role="radiogroup" aria-label="Preview width">
+        <div class="sizes tool-segment" role="radiogroup" aria-label="Preview width">
           {sizes.map(({ name, width, icon }) => (
             <label title={width ? `${name} (${width}px)` : 'Full width'}>
               <input type="radio" name="width" value={width} aria-label={name} checked={!width} />
@@ -130,7 +125,7 @@ const sizes = [
           ))}
         </div>
       </div>
-      <a id="open" href={source} target="_blank" rel="noopener noreferrer" aria-label="Open in new tab" title="Open in new tab">
+      <a id="open" class="tool-button tool-primary" href={source} target="_blank" rel="noopener noreferrer" aria-label="Open in new tab" title="Open in new tab">
         <span>Open in new tab</span>
         <span aria-hidden="true" set:html={external} />
       </a>

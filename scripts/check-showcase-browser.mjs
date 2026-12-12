@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { pageTitle } from '../apps/docs/src/site.mjs';
+import { pageTitle, site } from '../apps/docs/src/site.mjs';
 
 export async function verifyShowcaseBrowser(origin) {
   const channel = process.env.STRAPCN_BROWSER_CHANNEL;
@@ -20,8 +20,27 @@ export async function verifyShowcaseBrowser(origin) {
     assert.match(await hero.locator('h1').innerText(), /shadcn style\.\s+Bootstrap 6\./);
     assert.match(await hero.locator('p').innerText(), /\d+ components and \d+ blocks into plain HTML/);
     assert.equal(await hero.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
-    assert.equal(await page.locator('.home-section > .home-container').count(), 5);
-    assert.equal(await page.locator('.docs-footer .footer-cta').count(), 1);
+    assert.equal(await page.locator('.home-section > .home-container').count(), 6);
+    const contribute = page.locator('main .home-contribute');
+    assert.equal(await contribute.count(), 1);
+    assert.equal(await page.locator('.docs-footer section').count(), 0);
+    assert.equal(await hero.locator('.hero-actions a').first().getAttribute('href'), site.repository);
+    for (const [name, path] of [
+      ['Star on GitHub', ''],
+      ['Open an issue', '/issues/new'],
+      ['Open a pull request', '/compare']
+    ]) {
+      const link = contribute.getByRole('link', { name, exact: true });
+      assert.equal(await link.getAttribute('href'), site.repository + path);
+    }
+    const shadow = (el) => getComputedStyle(el).boxShadow;
+    assert.equal(await page.locator('.docs-topbar-brand img').evaluate(shadow), 'none');
+    const result = hero.locator('.brand-keys .result');
+    assert.notEqual(await result.evaluate(shadow), 'none');
+    assert.equal(
+      await result.evaluate((el) => getComputedStyle(el).backgroundImage),
+      await hero.locator('.brand-keys .shadcn').evaluate((el) => getComputedStyle(el).backgroundImage)
+    );
     for (const width of [2560, 2048, 1920, 1440, 1280, 1024, 961, 960, 850, 768, 561, 560, 390, 360, 320]) {
       await page.setViewportSize({ width, height: 844 });
       const layout = await hero.evaluate(async (root) => {
@@ -47,7 +66,7 @@ export async function verifyShowcaseBrowser(origin) {
           overflow: [
             frame,
             ...frame.querySelectorAll(
-              '.hero-copy,.hero-links,.hero-bar,.home-actions,.theme-preview,.library-links,.install-preview,.snippet pre,.footer-actions,.footer-directory,.footer-group,.footer-meta'
+              '.hero-copy,.hero-links,.hero-bar,.home-actions,.theme-preview,.library-links,.install-preview,.snippet pre,.footer-directory,.footer-group,.footer-meta'
             )
           ]
             .filter((el) => el.scrollWidth > el.clientWidth + 1)
@@ -61,24 +80,29 @@ export async function verifyShowcaseBrowser(origin) {
       assert.deepEqual(layout.overflow, [], width + ' keeps homepage controls within their columns');
       assert.ok(layout.previewVisible, width + ' keeps the admin preview in the first screen');
     }
-    const footerInk = () => page.locator('#footer-title em').evaluate((el) => getComputedStyle(el).color);
-    const initialInk = await footerInk();
+    const pageColors = () =>
+      page
+        .locator('.docs-version summary, .home-hero h1 span, .hero-ribbons, .contribute-art, .footer-version small')
+        .evaluateAll((els) => els.map((el) => getComputedStyle(el).color));
+    const initialColors = await pageColors();
+    assert.deepEqual(initialColors, Array(5).fill('rgb(24, 24, 27)'));
+    assert.match(await preview.getAttribute('src'), /graphite-light/);
+    await hero.getByRole('radio', { name: 'Graphite' }).press('ArrowRight');
+    assert.match(await preview.getAttribute('src'), /iris-light/);
     await hero.getByRole('radio', { name: 'Iris' }).press('ArrowRight');
-    assert.notEqual(await footerInk(), initialInk);
-    assert.equal(await footerInk(), await hero.locator('h1 span').evaluate((el) => getComputedStyle(el).color));
-    assert.equal(
-      await footerInk(),
-      await page.locator('.docs-version summary').evaluate((el) => getComputedStyle(el).color)
-    );
+    assert.deepEqual(await pageColors(), initialColors);
     await hero.getByRole('button', { name: 'Dark preview' }).click();
     await preview.evaluate((el) => el.decode());
     assert.match(await preview.getAttribute('src'), /tide-dark/);
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+    assert.deepEqual(await pageColors(), initialColors);
     const theme = page.locator('.theme-preview');
-    const tide = theme.getByRole('radio', { name: 'Tide' });
-    assert.ok(await tide.isChecked());
-    await tide.press('ArrowRight');
-    assert.match(await preview.getAttribute('src'), /clay-dark/);
+    const graphite = theme.getByRole('radio', { name: 'Graphite' });
+    assert.ok(await graphite.isChecked());
+    await graphite.press('ArrowLeft');
+    assert.ok(await theme.getByRole('radio', { name: 'Clay' }).isChecked());
+    assert.match(await preview.getAttribute('src'), /tide-dark/);
+    assert.deepEqual(await pageColors(), initialColors);
     const modes = await theme
       .locator('.comparison:visible .sample')
       .evaluateAll((els) => els.map((el) => getComputedStyle(el).colorScheme));

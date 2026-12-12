@@ -4,7 +4,7 @@ Forma is a 15-page static HTML website built with [strapcn Lite](https://strapcn
 
 ## Download and edit
 
-[Download the ZIP](https://strapcn.com/downloads/strapcn-website.zip), extract the entire folder and open `index.html`. Keep the folders together when you copy the site to a static host. No package manager, network connection or development server is needed to browse it.
+[Download the ZIP](https://strapcn.com/downloads/strapcn-website-forma.zip), extract the entire folder and open `index.html`. Keep the folders together when you copy the site to a static host. No package manager, network connection or development server is needed to browse it.
 
 - Edit the HTML in each folder to replace the text and links. The files in `projects/` and `journal/` include the detail pages.
 - Replace the WebP images in `images/` and update their alt text. The originals are 1672 × 941 pixels.
@@ -15,6 +15,6 @@ Forma is a 15-page static HTML website built with [strapcn Lite](https://strapcn
 
 ## Working in the strapcn repository
 
-Edit `examples/website/content.mjs` for shared copy, project records, services and journal posts. Edit `site.mjs` for page layouts, `website.css` for styling and `website.js` for interactions. The strings in the page templates are trusted HTML. Use them only with content you control.
+Edit `examples/website/forma/content.mjs` for shared copy, project records, services and journal posts. Edit `site.mjs` for page layouts, `website.css` for styling and `website.js` for interactions. The strings in the page templates are trusted HTML. Use them only with content you control.
 
-Run `bun run dev` at the repository root and visit `/website/`. The build uses the same layouts for the hosted demo and the downloadable HTML files. Run `bun run build` and `bun run verify:website` to test the generated site and archive.
+Run `bun run dev` at the repository root and visit `/website/forma/`. The build uses the same layouts for the hosted demo and the downloadable HTML files. Run `bun run build` and `bun run verify:website` to test the generated site and archive.

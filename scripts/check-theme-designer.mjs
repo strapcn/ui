@@ -142,10 +142,11 @@ try {
       { timeout: 8000 }
     );
   await editor.getByRole('button', { name: 'Shuffle theme' }).waitFor();
-  assert.equal(await page.getByRole('main', { name: 'Theme generator', exact: true }).count(), 1);
+  assert.equal(await page.getByRole('main', { name: 'Theme designer', exact: true }).count(), 1);
   assert.equal(await page.locator('header, footer, h1, .main-frame, .docs-page-meta').count(), 0);
-  assert.equal(await page.title(), pageTitle('Theme generator'));
+  assert.equal(await page.title(), pageTitle('Theme designer'));
   assert.equal(await home.getAttribute('href'), '/');
+  assert.equal(await home.textContent().then((text) => text.trim()), 'strapcn');
   assert.equal(await docsLink.getAttribute('href'), '/guide/introduction/');
 
   async function checkDashboard() {
@@ -257,6 +258,16 @@ try {
     await checkDashboard();
   }
   assert.equal(await preset.inputValue(), 'tide');
+  const expand = editor.getByRole('button', { name: 'Expand preview' });
+  const beforeExpand = await frame.locator('#designer-theme').textContent();
+  await expand.click();
+  assert.equal((await checkWorkspaceBounds()).panels.length, 1);
+  assert.equal(await expand.getAttribute('aria-pressed'), 'true');
+  await checkDashboard();
+  await page.keyboard.press('Escape');
+  assert.equal((await checkWorkspaceBounds()).panels.length, 3);
+  assert.equal(await frame.locator('#designer-theme').textContent(), beforeExpand);
+  assert.equal(await editor.locator('[data-color-code]').textContent(), '#123456');
   await previewColor('[data-report]', 'rgb(18, 52, 86)');
   await previewColor('.bar > div', 'rgb(18, 52, 86)');
   // Presets inherit framework spacing. Shuffled themes supply their own.
@@ -290,6 +301,7 @@ try {
   await editor.getByRole('button', { name: 'Edit Secondary', exact: true }).click();
   const originalLight = await text.inputValue();
   await editor.locator('[data-picker]').fill('#ffffff');
+  assert.equal(await editor.locator('[data-color-code]').textContent(), '#ffffff');
   await checkSecondary(true);
   await secondaryRow.click();
   assert.equal(await scope.inputValue(), 'light');
@@ -297,6 +309,8 @@ try {
   await revert.click();
   await checkSecondary(false);
   await text.fill('#123abc');
+  assert.equal(await editor.locator('[data-color-code]').textContent(), '#123abc');
+  await checkSecondary(false);
   await applyValue.click();
   await text.fill(originalLight.toUpperCase());
   await applyValue.click();
@@ -343,6 +357,13 @@ try {
   await edit('--bs-ratio', '3 / 2');
   await edit('--bs-spacer-5', '23px');
   await mode('Dark');
+  await search.fill('--bs-btn-bg');
+  assert.equal(
+    await editor
+      .locator('[data-token="--bs-btn-bg"]')
+      .evaluate((row) => getComputedStyle(row, '::before').backgroundColor),
+    'rgb(161, 60, 89)'
+  );
   await previewColor('[data-report]', 'rgb(161, 60, 89)');
   assert.equal(await frame.locator('.chart').evaluate((el) => getComputedStyle(el).borderTopLeftRadius), '21px');
   assert.match(
@@ -409,8 +430,8 @@ try {
   const website = frame.locator('html[data-framework="lite"] #designer-theme');
   await layout('Website');
   await website.waitFor({ state: 'attached' });
-  assert.equal(await editor.locator('iframe').getAttribute('src'), '/website/');
-  const lite = '/website/assets/' + site.editions.lite.stem + '.min';
+  assert.equal(await editor.locator('iframe').getAttribute('src'), '/website/forma/');
+  const lite = '/website/forma/assets/' + site.editions.lite.stem + '.min';
   assert.equal(await frame.locator('link[href$=".min.css"]').getAttribute('href'), lite + '.css');
   assert.equal(await frame.locator('script[src$=".min.js"]').getAttribute('src'), lite + '.js');
   assert.equal(await frame.locator('[href*="/showcase/"], [src*="/showcase/"], [href*="marketing.css"]').count(), 0);

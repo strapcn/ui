@@ -1,5 +1,6 @@
 ---
-import { ArrowRight, ArrowUp, ArrowUpRight, Download } from 'lucide-static';
+import { ArrowUp, ArrowUpRight, Download } from 'lucide-static';
+import { templates } from '../../../build/templates.mjs';
 import catalog from '../../data/catalog.json';
 import { site } from '../../site.mjs';
 import logo from '../../assets/logo.svg';
@@ -9,7 +10,7 @@ const columns = [
   {
     title: 'Explore',
     links: [
-      ['Home', '/'],
+      ['Get started', '/guide/installation/'],
       ['Docs', '/guide/introduction/'],
       ['Components', '/components/'],
       ['Blocks', '/blocks/']
@@ -18,8 +19,7 @@ const columns = [
   {
     title: 'Templates & tools',
     links: [
-      ['Admin template', '/preview/admin/'],
-      ['Website template', '/preview/website/'],
+      ...templates.map(({ name, type, source }) => [name + ' · ' + type, '/preview' + source]),
       ['Showcase', '/preview/showcase/'],
       ['Theme designer', '/theme-designer/']
     ]
@@ -32,39 +32,23 @@ const columns = [
       ['shadcn/ui', 'https://ui.shadcn.com/'],
       ['Remix Icon', 'https://remixicon.com/']
     ]
-  },
-  {
-    title: 'Community',
-    links: [
-      ...(site.repository ? [['Report an issue', site.repository + '/issues']] : []),
-      ['Bootstrap discussions', 'https://github.com/twbs/bootstrap/discussions'],
-      ['Bootstrap issues', 'https://github.com/twbs/bootstrap/issues'],
-      ['Remix Icon repository', 'https://github.com/Remix-Design/RemixIcon']
-    ]
   }
 ];
+if (site.repository) {
+  columns.push({
+    title: 'Contribute',
+    links: [
+      ['Star on GitHub', site.repository],
+      ['Open an issue', site.repository + '/issues/new'],
+      ['Open a pull request', site.repository + '/compare'],
+      ['Contributing guide', site.repository + '/blob/main/CONTRIBUTING.md']
+    ]
+  });
+}
 ---
 
 <footer class="docs-footer" id="site-footer">
   <div class="docs-footer-inner">
-    <section class="footer-cta" aria-labelledby="footer-title">
-      <div class="footer-copy">
-        <h2 id="footer-title">Build with <em>strapcn.</em></h2>
-        <p>Get <strong>{catalog.components.length} components</strong> and <strong>{catalog.blocks.length} blocks</strong> in one download.</p>
-        <div class="footer-actions">
-          <a href={catalog.bundle} download><span aria-hidden="true" set:html={Download} />Download ZIP</a>
-          <a href="/guide/installation/">Get started<span aria-hidden="true" set:html={ArrowRight} /></a>
-        </div>
-      </div>
-      <div class="footer-art" aria-hidden="true">
-        <div class="footer-stack">
-          <div class="base"></div>
-          <div class="glass"></div>
-          <div class="cap"><img src={logo.src} alt="" width="128" height="128" /></div>
-        </div>
-      </div>
-    </section>
-
     <nav class="footer-directory" aria-label="Footer">
       <div class="footer-about">
         <a class="footer-brand" href="/">
@@ -72,9 +56,9 @@ const columns = [
           {site.name}
         </a>
         <p>{site.description}</p>
-        {site.repository && <a class="footer-source" href={site.repository}>
-          <i class="ri-github-fill" aria-hidden="true"></i>GitHub<span aria-hidden="true" set:html={ArrowUpRight} />
-        </a>}
+        <a class="footer-download" href={catalog.bundle} download>
+          <span aria-hidden="true" set:html={Download} />Download ZIP
+        </a>
       </div>
       {columns.map(({ title, links }) => (
         <div class="footer-group">

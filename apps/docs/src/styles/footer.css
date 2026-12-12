@@ -37,180 +37,12 @@
   stroke-width: 1.8;
 }
 
-/* The download and its artwork share the same baseline across docs and home. */
-.footer-cta {
-  display: grid;
-  grid-template-columns: 56% 44%;
-  align-items: center;
-  isolation: isolate;
-  position: relative;
-  min-height: clamp(19rem, 30cqi, 25rem);
-}
-
-.footer-copy {
-  padding-block: 3.5rem;
-}
-
-.footer-copy h2 {
-  font-size: clamp(2.6rem, 5.2cqi, 4.5rem);
-  font-weight: 660;
-  letter-spacing: -0.055em;
-  line-height: 1.06;
-  text-wrap: balance;
-  margin-inline-start: -0.045em;
-}
-
-.footer-copy em {
-  font-style: normal;
-  color: var(--ink);
-}
-
-.footer-copy p {
-  color: var(--subtle);
-  margin-top: 1rem;
-  font-size: clamp(1rem, 1.5cqi, 1.25rem);
-  line-height: 1.55;
-  letter-spacing: -0.018em;
-  text-wrap: pretty;
-}
-
-.footer-copy strong {
-  color: var(--docs-fg);
-  font-weight: 560;
-}
-
-.footer-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.625rem;
-  margin-top: 1.875rem;
-}
-
-.footer-actions a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.55rem;
-  min-height: 2.75rem;
-  padding-inline: 1.15rem;
-  border: 1px solid var(--docs-border-strong);
-  border-radius: 0.75rem;
-  background: var(--docs-bg);
-  font-size: 0.94rem;
-  font-weight: 550;
-  line-height: 1.25;
-  box-shadow: var(--docs-shadow);
-}
-
-.footer-actions a[download] {
-  color: var(--docs-bg);
-  border-color: var(--docs-fg);
-  background: var(--docs-fg);
-}
-
-.footer-actions a:hover {
-  background: var(--docs-bg-muted);
-}
-
-.footer-actions a[download]:hover {
-  background: color-mix(in srgb, var(--docs-fg), var(--docs-bg) 14%);
-}
-
-/* A stack of three keycaps, lit by the selected homepage palette. */
-.footer-art {
-  display: grid;
-  position: relative;
-  place-items: center;
-  align-self: stretch;
-  isolation: isolate;
-  z-index: -1;
-  color: var(--ink);
-  pointer-events: none;
-}
-
-.footer-art::before,
-.footer-art::after {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  z-index: -1;
-  width: 195%;
-  height: 100%;
-}
-
-.footer-art::before {
-  background: radial-gradient(ellipse, color-mix(in oklab, var(--ink) 24%, transparent), transparent 68%);
-}
-
-.footer-art::after {
-  opacity: 0.52;
-  background: currentColor;
-  mask: url('../assets/footer-ribbons.svg') center / 100% 100% no-repeat;
-}
-
-.footer-stack {
-  position: relative;
-  width: clamp(10rem, 16cqi, 14rem);
-  aspect-ratio: 1;
-  transform: translateY(-3%);
-  filter: drop-shadow(0 1.5rem 1.45rem color-mix(in srgb, var(--ink) 28%, transparent));
-}
-
-.footer-stack > div {
-  position: absolute;
-  inset: 0;
-  border-radius: 20%;
-  transform: scaleY(0.57) rotate(-38deg);
-}
-
-.footer-stack .base {
-  translate: 0 28%;
-  background: linear-gradient(145deg, var(--ink), color-mix(in srgb, var(--ink) 64%, white));
-  border: 1px solid color-mix(in srgb, var(--ink), white 38%);
-  box-shadow:
-    inset 0 0 0 2px #ffffff32,
-    -4px 5px var(--ink),
-    -8px 10px color-mix(in srgb, var(--ink), black 24%),
-    -18px 24px 34px #1c134736;
-}
-
-.footer-stack .glass {
-  background: linear-gradient(140deg, #ffffff98, #fafaff28 52%, #ffffffc4);
-  border: 2px solid #ffffffcf;
-  box-shadow:
-    inset 0 0 0 2px #ffffff40,
-    -4px 5px #ffffff85,
-    -5px 6px color-mix(in srgb, var(--ink), white 26%),
-    -12px 15px 24px #24174444;
-  backdrop-filter: blur(7px);
-}
-
-.footer-stack .cap {
-  translate: 0 -28%;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg, #424249, #111114 55%, #1e1e22);
-  border: 1px solid #101014;
-  box-shadow:
-    inset 0 0 0 2px #ffffff30,
-    -4px 5px #303035,
-    -8px 10px #141418,
-    -9px 11px #09090b,
-    -14px 21px 20px #12122255;
-}
-
-.footer-stack img {
-  width: 77%;
-  height: auto;
-  mix-blend-mode: screen;
-}
-
 /* Link directory */
 .footer-directory {
   display: grid;
   grid-template-columns: 1.55fr 0.82fr 1fr 0.9fr 1fr;
   gap: 2rem;
-  border-block: 1px solid var(--docs-border);
+  border-bottom: 1px solid var(--docs-border);
   padding-block: clamp(2rem, 4.5cqi, 4rem);
   font-size: 0.9rem;
   line-height: 1.5;
@@ -218,7 +50,7 @@
 }
 
 .footer-brand,
-.footer-source,
+.footer-download,
 .footer-group a,
 .footer-top,
 .footer-meta,
@@ -248,15 +80,11 @@
   text-wrap: pretty;
 }
 
-.footer-about .footer-source {
+.footer-about .footer-download {
   min-height: 2rem;
   gap: 0.4rem;
   font-weight: 550;
   color: var(--docs-fg);
-}
-
-.footer-source i {
-  font-size: 1.2rem;
 }
 
 .footer-group h2 {
@@ -344,16 +172,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .footer-stack > div,
   .footer-top span,
   .footer-directory .lucide {
     transition: translate 0.25s ease;
-  }
-  .footer-cta:has(a:is(:hover, :focus-visible)) .cap {
-    translate: 0 -34%;
-  }
-  .footer-cta:has(a:is(:hover, :focus-visible)) .base {
-    translate: 0 34%;
   }
   .footer-top:hover span {
     translate: 0 -2px;
@@ -364,10 +185,6 @@
 }
 
 @container footer (width < 66rem) {
-  .footer-art::after,
-  .footer-art::before {
-    width: 155%;
-  }
   .footer-directory {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.5rem;
@@ -386,36 +203,6 @@
 }
 
 @container footer (width < 46rem) {
-  .footer-cta {
-    grid-template-columns: minmax(0, 1fr);
-    text-align: center;
-  }
-  .footer-copy {
-    padding: 0.5rem 0 3rem;
-  }
-  .footer-art {
-    grid-row: 1;
-    min-height: 13rem;
-  }
-  .footer-art::after,
-  .footer-art::before {
-    width: 128%;
-  }
-  .footer-stack {
-    width: 8.5rem;
-  }
-  .footer-copy h2 {
-    font-size: clamp(2.1rem, 10.5cqi, 3.25rem);
-  }
-  .footer-copy p {
-    max-width: 20rem;
-    margin-inline: auto;
-    text-wrap: balance;
-  }
-  .footer-actions {
-    justify-content: center;
-    margin-top: 1.5rem;
-  }
   .footer-directory {
     grid-template-columns: 1fr minmax(11rem, 1fr);
     gap: 1.625rem 1rem;
@@ -448,22 +235,9 @@
     justify-content: center;
     gap: 0.5rem 0.85rem;
   }
-  .footer-actions a {
-    font-size: 0.875rem;
-    padding-inline: 0.8rem;
-  }
 }
 
 @container footer (width < 20rem) {
-  .footer-actions a {
-    flex: 1;
-    padding-inline: 0.4rem;
-    gap: 0.35rem;
-    white-space: nowrap;
-  }
-  .footer-actions a span {
-    display: none;
-  }
   .footer-directory {
     grid-template-columns: 0.8fr 1.2fr;
     font-size: 0.85rem;

@@ -213,6 +213,57 @@ main > .content-panel:has(.home-hero) > .sl-container {
   --tone: light-dark(#99502d, #f0ac80);
 }
 
+.home-website[data-selected='pip-and-play'] {
+  --tone: light-dark(#147157, #85dfbf);
+}
+
+.home-website:not([data-selected]) [data-website] ~ [data-website],
+.home-website [data-website][hidden] {
+  display: none;
+}
+
+.website-choices {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background: var(--docs-bg-muted);
+  border: 1px solid var(--docs-border);
+  padding: 0.25rem;
+  border-radius: 0.85rem;
+  margin-bottom: 1.4rem;
+}
+
+.website-choices label {
+  position: relative;
+  font-size: 0.92rem;
+  font-weight: 550;
+  cursor: pointer;
+  padding: 0.42rem 0.9rem;
+  border-radius: 0.6rem;
+}
+
+.website-choices input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.website-choices label:has(:checked) {
+  background: var(--docs-bg);
+  color: var(--tone);
+  box-shadow:
+    0 1px 4px #0002,
+    0 0 0 1px var(--docs-border);
+}
+
+.website-choices label:has(:focus-visible) {
+  outline: 2px solid var(--tone);
+}
+
 .forma-art {
   position: relative;
   isolation: isolate;

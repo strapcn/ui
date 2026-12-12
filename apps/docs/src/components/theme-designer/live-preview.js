@@ -27,8 +27,13 @@ export function livePreview(root, setMode) {
   }
   function readings() {
     if (!doc) return;
-    for (const swatch of root.querySelectorAll('[data-swatch]'))
-      swatch.style.setProperty('--swatch', color(swatch.dataset.swatch).css);
+    for (const swatch of root.querySelectorAll('[data-swatch]')) {
+      const key = swatch.dataset.swatch;
+      const current = color(key);
+      swatch.style.setProperty('--swatch', current.css);
+      swatch.title = swatch.getAttribute('aria-label') + ' · ' + current.hex;
+      root.style.setProperty('--td-' + key.slice(5), current.css);
+    }
     for (const role of ['primary', 'secondary', 'body']) {
       const bg = color(role === 'body' ? '--bs-bg-body' : '--bs-' + role + '-bg');
       const fg = color(role === 'body' ? '--bs-fg-body' : '--bs-' + role + '-contrast');
@@ -75,7 +80,7 @@ export function livePreview(root, setMode) {
     color,
     update(next) {
       state = { ...state, ...next };
-      const src = state.target === 'lite' ? '/website/' : '/theme-designer/preview/' + state.target + '/';
+      const src = state.target === 'lite' ? '/website/forma/' : '/theme-designer/preview/' + state.target + '/';
       if (frame.getAttribute('src') !== src) {
         doc = undefined;
         frame.title =

@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { templates } from './build/templates.mjs';
 import { listComponents } from './src/components/catalog/component-lists.mjs';
 import { site as siteConfig } from './src/site.mjs';
 
@@ -112,11 +113,10 @@ export default defineConfig({
           items: [
             { label: 'Introduction', slug: 'guide/introduction' },
             { label: 'Installation', slug: 'guide/installation' },
-            { label: 'Admin template', slug: 'guide/admin-template' },
-            { label: 'Website template', slug: 'guide/website-template' },
+            ...templates.map(({ label, docs }) => ({ label, slug: docs.slice(1, -1) })),
             { label: 'CDN and self-hosting', slug: 'guide/cdn' },
             { label: 'Theming', slug: 'guide/theming' },
-            { label: 'Theme generator', link: '/theme-designer/' },
+            { label: 'Theme designer', link: '/theme-designer/' },
             { label: 'RTL', slug: 'guide/rtl' },
             { label: 'Coming from shadcn/ui', slug: 'guide/coming-from-shadcn' }
           ]

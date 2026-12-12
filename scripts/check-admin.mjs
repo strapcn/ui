@@ -11,7 +11,9 @@ import { themeCss } from '../apps/docs/src/components/theme-designer/stylesheet.
 const require = createRequire(new URL('../apps/docs/package.json', import.meta.url));
 const JSZip = require('jszip');
 const dist = path.resolve(process.argv[2] || 'apps/docs/dist');
-const zip = await JSZip.loadAsync(await readFile(path.join(dist, 'downloads/strapcn-admin.zip')), { checkCRC32: true });
+const zip = await JSZip.loadAsync(await readFile(path.join(dist, 'downloads/strapcn-admin-default.zip')), {
+  checkCRC32: true
+});
 const temp = await mkdtemp(path.join(tmpdir(), 'strapcn-admin-'));
 let browser;
 try {
@@ -33,7 +35,7 @@ try {
     await mkdir(path.dirname(target), { recursive: true });
     const content = await entry.async('nodebuffer');
     if (/\.(css|js|svg|woff2)$/.test(name))
-      assert.ok(content.equals(await readFile(path.join(dist, 'admin', name))), name);
+      assert.ok(content.equals(await readFile(path.join(dist, 'admin/default', name))), name);
     await writeFile(target, content);
   }
   const channel = process.env.STRAPCN_BROWSER_CHANNEL;
@@ -69,6 +71,27 @@ try {
   const noOverflow = async (label) =>
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), label);
   await page.goto(root);
+  // Reopen a workspace saved before the brand changed, including a custom team and active selection.
+  for (const active of ['Northwind', 'strapcn Admin']) {
+    await page.evaluate((active) => {
+      const previous = 'Strap' + 'CN Admin';
+      localStorage.setItem(
+        'strapcn-admin-v1',
+        JSON.stringify({
+          team: active === 'Northwind' ? active : previous,
+          teams: [previous, 'Acme Inc.', 'Northwind', 'Studio']
+        })
+      );
+    }, active);
+    await page.reload();
+    await action('team');
+    assert.equal(await loc('[data-choice="0"]').innerText(), 'strapcn Admin');
+    assert.equal(await loc('.team .identity strong').innerText(), active);
+    await press('Escape');
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('strapcn-admin-v1')));
+    assert.equal(saved.team, active);
+    assert.deepEqual(saved.teams, ['strapcn Admin', 'Acme Inc.', 'Northwind', 'Studio']);
+  }
   await loc('.metric').first().waitFor();
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await loc('.metric').count(), 4);

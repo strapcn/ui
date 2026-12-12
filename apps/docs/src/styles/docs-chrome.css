@@ -1,7 +1,7 @@
 @import './docs-tokens.css';
 
 :root {
-  --sl-nav-height: 68px;
+  --sl-nav-height: var(--docs-bar-height);
   --sl-sidebar-width: 14.375rem;
   --sl-content-width: 50rem;
 }
@@ -25,7 +25,6 @@ html[data-has-sidebar] header.header {
   --sl-content-width: 72rem;
 }
 
-/* The wordmark uses the same stacked key as the homepage and footer. */
 .docs-topbar,
 .docs-topbar-inner {
   height: 100%;
@@ -58,7 +57,6 @@ html[data-has-sidebar] header.header {
 .docs-topbar-start,
 .docs-topbar-links,
 .docs-topbar-actions,
-.docs-social,
 .docs-mobile-actions {
   display: flex;
   align-items: center;
@@ -72,26 +70,20 @@ html[data-has-sidebar] header.header {
   gap: 0.6rem;
   height: 44px;
   line-height: 1;
-  font-size: 1.26rem;
+  font-size: var(--docs-brand-font);
   font-weight: 680;
   letter-spacing: -0.045em;
   color: var(--docs-fg);
 }
 
 .docs-topbar-brand .site-title img {
-  width: 2.125rem;
-  height: 2.125rem;
-  padding: 0.22rem;
-  margin-block-end: 4px;
-  border: 1px solid light-dark(#141416, #45454c);
-  border-radius: 0.625rem;
-  background: linear-gradient(145deg, #38383e, #0a0a0a 75%);
-  box-shadow:
-    inset 0 1px 0 #ffffff30,
-    0 2px 0 #242429,
-    0 4px 0 color-mix(in srgb, var(--docs-ink) 24%, var(--docs-bg)),
-    0 6px 0 var(--docs-ink),
-    0 8px 12px -5px color-mix(in srgb, var(--docs-ink) 65%, transparent);
+  width: var(--docs-brand-size);
+  height: var(--docs-brand-size);
+}
+
+:root[data-theme='dark'] .docs-topbar-brand img,
+:root[data-theme='dark'] .footer-brand img {
+  filter: invert(1);
 }
 
 .docs-topbar-links {
@@ -129,18 +121,17 @@ html[data-has-sidebar] header.header {
 .docs-templates summary,
 .docs-version summary,
 .docs-theme-toggle,
-.docs-social a,
 .docs-menu-toggle,
-.docs-download {
+.docs-star {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  border-radius: 0.625rem;
+  min-height: var(--docs-control-height);
+  border-radius: var(--docs-control-radius);
   font-size: 0.9rem;
   font-weight: 510;
   line-height: 1.2;
-  color: color-mix(in srgb, var(--docs-fg-muted) 64%, var(--docs-fg));
+  color: var(--docs-nav-fg);
   cursor: pointer;
 }
 
@@ -153,7 +144,6 @@ html[data-has-sidebar] header.header {
 .docs-topbar-links > a:hover,
 .docs-templates summary:hover,
 .docs-theme-toggle:hover,
-.docs-social a:hover,
 .docs-menu-toggle:hover,
 .docs-theme-picker[open] summary {
   color: var(--docs-fg);
@@ -294,7 +284,6 @@ html[data-has-sidebar] header.header {
   gap: 0.2rem;
 }
 
-.docs-social a,
 .docs-theme-toggle,
 .docs-menu-toggle {
   width: 36px;
@@ -303,13 +292,9 @@ html[data-has-sidebar] header.header {
   color: var(--docs-fg);
 }
 
-.docs-social svg {
-  width: 1.2rem;
-  height: 1.2rem;
-}
-
-.docs-topbar .docs-download,
-.sidebar .docs-mobile-actions .docs-download {
+.docs-topbar .docs-star,
+.sidebar .docs-mobile-actions .docs-star {
+  white-space: nowrap;
   gap: 0.5rem;
   margin-inline-start: 0.5rem;
   padding-inline: 0.95rem;
@@ -320,15 +305,9 @@ html[data-has-sidebar] header.header {
   box-shadow: var(--docs-shadow);
 }
 
-.docs-topbar .docs-download:hover,
-.sidebar .docs-mobile-actions .docs-download:hover {
+.docs-topbar .docs-star:hover,
+.sidebar .docs-mobile-actions .docs-star:hover {
   background: color-mix(in srgb, var(--docs-fg), var(--docs-bg) 14%);
-}
-
-.docs-download .lucide {
-  width: 1rem;
-  height: 1rem;
-  stroke-width: 2;
 }
 
 /* Menus stay attached to the fixed bar, clear of the documentation rails. */
@@ -458,8 +437,8 @@ html[data-has-sidebar] header.header {
 .docs-topbar-links .docs-templates-list {
   inset-inline-start: 50%;
   translate: -50% 0;
-  width: 31rem;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(42rem, 70vw);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   border-radius: 1.125rem;
 }
 
@@ -493,6 +472,10 @@ html[data-has-sidebar] header.header {
 
 .docs-templates-list a:nth-child(2) .docs-template-shot {
   background: light-dark(#eae3d9, #393732);
+}
+
+.docs-templates-list a:nth-child(3) .docs-template-shot {
+  background: light-dark(#d8ecf8, #1c3953);
 }
 
 .docs-template-shot img {
@@ -544,18 +527,11 @@ html:not([data-theme='dark']) .docs-template-shot img:last-child {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .docs-topbar-brand img,
   .docs-template-shot img,
   .docs-template-arrow,
   .docs-caret,
   .docs-version summary span {
     transition: transform 0.18s ease;
-  }
-  .docs-topbar-brand a:hover img {
-    transform: translateY(-2px);
-  }
-  .docs-topbar-brand a:active img {
-    transform: translateY(1px);
   }
   .docs-topbar-links .docs-templates-list a:is(:hover, :focus-visible) img {
     transform: translateY(-3px);
@@ -584,7 +560,7 @@ html:not([data-theme='dark']) .docs-template-shot img:last-child {
     padding-inline: 0.5rem;
     font-size: 0.875rem;
   }
-  .docs-topbar .docs-download {
+  .docs-topbar .docs-star {
     margin-inline-start: 0.125rem;
     padding-inline: 0.75rem;
   }
@@ -625,11 +601,7 @@ html:not([data-theme='dark']) .docs-template-shot img:last-child {
 }
 
 @media (50rem <= width < 57rem) {
-  .docs-topbar .docs-download {
-    width: 36px;
-    padding-inline: 0;
-  }
-  .docs-topbar .docs-download span:last-child {
+  .docs-topbar .docs-star .docs-star-suffix {
     display: none;
   }
   .docs-topbar-links > a,
@@ -644,8 +616,7 @@ html:not([data-theme='dark']) .docs-template-shot img:last-child {
   }
 
   .docs-topbar-links,
-  .docs-topbar .docs-social,
-  .docs-topbar .docs-download,
+  .docs-topbar .docs-star,
   .docs-version {
     display: none;
   }
@@ -756,7 +727,7 @@ html:not([data-theme='dark']) .docs-template-shot img:last-child {
     color: var(--docs-ink);
   }
 
-  .sidebar .docs-mobile-actions .docs-download {
+  .sidebar .docs-mobile-actions .docs-star {
     margin-inline-start: auto;
     padding-inline: 0.875rem;
     border-radius: 0.625rem;

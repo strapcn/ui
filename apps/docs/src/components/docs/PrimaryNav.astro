@@ -1,12 +1,16 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, Blocks, BookOpen, Box, ChevronDown, Download, LayoutTemplate, Palette } from 'lucide-static';
-import SocialIcons from 'virtual:starlight/components/SocialIcons';
-import admin from '../../assets/admin-hero/iris-light.webp';
-import darkAdmin from '../../assets/admin-hero/iris-dark.webp';
-import website from '../../assets/website-desktop-light.webp';
-import darkWebsite from '../../assets/website-desktop-dark.webp';
+import { ArrowRight, Blocks, BookOpen, Box, ChevronDown, LayoutTemplate, Palette } from 'lucide-static';
+import StarLink from './StarLink.astro';
+import admin from '../../assets/admin-hero/graphite-light.webp';
+import darkAdmin from '../../assets/admin-hero/graphite-dark.webp';
+import { templates } from '../../../build/templates.mjs';
 import catalog from '../../data/catalog.json';
+
+const shots = import.meta.glob<{ default: ImageMetadata }>('../../assets/*-desktop-*.webp', { eager: true });
+const shot = (type: string, slug: string, mode: string) => type === 'Admin'
+  ? (mode === 'dark' ? darkAdmin : admin)
+  : shots[`../../assets/${slug}-desktop-${mode}.webp`].default;
 
 interface Props {
   mobile?: boolean;
@@ -19,10 +23,7 @@ const sections = [
   { label: 'Components', href: '/components/', active: path.startsWith('/components/'), icon: Box },
   { label: 'Blocks', href: '/blocks/', active: path.startsWith('/blocks/'), icon: Blocks }
 ];
-const templates = [
-  { label: 'Admin template', href: '/preview/admin/', pages: 26, light: admin, dark: darkAdmin },
-  { label: 'Website template', href: '/preview/website/', pages: 15, light: website, dark: darkWebsite }
-];
+
 ---
 
 <nav class={mobile ? 'docs-mobile-links' : 'docs-topbar-links'} aria-label="Main navigation">
@@ -36,14 +37,14 @@ const templates = [
       {mobile && <span aria-hidden="true" set:html={LayoutTemplate} />}Templates<span class="docs-caret" aria-hidden="true" set:html={ChevronDown} />
     </summary>
     <div class="docs-templates-list">
-      {templates.map(({ label, href, pages, light, dark }) => (
-        <a href={href} aria-label={label}>
+      {templates.map(({ name, type, slug, source, pages, label }) => (
+        <a href={`/preview${source}`} aria-label={label}>
           <span class="docs-template-shot">
-            <Image src={light} width={448} alt="" loading="lazy" />
-            <Image src={dark} width={448} alt="" loading="lazy" />
+            <Image src={shot(type, slug, 'light')} width={448} alt="" loading="lazy" />
+            <Image src={shot(type, slug, 'dark')} width={448} alt="" loading="lazy" />
           </span>
-          <span class="docs-template-title">{label}</span>
-          <small>{pages} pages</small>
+          <span class="docs-template-title">{name}</span>
+          <small>{type} · {pages} pages</small>
           <span class="docs-template-arrow" aria-hidden="true" set:html={ArrowRight} />
         </a>
       ))}
@@ -54,10 +55,7 @@ const templates = [
 
 {mobile && (
   <div class="docs-mobile-actions">
-    <div class="docs-social"><SocialIcons /></div>
     <a class="docs-mobile-version" href="/resources/changelog/">v{catalog.version} Beta</a>
-    <a class="docs-download" href={catalog.bundle} download aria-label="Download ZIP">
-      <span aria-hidden="true" set:html={Download} />Download
-    </a>
+    <StarLink />
   </div>
 )}

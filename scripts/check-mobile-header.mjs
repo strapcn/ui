@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
+import { site } from '../apps/docs/src/site.mjs';
 import { checkExamplePreview } from './check-example-preview.mjs';
 
 const docs = new URL('../apps/docs/', import.meta.url);
@@ -55,14 +56,18 @@ try {
 
   async function checkTemplates(nav) {
     const links = nav.locator('details').getByRole('link');
-    assert.equal(await links.count(), 2);
+    assert.equal(await links.count(), 3);
     for (const [label, href] of [
-      ['Admin template', '/preview/admin/'],
-      ['Website template', '/preview/website/']
+      ['Default admin template', '/preview/admin/default/'],
+      ['Forma website template', '/preview/website/forma/'],
+      ['Pip & Play website template', '/preview/website/pip-and-play/']
     ]) {
       const link = nav.getByRole('link', { name: label, exact: true });
       assert.equal(await link.getAttribute('href'), href);
-      assert.equal(await link.locator('.docs-template-title').innerText(), label);
+      assert.equal(
+        await link.locator('.docs-template-title').innerText(),
+        label.replace(/ (admin|website) template$/, '')
+      );
       const image = link.locator('img:visible');
       await image.evaluate((img) => img.decode());
       assert.ok(await image.evaluate((img) => img.naturalWidth > 0 && img.naturalWidth <= 500));
@@ -73,14 +78,10 @@ try {
   }
 
   async function checkActions(container) {
-    const action = container.getByRole('link', { name: 'Download ZIP', exact: true });
+    const action = container.getByRole('link', { name: 'Star on GitHub', exact: true });
     assert.ok(await action.isVisible());
-    assert.ok(await action.evaluate((el) => el.hasAttribute('download')));
-    assert.equal(await action.getAttribute('href'), await download.getAttribute('href'));
-    assert.equal(
-      await container.getByRole('link', { name: 'GitHub', exact: true }).getAttribute('href'),
-      'https://github.com/strapcn/ui'
-    );
+    assert.equal(await action.getAttribute('href'), site.repository);
+    assert.equal(await container.locator('a[download]').count(), 0);
     assert.equal(await theme.locator('svg:visible').count(), 1, 'Theme icon works without an external font');
   }
 
@@ -112,7 +113,7 @@ try {
       await checkActions(pane.locator('.docs-mobile-actions'));
       await mobileTemplates.tap();
       await checkTemplates(primaryLinks);
-      await primaryLinks.getByRole('link', { name: 'Website template' }).press('Escape');
+      await primaryLinks.getByRole('link', { name: 'Forma website template' }).press('Escape');
       assert.ok(await opened.isVisible(), 'First Escape keeps the mobile drawer open');
       assert.ok(await mobileTemplates.evaluate((el) => document.activeElement === el));
       await checkNavigation(primaryLinks);
@@ -141,9 +142,27 @@ try {
   assert.equal(await footer.getByRole('link', { name: 'Theme designer' }).getAttribute('href'), '/theme-designer/');
   await pane.getByRole('link', { name: 'Introduction', exact: true }).waitFor();
 
-  assert.equal(await footer.getByRole('link', { name: 'Admin template' }).getAttribute('href'), '/preview/admin/');
-  assert.equal(await footer.getByRole('link', { name: 'Website template' }).getAttribute('href'), '/preview/website/');
+  assert.equal(
+    await footer.getByRole('link', { name: 'Default · Admin' }).getAttribute('href'),
+    '/preview/admin/default/'
+  );
+  assert.equal(
+    await footer.getByRole('link', { name: 'Forma · Website' }).getAttribute('href'),
+    '/preview/website/forma/'
+  );
+  assert.equal(
+    await footer.getByRole('link', { name: 'Pip & Play · Website' }).getAttribute('href'),
+    '/preview/website/pip-and-play/'
+  );
   assert.equal(await footer.getByRole('link', { name: 'Get started' }).getAttribute('href'), '/guide/installation/');
+  assert.equal(await page.locator('.home-contribute, .docs-footer section').count(), 0);
+  const issue = new URL(await page.getByRole('link', { name: 'Report issue' }).getAttribute('href'));
+  assert.equal(issue.origin + issue.pathname, site.repository + '/issues/new');
+  assert.ok(issue.searchParams.get('body').includes(site.url + '/guide/introduction/'));
+  assert.equal(
+    await footer.getByRole('link', { name: 'Open a pull request' }).getAttribute('href'),
+    site.repository + '/compare'
+  );
   const [bundle] = await Promise.all([page.waitForEvent('download'), download.click()]);
   assert.match(bundle.suggestedFilename(), /^strapcn-\d+\.\d+\.\d+\.zip$/);
   assert.equal(await bundle.failure(), null);
@@ -179,8 +198,8 @@ try {
   assert.ok(await header.getByRole('menuitemradio', { name: 'Light' }).evaluate((el) => el === document.activeElement));
   await page.keyboard.press('Escape');
   assert.ok(await theme.evaluate((el) => el === document.activeElement));
-  const adminLink = desktopLinks.getByRole('link', { name: 'Admin template' });
-  const websiteLink = desktopLinks.getByRole('link', { name: 'Website template' });
+  const adminLink = desktopLinks.getByRole('link', { name: 'Default admin template' });
+  const websiteLink = desktopLinks.getByRole('link', { name: 'Forma website template' });
   await desktopTemplates.press('ArrowDown');
   assert.ok(await adminLink.evaluate((el) => el === document.activeElement));
   await page.keyboard.press('ArrowDown');
@@ -197,20 +216,26 @@ try {
   assert.ok(await adminLink.evaluate((el) => el === document.activeElement));
   await page.keyboard.press('Tab');
   await page.keyboard.press('Tab');
+  assert.ok(
+    await desktopLinks
+      .getByRole('link', { name: 'Pip & Play website template' })
+      .evaluate((el) => el === document.activeElement)
+  );
+  await page.keyboard.press('Tab');
   await checkNavigation(desktopLinks);
   await desktopTemplates.click();
   await page.locator('.docs-toc-title').click();
   await checkNavigation(desktopLinks);
   await desktopTemplates.click();
-  await desktopLinks.getByRole('link', { name: 'Website template' }).click();
-  await page.waitForURL('**/preview/website/');
+  await desktopLinks.getByRole('link', { name: 'Forma website template' }).click();
+  await page.waitForURL('**/preview/website/forma/');
   await page.frameLocator('iframe').locator('#featured .carousel-item.active img').waitFor();
   await page.goto(origin + '/guide/introduction/');
   await brandLink.click();
   await page.waitForURL(origin + '/');
   await desktopTemplates.click();
-  await desktopLinks.getByRole('link', { name: 'Admin template' }).click();
-  await page.waitForURL('**/preview/admin/');
+  await desktopLinks.getByRole('link', { name: 'Default admin template' }).click();
+  await page.waitForURL('**/preview/admin/default/');
   const dashboard = page.frameLocator('iframe');
   await dashboard.getByRole('heading', { name: 'Dashboard', exact: true }).waitFor();
   assert.equal(await dashboard.locator('.metric').count(), 4);
@@ -223,11 +248,22 @@ try {
   await page.waitForURL('**/theme-designer/');
   await page.goto(origin + '/');
   const website = page.locator('#website-template');
-  assert.equal(await website.locator('a[download]').getAttribute('href'), '/downloads/strapcn-website.zip');
-  assert.equal(await website.getByRole('link', { name: 'Open demo' }).getAttribute('href'), '/preview/website/');
+  assert.equal(
+    await website.getByRole('link', { name: 'View source' }).getAttribute('href'),
+    site.repository + '/tree/main/examples/website/forma'
+  );
+  assert.equal(await website.getByRole('link', { name: 'Open demo' }).getAttribute('href'), '/preview/website/forma/');
+  await website.getByRole('radio', { name: 'Pip & Play' }).tap();
+  assert.equal(
+    await website.getByRole('link', { name: 'Open demo' }).getAttribute('href'),
+    '/preview/website/pip-and-play/'
+  );
+  assert.equal(await website.getByRole('link', { name: 'Guide' }).getAttribute('href'), '/guide/website/pip-and-play/');
+  await website.locator('img.desktop:visible').evaluate((img) => img.decode());
+  await website.getByRole('radio', { name: 'Forma' }).tap();
   await website.getByRole('link', { name: 'Guide' }).tap();
-  await page.waitForURL('**/guide/website-template/');
-  await page.getByRole('heading', { name: 'Website template', exact: true }).waitFor();
+  await page.waitForURL('**/guide/website/forma/');
+  await page.getByRole('heading', { name: 'Forma website template', exact: true }).waitFor();
   await page.goto(origin + '/');
   const feature = page.locator('#admin-template');
   assert.ok(await feature.evaluate((el) => el.getBoundingClientRect().top < innerHeight));
@@ -235,20 +271,23 @@ try {
   await feature.locator('img[src*="tide-light"]').waitFor();
   await feature.getByRole('button', { name: 'Dark preview' }).tap();
   await feature.locator('img[src*="tide-dark"]').waitFor();
-  assert.equal(await feature.locator('a[download]').getAttribute('href'), '/downloads/strapcn-admin.zip');
-  assert.equal(await feature.getByRole('link', { name: 'Open demo' }).getAttribute('href'), '/preview/admin/');
+  assert.equal(
+    await feature.getByRole('link', { name: 'View source' }).getAttribute('href'),
+    site.repository + '/tree/main/examples/admin/default'
+  );
+  assert.equal(await feature.getByRole('link', { name: 'Open demo' }).getAttribute('href'), '/preview/admin/default/');
   await feature.getByRole('link', { name: 'Guide' }).tap();
-  await page.waitForURL('**/guide/admin-template/');
-  await page.getByRole('heading', { name: 'Admin template', exact: true }).waitFor();
+  await page.waitForURL('**/guide/admin/default/');
+  await page.getByRole('heading', { name: 'Default admin template', exact: true }).waitFor();
   await search.tap();
   const searchDialog = page.locator('site-search dialog[open]');
   await searchDialog.waitFor();
   await searchDialog.locator('.pagefind-ui__search-input').fill('Button');
   await searchDialog.locator('.pagefind-ui__result-link').first().waitFor();
   await searchDialog.locator('.pagefind-ui__search-input').fill('Admin template');
-  await searchDialog.locator('.pagefind-ui__result-link[href*="/guide/admin-template/"]').first().waitFor();
+  await searchDialog.locator('.pagefind-ui__result-link[href*="/guide/admin/default/"]').first().waitFor();
   await searchDialog.locator('.pagefind-ui__search-input').fill('Website template');
-  await searchDialog.locator('.pagefind-ui__result-link[href*="/guide/website-template/"]').first().waitFor();
+  await searchDialog.locator('.pagefind-ui__result-link[href*="/guide/website/forma/"]').first().waitFor();
   await page.keyboard.press('Escape');
   await searchDialog.waitFor({ state: 'hidden' });
 

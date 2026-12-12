@@ -100,6 +100,7 @@
 }
 
 .home-hero :is(a, button, h2) svg {
+  display: block;
   width: 1.125rem;
   height: 1.125rem;
   fill: none;
@@ -289,12 +290,8 @@
   .hero-swatches label:hover input {
     transform: scale(1.1);
   }
-  .hero-actions a:hover svg {
+  .hero-actions a:hover > svg {
     transform: translateX(3px);
-  }
-  .home-hero h1 span,
-  .hero-ribbons {
-    transition: color 0.3s;
   }
 }
 
@@ -388,6 +385,9 @@
 @media (max-width: 23rem) {
   .hero-actions a {
     padding-inline: 0.65rem;
+  }
+  .hero-actions a > svg {
+    display: none;
   }
   .hero-links,
   .hero-bar {

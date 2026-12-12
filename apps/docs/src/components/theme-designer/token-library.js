@@ -1,3 +1,5 @@
+import { scopedValue } from './stylesheet.mjs';
+
 const featured = [
   'primary-base',
   'secondary-base',
@@ -29,6 +31,7 @@ export function tokenLibrary(root, catalog, select) {
     next = get('next');
   let page = 0,
     selected,
+    base = {},
     edits = {};
   get('total').textContent = catalog.tokens.length.toLocaleString('en');
   for (const name of [...new Set(catalog.tokens.map((t) => t.group))].sort()) group.add(new Option(name, name));
@@ -71,7 +74,20 @@ export function tokenLibrary(root, catalog, select) {
       const button = document.createElement('button');
       button.type = 'button';
       button.dataset.token = token.name;
-      const label = editLabel(edits[token.name]);
+      const key = token.name.slice(5);
+      const overrides = edits[token.name];
+      const mode = root.dataset.mode;
+      const value = scopedValue(overrides?.[mode] ?? overrides?.both ?? base[token.name] ?? token.value, mode);
+      if (['primary-base', 'secondary-base', 'bg-body', 'fg-body', 'border-color'].includes(key)) {
+        button.style.setProperty('--token-color', 'var(--td-' + key + ')');
+        button.dataset.kind = 'color';
+      } else if (/^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i.test(value)) {
+        button.style.setProperty('--token-color', value);
+        button.dataset.kind = 'color';
+      } else {
+        button.dataset.kind = /font|letter|line-height/.test(key) ? 'type' : /radius/.test(key) ? 'radius' : 'value';
+      }
+      const label = editLabel(overrides);
       button.dataset.edited = String(!!label);
       button.setAttribute('aria-current', String(token.name === selected));
       button.textContent = token.name;
@@ -103,19 +119,23 @@ export function tokenLibrary(root, catalog, select) {
   for (const filter of [search, group, onlyEdits])
     filter.addEventListener('input', () => {
       page = 0;
+      results.scrollTop = 0;
       render();
     });
   prev.addEventListener('click', () => {
     page--;
+    results.scrollTop = 0;
     render();
   });
   next.addEventListener('click', () => {
     page++;
+    results.scrollTop = 0;
     render();
   });
-  return (name, changes) => {
+  return (name, changes, defaults) => {
     selected = name;
     edits = changes;
+    base = defaults;
     render();
   };
 }

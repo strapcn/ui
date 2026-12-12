@@ -20,16 +20,16 @@ const bundle = framework === 'strapcn' ? strapcn + '.min' : '/theme-designer/boo
     <title>{pageTitle('Admin template preview')}</title>
     <link id="ltr" rel="stylesheet" href={bundle + '.css'} />
     {framework === 'strapcn' && <link id="rtl" rel="stylesheet" href={strapcn + '.rtl.min.css'} disabled />}
-    <link rel="stylesheet" href="/admin/admin.css" />
-    <link rel="stylesheet" href="/admin/theme.css" />
+    <link rel="stylesheet" href="/admin/default/admin.css" />
+    <link rel="stylesheet" href="/admin/default/theme.css" />
     <script is:inline defer type={framework === 'bootstrap' ? 'module' : undefined} src={bundle + '.js'}></script>
-    <script is:inline defer src="/admin/assets/icons.js"></script>
-    <script is:inline defer src="/admin/core.js"></script>
-    <script is:inline defer src="/admin/dashboard.js"></script>
-    <script is:inline defer src="/admin/tables.js"></script>
-    <script is:inline defer src="/admin/workspace.js"></script>
-    <script is:inline defer src="/admin/settings.js"></script>
-    <script is:inline defer src="/admin/app.js"></script>
+    <script is:inline defer src="/admin/default/assets/icons.js"></script>
+    <script is:inline defer src="/admin/default/core.js"></script>
+    <script is:inline defer src="/admin/default/dashboard.js"></script>
+    <script is:inline defer src="/admin/default/tables.js"></script>
+    <script is:inline defer src="/admin/default/workspace.js"></script>
+    <script is:inline defer src="/admin/default/settings.js"></script>
+    <script is:inline defer src="/admin/default/app.js"></script>
   </head>
   <body class="strapcn" data-pagefind-ignore="all">
     <a class="skip" href="#main">Skip to main content</a>

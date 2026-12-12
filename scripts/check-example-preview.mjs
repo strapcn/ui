@@ -26,27 +26,35 @@ export async function checkExamplePreview(page, origin) {
   }
 
   await page.setViewportSize({ width: 1366, height: 768 });
-  await page.goto(origin + '/guide/admin-template/');
-  await page.locator('main a[href="/preview/admin/#tasks"]').click();
+  await page.goto(origin + '/guide/admin/default/');
+  await page.locator('main a[href="/preview/admin/default/#tasks"]').click();
   await frame.getByRole('heading', { name: 'Tasks', exact: true }).waitFor();
-  await checkLocation('/admin/#tasks');
+  await checkLocation('/admin/default/#tasks');
+  assert.equal((await page.locator('.tool-brand').textContent()).trim(), 'strapcn');
+  assert.equal((await switcher.innerText()).trim(), 'Default admin');
+  assert.equal(await page.locator('.tool-bar').evaluate((el) => el.offsetHeight), 68);
   await frame.locator('a[href="#users"]').first().click();
-  await checkLocation('/admin/#users');
+  await checkLocation('/admin/default/#users');
   await page.goBack();
-  await checkLocation('/admin/#tasks');
+  await checkLocation('/admin/default/#tasks');
 
   const [tab] = await Promise.all([page.waitForEvent('popup'), open.click()]);
   await tab.getByRole('heading', { name: 'Tasks', exact: true }).waitFor();
-  assert.equal(tab.url(), origin + '/admin/#tasks');
+  assert.equal(tab.url(), origin + '/admin/default/#tasks');
   assert.equal(await tab.locator('iframe').count(), 0);
   await tab.close();
 
   await checkWidth('Full', 1366);
   await size('Mobile').click();
   await checkWidth('Mobile', 390);
-  await checkLocation('/admin/#tasks');
+  await checkLocation('/admin/default/#tasks');
   await size('Mobile').press('ArrowRight');
   await checkWidth('Tablet', 768);
+  await switcher.click();
+  await search.fill('Forma');
+  await page.keyboard.press('Escape');
+  await search.waitFor({ state: 'hidden' });
+  assert.ok(await switcher.evaluate((button) => document.activeElement === button));
   // Enter a query in the opening task, before the browser dispatches toggle.
   const query = await switcher.evaluate(async (button) => {
     const chooser = button.popoverTargetElement;
@@ -64,16 +72,16 @@ export async function checkExamplePreview(page, origin) {
   await frame.locator('#menu').waitFor();
   await checkWidth('Tablet', 768);
   await size('Full').click();
-  await frame.locator('.mast a[href="/website/services/"]').click();
-  await checkLocation('/website/services/');
+  await frame.locator('.mast a[href="/website/forma/services/"]').click();
+  await checkLocation('/website/forma/services/');
   await frame.locator('.service .more').nth(1).click();
-  const contact = '/website/contact/?service=1';
+  const contact = '/website/forma/contact/?service=1';
   await checkLocation(contact);
   await page.reload();
   assert.equal(await frame.locator('#service').inputValue(), 'Interior design');
   await checkLocation(contact);
   await page.goBack();
-  await checkLocation('/website/services/');
+  await checkLocation('/website/forma/services/');
   await page.goForward();
   await checkLocation(contact);
   await frame.locator('#full-name').fill('Example');
@@ -128,7 +136,46 @@ export async function checkExamplePreview(page, origin) {
   await search.waitFor({ state: 'hidden' });
   await checkLocation(contact);
   await page.getByRole('link', { name: 'Docs', exact: true }).tap();
-  await page.waitForURL('**/guide/website-template/');
+  await page.waitForURL('**/guide/website/forma/');
+
+  await page.goto(origin + '/preview/website/pip-and-play/timetable/');
+  await frame.locator('[data-day="6"]').click();
+  await frame.locator('a[href*="session=building"]:visible').click();
+  await checkLocation('/website/pip-and-play/visit/?session=building&day=6');
+  await page.reload();
+  assert.equal(await frame.locator('[name=session]').inputValue(), 'building');
+  await page.getByRole('link', { name: 'Docs', exact: true }).tap();
+  await page.waitForURL('**/guide/website/pip-and-play/');
+
+  await page.goto(origin + '/preview/admin/default/');
+  await frame.getByRole('heading', { name: 'Dashboard', exact: true }).waitFor();
+  assert.equal(await address.inputValue(), '/admin/default/');
+  assert.ok(await address.evaluate((input) => input.scrollWidth <= input.clientWidth), 'Admin path fits at 320px');
+
+  // Catalog links must never replace the example with a nested docs page.
+  await page.goto(origin + '/components/nav/');
+  const start = frame.getByRole('link', { name: 'Start a page' });
+  const navUrl = origin + '/previews/components/nav/reference.html';
+  assert.equal(await start.getAttribute('href'), '/guide/introduction/');
+  const openedPages = page.context().pages().length;
+  await start.tap();
+  await start.press('Enter');
+  await start.click({ modifiers: ['Control'] });
+  await start.click({ button: 'middle' });
+  assert.equal(await frame.locator('html').evaluate(() => location.href), navUrl);
+  assert.equal(page.url(), origin + '/components/nav/');
+  await page.getByRole('button', { name: 'View Code' }).click();
+  assert.match(await page.locator('[data-raw-code]').first().textContent(), /href="\/guide\/introduction\/"/);
+  await page.goto(origin + '/components/chips/');
+  const chips = page.frameLocator('iframe[src$="/chips/active-and-interactive.html"]');
+  const external = chips.getByRole('link', { name: 'Link chip' });
+  assert.equal(await external.getAttribute('target'), '_blank');
+  await external.click();
+  await page.goto(origin + '/components/card/');
+  const card = page.frameLocator('iframe[src$="/card/basic.html"]');
+  await card.getByRole('link', { name: 'Forgot your password?' }).tap();
+  await card.getByRole('status').waitFor();
+  assert.equal(page.context().pages().length, openedPages, 'Example links do not open tabs');
 
   await page.goto(origin + '/blocks/login-01/');
   const example = page.locator('.docs-preview-open').first();

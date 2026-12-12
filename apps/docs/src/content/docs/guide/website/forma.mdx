@@ -1,13 +1,13 @@
 ---
-title: Website template
+title: Forma website template
 description: Start from a 15-page Bootstrap 6 website with a portfolio, services, articles, contact form and a standalone HTML download.
 ---
 
-import WebsitePreview from '../../../components/home/WebsitePreview.astro';
+import WebsitePreview from '../../../../components/home/WebsitePreview.astro';
 
 Forma is a website for a fictional architecture studio built with [strapcn Lite](/guide/cdn/#lite). Its 15 pages include a landing page, six project stories, a journal and a contact form. Use it as a starting point for a studio, portfolio or service business.
 
-[Open the website](/preview/website/) · [Download the standalone ZIP](/downloads/strapcn-website.zip)
+[Open the website](/preview/website/forma/) · [Download the standalone ZIP](/downloads/strapcn-website-forma.zip)
 
 <WebsitePreview />
 
@@ -21,14 +21,14 @@ The demo and download both use `assets/strapcn.lite.min.css` and `assets/strapcn
 
 ## Explore the pages
 
-| Page                                   | Try it                                                                                                                                   |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| [Home](/preview/website/)              | Swipe through featured projects with the [carousel](/components/carousel/) or use the arrows. Select the project name to read its story. |
-| [Projects](/preview/website/projects/) | Filter by project type. Open [Fir Ridge House](/preview/website/projects/fir-ridge/) and enlarge the image.                              |
-| [Services](/preview/website/services/) | Select **Discuss a project** to preselect that service on the contact form.                                                              |
-| [About](/preview/website/about/)       | See the studio introduction and team list.                                                                                               |
-| [Journal](/preview/website/journal/)   | Open one of three articles, then follow the next article link.                                                                           |
-| [Contact](/preview/website/contact/)   | Prepare a draft and copy it or open it in your email app.                                                                                |
+| Page                                         | Try it                                                                                                                                   |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| [Home](/preview/website/forma/)              | Swipe through featured projects with the [carousel](/components/carousel/) or use the arrows. Select the project name to read its story. |
+| [Projects](/preview/website/forma/projects/) | Filter by project type. Open [Fir Ridge House](/preview/website/forma/projects/fir-ridge/) and enlarge the image.                        |
+| [Services](/preview/website/forma/services/) | Select **Discuss a project** to preselect that service on the contact form.                                                              |
+| [About](/preview/website/forma/about/)       | See the studio introduction and team list.                                                                                               |
+| [Journal](/preview/website/forma/journal/)   | Open one of three articles, then follow the next article link.                                                                           |
+| [Contact](/preview/website/forma/contact/)   | Prepare a draft and copy it or open it in your email app.                                                                                |
 
 Use the sun or moon button to change the color mode. The website starts with your system preference and stores your choice in the browser when available.
 
@@ -39,7 +39,7 @@ Use the sun or moon button to change the color mode. The website starts with you
 - Set your [theme colors](/guide/theming/) at the top of `website.css`. The carousel, [accordion](/components/accordion/) and form controls inherit those colors.
 - Edit `website.js` for theme preferences, filters, dialogs and the contact form.
 
-If you work from the [repository](https://github.com/strapcn/ui/tree/main/examples/website), edit `content.mjs` for shared project and article data and `site.mjs` for the layouts. Run `bun run dev` from the repository root and open `/website/`. The build creates the hosted pages and the plain HTML download from the same source.
+If you work from the [repository](https://github.com/strapcn/ui/tree/main/examples/website/forma), edit `content.mjs` for shared project and article data and `site.mjs` for the layouts. Run `bun run dev` from the repository root and open `/website/forma/`. The build creates the hosted pages and the plain HTML download from the same source.
 
 ## Apply a custom theme
 
@@ -52,4 +52,4 @@ If you work from the [repository](https://github.com/strapcn/ui/tree/main/exampl
 
 Replace `hello@forma.example` with your own address. The example validates the fields and prepares a message entirely in the browser. It never sends or saves an inquiry. For direct delivery, connect the form to your own endpoint, validate the fields on the server and show confirmation only after the server accepts the message.
 
-For a dashboard to go with your site, see the [admin template](/guide/admin-template/).
+For a play centre with a weekly timetable, try [Pip & Play](/guide/website/pip-and-play/). For a dashboard to go with your site, see the [admin template](/guide/admin/default/).
