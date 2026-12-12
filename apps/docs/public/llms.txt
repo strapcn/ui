@@ -80,7 +80,7 @@ License: MIT
 - Aspect ratio: Constrain media to a chosen width-to-height ratio. — https://strapcn.com/components/aspect-ratio/
 - Chart: Summarize data with accessible CSS and SVG charts. — https://strapcn.com/components/chart/
 - Button group: Group related actions and controls with shared edges and consistent spacing. — https://strapcn.com/components/button-group/
-- Code Block: Display code, terminal output and diffs with a header, line numbers, copy and wrap actions. — https://strapcn.com/components/code-block/
+- Code Block: Display highlighted code, terminal output and diffs with line numbers, copy, wrap and download actions. — https://strapcn.com/components/code-block/
 - Collapsible: Reveal secondary content with native details or Collapse. — https://strapcn.com/components/collapsible/
 - Skeleton: Reserve layout for loading content with Placeholder and a local shimmer. — https://strapcn.com/components/skeleton/
 - Menubar: Compose a horizontal row of native menus with real keyboard behavior. — https://strapcn.com/components/menubar/

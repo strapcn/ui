@@ -10,14 +10,12 @@ class CodeBlock extends BaseComponent {
     super(element, config);
     if (!this._element) return;
     this._button = this._element.querySelector('[data-strapcn-copy-code]');
-    this._content = this._element.querySelector('.strapcn-code-block-content');
-    this._code = this._content?.querySelector('code');
     this._wrapButton = this._element.querySelector('[data-strapcn-wrap-code]');
     this._downloadButton = this._element.querySelector('[data-strapcn-download-code]');
     this._moreButton = this._element.querySelector('[data-strapcn-show-more]');
     this._status = this._element.querySelector('[data-strapcn-copy-status]');
     if (!this._code) return;
-    this._setupLines();
+    for (const content of this._element.querySelectorAll('pre[data-line-numbers]')) this._setupLines(content);
     if (this._button && !this._status) {
       this._status = document.createElement('span');
       this._status.className = 'visually-hidden';
@@ -34,11 +32,15 @@ class CodeBlock extends BaseComponent {
     this._onWrap = () => {
       const wrapped = this._wrapButton.getAttribute('aria-pressed') !== 'true';
       this._wrapButton.setAttribute('aria-pressed', String(wrapped));
-      this._content.classList.toggle('is-wrapped', wrapped);
+      for (const content of this._element.querySelectorAll('.strapcn-code-block-content, pre.shiki')) {
+        content.classList.toggle('is-wrapped', wrapped);
+      }
     };
     this._wrapButton?.addEventListener('click', this._onWrap);
-    if (this._wrapButton?.getAttribute('aria-pressed') === 'true' || this._content.getAttribute('data-wrap') === 'true')
+    if (this._wrapButton?.getAttribute('aria-pressed') === 'true' || this._content.dataset.wrap === 'true') {
+      this._wrapButton?.setAttribute('aria-pressed', 'true');
       this._content.classList.add('is-wrapped');
+    }
     this._onDownload = () => this.download();
     this._downloadButton?.addEventListener('click', this._onDownload);
     this._onMore = () => {
@@ -51,26 +53,46 @@ class CodeBlock extends BaseComponent {
     this._moreButton?.addEventListener('click', this._onMore);
   }
 
-  _setupLines() {
-    if (!this._content || !this._code) return;
-    if (!this._content.hasAttribute('data-line-numbers')) return;
-    if (this._code.querySelector(':scope > .strapcn-code-block-line')) return;
-    const start = Number(this._content.getAttribute('data-start-line') || 1);
-    const text = this._code.textContent.replace(/\n$/, '');
-    this._code.textContent = '';
-    for (const [index, line] of text.split('\n').entries()) {
-      const span = document.createElement('span');
-      span.className = 'strapcn-code-block-line';
-      span.setAttribute('data-line', String(start + index));
-      span.textContent = line;
-      this._code.append(span);
+  // A tabbed block can share one toolbar across several pre elements.
+  get _content() {
+    return this._element.querySelector(':is(.strapcn-code-block-content, pre.shiki):not([hidden])');
+  }
+
+  get _code() {
+    return this._content?.querySelector('code');
+  }
+
+  _setupLines(content) {
+    const code = content.querySelector('code');
+    if (!code) return;
+    const start = Number(content.dataset.startLine || 1);
+    // Shiki already separates lines with literal newlines. Keep its tokens and
+    // those newlines intact for selection, clipboard and download.
+    let lines = code.querySelectorAll(':scope > :is(.line, .strapcn-code-block-line)');
+    if (!lines.length) {
+      lines = code.textContent.split('\n').map((text) => {
+        const span = document.createElement('span');
+        span.className = 'line';
+        span.textContent = text;
+        return span;
+      });
+      code.replaceChildren();
+      for (const line of lines) {
+        if (code.hasChildNodes()) code.append('\n');
+        code.append(line);
+      }
     }
+    content.style.setProperty('--strapcn-code-digits', String(start + lines.length - 1).length + 'ch');
+    lines.forEach((line, index) => {
+      if (!line.hasAttribute('data-line')) line.dataset.line = start + index;
+    });
   }
 
   getText() {
-    if (!this._code) return '';
-    const lines = [...this._code.querySelectorAll(':scope > .strapcn-code-block-line')];
-    return lines.length ? lines.map((line) => line.textContent).join('\n') : this._code.textContent;
+    const code = this._code;
+    if (!code) return '';
+    const lines = [...code.querySelectorAll(':scope > .strapcn-code-block-line')];
+    return lines.length ? lines.map((line) => line.textContent).join('\n') : code.textContent;
   }
 
   download() {

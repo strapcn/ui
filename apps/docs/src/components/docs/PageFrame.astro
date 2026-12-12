@@ -17,6 +17,12 @@ const isBlockPage = Astro.url.pathname.startsWith('/blocks/');
     </sl-sidebar-pane>
   </div>
   <script>
+    import CodeBlock from '../../../../../packages/catalog/components/code-block/behavior.js';
+
+    for (const block of document.querySelectorAll('[data-strapcn-code-block]')) {
+      CodeBlock.getOrCreateInstance(block);
+    }
+
     class StarlightSidebarPane extends HTMLElement {
       constructor() {
         super();

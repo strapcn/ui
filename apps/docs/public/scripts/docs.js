@@ -10,24 +10,6 @@
   syncScrollbar();
   window.addEventListener('resize', syncScrollbar);
 
-  const copyText = async (text) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.setAttribute('readonly', '');
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.append(textarea);
-      textarea.select();
-      const copied = document.execCommand('copy');
-      textarea.remove();
-      return copied;
-    }
-  };
-
   const loadCodeSource = async (code) => {
     if (!code || code.hasAttribute('data-raw-code') || code.dataset.loading) return;
     code.dataset.loading = 'true';
@@ -35,8 +17,10 @@
     try {
       const response = await fetch(code.dataset.codeSource);
       if (!response.ok) throw new Error('Code source could not be loaded');
-      code.textContent = await response.text();
-      code.setAttribute('data-raw-code', '');
+      const source = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const highlighted = source.querySelector('pre > code[data-raw-code]');
+      if (!highlighted) throw new Error('Missing stylesheet source');
+      code.replaceWith(highlighted);
     } catch {
       code.textContent = 'Could not load the stylesheet. Use Download CSS to get the file.';
     } finally {
@@ -168,17 +152,6 @@
 
       openCode?.addEventListener('click', () => setCodeOpen(true));
       closeCode?.addEventListener('click', () => setCodeOpen(false));
-
-      copyButton?.addEventListener('click', async () => {
-        const code = activeCode()?.textContent;
-        const label = copyButton.querySelector('span');
-        if (code && (await copyText(code))) {
-          if (label) label.textContent = 'Copied';
-          setTimeout(() => {
-            if (label) label.textContent = 'Copy';
-          }, 1200);
-        }
-      });
 
       setSize('desktop');
     }

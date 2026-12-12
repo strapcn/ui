@@ -1,5 +1,6 @@
 ---
-import { Code } from '@astrojs/starlight/components';
+import { Code } from 'astro:components';
+import { docsCode } from '../../../build/code-block.mjs';
 import catalog from '../../data/catalog.json';
 
 interface Props {
@@ -27,12 +28,12 @@ const snippet = `<link rel="stylesheet" href="${catalog.baseUrl}/${css}"
   integrity="${catalog.integrity[js]}" crossorigin="anonymous"></script>`;
 ---
 
-<Code code={snippet} lang="html" />
+<Code code={snippet} lang="html" {...docsCode()} />
 <p>
-  The compressed stylesheet is {(cssSize / 1024).toFixed(1)} KiB and the script is
-  {(profile.js.gzip / 1024).toFixed(1)} KiB with gzip.
-  <a href={`${mirror}/${css}`} download={css}>Download CSS</a> ·
-  <a href={`${mirror}/${js}`} download={js}>Download JS</a> ·
+  The compressed stylesheet is {(cssSize / 1024).toFixed(1)} KiB and the script is{' '}
+  {(profile.js.gzip / 1024).toFixed(1)} KiB with gzip.{' '}
+  <a href={`${mirror}/${css}`} download={css}>Download CSS</a> ·{' '}
+  <a href={`${mirror}/${js}`} download={js}>Download JS</a> ·{' '}
   <a href={`${mirror}/editions.json`}>Bundle manifest</a>
 </p>
 

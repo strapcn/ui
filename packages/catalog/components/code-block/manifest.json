@@ -2,7 +2,7 @@
   "name": "code-block",
   "type": "component",
   "title": "Code Block",
-  "description": "Display code, terminal output and diffs with a header, line numbers, copy and wrap actions.",
+  "description": "Display highlighted code, terminal output and diffs with line numbers, copy, wrap and download actions.",
   "categories": ["data-display"],
   "requirements": ["strapcn base CSS"],
   "meta": {
@@ -12,11 +12,19 @@
   "page": "page.mdx",
   "examples": [
     {
+      "id": "demo",
+      "title": "Highlighted TypeScript",
+      "html": "examples/demo.html",
+      "preview": {
+        "align": "center"
+      }
+    },
+    {
       "id": "basic",
       "title": "Basic",
       "html": "examples/basic.html",
       "preview": {
-        "height": 560,
+        "height": 320,
         "align": "center"
       }
     },
@@ -25,7 +33,7 @@
       "title": "Header",
       "html": "examples/header.html",
       "preview": {
-        "height": 560,
+        "height": 320,
         "align": "center"
       }
     },
@@ -34,7 +42,6 @@
       "title": "Actions",
       "html": "examples/actions.html",
       "preview": {
-        "height": 560,
         "align": "center"
       }
     },
@@ -43,7 +50,7 @@
       "title": "Floating Actions",
       "html": "examples/floating-actions.html",
       "preview": {
-        "height": 560,
+        "height": 320,
         "align": "center"
       }
     },
@@ -52,7 +59,7 @@
       "title": "Line Numbers",
       "html": "examples/line-numbers.html",
       "preview": {
-        "height": 560,
+        "height": 320,
         "align": "center"
       }
     },
@@ -61,7 +68,7 @@
       "title": "Start Line",
       "html": "examples/start-line.html",
       "preview": {
-        "height": 560,
+        "height": 320,
         "align": "center"
       }
     },
@@ -70,7 +77,6 @@
       "title": "Wrap",
       "html": "examples/wrap.html",
       "preview": {
-        "height": 560,
         "align": "center"
       }
     },
@@ -79,7 +85,7 @@
       "title": "Highlighted Lines",
       "html": "examples/highlighted-lines.html",
       "preview": {
-        "height": 560,
+        "height": 320,
         "align": "center"
       }
     },
@@ -88,7 +94,7 @@
       "title": "Diff",
       "html": "examples/diff.html",
       "preview": {
-        "height": 560,
+        "height": 320,
         "align": "center"
       }
     },
@@ -97,7 +103,7 @@
       "title": "Height",
       "html": "examples/height.html",
       "preview": {
-        "height": 560,
+        "height": 320,
         "align": "center"
       }
     },
@@ -106,7 +112,6 @@
       "title": "Show More",
       "html": "examples/show-more.html",
       "preview": {
-        "height": 560,
         "align": "center"
       }
     },
@@ -115,7 +120,6 @@
       "title": "Show More",
       "html": "examples/show-more-2.html",
       "preview": {
-        "height": 560,
         "align": "center"
       }
     },
@@ -124,7 +128,7 @@
       "title": "Size",
       "html": "examples/size.html",
       "preview": {
-        "height": 560,
+        "height": 320,
         "align": "center"
       }
     },
@@ -133,7 +137,7 @@
       "title": "Destructive",
       "html": "examples/destructive.html",
       "preview": {
-        "height": 560,
+        "height": 320,
         "align": "center"
       }
     },
@@ -142,7 +146,6 @@
       "title": "Trace",
       "html": "examples/trace.html",
       "preview": {
-        "height": 560,
         "align": "center"
       }
     },
@@ -151,7 +154,6 @@
       "title": "Tabs",
       "html": "examples/tabs.html",
       "preview": {
-        "height": 560,
         "align": "center"
       }
     },
@@ -160,7 +162,6 @@
       "title": "Message",
       "html": "examples/message.html",
       "preview": {
-        "height": 560,
         "align": "center"
       }
     },
@@ -169,7 +170,6 @@
       "title": "Typeset",
       "html": "examples/typeset.html",
       "preview": {
-        "height": 560,
         "align": "center"
       }
     },
@@ -178,7 +178,7 @@
       "title": "RTL",
       "html": "examples/rtl.html",
       "preview": {
-        "height": 560,
+        "height": 320,
         "align": "center"
       }
     },
@@ -187,25 +187,24 @@
       "title": "Syntax Highlighting",
       "html": "examples/syntax-highlighting.html",
       "preview": {
-        "height": 560,
+        "height": 320,
         "align": "center"
       }
     },
     {
       "id": "syntax-highlighting-2",
-      "title": "Syntax Highlighting",
+      "title": "Languages",
       "html": "examples/syntax-highlighting-2.html",
       "preview": {
-        "height": 560,
         "align": "center"
       }
     },
     {
       "id": "syntax-highlighting-3",
-      "title": "Syntax Highlighting",
+      "title": "Terminal output",
       "html": "examples/syntax-highlighting-3.html",
       "preview": {
-        "height": 560,
+        "height": 320,
         "align": "center"
       }
     },
@@ -215,7 +214,7 @@
       "html": "examples/streaming.html",
       "js": "examples/streaming.js",
       "preview": {
-        "height": 340,
+        "height": 320,
         "align": "center"
       }
     },
@@ -224,7 +223,7 @@
       "title": "Rendered Markdown",
       "html": "examples/markdown.html",
       "preview": {
-        "height": 340,
+        "height": 320,
         "align": "center"
       }
     }
@@ -254,10 +253,11 @@
         "global": "CodeBlock",
         "selector": "[data-strapcn-code-block]"
       }
-    ]
+    ],
+    "shadcn": "code-block"
   },
   "overview": {
-    "summary": "code, terminal output and diffs.",
+    "summary": "highlighted code, terminal output and diffs.",
     "title": "Code block"
   }
 }

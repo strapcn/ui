@@ -1,0 +1,109 @@
+@use '../../../../packages/catalog/components/code-block/styles' as code-block;
+@use 'code-font.css';
+
+// Use the catalog component without loading Bootstrap's global reset in Starlight.
+@include code-block.base();
+
+.strapcn-code-block {
+  --bs-fg-body: var(--docs-fg);
+  --bs-fg-2: var(--docs-fg-muted);
+  --bs-bg-1: var(--docs-bg-subtle);
+  --bs-focus-ring-color: color-mix(in srgb, var(--docs-fg-muted) 50%, transparent);
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] .strapcn-code-block {
+  color-scheme: dark;
+}
+
+// Starlight assigns its own monospace face to code elements.
+.strapcn-code-block-content > code {
+  font: inherit;
+  overflow-wrap: inherit;
+}
+
+.strapcn-code-block .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.docs-code {
+  margin-block: 1.25rem;
+
+  &:not(:has(> pre:focus-visible)) {
+    box-shadow: none;
+  }
+}
+
+.docs-code > .strapcn-code-block-actions {
+  inset-block-start: 0.75rem;
+  padding: 0;
+  background: var(--bs-bg-1);
+  opacity: 1;
+}
+
+.docs-code > pre,
+.docs-example__code [data-code-panel] {
+  max-height: 32rem;
+  padding-block: 0.875rem;
+  line-height: 1.75;
+}
+
+.docs-code > pre {
+  // Keep the first line readable at every horizontal scroll position.
+  margin-inline-end: 2.5rem;
+  padding-inline-end: 0.5rem;
+}
+
+.docs-code-copy,
+.docs-code-wrap {
+  display: inline-grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  place-items: center;
+  color: var(--docs-fg);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+.docs-code-copy::before,
+.docs-code-wrap::before {
+  width: 0.875rem;
+  height: 0.875rem;
+  content: '';
+  background: currentColor;
+  mask: url('lucide-static/icons/copy.svg') center / contain no-repeat;
+}
+
+.docs-code-copy[data-copied]::before {
+  mask-image: url('lucide-static/icons/check.svg');
+}
+
+.docs-code-wrap::before {
+  mask-image: url('lucide-static/icons/wrap-text.svg');
+}
+
+.docs-code-copy:hover:not(:disabled),
+.docs-code-wrap:is(:hover, [aria-pressed='true']) {
+  background: var(--docs-accent);
+}
+
+.docs-code-copy:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+@media (forced-colors: active) {
+  .docs-code-copy::before,
+  .docs-code-wrap::before {
+    background: ButtonText;
+    forced-color-adjust: none;
+  }
+}

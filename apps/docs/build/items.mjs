@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { editionNames, minimumEdition } from '../../../packages/catalog/catalog.mjs';
 import { format } from 'prettier';
+import { highlightExample } from './code-block.mjs';
 
 // Consumers can paste several examples as ordinary scripts in the same document.
 async function componentScript(source) {
@@ -53,7 +54,7 @@ export async function docsItems(catalog) {
         id: e.id,
         title: e.title ?? e.id,
         edition: minimumEdition(catalog, [id, ...(e.requires ?? [])]),
-        html: await read(e.html),
+        html: id === 'components/code-block' ? await highlightExample(await read(e.html)) : await read(e.html),
         css: await read(e.css),
         js: manifest.type === 'component' ? await componentScript(await read(e.js)) : await read(e.js),
         preview: '/previews/' + id + (e.preview?.legacyPath ? '' : '/' + e.id) + '.html',

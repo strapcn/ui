@@ -1,0 +1,63 @@
+<section class="strapcn-code-block" style="max-width: 32rem" id="code-demo" data-strapcn-code-block>
+  <div class="strapcn-code-block-header">
+    <span class="strapcn-code-block-title"
+      ><i class="ri-file-code-line me-2" aria-hidden="true"></i>app/api/notes/route.ts</span
+    >
+    <div class="strapcn-code-block-actions">
+      <button
+        class="btn-text btn-icon btn-xs rounded-pill"
+        type="button"
+        data-strapcn-wrap-code
+        aria-label="Wrap lines"
+        aria-pressed="false"
+      >
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M2 6h20M2 12h16a3 3 0 0 1 0 6h-5m2.5-2.5L13 18l2.5 2.5M2 18h6"></path>
+        </svg>
+      </button>
+      <button
+        class="btn-text btn-icon btn-xs rounded-pill"
+        type="button"
+        data-strapcn-download-code
+        aria-label="Download"
+      >
+        <i class="ri-download-line" aria-hidden="true"></i>
+      </button>
+      <button class="btn-text btn-icon btn-xs rounded-pill" type="button" data-strapcn-copy-code aria-label="Copy">
+        <i class="ri-file-copy-line icon-copy" aria-hidden="true"></i
+        ><i class="ri-check-line icon-check" aria-hidden="true"></i
+        ><span class="visually-hidden" data-strapcn-copy-label>Copy</span>
+      </button>
+    </div>
+  </div>
+  <pre
+    dir="ltr"
+    class="strapcn-code-block-content"
+    tabindex="0"
+    data-line-numbers
+    aria-label="TypeScript route handler"
+  ><code class="language-ts">import { saveNote } from "./notes"
+
+export async function POST(request: Request) {
+  const { title, body } = await request.json()
+
+  const note = await saveNote({
+    title: title.trim(),
+    body,
+    createdAt: new Date(),
+  })
+
+  return Response.json(note, { status: 201 })
+}</code></pre>
+  <span class="visually-hidden" role="status" data-strapcn-copy-status></span>
+</section>

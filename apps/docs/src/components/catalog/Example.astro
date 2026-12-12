@@ -1,5 +1,6 @@
 ---
-import { Code } from '@astrojs/starlight/components';
+import { Code } from 'astro:components';
+import { docsCode } from '../../../build/code-block.mjs';
 import { previewPath } from '../preview/paths.mjs';
 import catalog from '../../data/catalog.json';
 import marketing from '../../data/marketing.json';
@@ -119,8 +120,8 @@ const peek = example.html.split('\n').slice(0, 7).join('\n');
   </div>
 
   <div class="docs-example__code" data-example-code>
-    <div class="docs-example__code-peek" data-code-peek>
-      <Code code={peek} lang="html" />
+    <div class="docs-example__code-peek strapcn-code-block not-content" data-code-peek>
+      <Code code={peek} lang="html" {...docsCode('peek')} />
       <div class="docs-example__code-fade"></div>
       <button class="docs-example__code-toggle" type="button" data-code-toggle aria-controls={`source-${name}-${id}`} aria-expanded="false">View Code</button>
     </div>
@@ -136,60 +137,53 @@ const peek = example.html.split('\n').slice(0, 7).join('\n');
           {' '}<a href="/guide/installation/#copy-an-example">Setup instructions</a>
         </p>
       )}
-      <div class="docs-example__toolbar">
-        <div class="docs-example__tabs" role="tablist" aria-label={`${item.title} ${example.title} code`}>
-          {
-            panels.map((panel, index) => (
-              <button
-                class="docs-example__tab"
-                type="button"
-                role="tab"
-                id={`tab-${name}-${id}-${panel.id}`}
-                tabindex={index === 0 ? 0 : -1}
-                data-code-tab={panel.id}
-                aria-selected={index === 0 ? 'true' : 'false'}
-                aria-controls={`code-${name}-${id}-${panel.id}`}
-              >
-                {panel.label}
-              </button>
-            ))
-          }
-        </div>
-        <button class="docs-example__copy" type="button" aria-label="Copy code" data-copy-example>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <rect x="8" y="8" width="12" height="12" rx="2"></rect>
-            <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
-          </svg>
-          <span>Copy</span>
-        </button>
-      </div>
-      {
-        panels.map((panel, index) => (
-          <div
-            class="docs-example__panel"
-            data-code-panel={panel.id}
-            id={`code-${name}-${id}-${panel.id}`}
-            role="tabpanel"
-            aria-labelledby={`tab-${name}-${id}-${panel.id}`}
-            tabindex="0"
-            hidden={index !== 0}
-          >
-            {'source' in panel ? (
-              <div class="docs-example__asset">
-                <p>Add this stylesheet once after Lite. <a href={panel.source} download>Download CSS</a></p>
-                <pre><code data-code-source={panel.source}>Loading CSS…</code></pre>
-              </div>
-            ) : (
-              <>
-                <Code code={panel.code} lang={panel.language} />
-                <code hidden data-raw-code>{panel.code}</code>
-              </>
-            )}
+      <div class="strapcn-code-block not-content" data-strapcn-code-block>
+        <div class="strapcn-code-block-header docs-example__toolbar">
+          <div class="docs-example__tabs" role="tablist" aria-label={`${item.title} ${example.title} code`}>
+            {
+              panels.map((panel, index) => (
+                <button
+                  class="docs-example__tab"
+                  type="button"
+                  role="tab"
+                  id={`tab-${name}-${id}-${panel.id}`}
+                  tabindex={index === 0 ? 0 : -1}
+                  data-code-tab={panel.id}
+                  aria-selected={index === 0 ? 'true' : 'false'}
+                  aria-controls={`code-${name}-${id}-${panel.id}`}
+                >
+                  {panel.label}
+                </button>
+              ))
+            }
           </div>
-        ))
-      }
-      <div class="docs-example__code-footer">
-        <button class="docs-example__code-toggle" type="button" data-code-close>Hide Code</button>
+          <div class="strapcn-code-block-actions">
+            <button class="docs-code-wrap" type="button" aria-label="Wrap lines" aria-pressed="false" data-strapcn-wrap-code></button>
+            <button class="docs-code-copy" type="button" aria-label="Copy code" data-copy-example data-strapcn-copy-code></button>
+          </div>
+        </div>
+        {
+          panels.map((panel, index) => {
+            const attrs = {
+              'data-code-panel': panel.id,
+              id: `code-${name}-${id}-${panel.id}`,
+              role: 'tabpanel',
+              'aria-labelledby': `tab-${name}-${id}-${panel.id}`,
+              hidden: index !== 0
+            };
+            return 'source' in panel ? (
+              <>
+                <p class="docs-example__asset">Add this stylesheet once after Lite. <a href={panel.source} download>Download CSS</a></p>
+                <pre class="strapcn-code-block-content" dir="ltr" tabindex="0" {...attrs}><code data-code-source="/previews/marketing.css.html">Loading CSS…</code></pre>
+              </>
+            ) : (
+              <Code code={panel.code} lang={panel.language} {...docsCode('panel')} {...attrs} />
+            );
+          })
+        }
+        <div class="strapcn-code-block-footer">
+          <button class="docs-example__code-toggle" type="button" data-code-close>Hide Code</button>
+        </div>
       </div>
     </div>
   </div>

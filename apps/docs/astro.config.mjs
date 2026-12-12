@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import { docsCode } from './build/code-block.mjs';
 import { templates } from './build/templates.mjs';
 import { listComponents } from './src/components/catalog/component-lists.mjs';
 import { site as siteConfig } from './src/site.mjs';
@@ -53,8 +54,10 @@ const blockGroups = groupItems(catalog.blocks, 'blocks', blockCategories);
 
 export default defineConfig({
   site: siteConfig.url,
+  markdown: { shikiConfig: docsCode() },
   integrations: [
     starlight({
+      expressiveCode: false,
       title: siteConfig.name,
       description: siteConfig.description,
       logo: {
@@ -82,6 +85,7 @@ export default defineConfig({
         './src/styles/custom.css',
         './src/styles/docs-skin.css',
         './src/styles/docs-chrome.css',
+        './src/styles/code-block.scss',
         './src/styles/examples.css',
         './src/styles/home.css'
       ],

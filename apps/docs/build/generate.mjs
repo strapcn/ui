@@ -7,6 +7,7 @@ import { fullDownload } from './download.mjs';
 import { buildAdmin } from './admin.mjs';
 import { buildWebsite } from './website.mjs';
 import { docsItems, indexItem } from './items.mjs';
+import { highlightStylesheet } from './code-block.mjs';
 import { writeChanged, prune } from './files.mjs';
 import { previewHtml, previewCss } from './previews.mjs';
 import { pageMdx } from './pages.mjs';
@@ -69,7 +70,15 @@ for (const [name, asset] of [
   await output(path.join(publicDir, 'theme-designer', name), source);
 }
 await prune(path.join(publicDir, 'theme-designer'), keep);
-await output(path.join(publicDir, 'previews/preview.css'), previewCss);
+const fontDir = path.dirname(fileURLToPath(import.meta.resolve('@fontsource-variable/geist-mono/package.json')));
+await output(
+  path.join(publicDir, 'previews/geist-mono.woff2'),
+  await readFile(path.join(fontDir, 'files/geist-mono-latin-wght-normal.woff2'))
+);
+await output(path.join(publicDir, 'previews/geist-mono-LICENSE.txt'), await readFile(path.join(fontDir, 'LICENSE')));
+const codeFont = await readFile(path.join(docsDir, 'src/styles/code-font.css'), 'utf8');
+await output(path.join(publicDir, 'previews/preview.css'), codeFont + previewCss);
+await output(path.join(publicDir, 'previews/marketing.css.html'), await highlightStylesheet(await readAsset(copyCss)));
 for (const item of items) {
   for (const example of item.examples) {
     if (

@@ -1,6 +1,6 @@
 # Code Block
 
-Display code, terminal output and diffs with a header, line numbers, copy and wrap actions.
+Display highlighted code, terminal output and diffs with line numbers, copy, wrap and download actions.
 
 ## Usage
 
@@ -8,8 +8,11 @@ Wrap a title, actions and a `<pre><code>` in `.strapcn-code-block` with `data-st
 
 Copy an example from `examples/` and keep the native HTML and accessibility attributes intact.
 
+For syntax highlighting, use Shiki with `themes: { light: "github-light-default", dark: "github-dark-default" }` and `defaultColor: false`. Place the `pre.shiki` from `codeToHtml` directly in the block. See the [setup and example](https://strapcn.com/components/code-block/#syntax-highlighting). The downloaded HTML already includes the highlighted tokens.
+
 ## Examples
 
+- `demo`
 - `basic`
 - `header`
 - `actions`

@@ -12,6 +12,8 @@ Both website archives include Inter. Pip & Play also includes Fredoka. Each arch
 
 The docs load Geist from Google Fonts. Geist is distributed under the SIL Open Font License 1.1. [Upstream copyright and license](https://github.com/vercel/geist-font/blob/main/OFL.txt)
 
+The docs and previews serve Geist Mono from Fontsource. Copyright 2024 The Geist Project Authors. The SIL Open Font License 1.1 accompanies the font at `/previews/geist-mono-LICENSE.txt`.
+
 ## Demo media
 
 The bundled avatar silhouettes and aspect-ratio placeholders are original graphics prepared for strapcn. The four blog covers were created for the catalog using OpenAI ImageGen. Some catalog examples link to images hosted elsewhere. The linked image providers’ terms apply to those images.

@@ -1,9 +1,19 @@
-<section class="strapcn-code-block" style="max-width: 32rem" data-strapcn-code-block>
-  <div class="strapcn-code-block-header"><span class="strapcn-code-block-title">Logs</span></div>
+<section class="strapcn-code-block" style="max-width: 28rem" data-strapcn-code-block>
+  <div class="strapcn-code-block-header">
+    <span class="strapcn-code-block-title">Logs</span>
+    <div class="strapcn-code-block-actions">
+      <button class="btn-text btn-icon btn-xs rounded-pill" type="button" data-strapcn-copy-code aria-label="Copy">
+        <i class="ri-file-copy-line icon-copy" aria-hidden="true"></i>
+        <i class="ri-check-line icon-check" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
   <pre
-    class="strapcn-code-block-content"
+    dir="ltr"
+    id="code-logs"
+    class="strapcn-code-block-content is-collapsed"
     data-scroll-fade
-    style="max-height: 10rem"
+    style="--strapcn-code-block-collapsed-height: 8rem; --strapcn-code-block-expanded-height: 16rem"
     tabindex="0"
     aria-label="Long log output"
   ><code>[01] GET /api/chat 200 in 12ms
@@ -21,4 +31,15 @@
 [13] GET /api/chat 200 in 16ms
 [14] GET /api/chat 200 in 23ms
 [15] GET /api/chat 200 in 30ms</code></pre>
+  <div class="strapcn-code-block-footer">
+    <button
+      class="btn-text btn-xs"
+      type="button"
+      data-strapcn-show-more
+      aria-expanded="false"
+      aria-controls="code-logs"
+    >
+      <span data-strapcn-show-more-label>Show more</span>
+    </button>
+  </div>
 </section>

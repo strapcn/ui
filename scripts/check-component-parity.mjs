@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
@@ -45,6 +47,214 @@ async function copied(ids, edition, wrap = (html) => html) {
 }
 
 try {
+  const colors = (locator) =>
+    locator.evaluate((el) => [
+      ...new Set(
+        [...el.querySelectorAll('span')]
+          .filter((span) => !span.children.length && span.textContent.trim() && span.getBoundingClientRect().width)
+          .map((span) => getComputedStyle(span).color)
+      )
+    ]);
+  const copyCode = async (block, expected) => {
+    const button = block.locator('[data-strapcn-copy-code]');
+    await button.press('Enter');
+    await block.locator('[data-copied]').waitFor();
+    const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(clipboard.replaceAll('\r\n', '\n'), expected);
+    assert.ok(await button.evaluate((el) => el.matches(':focus')));
+  };
+  await page.context().grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+  await test('Code Block shows a wrap icon, wraps long output and restores scrolling', async () => {
+    await preview('code-block/actions');
+    const wrap = page.locator('[data-strapcn-wrap-code]');
+    const pre = page.locator('pre');
+    assert.ok(await wrap.evaluate((el) => el.querySelector('svg path')?.getBoundingClientRect().width >= 10));
+    const before = await pre.boundingBox();
+    await wrap.press('Space');
+    assert.equal(await wrap.getAttribute('aria-pressed'), 'true');
+    assert.ok((await pre.boundingBox()).height > before.height);
+    assert.ok(await pre.evaluate((el) => el.scrollWidth <= el.clientWidth));
+    await wrap.press('Space');
+    assert.ok(await pre.evaluate((el) => el.scrollWidth > el.clientWidth));
+  });
+  await test('Numbered continuations wrap beside the gutter without hiding text', async () => {
+    await preview('code-block/demo');
+    await page.locator('[data-strapcn-wrap-code]').press('Space');
+    const pre = page.locator('pre');
+    const [start, continuation] = await pre.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el.querySelector('[data-line="3"]'));
+      const rows = new Map();
+      for (const rect of range.getClientRects()) {
+        if (rect.width > 0 && !rows.has(rect.top)) rows.set(rect.top, rect.left);
+      }
+      return [...rows.values()];
+    });
+    assert.ok(continuation >= start, `Wrapped text at ${continuation}px enters the gutter before ${start}px`);
+    assert.ok(await pre.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  });
+  await test('Code Block highlights keys and values in both themes without changing JSON', async () => {
+    await preview('code-block/syntax-highlighting');
+    const code = page.locator('pre code');
+    const source = await code.textContent();
+    assert.equal(JSON.parse(source).temperature, 18);
+    const light = await colors(code);
+    assert.ok(light.length >= 3, 'Expected distinct punctuation, keys and strings');
+    await page.evaluate(() => (document.documentElement.dataset.bsTheme = 'dark'));
+    assert.notDeepEqual(await colors(code), light);
+    await copyCode(page.locator('.strapcn-code-block'), source);
+  });
+  await test('Terminal counts are legible in the dark theme', async () => {
+    await preview('code-block/syntax-highlighting-3');
+    await page.evaluate(() => (document.documentElement.dataset.bsTheme = 'dark'));
+    const block = page.locator('[data-strapcn-code-block]');
+    const count = block.locator('code span').filter({ hasText: '(4 tests)' }).last();
+    assert.ok(await count.isVisible());
+    const ratio = await count.evaluate((el) => {
+      const luminance = (color) => {
+        const [r, g, b] = color.match(/[\d.]+/g).map((value) => {
+          const n = Number(value) / 255;
+          return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4;
+        });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const fg = luminance(getComputedStyle(el).color);
+      const bg = luminance(getComputedStyle(el.closest('[data-strapcn-code-block]')).backgroundColor);
+      return (fg + 0.05) / (bg + 0.05);
+    });
+    assert.ok(ratio >= 4.5, `Terminal contrast is ${ratio}`);
+  });
+  await test('Code Block accepts native Shiki output and preserves selection and blank lines', async () => {
+    const docs = createRequire(new URL('../apps/docs/package.json', import.meta.url));
+    const { codeToHtml } = await import(pathToFileURL(docs.resolve('shiki')));
+    const source = '<p>One &amp; two</p>\n\n<script>console.log("example")</script>';
+    const html = await codeToHtml(source, {
+      lang: 'html',
+      themes: { light: 'github-light-default', dark: 'github-dark-default' },
+      defaultColor: false
+    });
+    await preview('code-block/basic');
+    const block = page.locator('[data-strapcn-code-block]');
+    await block.evaluate((el, markup) => {
+      window.strapcn.CodeBlock.getInstance(el).dispose();
+      el.querySelector('pre').outerHTML = markup;
+      el.querySelector('pre').setAttribute('data-line-numbers', '');
+      window.strapcn.init(el);
+    }, html);
+    assert.ok((await colors(block.locator('code'))).length >= 3);
+    assert.equal(await block.locator('code script').count(), 0);
+    assert.equal(await block.locator('code [data-line]').count(), 3);
+    await block.locator('code').evaluate((el) => window.getSelection().selectAllChildren(el));
+    await page.keyboard.press('ControlOrMeta+c');
+    const selection = await page.evaluate(() => navigator.clipboard.readText());
+    assert.equal(selection.replaceAll('\r\n', '\n'), source);
+    await copyCode(block, source);
+  });
+  await test('Code Block keeps syntax, blank lines and start line in the numbered consumer', async () => {
+    await copied(['code-block/start-line'], 'full');
+    const block = page.locator('[data-strapcn-code-block]');
+    const code = block.locator('code');
+    assert.ok((await colors(code)).length >= 3, 'Numbering lost token colors');
+    const lines = code.locator('[data-line]');
+    assert.equal(await lines.first().getAttribute('data-line'), '40');
+    assert.equal((await lines.nth(4).boundingBox()).y - (await lines.first().boundingBox()).y, 4 * 22.75);
+    assert.match(await code.textContent(), /}\n\nconst projects/);
+    assert.equal(
+      await block.evaluate((el) => window.strapcn.CodeBlock.getInstance(el).getText()),
+      await code.textContent()
+    );
+  });
+  await test('Code Block keeps the code LTR under the RTL stylesheet and the header target focusable', async () => {
+    await preview('code-block/header');
+    const pre = page.locator('pre');
+    assert.equal(await pre.evaluate((el) => el.tabIndex), 0);
+    await page.evaluate(async () => {
+      document.documentElement.dir = 'rtl';
+      const link = document.querySelector('link[href$="/strapcn.min.css"]');
+      await new Promise((resolve, reject) => {
+        link.onload = resolve;
+        link.onerror = reject;
+        link.href = link.href.replace('strapcn.min.css', 'strapcn.rtl.min.css');
+      });
+    });
+    await pre.press('Home');
+    assert.equal(await pre.evaluate((el) => getComputedStyle(el).direction), 'ltr');
+    await pre.press('ArrowRight');
+    await page.waitForFunction(() => document.querySelector('pre').scrollLeft > 0);
+  });
+  await test('Installation uses Code Block for highlighted HTML and preserves plain-text columns', async () => {
+    await page.goto(origin + '/guide/installation/');
+    const blocks = page.locator('main [data-strapcn-code-block]');
+    assert.equal(await blocks.count(), 2);
+    const html = blocks.first().locator('pre');
+    assert.ok((await colors(html)).length >= 3);
+    const [font, width] = await html.locator('code').evaluate(async (el) => {
+      await document.fonts.ready;
+      const text = el.querySelector('.line span').firstChild;
+      const range = document.createRange();
+      range.setStart(text, 0);
+      range.setEnd(text, 1);
+      return [getComputedStyle(el).fontFamily, range.getBoundingClientRect().width];
+    });
+    assert.match(font, /Geist Mono/);
+    assert.ok(Math.abs(width - 8.4) < 0.1, `Expected a 14px Geist Mono character, got ${width}px wide`);
+    assert.ok(await html.evaluate((el) => el.scrollWidth > el.clientWidth));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.match(await html.textContent(), /<link rel="stylesheet"[\s\S]+<\/script>/);
+    await copyCode(blocks.first(), await html.textContent());
+    const tree = await blocks.last().locator('pre').textContent();
+    assert.match(tree, /^dist\/ +compiled CSS.*\ncomponents\/<name>\/ +examples/);
+    await copyCode(blocks.last(), tree);
+  });
+  await test('View Code copies only the active highlighted panel, including indentation', async () => {
+    await page.goto(origin + '/components/code-block/');
+    const example = page.locator('[data-example-id="components/code-block/streaming"]');
+    await example.locator('[data-code-toggle]').press('Enter');
+    const block = example.locator('[data-code-full] [data-strapcn-code-block]');
+    const row = JSON.parse(readFileSync('apps/docs/src/data/items/components/code-block.json')).find(
+      (item) => item.id === 'streaming'
+    );
+    const html = block.locator('[data-code-panel=html]');
+    const endInset = () =>
+      html.evaluate(async (pre) => {
+        await document.fonts.ready;
+        pre.scrollLeft = pre.scrollWidth;
+        const range = document.createRange();
+        range.selectNodeContents(pre.querySelector('code'));
+        const inset = pre.getBoundingClientRect().right - range.getBoundingClientRect().right;
+        pre.scrollLeft = 0;
+        return inset;
+      });
+    const before = await endInset();
+    assert.ok(before >= 15);
+    await block.locator('[data-strapcn-wrap-code]').press('Space');
+    for (const tab of ['html', 'js', 'html']) {
+      await example.locator('[data-code-tab=' + tab + ']').click();
+      const panel = block.locator('[data-code-panel=' + tab + ']');
+      assert.equal(await panel.count(), 1);
+      assert.ok((await colors(panel)).length >= 3);
+      assert.ok(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth));
+      assert.equal(await panel.locator('code').textContent(), row[tab].replaceAll('\r\n', '\n'));
+      await copyCode(block, row[tab].replaceAll('\r\n', '\n'));
+    }
+    await block.locator('[data-strapcn-wrap-code]').press('Space');
+    assert.ok(await html.evaluate((el) => el.scrollWidth > el.clientWidth));
+    assert.equal(await endInset(), before, 'Wrap lost the inset at the end of the longest line');
+  });
+  await test('Lite CSS loads on demand and copies the matching stylesheet', async () => {
+    await page.goto(origin + '/blocks/team/');
+    const example = page
+      .locator('[data-example]')
+      .filter({ has: page.locator('[data-code-tab=lite-css]') })
+      .first();
+    await example.locator('[data-code-toggle]').press('Enter');
+    await example.locator('[data-code-tab=lite-css]').click();
+    const css = example.locator('[data-code-panel=lite-css] [data-raw-code]');
+    assert.ok((await colors(css)).length >= 3);
+    const file = await example.locator('a[download]').getAttribute('href');
+    await copyCode(example, readFileSync(path.join(dist, file), 'utf8').replaceAll('\r\n', '\n'));
+  });
+
   await test('Code disclosure keeps focus and tabs have one keyboard stop', async () => {
     await page.goto(origin + '/components/suggestion/');
     const example = page.locator('[data-example-id="components/suggestion/scrolling"]');

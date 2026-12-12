@@ -313,15 +313,6 @@ html:not([data-has-hero]) main :not(pre) > code {
   border-radius: 4px;
 }
 
-html:not([data-has-hero]) main .expressive-code .frame {
-  border-radius: 14px;
-  box-shadow: 0 0 0 1px var(--docs-border);
-}
-
-html:not([data-has-hero]) main .expressive-code .frame pre {
-  border-radius: 14px;
-}
-
 html:not([data-has-hero]) main .sl-markdown-content table {
   font-size: 0.875rem;
   line-height: 1.5;
