@@ -20,21 +20,24 @@ export async function verifyShowcaseBrowser(origin) {
     assert.match(await hero.locator('h1').innerText(), /shadcn style\.\s+Bootstrap 6\./);
     assert.match(await hero.locator('p').innerText(), /\d+ components and \d+ blocks into plain HTML/);
     assert.equal(await hero.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
-    for (const width of [2560, 1920, 1440, 1280, 1024, 961, 960, 768, 390, 320]) {
+    for (const width of [2560, 1920, 1440, 1280, 1024, 961, 960, 768, 561, 560, 390, 360, 320]) {
       await page.setViewportSize({ width, height: 844 });
-      const fits = await hero.evaluate((root) => {
+      const layout = await hero.evaluate(async (root) => {
+        await document.fonts.ready;
         const frame = root.closest('.main-frame');
         const heading = root.querySelector('h1');
         const screen = root.querySelector('.hero-screen').getBoundingClientRect();
-        return (
-          frame.scrollWidth <= frame.clientWidth + 1 &&
-          heading.clientHeight <= parseFloat(getComputedStyle(heading).lineHeight) * 2 + 1 &&
-          screen.top < innerHeight &&
-          screen.right <= frame.clientWidth &&
-          [...root.querySelectorAll('.hero-links,.hero-bar')].every((el) => el.scrollWidth <= el.clientWidth + 1)
-        );
+        return {
+          lines: Math.round(heading.clientHeight / parseFloat(getComputedStyle(heading).lineHeight)),
+          previewVisible: screen.top < innerHeight && screen.right <= frame.clientWidth,
+          overflow: [frame, ...root.querySelectorAll('.hero-copy,.hero-links,.hero-bar')]
+            .filter((el) => el.scrollWidth > el.clientWidth + 1)
+            .map((el) => el.className)
+        };
       });
-      assert.ok(fits, width + ' keeps the admin preview in the first screen');
+      assert.equal(layout.lines, 2, width + ' keeps the hero heading on two lines');
+      assert.deepEqual(layout.overflow, [], width + ' keeps the hero and controls within their columns');
+      assert.ok(layout.previewVisible, width + ' keeps the admin preview in the first screen');
     }
     await hero.getByRole('radio', { name: 'Iris' }).press('ArrowRight');
     await hero.getByRole('button', { name: 'Dark preview' }).click();
