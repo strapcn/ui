@@ -56,12 +56,18 @@ export default defineConfig({
   site: siteConfig.url,
   markdown: { shikiConfig: docsCode() },
   integrations: [
-    // Demo pages duplicate each other across templates and must not compete with
-    // the component and guide pages. They are noindexed in their routes; this
-    // keeps them out of the sitemap too. The pattern is anchored to the start of
-    // the path, so /guide/website/<template>/ stays indexable.
+    // Demo subpages duplicate each other across templates and must not compete
+    // with the component and guide pages, so they are noindexed in the route.
+    // The 11 template home pages are indexable and stay in the sitemap; every
+    // deeper /website/ path is excluded. The pattern is anchored to the start of
+    // the path, so /guide/website/<template>/ is untouched.
     sitemap({
-      filter: (page) => !/^\/(website|preview|admin|showcase)(\/|$)/.test(new URL(page).pathname)
+      filter: (page) => {
+        const { pathname } = new URL(page);
+        if (/^\/(preview|admin|showcase)(\/|$)/.test(pathname)) return false;
+        if (pathname.startsWith('/website/')) return /^\/website\/[^/]+\/?$/.test(pathname);
+        return true;
+      }
     }),
     starlight({
       expressiveCode: false,
