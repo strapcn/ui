@@ -18,3 +18,11 @@
 
 /cdn/*
   Access-Control-Allow-Origin: *
+
+# Template demos are duplicates of each other; the indexable page for a template
+# is /guide/website/<slug>/. This header backs up the in-page robots tag.
+/website/*
+  X-Robots-Tag: noindex, follow
+
+/preview/*
+  X-Robots-Tag: noindex, follow

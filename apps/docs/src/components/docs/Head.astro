@@ -139,6 +139,26 @@ const graph = [
     logo: new URL('/favicon.svg', site).href,
     sameAs: siteConfig.repository ? [siteConfig.repository] : undefined
   },
+  // The home page is the only page that describes the product itself, so the
+  // SoftwareApplication entity lives there and is referenced by the docs pages.
+  ...(isHome
+    ? [
+        {
+          '@type': 'SoftwareApplication',
+          '@id': new URL('/#software', site).href,
+          name: siteConfig.name,
+          description: siteDescription,
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'Web',
+          url: site.href,
+          license: 'https://opensource.org/licenses/MIT',
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          ...(siteConfig.repository ? { codeRepository: siteConfig.repository } : {}),
+          author: { '@id': authorId },
+          publisher: { '@id': organizationId }
+        }
+      ]
+    : []),
   {
     '@type': 'WebSite',
     '@id': websiteId,

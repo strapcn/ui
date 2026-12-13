@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import sitemap from '@astrojs/sitemap';
 import { docsCode } from './build/code-block.mjs';
 import { listComponents } from './src/components/catalog/component-lists.mjs';
 import { site as siteConfig } from './src/site.mjs';
@@ -55,6 +56,13 @@ export default defineConfig({
   site: siteConfig.url,
   markdown: { shikiConfig: docsCode() },
   integrations: [
+    // Demo pages duplicate each other across templates and must not compete with
+    // the component and guide pages. They are noindexed in their routes; this
+    // keeps them out of the sitemap too. The pattern is anchored to the start of
+    // the path, so /guide/website/<template>/ stays indexable.
+    sitemap({
+      filter: (page) => !/^\/(website|preview|admin|showcase)(\/|$)/.test(new URL(page).pathname)
+    }),
     starlight({
       expressiveCode: false,
       title: siteConfig.name,
