@@ -1,47 +1,12 @@
-// The scripts are classic scripts so that the unzipped example also works over file://.
-const Admin = (() => {
+import { demoState, defaults, ui, workspaceName } from './shared.mjs';
+
+export function setup(adminIcons) {
+  const { page: route, base } = document.body.dataset;
+  const helpers = ui(adminIcons, base);
+  const { iconButton } = helpers;
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const html = (value) =>
-    String(value ?? '').replace(
-      /[&<>"']/g,
-      (ch) =>
-        ({
-          '&': '&amp;',
-          '<': '&lt;',
-          '>': '&gt;',
-          '"': '&quot;',
-          "'": '&#39;'
-        })[ch]
-    );
-  const icon = (name, size = 16, logo = false) => {
-    if (!Object.hasOwn(adminIcons, name)) throw new Error(`Unknown icon ${name}`);
-    return `<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" fill="${logo ? 'currentColor' : 'none'}" stroke="${logo ? 'none' : 'currentColor'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${adminIcons[name]}</svg>`;
-  };
-  const avatar = (name) =>
-    `<span class="portrait" aria-hidden="true">${html(
-      name
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map((word) => word[0])
-        .join('')
-        .toUpperCase()
-    )}</span>`;
-  const iconButton = (name, label, action, extra = '') =>
-    `<button type="button" class="icon-btn ${extra}" data-action="${action}" aria-label="${html(label)}" title="${html(label)}">${icon(name)}</button>`;
-  const heading = (title, description = '', actions = '') =>
-    `<div class="page-heading"><div><h1>${title}</h1>${description ? `<p>${description}</p>` : ''}</div>${actions ? `<div class="inline-actions">${actions}</div>` : ''}</div>`;
-  const field = (name, label, value = '', options = {}) => {
-    const attrs = `class="form-control" name="${name}" ${options.optional ? '' : 'required'}`;
-    const choices = options.choices;
-    const control = choices
-      ? `<select ${attrs}>${choices.map((choice) => `<option ${value === choice ? 'selected' : ''}>${html(choice)}</option>`).join('')}</select>`
-      : options.multiline
-        ? `<textarea ${attrs} rows="3" maxlength="600">${html(value)}</textarea>`
-        : `<input ${attrs} type="${options.type || 'text'}" ${(options.type || 'text') === 'text' ? 'pattern=".*\\S.*"' : ''} maxlength="120" ${options.extra || ''} placeholder="${html(options.placeholder)}" value="${html(value)}">`;
-    return `<label class="form-field"><span class="form-label">${label}</span>${control}${options.hint ? `<small>${options.hint}</small>` : ''}</label>`;
-  };
+
   const feedback = $('#feedback');
   let hideFeedback;
   function notify(message) {
@@ -51,8 +16,8 @@ const Admin = (() => {
       feedback.textContent = '';
     }, 3500);
   }
-  const logo = new URL('./assets/strapcn.svg', document.currentScript.src).href;
-  const preview = window.frameElement?.hasAttribute('data-theme-frame');
+
+  const preview = window.frameElement?.matches('[data-theme-frame]') ? window.frameElement : null;
   if (preview) {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
@@ -61,41 +26,43 @@ const Admin = (() => {
     document.addEventListener('designer-mode', () => Admin.change({ theme: document.documentElement.dataset.bsTheme }));
   }
   const key = 'strapcn-admin-v1';
-  const adminName = 'strapcn Admin';
-  const workspaceName = (team) => (/^strapcn admin$/i.test(team) ? adminName : team);
-  const defaults = { theme: 'system', sidebar: 'inset', layout: 'default', direction: 'ltr' };
-  const demo = {
-    preferences: { ...defaults, theme: preview ? 'light' : defaults.theme },
-    profile: {
-      name: 'Alex Morgan',
-      username: 'alex',
-      email: 'alex@example.com',
-      bio: 'Building accessible interfaces with Bootstrap.'
-    },
-    font: 'Inter',
-    team: adminName,
-    teams: [adminName, 'Acme Inc.', 'Northwind'],
-    hidden: [],
-    connected: ['GitHub', 'Slack'],
-    unread: ['Olivia Martin', 'Jackson Lee', 'Isabella Nguyen'],
-    messages: {},
-    notifications: ['Project updates', 'Security alerts'],
-    archived: []
-  };
-  let state = demo;
-  try {
-    if (!preview) state = { ...demo, ...JSON.parse(localStorage.getItem(key)) };
-  } catch {
-    /* Session-only mode. */
-  }
-  function save() {
-    if (preview) return;
+
+  // A designer iframe keeps its own demo edits between pages without changing the standalone demo.
+  const demo = demoState();
+  function stored() {
     try {
-      localStorage.setItem(key, JSON.stringify(state));
+      return preview ? preview.adminDraft : localStorage.getItem(key);
     } catch {
-      notify('Storage unavailable. Changes will last for this session.');
+      return null;
     }
   }
+  let saved = stored();
+  const state = demoState();
+  if (preview) state.preferences.theme = 'light';
+  try {
+    if (saved) Object.assign(state, JSON.parse(saved));
+  } catch {
+    // A corrupted local copy should not prevent the default demo from loading.
+  }
+  // Leave the pre-rendered elements in place unless this browser has different data.
+  function changed(...keys) {
+    return keys.some((key) => JSON.stringify(state[key]) !== JSON.stringify(demo[key]));
+  }
+  function save() {
+    saved = JSON.stringify(state);
+    if (preview) {
+      preview.adminDraft = saved;
+      return;
+    }
+    try {
+      localStorage.setItem(key, saved);
+    } catch {
+      notify('Storage unavailable. Changes will last for this page.');
+    }
+  }
+  addEventListener('pageshow', (event) => {
+    if (event.persisted && stored() !== saved) location.reload();
+  });
   // Stored workspaces predate the lowercase brand. Keep the user's active team and all other demo data.
   if (!preview) {
     const teams = Array.isArray(state.teams) ? state.teams : demo.teams;
@@ -123,8 +90,6 @@ const Admin = (() => {
       $('#ltr').disabled = root.dir === 'rtl';
       $('#rtl').disabled = root.dir !== 'rtl';
     }
-    const quick = $('[data-action="theme-menu"]');
-    if (quick) quick.innerHTML = icon(theme === 'dark' ? 'moon' : 'sun', 18);
     const toggle = $('[data-action="sidebar"]');
     if (toggle) toggle.setAttribute('aria-expanded', String(!mobile.matches && p.layout === 'default'));
   }
@@ -231,18 +196,15 @@ const Admin = (() => {
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
-  return {
+
+  const Admin = {
+    ...helpers,
+    route,
     $,
     $$,
-    html,
-    logo,
-    icon,
-    avatar,
-    iconButton,
-    heading,
-    field,
     notify,
     save,
+    changed,
     workspaceName,
     state,
     apply,
@@ -254,7 +216,7 @@ const Admin = (() => {
     editor,
     menu,
     download,
-    pages: {},
     actions: {}
   };
-})();
+  return Admin;
+}

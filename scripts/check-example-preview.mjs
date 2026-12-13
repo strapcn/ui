@@ -27,27 +27,30 @@ export async function checkExamplePreview(page, origin) {
 
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto(origin + '/guide/admin/default/');
-  await page.locator('main a[href="/preview/admin/default/#tasks"]').click();
+  await page.locator('main a[href="/preview/admin/default/tasks/"]').click();
   await frame.getByRole('heading', { name: 'Tasks', exact: true }).waitFor();
-  await checkLocation('/admin/default/#tasks');
+  await checkLocation('/admin/default/tasks/');
   assert.equal((await page.locator('.tool-brand').textContent()).trim(), 'strapcn');
   assert.equal((await switcher.innerText()).trim(), 'Default admin');
   assert.equal(await page.locator('.tool-bar').evaluate((el) => el.offsetHeight), 68);
-  await frame.locator('a[href="#users"]').first().click();
-  await checkLocation('/admin/default/#users');
+  await frame.locator('a[href="/admin/default/users/"]').first().click();
+  await checkLocation('/admin/default/users/');
+  await page.reload();
+  await frame.getByRole('heading', { name: 'User List', exact: true }).waitFor();
+  await checkLocation('/admin/default/users/');
   await page.goBack();
-  await checkLocation('/admin/default/#tasks');
+  await checkLocation('/admin/default/tasks/');
 
   const [tab] = await Promise.all([page.waitForEvent('popup'), open.click()]);
   await tab.getByRole('heading', { name: 'Tasks', exact: true }).waitFor();
-  assert.equal(tab.url(), origin + '/admin/default/#tasks');
+  assert.equal(tab.url(), origin + '/admin/default/tasks/');
   assert.equal(await tab.locator('iframe').count(), 0);
   await tab.close();
 
   await checkWidth('Full', 1366);
   await size('Mobile').click();
   await checkWidth('Mobile', 390);
-  await checkLocation('/admin/default/#tasks');
+  await checkLocation('/admin/default/tasks/');
   await size('Mobile').press('ArrowRight');
   await checkWidth('Tablet', 768);
   await switcher.click();
@@ -147,6 +150,9 @@ export async function checkExamplePreview(page, origin) {
   await page.getByRole('link', { name: 'Docs', exact: true }).tap();
   await page.waitForURL('**/guide/website/pip-and-play/');
 
+  await page.goto(origin + '/preview/admin/default/#settings/appearance');
+  await frame.getByRole('heading', { name: 'Appearance', exact: true }).waitFor();
+  await checkLocation('/admin/default/settings/appearance/');
   await page.goto(origin + '/preview/admin/default/');
   await frame.getByRole('heading', { name: 'Dashboard', exact: true }).waitFor();
   assert.equal(await address.inputValue(), '/admin/default/');

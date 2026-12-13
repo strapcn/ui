@@ -1,0 +1,24 @@
+---
+import { format } from 'prettier';
+import { templateAssets } from '../../../../build/cdn.mjs';
+import { defaultAdmin } from '../../../../build/templates.mjs';
+import catalog from '../../../data/catalog.json';
+import icons from '../../../data/admin-icons.json';
+import { renderSite } from '../../../../../../examples/admin/default/site.mjs';
+import { withRobots } from '../../../lib/document-head.mjs';
+import { pageTitle } from '../../../site.mjs';
+
+export function getStaticPaths() {
+  return defaultAdmin.routes.map((route) => ({
+    params: { page: route || undefined },
+    props: { route }
+  }));
+}
+
+const document = renderSite(Astro.props.route, { icons, base: defaultAdmin.source, title: pageTitle });
+const html = await format(templateAssets(withRobots(document), catalog), {
+  parser: 'html', printWidth: 110, htmlWhitespaceSensitivity: 'ignore'
+});
+---
+
+<Fragment set:html={html} />

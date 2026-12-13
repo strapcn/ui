@@ -3,10 +3,12 @@
   src: url('./assets/inter.woff2') format('woff2');
   font-style: normal;
   font-weight: 100 900;
-  font-display: swap;
+  font-display: optional;
 }
 
 :root {
+  scrollbar-gutter: stable;
+  background: var(--paper);
   --paper: light-dark(#fff, #020817);
   --panel: light-dark(#fff, #0b1324);
   --ink: light-dark(#020817, #f8fafc);
@@ -283,8 +285,12 @@ img,
 .rail > nav {
   flex: 1;
   overflow: auto;
+  overflow-anchor: none;
   scrollbar-width: thin;
   min-height: 0;
+}
+[data-layout='default'] .rail-wrap .rail > nav {
+  scrollbar-gutter: stable;
 }
 .rail section {
   display: grid;
@@ -441,12 +447,26 @@ details[open] > summary > svg:last-child {
   backdrop-filter: blur(12px);
   border-radius: inherit;
 }
+/* Keep the inset header at the same height when a page change resets the scroll position. */
+@media (min-width: 768px) {
+  [data-sidebar='inset'] .topbar {
+    top: 8px;
+  }
+  [data-sidebar='inset'] .topbar::before {
+    content: '';
+    position: absolute;
+    inset: -8px 0 auto;
+    height: 8px;
+    background: var(--paper);
+  }
+}
 .bar-inner,
 #main {
   padding-inline: var(--pad);
 }
 .bar-inner .search-btn {
   min-width: 0;
+  margin-inline-start: auto;
 }
 #main {
   max-width: 1280px;
@@ -471,7 +491,6 @@ details[open] > summary > svg:last-child {
   border-inline-start: 1px solid var(--line);
 }
 .bar-inner nav {
-  margin-inline-end: auto;
   gap: 24px;
   font-weight: 500;
   color: var(--muted);
@@ -481,6 +500,46 @@ details[open] > summary > svg:last-child {
 }
 .mobile-nav {
   display: none;
+}
+/* Reserve the same space on pages without dashboard links, including narrow screens. */
+.topbar:not([data-dashboard]) :is(nav, .mobile-nav) {
+  visibility: hidden;
+}
+[data-bs-theme='dark'] [data-action='theme-menu'] svg:first-child,
+html:not([data-bs-theme='dark']) [data-action='theme-menu'] svg:last-child {
+  display: none;
+}
+/* Keep page links available when a small screen hides the rail and top navigation. */
+.page-menu {
+  display: none;
+}
+@container workspace (max-width: 759px) {
+  .page-menu {
+    display: block;
+  }
+  .page-menu > div {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-start: 0;
+    display: grid;
+    width: min(280px, 100%);
+    max-height: calc(100dvh - 80px);
+    overflow: auto;
+    padding: 8px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+  }
+  .page-menu a {
+    padding: 8px;
+  }
+}
+@media (scripting: none) {
+  .bar-inner :is(.panel-button, .mobile-nav, .separator) {
+    display: none;
+  }
+  .settings-body nav {
+    flex-wrap: wrap;
+  }
 }
 button.search-btn {
   color: var(--muted);
@@ -505,12 +564,6 @@ button.search-btn {
   padding: 0 5px;
   border: 1px solid var(--line);
   border-radius: 4px;
-}
-.tools {
-  margin-inline-start: auto;
-}
-.bar-inner nav ~ .tools {
-  margin-inline-start: 0;
 }
 .profile {
   border-radius: 50%;
@@ -1414,7 +1467,7 @@ dialog::backdrop {
   margin-top: 32px;
   text-decoration: underline;
 }
-#app > #main {
+body.strapcn > #main {
   max-width: none;
   padding: 0;
 }
@@ -1540,7 +1593,6 @@ dialog::backdrop {
   }
   .mobile-nav {
     display: inline-flex;
-    margin-inline-end: auto;
   }
   .settings-body {
     grid-template-columns: minmax(0, 1fr);
@@ -1673,6 +1725,9 @@ dialog::backdrop {
   }
 }
 @container workspace (max-width: 355px) {
+  .bar-inner .separator {
+    display: none;
+  }
   .segments {
     width: 100%;
   }
@@ -1705,7 +1760,7 @@ dialog::backdrop {
   .rail-wrap {
     display: none;
   }
-  #app .surface {
+  body.strapcn .surface {
     margin: 0;
     min-height: 100dvh;
     border-radius: 0;

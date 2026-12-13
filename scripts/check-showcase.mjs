@@ -85,7 +85,10 @@ try {
   assert.equal((await showcase.text()).match(/<article class="sc-card\b/g)?.length, cards);
   const admin = await fetch(origin + '/admin/default/', { signal: AbortSignal.timeout(15000) });
   assert.equal(admin.status, 200, 'Admin must load in the development server');
-  assert.match(await admin.text(), /src="\.\/app\.js"/);
+  assert.match(await admin.text(), /<h1>Dashboard<\/h1>/);
+  const tasks = await fetch(origin + '/admin/default/tasks/');
+  assert.equal(tasks.status, 200);
+  assert.match(await tasks.text(), /TASK-9366/);
   await verifyShowcaseBrowser(origin);
   console.log('Homepage admin preview, standalone showcase and admin example load in the development server.');
 } finally {

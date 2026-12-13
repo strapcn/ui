@@ -193,9 +193,9 @@ try {
   }
 
   async function checkControls() {
-    await frame.locator('.segments a[href="#analytics"]').click();
+    await frame.locator('.segments a[href="/admin/default/analytics/"]').click();
     await frame.getByRole('heading', { name: 'Conversion' }).waitFor();
-    await frame.locator('.segments a[href="#dashboard"]').click();
+    await frame.locator('.segments a[href="/admin/default/"]').click();
     await frame.locator('.recent').waitFor();
     await frame.getByRole('button', { name: 'Open theme settings' }).click();
     const sheet = frame.locator('.theme-sheet[open]');
@@ -404,7 +404,7 @@ try {
     /Georgia/
   );
   await checkControls();
-  await frame.locator('.rail a[href="#tasks"]').click();
+  await frame.locator('.rail a[href="/admin/default/tasks/"]').click();
   const filter = frame.locator('#filter');
   await filter.fill('Design team');
   await libraryToggle.click();
@@ -413,7 +413,7 @@ try {
   assert.equal(await filter.inputValue(), 'Design team');
   await editor.getByRole('button', { name: 'Shuffle theme' }).click();
   assert.equal(await filter.inputValue(), 'Design team');
-  await frame.locator('.rail a[href="#dashboard"]').click();
+  await frame.locator('.rail a[href="/admin/default/"]').click();
   await frame.locator('.chart').waitFor();
   const shuffled = await frame.locator('#designer-theme').textContent();
   const generated = await preset.locator('option:checked').innerText();

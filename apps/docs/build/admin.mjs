@@ -4,6 +4,9 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import JSZip from 'jszip';
+import { format } from 'prettier';
+import { fileName } from '../../../examples/admin/default/navigation.mjs';
+import { renderSite } from '../../../examples/admin/default/site.mjs';
 import { iconDirectory } from '../../../packages/strapcn/build/icons.mjs';
 import { prune, writeChanged } from './files.mjs';
 
@@ -30,11 +33,7 @@ async function iconSet() {
       return [name, svg.match(/<svg[^>]*>([\s\S]*?)<\/svg>/)[1].trim()];
     })
   );
-  return (
-    '/* Lucide and Remix Icon. See the licenses in assets. */\nconst adminIcons = ' +
-    JSON.stringify(Object.fromEntries(entries)) +
-    ';\n'
-  );
+  return Object.fromEntries(entries);
 }
 
 export async function buildAdmin({ rootDir, publicDir, distDir, baseUrl, integrity }) {
@@ -50,29 +49,35 @@ export async function buildAdmin({ rootDir, publicDir, distDir, baseUrl, integri
       await writeChanged(dest, contents);
     }
   }
-  // Astro supplies the HTML entry point on the docs site.
-  for (const name of [
-    'index.html',
-    'admin.css',
-    'theme.css',
-    'core.js',
-    'dashboard.js',
-    'tables.js',
-    'workspace.js',
-    'settings.js',
-    'app.js',
-    'README.md',
-    'LICENSE-shadcn-admin.txt'
-  ]) {
-    const data = await readFile(path.join(source, name));
-    if (name === 'index.html') await add(name, templateAssets(data.toString(), { baseUrl, integrity }, true), false);
-    else await add(name, data, name !== 'README.md');
+  const icons = await iconSet();
+  await writeChanged(path.join(publicDir, '../src/data/admin-icons.json'), JSON.stringify(icons));
+  // Astro renders the same templates with directory URLs. Files in the ZIP are siblings.
+  for (const route of defaultAdmin.routes) {
+    const html = templateAssets(renderSite(route, { icons }), { baseUrl, integrity, localWithoutJs: true }, true);
+    await add(
+      fileName(route),
+      await format(html, { parser: 'html', printWidth: 110, htmlWhitespaceSensitivity: 'ignore' }),
+      false
+    );
   }
+  // Ship classic JS for file:// browsers, leaving build-only renderers out of the download.
+  const bundle = await Bun.build({
+    entrypoints: [path.join(source, 'app.js')],
+    target: 'browser',
+    format: 'iife'
+  });
+  if (!bundle.success) throw new AggregateError(bundle.logs, 'Could not bundle the admin interactions');
+  await add('app.js', await bundle.outputs[0].text());
+  for (const name of ['admin.css', 'theme.css', 'README.md', 'LICENSE-shadcn-admin.txt'])
+    await add(name, await readFile(path.join(source, name)), name !== 'README.md');
   for (const name of ['strapcn.min.css', 'strapcn.rtl.min.css', 'strapcn.min.js', 'remixicon-LICENSE.txt']) {
     await add('assets/' + name, await readFile(path.join(distDir, name)));
   }
   await add('assets/load-bundle.js', await readFile(new URL('./load-bundle.js', import.meta.url)));
-  await add('assets/icons.js', await iconSet());
+  await add(
+    'assets/icons.js',
+    '/* Lucide and Remix Icon. See the licenses in assets. */\nconst adminIcons = ' + JSON.stringify(icons) + ';\n'
+  );
   await add('assets/strapcn.svg', await readFile(path.join(publicDir, 'favicon.svg')));
   await add('assets/inter.woff2', await readFile(path.join(inter, 'files/inter-latin-wght-normal.woff2')));
   await add('assets/inter-LICENSE.txt', await readFile(path.join(inter, 'LICENSE')));

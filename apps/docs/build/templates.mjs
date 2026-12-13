@@ -1,3 +1,4 @@
+import { routes as adminRoutes } from '../../../examples/admin/default/navigation.mjs';
 import * as forma from '../../../examples/website/forma/site.mjs';
 import * as pip from '../../../examples/website/pip-and-play/site.mjs';
 import mira from '../../../examples/website/mira/site.mjs';
@@ -27,7 +28,10 @@ function template(type, slug, name, pages, niche) {
   };
 }
 
-export const defaultAdmin = template('Admin', 'default', 'Default', 26, 'Admin dashboard');
+export const defaultAdmin = {
+  ...template('Admin', 'default', 'Default', adminRoutes.length, 'Admin dashboard'),
+  routes: adminRoutes
+};
 
 export const websites = [
   {

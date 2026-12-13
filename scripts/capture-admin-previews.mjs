@@ -3,6 +3,7 @@ import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { renderSite } from '../examples/admin/default/site.mjs';
 import { fromPreset, presets } from '../apps/docs/src/components/theme-designer/theme.mjs';
 import { themeCss } from '../apps/docs/src/components/theme-designer/stylesheet.mjs';
 
@@ -21,17 +22,17 @@ try {
     reducedMotion: 'reduce'
   });
   // Use the same HTML and generated assets as the docs, without starting a server.
+  const icons = JSON.parse(await readFile(new URL('src/data/admin-icons.json', docs), 'utf8'));
   await page.route('**/*', (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== 'http://localhost' || !url.pathname.startsWith('/admin/default/')) return route.abort();
-    const file =
-      url.pathname === '/admin/default/'
-        ? new URL('../examples/admin/default/index.html', import.meta.url)
-        : new URL('public' + url.pathname, docs);
+    if (url.pathname === '/admin/default/')
+      return route.fulfill({ contentType: 'text/html', body: renderSite('', { icons }) });
+    const file = new URL('public' + url.pathname, docs);
     return route.fulfill({ path: fileURLToPath(file) });
   });
   await page.goto('http://localhost/admin/default/');
-  await page.locator('.chart').waitFor();
+  await page.waitForFunction(() => !!window.Admin);
   await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
   async function capture(id) {
     for (const mode of ['light', 'dark']) {

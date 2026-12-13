@@ -11,6 +11,14 @@ tableOfContents:
 
 All 0.x versions of strapcn are beta releases.
 
+## Unreleased
+
+These changes are planned for the next release.
+
+### Changed
+
+- All 26 admin pages include complete HTML in the demo and standalone ZIP. When served over HTTP or HTTPS, page changes keep the header, sidebar and saved appearance in place. Direct links work without JavaScript, and existing hash bookmarks still work with JavaScript enabled.
+
 ## 0.2.2
 
 2026-12-14 · [GitHub release](https://github.com/strapcn/ui/releases/tag/v0.2.2)

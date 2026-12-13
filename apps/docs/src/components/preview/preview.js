@@ -64,15 +64,18 @@ function sync() {
   }
 }
 
-frame.addEventListener('load', () => {
+function connect() {
   if (!frame.contentDocument) return;
   sync();
-  // Admin routes change in-place. Website templates load a new document for each page.
+  // Also mirror in-page anchors and history changes within the current document.
   frame.contentWindow.addEventListener('hashchange', sync);
   frame.contentWindow.addEventListener('popstate', sync);
-});
+}
+frame.addEventListener('load', connect);
+frame.addEventListener('template-navigate', sync);
 showAddress(source);
-frame.src = source.href;
+if (frame.src !== source.href) frame.src = source.href;
+else if (frame.contentDocument?.readyState === 'complete') connect();
 
 window.addEventListener('hashchange', () => {
   if (frame.contentDocument && location.hash !== frame.contentWindow.location.hash) {

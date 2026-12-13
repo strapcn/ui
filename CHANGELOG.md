@@ -6,6 +6,10 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 
 ## [Unreleased]
 
+### Changed
+
+- All 26 admin pages include complete HTML in the demo and standalone ZIP. When served over HTTP or HTTPS, page changes keep the header, sidebar and saved appearance in place. Direct links work without JavaScript, and existing hash bookmarks still work with JavaScript enabled.
+
 ## [0.2.2] - 2026-12-14
 
 ### Added

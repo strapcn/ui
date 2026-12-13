@@ -1,6 +1,6 @@
 ---
 import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
-import { templates, websites } from '../../../build/templates.mjs';
+import { templates } from '../../../build/templates.mjs';
 import { pageTitle } from '../../site.mjs';
 import catalog from '../../data/catalog.json';
 import { previewPath } from '../../components/preview/paths.mjs';
@@ -40,9 +40,9 @@ export function getStaticPaths() {
   );
   const groups = [{ title: 'Examples', items: demos }, { title: 'Blocks', items: blocks }];
   return [...demos, ...blocks].flatMap((demo) => {
-    const website = websites.find((site) => site.source === demo.source);
-    const sources = website
-      ? website.routes.map((slug) => demo.source + (slug ? slug + '/' : ''))
+    const template = templates.find((site) => site.source === demo.source);
+    const sources = template
+      ? template.routes.map((slug) => demo.source + (slug ? slug + '/' : ''))
       : [demo.source];
     return sources.map((source) => ({
       params: { example: previewPath(source).slice('/preview/'.length, -1) },
@@ -131,8 +131,8 @@ const sizes = [
       </a>
     </header>
     <main>
-      <iframe title={demo.name} data-source={source}></iframe>
-      <noscript><a href={source}>Open {demo.name}</a></noscript>
+      <iframe title={demo.name} data-source={source} src={demo.type === 'Admin' ? source : undefined}></iframe>
+      {demo.type !== 'Admin' && <noscript><a href={source}>Open {demo.name}</a></noscript>}
     </main>
     <script>
       import '../../components/preview/preview.js';
