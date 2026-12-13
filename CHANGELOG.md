@@ -9,6 +9,11 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 ### Added
 
 - Maintainers can rehearse a release and publish it with one command that checks npm, jsDelivr, GitHub and the deployed site.
+- The homepage now gives search engines structured data about strapcn, including its MIT license, free access and source repository.
+
+### Changed
+
+- The sitemap now excludes demos and previews while keeping template guides. Website and admin demos also ask search engines to skip indexing them.
 
 ## [0.2.1] - 2026-12-13
 

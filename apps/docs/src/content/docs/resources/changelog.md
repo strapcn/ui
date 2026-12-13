@@ -18,6 +18,11 @@ These changes are planned for the next release.
 ### Added
 
 - Maintainers can rehearse a release and publish it with one command that checks npm, jsDelivr, GitHub and the deployed site.
+- The homepage now gives search engines structured data about strapcn, including its MIT license, free access and source repository.
+
+### Changed
+
+- The sitemap now excludes demos and previews while keeping template guides. Website and admin demos also ask search engines to skip indexing them.
 
 ## 0.2.1
 
