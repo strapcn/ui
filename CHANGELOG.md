@@ -6,6 +6,8 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-14
+
 ### Added
 
 - Maintainers can rehearse a release and publish it with one command that checks npm, jsDelivr, GitHub and the deployed site.
@@ -49,7 +51,8 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 - Light, dark and right-to-left layouts.
 - A full download with every component, block, example and license.
 
-[Unreleased]: https://github.com/strapcn/ui/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/strapcn/ui/compare/v0.2.2...HEAD
+[0.2.2]: https://github.com/strapcn/ui/releases/tag/v0.2.2
 [0.2.1]: https://github.com/strapcn/ui/releases/tag/v0.2.1
 [0.2.0]: https://github.com/strapcn/ui/releases/tag/v0.2.0
 [0.1.0]: https://strapcn.com/downloads/strapcn-0.1.0.zip

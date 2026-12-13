@@ -11,9 +11,9 @@ tableOfContents:
 
 All 0.x versions of strapcn are beta releases.
 
-## Unreleased
+## 0.2.2
 
-These changes are planned for the next release.
+2026-12-14 · [GitHub release](https://github.com/strapcn/ui/releases/tag/v0.2.2)
 
 ### Added
 
