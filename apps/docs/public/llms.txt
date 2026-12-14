@@ -11,6 +11,11 @@ components: https://cdn.jsdelivr.net/npm/strapcn@0.2.3/dist/strapcn.components.m
 full: https://cdn.jsdelivr.net/npm/strapcn@0.2.3/dist/strapcn.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.2.3/dist/strapcn.min.js
 License: MIT
 
+## Using strapcn
+
+- Build a dashboard in one HTML file with the Components CSS and JS pair. See https://strapcn.com/previews/launch-dashboard.html for a checklist, progress bar, dialog and local notes. No npm or React setup is required.
+- For a Bootstrap site, load one matching pair in place of the standard Bootstrap files. Components and Full include the Bootstrap 6 stack and extra controls. Lite includes a subset for simpler sites.
+
 ## Guides
 
 - Introduction — https://strapcn.com/guide/introduction/

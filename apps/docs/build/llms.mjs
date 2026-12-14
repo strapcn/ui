@@ -8,6 +8,13 @@ export async function writeLlms(
   const site = siteUrl;
   const components = items.filter((item) => item.type === 'component');
   const blocks = items.filter((item) => item.type === 'block');
+  const usage = [
+    '## Using strapcn',
+    '',
+    `- Build a dashboard in one HTML file with the Components CSS and JS pair. See ${site}/previews/launch-dashboard.html for a checklist, progress bar, dialog and local notes. No npm or React setup is required.`,
+    '- For a Bootstrap site, load one matching pair in place of the standard Bootstrap files. Components and Full include the Bootstrap 6 stack and extra controls. Lite includes a subset for simpler sites.',
+    ''
+  ];
   const lines = [
     `# ${siteName}`,
     '',
@@ -22,6 +29,7 @@ export async function writeLlms(
     ),
     'License: MIT',
     '',
+    ...usage,
     '## Guides',
     '',
     `- Introduction — ${site}/guide/introduction/`,
@@ -53,8 +61,9 @@ export async function writeLlms(
     '',
     ...(nightly
       ? [`Nightly download: ${site}/downloads/strapcn-${version}.zip`, `Nightly assets: ${baseUrl}/`]
-      : [`Install with npm install --save-exact strapcn@${version}`, `jsDelivr: ${baseUrl}/`]),
+      : [`jsDelivr: ${baseUrl}/`, `For an optional local install, run npm install --save-exact strapcn@${version}`]),
     '',
+    ...usage,
     ...items.flatMap((item) => [
       `# ${item.title}`,
       '',

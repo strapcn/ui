@@ -15,6 +15,10 @@ All 0.x versions of strapcn are beta releases.
 
 These changes are planned for the next release.
 
+### Added
+
+- Try a launch dashboard in one HTML file, copy a prompt for an AI agent and learn which strapcn edition to use for a Bootstrap website.
+
 ### Fixed
 
 - Requests to `/sitemap.xml` now return a permanent (301) redirect to [the sitemap index](https://strapcn.com/sitemap-index.xml).

@@ -14,6 +14,7 @@ import { writeChanged, prune } from './files.mjs';
 import { previewHtml, previewCss } from './previews.mjs';
 import { pageMdx } from './pages.mjs';
 import { writeLlms } from './llms.mjs';
+import { launchDashboard } from './launch-dashboard.mjs';
 import { bootstrapAsset, buildTokenCatalog } from './theme-tokens.mjs';
 import { site } from '../src/site.mjs';
 
@@ -83,6 +84,7 @@ await output(
 await output(path.join(publicDir, 'previews/geist-mono-LICENSE.txt'), await readFile(path.join(fontDir, 'LICENSE')));
 const codeFont = await readFile(path.join(docsDir, 'src/styles/code-font.css'), 'utf8');
 await output(path.join(publicDir, 'previews/preview.css'), codeFont + previewCss);
+await output(path.join(publicDir, 'previews/launch-dashboard.html'), launchDashboard(options));
 await output(path.join(publicDir, 'previews/marketing.css.html'), await highlightStylesheet(await readAsset(copyCss)));
 for (const item of items) {
   for (const example of item.examples) {

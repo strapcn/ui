@@ -13,11 +13,11 @@ import catalog from '../data/catalog.json';
 import { pageTitle } from '../site.mjs';
 
 const faqs = [
-  ['What is strapcn?', 'strapcn brings shadcn-inspired styling to Bootstrap 6. Start with a single control, a page section or a complete template. You can edit the HTML, CSS and JavaScript in your project.'],
+  ['What is strapcn?', 'strapcn gives Bootstrap 6 a shadcn-inspired look. Use it for a quick dashboard you can open in a browser or for a complete site built with HTML, Laravel Blade or a CMS.'],
+  ['Can I use strapcn instead of Bootstrap?', 'Yes. Components and Full include the Bootstrap 6 stack plus extras like a command menu, calendar and data table. Use the matching strapcn stylesheet and script on their own. If you’re migrating an older Bootstrap site, check the markup and interactions on one page first.'],
   ['What comes with a template?', 'Each ZIP includes editable HTML, CSS and JavaScript. Website templates include a blog index and individual posts. The admin template includes dashboard, account and settings pages.'],
   ['Do I need React or Tailwind?', 'No. The examples use plain HTML, CSS and vanilla JavaScript. You can use them in static pages, server-rendered templates or a frontend framework.'],
   ['Do I need npm to use it?', 'No. Add a matching stylesheet and script from the CDN, then copy the example markup. You can also download the bundle and host the files yourself.'],
-  ['Should I load Bootstrap separately?', 'Each edition includes its Bootstrap 6 foundation. Load one matching pair of strapcn files to avoid duplicate styles and event handlers.'],
   ['Can I use strapcn in commercial projects?', 'Yes. The MIT license allows commercial use, modification and redistribution. Keep the copyright and license notice with copies or substantial portions of the software.']
 ];
 ---
@@ -26,7 +26,7 @@ const faqs = [
   hasSidebar={false}
   frontmatter={{
     title: pageTitle(),
-    description: 'Browse shadcn-inspired components, blocks and templates for Bootstrap 6. Preview websites and an admin dashboard, then download the source.',
+    description: 'Build a dashboard in one HTML file or a complete Bootstrap 6 website with shadcn-inspired components. Write the HTML yourself or start with an AI prompt.',
     template: 'splash',
     hero: {}
   }}
@@ -42,7 +42,7 @@ const faqs = [
             <h2 id="home-install-title">Two links. <em>No build step.</em></h2>
           </div>
           {catalog.nightly ? <NightlyNotice /> : (
-            <p>Choose an edition and paste both tags into your page’s <code>&lt;head&gt;</code>. Each bundle includes Bootstrap 6.</p>
+            <p>Building a <a href="/guide/introduction/#bootstrap-websites">Bootstrap website</a>? Put both tags in your <code>&lt;head&gt;</code> in place of the standard Bootstrap files. Choose Components or Full for the complete Bootstrap 6 stack.</p>
           )}
         </div>
         <InstallPreview />

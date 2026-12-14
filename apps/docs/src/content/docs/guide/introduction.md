@@ -1,16 +1,34 @@
 ---
 title: Introduction
-description: What strapcn is and how the no-build workflow works.
+description: Build a dashboard in one HTML file by hand or with an AI agent, or use strapcn for a Bootstrap 6 website.
 ---
 
-strapcn is a collection of shadcn-inspired components and blocks for **Bootstrap 6**.
+strapcn gives **Bootstrap 6** a shadcn-inspired look with plain HTML, CSS and vanilla JavaScript. You can use it without React, npm or a build step.
 
-It is built for people who do not want npm, Node.js or a build step in the project:
+## One-file dashboard
 
-- PHP, Laravel and plain HTML sites
-- WordPress and other CMS templates
-- Static pages and prototypes
-- Bootstrap projects that want a shadcn-like visual language
+[Try the launch dashboard](/previews/launch-dashboard.html) or <a href="/previews/launch-dashboard.html" download="launch-dashboard.html">download the HTML</a> and open it in your browser. Add a task, tick it off and save a note. Reload the page to see your progress. The page loads its styles and components from the CDN, so you’ll need an internet connection.
+
+To build your own, put the [Components tags](/guide/cdn/#components) in the document head. Combine [cards](/components/card/), [checkboxes](/components/checkbox/) and a [progress bar](/components/progress/). A few lines of JavaScript update the totals and save your changes in the browser.
+
+Or copy this prompt into your AI agent and change the tasks to suit your project.
+
+```text
+Build a launch dashboard in one HTML file using strapcn.
+Read https://strapcn.com/llms.txt and use the matching
+Components CSS and JS links. Do not install packages.
+Show tasks left, a checklist, a progress bar and notes.
+Save changes in localStorage. Make it work on phones.
+Return the complete HTML so I can open it in a browser.
+```
+
+## Bootstrap websites
+
+For a new site, use strapcn in place of the standard Bootstrap files. [Components](/guide/cdn/#components) includes the full Bootstrap 6 stack. Keep the grid, responsive utilities, navigation and forms, and add a [command menu](/components/command/), [calendar](/components/calendar/) or [data table](/components/data-table/).
+
+For example, use the grid and a [pricing block](/blocks/pricing/) on a product site, then add a searchable data table to the customer area. The same markup works in plain HTML, Laravel Blade and WordPress themes.
+
+Choose [Full](/guide/cdn/#full) for every block and AI element, or [Lite](/guide/cdn/#lite) for a smaller set of website components. Use one matching CSS and JavaScript pair. On an existing site, try the change on one page first and check any markup or plugins that depend on an older Bootstrap version.
 
 ## Release status
 

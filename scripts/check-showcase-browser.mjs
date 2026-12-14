@@ -1,8 +1,31 @@
-import { cdn, routeCdn } from './route-cdn.mjs';
+import { catalog, cdn, routeCdn } from './route-cdn.mjs';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { templates, websites } from '../apps/docs/build/templates.mjs';
 import { pageTitle, site } from '../apps/docs/src/site.mjs';
+
+async function checkLaunchDashboard(page, origin) {
+  await page.goto(origin + '/guide/introduction/#one-file-dashboard');
+  await page.locator('#one-file-dashboard').waitFor();
+  assert.equal(await page.locator('#bootstrap-websites').count(), 1);
+  assert.match(await page.locator('main pre code').first().innerText(), /strapcn\.com\/llms\.txt/);
+  const download = page.locator('main a[download="launch-dashboard.html"]');
+  assert.equal(await download.getAttribute('href'), '/previews/launch-dashboard.html');
+  await page.getByRole('link', { name: 'Try the launch dashboard' }).click();
+  await page.waitForURL(origin + '/previews/launch-dashboard.html');
+  assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'), cdn + 'strapcn.components.min.css');
+  assert.equal(await page.locator('script[src]').getAttribute('src'), cdn + 'strapcn.components.min.js');
+  await page.getByRole('button', { name: 'Add task' }).click();
+  await page.getByLabel('Task name').fill('Test the download');
+  await page.getByRole('button', { name: 'Add to checklist' }).click();
+  await page.getByRole('checkbox', { name: 'Test the download' }).check();
+  await page.getByLabel('Launch notes').fill('Check both phone and desktop');
+  await page.reload();
+  assert.ok(await page.getByRole('checkbox', { name: 'Test the download' }).isChecked());
+  assert.equal(await page.getByRole('progressbar').getAttribute('aria-valuenow'), '50');
+  assert.equal(await page.getByLabel('Launch notes').inputValue(), 'Check both phone and desktop');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+}
 
 async function checkHomeTemplates(page) {
   const gallery = page.locator('#website-template');
@@ -58,7 +81,15 @@ export async function verifyShowcaseBrowser(origin) {
     const preview = hero.locator('.hero-screen img');
     await preview.evaluate((el) => el.decode());
     assert.match(await hero.locator('h1').innerText(), /shadcn style\.\s+Bootstrap 6\./);
-    assert.match(await hero.locator('p').innerText(), /\d+ components and \d+ blocks into plain HTML/);
+    const pitch = (await hero.locator('p').innerText()).replace(/\s+/g, ' ');
+    assert.match(pitch, /dashboard in one HTML file/);
+    assert.match(pitch, /\d+ components, \d+ blocks and \d+ templates\. Two CDN links\. No build step\./);
+    assert.equal(await hero.locator('a[href="/components/"]').innerText(), catalog.components.length + ' components');
+    assert.equal(await hero.locator('a[href="/blocks/"]').innerText(), catalog.blocks.length + ' blocks');
+    assert.equal(
+      await hero.getByRole('link', { name: 'AI agent' }).getAttribute('href'),
+      '/guide/introduction/#one-file-dashboard'
+    );
     assert.equal(await hero.locator('a[href="/guide/templates/"]').innerText(), templates.length + ' templates');
     assert.equal(await hero.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
     assert.equal(await page.locator('.home-section > .home-container').count(), 5);
@@ -197,6 +228,7 @@ export async function verifyShowcaseBrowser(origin) {
     await questions.locator('summary').nth(1).press('Enter');
     assert.equal(await questions.locator('details[open]').count(), 1);
     assert.ok(await questions.locator('details').nth(1).locator('p').isVisible());
+    await checkLaunchDashboard(page, origin);
 
     for (const width of [2560, 2048, 1900, 1440, 1400, 1280, 1024, 768]) {
       await page.setViewportSize({ width, height: 960 });
