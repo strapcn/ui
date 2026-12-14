@@ -122,7 +122,7 @@ main > .content-panel:has(.home-hero) > .sl-container {
 }
 
 .home-copy p,
-.library-heading p {
+.home-section-heading p {
   font-size: clamp(1rem, 1.3vw, 1.1875rem);
   line-height: 1.65;
   letter-spacing: -0.015em;
@@ -138,7 +138,7 @@ main > .content-panel:has(.home-hero) > .sl-container {
   text-decoration: none;
 }
 
-.home-copy code {
+.home-section-heading code {
   font-size: 0.9em;
   color: var(--docs-fg);
 }
@@ -208,24 +208,7 @@ main > .content-panel:has(.home-hero) > .sl-container {
   outline-offset: 4px;
 }
 
-.home-designer::before,
-.home-install::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(ellipse, color-mix(in oklab, var(--tone) 24%, transparent), transparent 69%);
-}
-
-.home-designer::before {
-  inset: 0 -18% 0 35%;
-}
-
-.home-install::before {
-  inset: 0 35% 0 -18%;
-}
-
-.library-heading {
+.home-section-heading {
   display: flex;
   align-items: end;
   justify-content: space-between;
@@ -233,7 +216,7 @@ main > .content-panel:has(.home-hero) > .sl-container {
   margin-bottom: clamp(2rem, 4vw, 3.25rem);
 }
 
-.library-heading p {
+.home-section-heading p {
   max-width: 24em;
   margin: 0;
 }
@@ -342,7 +325,7 @@ main > .content-panel:has(.home-hero) > .sl-container {
   }
 
   .home-copy,
-  .library-heading {
+  .home-section-heading {
     text-align: center;
   }
 
@@ -356,7 +339,7 @@ main > .content-panel:has(.home-hero) > .sl-container {
   }
 
   .home-copy p,
-  .library-heading p {
+  .home-section-heading p {
     max-width: 30rem;
     margin-inline: auto;
   }
@@ -369,21 +352,18 @@ main > .content-panel:has(.home-hero) > .sl-container {
     display: none;
   }
 
-  .home-copy em {
+  .home-copy em,
+  .home-install em {
     white-space: nowrap;
   }
 
-  .library-heading {
+  .home-section-heading {
     display: block;
   }
-  .library-heading p {
+  .home-section-heading p {
     margin-top: 1rem;
   }
 
-  .home-designer::before,
-  .home-install::before {
-    inset: 30% -10% 0;
-  }
   .home-faq .home-actions {
     gap: 1.5rem;
   }

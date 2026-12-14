@@ -24,6 +24,7 @@ These changes are planned for the next release.
 - All 26 admin pages include complete HTML in the demo and standalone ZIP. When served over HTTP or HTTPS, page changes keep the header, sidebar and saved appearance in place. Direct links work without JavaScript, and existing hash bookmarks still work with JavaScript enabled.
 - The calendar example now collects separate start and end times with seconds. The week-number example opens in January with Sunday-first weeks numbered from 01.
 - The Collapsible guide now includes Bootstrap Collapse alongside native disclosures. Existing guide links redirect to Collapsible, and the Collapse JavaScript API remains available.
+- Installation now follows the website templates on the homepage in place of the theme designer preview. Each CDN tag fits on one line in the full-width code panel, with setup links below.
 
 ### Fixed
 

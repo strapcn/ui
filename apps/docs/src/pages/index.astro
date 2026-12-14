@@ -2,9 +2,8 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import {
   ArrowRight, BookOpen, Boxes, CodeXml,
-  MessageCircleQuestion, Palette, Plus, Scale
+  MessageCircleQuestion, Plus, Scale
 } from 'lucide-static';
-import ThemePreview from '../components/home/ThemePreview.astro';
 import HomeTemplates from '../components/home/HomeTemplates.astro';
 import LibraryLinks from '../components/home/LibraryLinks.astro';
 import InstallPreview from '../components/home/InstallPreview.astro';
@@ -33,24 +32,26 @@ const faqs = [
   <div class="home-page not-content">
     <HomeTemplates />
 
-    <section class="home-section home-designer" aria-labelledby="home-designer-title">
-      <div class="home-container home-split">
-        <div class="home-copy">
-          <div class="home-label"><span aria-hidden="true" set:html={Palette} />Theme designer</div>
-          <h2 id="home-designer-title">One palette. <br /><em>Two modes.</em></h2>
-          <p>Try a preset in light and dark. Fine-tune colors, type and spacing in the designer, then export CSS for Bootstrap 6 or strapcn.</p>
-          <div class="home-actions">
-            <a class="home-button primary" href="/theme-designer/">Open theme designer<span aria-hidden="true" set:html={ArrowRight} /></a>
-            <a class="home-link" href="/guide/theming/">Theming guide<span aria-hidden="true" set:html={BookOpen} /></a>
+    <section class="home-section home-install" id="installation" aria-labelledby="home-install-title">
+      <div class="home-container">
+        <div class="home-section-heading">
+          <div>
+            <div class="home-label"><span aria-hidden="true" set:html={CodeXml} />Installation</div>
+            <h2 id="home-install-title">Two links. <em>No build step.</em></h2>
           </div>
+          <p>Choose an edition and paste both tags into your page’s <code>&lt;head&gt;</code>. Each bundle includes Bootstrap 6.</p>
         </div>
-        <ThemePreview />
+        <InstallPreview />
+        <div class="home-actions">
+          <a class="home-button primary" href="/guide/installation/">Get started<span aria-hidden="true" set:html={ArrowRight} /></a>
+          <a class="home-link" href="/guide/cdn/">CDN guide<span aria-hidden="true" set:html={BookOpen} /></a>
+        </div>
       </div>
     </section>
 
     <section class="home-section home-library" aria-labelledby="home-library-title">
       <div class="home-container">
-        <div class="library-heading">
+        <div class="home-section-heading">
           <div>
             <div class="home-label"><span aria-hidden="true" set:html={Boxes} />Library</div>
             <h2 id="home-library-title">From buttons to <em>layouts.</em></h2>
@@ -58,21 +59,6 @@ const faqs = [
           <p>Pick a component, a complete section or an AI interaction. Each example comes with code you can copy and edit.</p>
         </div>
         <LibraryLinks />
-      </div>
-    </section>
-
-    <section class="home-section home-install" aria-labelledby="home-install-title">
-      <div class="home-container home-split reverse">
-        <div class="home-copy">
-          <div class="home-label"><span aria-hidden="true" set:html={CodeXml} />Installation</div>
-          <h2 id="home-install-title">Two links. <br /><em>No build step.</em></h2>
-          <p>Choose an edition and paste both tags into your page’s <code>&lt;head&gt;</code>. Each bundle includes Bootstrap 6.</p>
-          <div class="home-actions">
-            <a class="home-button primary" href="/guide/installation/">Get started<span aria-hidden="true" set:html={ArrowRight} /></a>
-            <a class="home-link" href="/guide/cdn/">CDN guide<span aria-hidden="true" set:html={BookOpen} /></a>
-          </div>
-        </div>
-        <InstallPreview />
       </div>
     </section>
 

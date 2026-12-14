@@ -1,4 +1,4 @@
-import { routeCdn } from './route-cdn.mjs';
+import { cdn, routeCdn } from './route-cdn.mjs';
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { templates, websites } from '../apps/docs/build/templates.mjs';
@@ -61,7 +61,22 @@ export async function verifyShowcaseBrowser(origin) {
     assert.match(await hero.locator('p').innerText(), /\d+ components and \d+ blocks into plain HTML/);
     assert.equal(await hero.locator('a[href="/guide/templates/"]').innerText(), templates.length + ' templates');
     assert.equal(await hero.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
-    assert.equal(await page.locator('.home-section > .home-container').count(), 6);
+    assert.equal(await page.locator('.home-section > .home-container').count(), 5);
+    assert.deepEqual(
+      await page
+        .locator('.home-page > section')
+        .evaluateAll((sections) => sections.map((s) => s.getAttribute('aria-labelledby'))),
+      ['website-title', 'home-install-title', 'home-library-title', 'home-faq-title', 'contribute-title']
+    );
+    assert.equal(await page.locator('.home-page .theme-preview, .home-page a[href="/theme-designer/"]').count(), 0);
+    const install = page.locator('#installation .install-preview');
+    assert.deepEqual(
+      await page.locator('#installation .home-actions a').evaluateAll((links) => links.map((a) => a.pathname)),
+      ['/guide/installation/', '/guide/cdn/']
+    );
+    // Use the longest pair of CDN tags when checking the available space.
+    await install.getByRole('radio', { name: 'Full' }).press('ArrowRight');
+    assert.ok(await install.getByRole('radio', { name: 'Components' }).isChecked());
     const contribute = page.locator('main .home-contribute');
     assert.equal(await contribute.count(), 1);
     assert.equal(await page.locator('.docs-footer section').count(), 0);
@@ -93,7 +108,19 @@ export async function verifyShowcaseBrowser(origin) {
         const brand = document.querySelector('.docs-topbar-brand').getBoundingClientRect();
         const actions = document.querySelector('.docs-topbar-actions').getBoundingClientRect();
         const sections = frame.querySelectorAll('.home-container, .docs-footer-inner');
+        const setup = frame.querySelector('#installation');
+        const panel = setup.querySelector('.install-preview').getBoundingClientRect();
+        const code = setup.querySelector('.edition:has(:checked) pre');
+        const style = getComputedStyle(code);
+        const height = code.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
         return {
+          fullWidth: Math.abs(panel.width - hero.width) <= 1,
+          ordered:
+            setup.querySelector('.home-label').getBoundingClientRect().bottom <= panel.top &&
+            setup.querySelector('.home-actions').getBoundingClientRect().top >= panel.bottom,
+          codeLines: Math.round(height / parseFloat(style.lineHeight)),
+          codeFits: code.scrollWidth <= code.clientWidth + 1,
+          scrollable: style.overflowX === 'auto',
           centerOffset: Math.abs(hero.left + hero.right - frame.clientWidth),
           headerOffset: Math.max(Math.abs(brand.left - hero.left), Math.abs(actions.right - hero.right)),
           misaligned: [...sections]
@@ -107,7 +134,7 @@ export async function verifyShowcaseBrowser(origin) {
           overflow: [
             frame,
             ...frame.querySelectorAll(
-              '.hero-copy,.hero-links,.hero-bar,.home-actions,.theme-preview,.library-links,.install-preview,.snippet pre,.footer-directory,.footer-group,.footer-meta'
+              '.hero-copy,.hero-links,.hero-bar,.home-actions,.library-links,.install-preview,.snippet,.footer-directory,.footer-group,.footer-meta'
             )
           ]
             .filter((el) => el.scrollWidth > el.clientWidth + 1)
@@ -119,6 +146,10 @@ export async function verifyShowcaseBrowser(origin) {
       if (width > 960) assert.ok(layout.headerOffset <= 1, width + ' aligns the header with the hero');
       assert.deepEqual(layout.misaligned, [], width + ' aligns the sections and footer with the hero');
       assert.deepEqual(layout.overflow, [], width + ' keeps homepage controls within their columns');
+      assert.ok(layout.fullWidth && layout.ordered, width + ' puts the full-width code between the label and actions');
+      assert.equal(layout.codeLines, 5, width + ' keeps each CDN tag on one line');
+      if (width > 960) assert.ok(layout.codeFits, width + ' fits both tags without scrolling');
+      if (!layout.codeFits) assert.ok(layout.scrollable, width + ' can scroll the code horizontally');
       assert.ok(layout.previewVisible, width + ' keeps the admin preview in the first screen');
     }
     await checkHomeTemplates(page);
@@ -138,17 +169,6 @@ export async function verifyShowcaseBrowser(origin) {
     assert.match(await preview.getAttribute('src'), /tide-dark/);
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
     assert.deepEqual(await pageColors(), initialColors);
-    const theme = page.locator('.theme-preview');
-    const graphite = theme.getByRole('radio', { name: 'Graphite' });
-    assert.ok(await graphite.isChecked());
-    await graphite.press('ArrowLeft');
-    assert.ok(await theme.getByRole('radio', { name: 'Clay' }).isChecked());
-    assert.match(await preview.getAttribute('src'), /tide-dark/);
-    assert.deepEqual(await pageColors(), initialColors);
-    const modes = await theme
-      .locator('.comparison:visible .sample')
-      .evaluateAll((els) => els.map((el) => getComputedStyle(el).colorScheme));
-    assert.deepEqual(modes, ['light', 'dark']);
 
     // Test the copy action without touching the system clipboard.
     await page.evaluate(() => {
@@ -156,7 +176,6 @@ export async function verifyShowcaseBrowser(origin) {
         window.copiedSnippet = text;
       };
     });
-    const install = page.locator('.install-preview');
     for (const [name, stem] of [
       ['Full', 'strapcn'],
       ['Components', 'strapcn.components'],
@@ -164,10 +183,14 @@ export async function verifyShowcaseBrowser(origin) {
     ]) {
       await install.getByText(name, { exact: true }).click();
       const snippet = await install.locator('code:visible').textContent();
-      assert.ok(snippet.startsWith(`<!-- strapcn ${name} CSS -->\n<link`), name);
-      assert.ok(snippet.includes(`/>\n\n<!-- strapcn ${name} JavaScript -->\n<script`), name);
-      assert.ok(snippet.includes('/' + stem + '.min.css"') && snippet.includes('/' + stem + '.min.js"'), name);
-      await install.getByRole('button').click();
+      assert.equal(
+        snippet,
+        `<!-- strapcn ${name} CSS -->\n<link rel="stylesheet" href="${cdn}${stem}.min.css" />\n\n` +
+          `<!-- strapcn ${name} JavaScript -->\n<script defer src="${cdn}${stem}.min.js"></script>`,
+        name
+      );
+      await install.getByRole('button', { name: 'Copy', exact: true }).click();
+      await install.getByRole('button', { name: 'Copied', exact: true }).waitFor();
       assert.equal(await page.evaluate(() => window.copiedSnippet), snippet.trim());
     }
     const questions = page.locator('.home-questions');
