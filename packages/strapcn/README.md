@@ -8,13 +8,13 @@ This public beta ships browser assets. For a plain HTML page, add the following 
 
 ```html
 <!-- strapcn Full CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/strapcn@0.2.2/dist/strapcn.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/strapcn@0.2.3/dist/strapcn.min.css" />
 
 <!-- strapcn Full JavaScript -->
-<script defer src="https://cdn.jsdelivr.net/npm/strapcn@0.2.2/dist/strapcn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/strapcn@0.2.3/dist/strapcn.min.js"></script>
 ```
 
-To install the same files locally, run `npm install --save-exact strapcn@0.2.2` and copy the assets you need from `node_modules/strapcn/dist/`. The script runs in the browser and exposes `window.strapcn`.
+To install the same files locally, run `npm install --save-exact strapcn@0.2.3` and copy the assets you need from `node_modules/strapcn/dist/`. The script runs in the browser and exposes `window.strapcn`.
 
 ## Editions
 

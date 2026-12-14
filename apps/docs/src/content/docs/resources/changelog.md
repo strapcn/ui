@@ -11,14 +11,15 @@ tableOfContents:
 
 All 0.x versions of strapcn are beta releases.
 
-## Unreleased
+## 0.2.3
 
-These changes are planned for the next release.
+2026-12-14 · [GitHub release](https://github.com/strapcn/ui/releases/tag/v0.2.3)
 
 ### Added
 
 - The Drawer guide shows four nested panels with focus return. Carousel adds a vertical example, and Chart shows four annotated tooltip layouts.
 - Nightly previews provide the latest examples, matching install links and a downloadable ZIP after each push to main.
+- Contributors can run `bun run build:nightly` and `bun run verify:nightly` to preview and test changes without creating a release.
 
 ### Changed
 
@@ -28,6 +29,11 @@ These changes are planned for the next release.
 - Installation now follows the website templates on the homepage in place of the theme designer preview. Each CDN tag fits on one line in the full-width code panel, with setup links below.
 - The version menu links the published site and nightly preview. A new [nightly guide](https://strapcn.com/guide/nightly/) explains how to test changes, and nightly pages now point search engines to the matching pages on strapcn.com.
 - Edition badges now show which strapcn editions include each component or block. The GitHub actions below page titles are now **Report issue** and **View**.
+- The sitemap now includes all 11 website template homepages. Template subpages, admin demos and previews remain excluded from indexing.
+
+### Removed
+
+- **Breaking** for docs hosted on Cloudflare Pages. The repository no longer ships Wrangler settings, redirects or headers for Pages. Supply your own hosting rules or follow the [Docker Compose guide](https://github.com/strapcn/ui/blob/v0.2.3/docs/self-hosting.md).
 
 ### Fixed
 

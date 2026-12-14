@@ -4,7 +4,7 @@ strapcn is a collection of shadcn-inspired components and blocks for **Bootstrap
 
 The product is **CDN-first and copy-paste**:
 
-- Load an exact npm release from jsDelivr or install locally with `npm install --save-exact strapcn@0.2.2`.
+- Load an exact npm release from jsDelivr or install locally with `npm install --save-exact strapcn@0.2.3`.
 - No Node.js or build step in the consuming project.
 - Copy the versioned CSS and JavaScript from the [CDN guide](https://strapcn.com/guide/cdn/) or self-host the files from the full ZIP.
 - Components and blocks are copied into plain HTML, PHP, CMS or static pages.
@@ -16,10 +16,10 @@ The product is **CDN-first and copy-paste**:
 
 ```html
 <!-- strapcn Full CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/strapcn@0.2.2/dist/strapcn.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/strapcn@0.2.3/dist/strapcn.min.css" />
 
 <!-- strapcn Full JavaScript -->
-<script defer src="https://cdn.jsdelivr.net/npm/strapcn@0.2.2/dist/strapcn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/strapcn@0.2.3/dist/strapcn.min.js"></script>
 ```
 
 See [strapcn on npm](https://www.npmjs.com/package/strapcn) for package files. Each downloaded example includes a ready-to-open page in `pages/` and the original fragment in `examples/`. The pages and all template ZIPs use jsDelivr when served. Opening a file directly uses the bundled assets.
