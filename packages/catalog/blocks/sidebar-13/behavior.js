@@ -1,4 +1,4 @@
-import { sameDocument, bindBlocks } from '../../shared/blocks/mount.js';
+import { sameDocument, sidebarUrl, bindBlocks } from '../../shared/blocks/mount.js';
 export default function init(root = document) {
   bindBlocks(root, '[data-settings-preview]', (shell) => {
     const e = shell;
@@ -14,12 +14,12 @@ export default function init(root = document) {
               n ? e.setAttribute(`aria-current`, `page`) : e.removeAttribute(`aria-current`));
           }
           ((e.querySelector(`[data-settings-current]`).textContent = t.dataset.settingsLabel),
-            (r.value = new URL(t.href).searchParams.get(`section`)));
+            (r.value = sidebarUrl(t).searchParams.get(`section`)));
         }
       },
       o = () => {
         let e = new URL(window.location.href).searchParams.get(`section`) || `messages-media`;
-        a(i.find((t) => new URL(t.href).searchParams.get(`section`) === e));
+        a(i.find((t) => sidebarUrl(t).searchParams.get(`section`) === e));
       },
       s = (e) => {
         if (!e) return;
@@ -28,7 +28,7 @@ export default function init(root = document) {
           return;
         }
         try {
-          window.history.pushState({}, ``, e.href);
+          window.history.pushState({}, ``, sidebarUrl(e));
         } catch {}
         a(e);
       };
@@ -42,7 +42,7 @@ export default function init(root = document) {
           t.altKey ||
           (t.preventDefault(), s(e));
       });
-    (r.addEventListener(`change`, () => s(i.find((e) => new URL(e.href).searchParams.get(`section`) === r.value))),
+    (r.addEventListener(`change`, () => s(i.find((e) => sidebarUrl(e).searchParams.get(`section`) === r.value))),
       window.addEventListener(`popstate`, o),
       o(),
       n.addEventListener(`click`, () => t.showModal()),

@@ -16,7 +16,7 @@ Open a native menu at the pointer or from the keyboard.
 </div>
 ```
 
-The menu opens at the pointer on right-click and at the trigger for Shift+F10 or the Menu key. It is clamped to the viewport, focuses the first item, and dismisses on Escape, an outside press, scroll or resize.
+Right-click or press and hold on touch to open the menu at the pointer. Shift+F10 and the Menu key open it at the focused trigger. A primary click or quick tap leaves it closed. The menu stays inside the viewport, focuses the first item and dismisses on Escape, an outside press, scroll or resize.
 
 ## Examples
 

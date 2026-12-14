@@ -1,17 +1,14 @@
 const host = document.getElementById('calendar-weeks');
-strapcn.Datepicker.getOrCreateInstance(host, { inline: true, firstWeekday: 1 });
-host.setAttribute('data-strapcn-calendar', '');
-strapcn.CalendarPresentation.getOrCreateInstance(host);
 
 function labelWeeks() {
   for (const row of host.querySelectorAll('[data-vc-dates="row"]')) {
     const first = row.querySelector('[data-vc-date]');
     if (!first) continue;
-    // Thursday determines the ISO week year, including at the year boundary.
-    const day = new Date(first.dataset.vcDate + 'T00:00:00Z');
-    day.setUTCDate(day.getUTCDate() + 3 - ((day.getUTCDay() + 6) % 7));
-    const yearStart = Date.UTC(day.getUTCFullYear(), 0, 1);
-    const week = 1 + Math.floor((day.getTime() - yearStart) / 604800000);
+    // The week containing January 1 ends on the year's first Saturday.
+    const saturday = new Date(first.dataset.vcDate + 'T00:00:00Z');
+    saturday.setUTCDate(saturday.getUTCDate() + 6);
+    const yearStart = Date.UTC(saturday.getUTCFullYear(), 0, 1);
+    const week = String(1 + Math.floor((saturday - yearStart) / 604800000)).padStart(2, '0');
     row.dataset.weekNumber = week;
     row.setAttribute('aria-label', 'Week ' + week);
   }

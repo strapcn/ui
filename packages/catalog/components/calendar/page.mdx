@@ -48,7 +48,7 @@ Choose a relative date with a button or select a day in the calendar. Calculate 
 
 ## Date and time picker
 
-Combine the inline calendar with a labeled native time field. Submit the calendar date and local time as separate values.
+Choose a date, then set Start Time and End Time. The form submits the ISO date as `appointment` and the two local times as `start_time` and `end_time`. A one-second step lets you edit seconds. The browser chooses the time format for your locale.
 
 <Example name="calendar" id="date-and-time-picker" />
 
@@ -60,7 +60,7 @@ Scope your CSS to this calendar so larger targets do not change the rest of the 
 
 ## Week numbers
 
-Copy the CSS and JavaScript to add ISO week labels beside the grid. Each week starts on Monday. The script recalculates the labels when the month changes. The hidden field still submits the selected date.
+The example opens in January 2026. Weeks start on Sunday, and the week containing January 1 is `01`. Copy the CSS and JavaScript to keep the two-digit labels in sync as you browse months. The hidden field still submits the selected date.
 
 <Example name="calendar" id="week-numbers" />
 

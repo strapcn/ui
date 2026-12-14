@@ -8,10 +8,8 @@ Copy `examples/reference.html`:
 
 ```html
 <nav class="list-group" aria-label="Guide links">
-  <a class="list-group-item list-group-item-action" href="/components/">Build the request form</a>
-  <a class="list-group-item list-group-item-action active" href="/components/list-group/" aria-current="page"
-    >List group</a
-  >
+  <a class="list-group-item list-group-item-action" href="#">Build the request form</a>
+  <a class="list-group-item list-group-item-action active" href="#" aria-current="page">List group</a>
 </nav>
 ```
 

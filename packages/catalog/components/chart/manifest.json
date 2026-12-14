@@ -21,6 +21,13 @@
       }
     },
     {
+      "id": "tooltip",
+      "title": "Tooltip",
+      "html": "examples/tooltip.html",
+      "css": "examples/tooltip.css",
+      "preview": { "height": 350, "align": "center" }
+    },
+    {
       "id": "rtl",
       "title": "Right-to-left chart",
       "html": "examples/rtl.html",

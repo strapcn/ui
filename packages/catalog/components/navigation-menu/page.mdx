@@ -32,7 +32,7 @@ Set `dir` and `lang` on the navigation and each menu. Switch languages to check 
 
 ## Anatomy and states
 
-The brand returns to the home page. Primary links are real destinations. An expandable group is a button followed by a menu; its items are links with destinations. The active page uses `aria-current="page"`, not a separate "selected" class alone.
+The examples use `href="#"` so you can try the menus without leaving the preview. Replace each placeholder with the destination in your application. Link the brand to your home page, use a button to expand each group and mark the current page with `aria-current="page"`.
 
 In the compact state the drawer owns the modal backdrop and focus. In the expanded state the same markup becomes a static row; the toggler is hidden by the navbar rule. Do not duplicate the links in two different menus.
 

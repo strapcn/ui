@@ -1,0 +1,56 @@
+<div class="nested-drawers">
+  <button
+    type="button"
+    class="btn-solid theme-secondary rounded-pill px-4"
+    data-bs-toggle="drawer"
+    data-bs-target="#first-drawer"
+    aria-haspopup="dialog"
+  >
+    Open Drawer
+  </button>
+  <dialog class="drawer drawer-end" id="first-drawer" aria-labelledby="first-title">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="first-title">Drawer</h2>
+      <p class="drawer-description">Open a second panel and keep this one in place.</p>
+    </div>
+    <div class="drawer-footer mt-auto">
+      <button type="button" class="btn-outline theme-secondary" aria-haspopup="dialog" aria-controls="second-drawer">
+        Open Nested Drawer
+      </button>
+      <button type="button" class="btn-solid theme-primary" data-bs-dismiss="drawer">Close</button>
+    </div>
+  </dialog>
+  <dialog class="drawer drawer-end" id="second-drawer" aria-labelledby="second-title">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="second-title">Nested Drawer</h2>
+      <p class="drawer-description">Close this panel to return to the first drawer.</p>
+    </div>
+    <div class="drawer-footer mt-auto">
+      <button type="button" class="btn-outline theme-secondary" aria-haspopup="dialog" aria-controls="third-drawer">
+        Open Third Drawer
+      </button>
+      <button type="button" class="btn-solid theme-primary" data-bs-dismiss="drawer">Close</button>
+    </div>
+  </dialog>
+  <dialog class="drawer drawer-end" id="third-drawer" aria-labelledby="third-title">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="third-title">Third Drawer</h2>
+      <p class="drawer-description">Open one more panel or return to the second drawer.</p>
+    </div>
+    <div class="drawer-footer mt-auto">
+      <button type="button" class="btn-outline theme-secondary" aria-haspopup="dialog" aria-controls="fourth-drawer">
+        Open Fourth Drawer
+      </button>
+      <button type="button" class="btn-solid theme-primary" data-bs-dismiss="drawer">Close</button>
+    </div>
+  </dialog>
+  <dialog class="drawer drawer-end" id="fourth-drawer" aria-labelledby="fourth-title">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="fourth-title">Fourth Drawer</h2>
+      <p class="drawer-description">Press Escape or close this panel to return to the third drawer.</p>
+    </div>
+    <div class="drawer-footer mt-auto">
+      <button type="button" class="btn-solid theme-primary" data-bs-dismiss="drawer">Close</button>
+    </div>
+  </dialog>
+</div>

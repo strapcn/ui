@@ -75,8 +75,10 @@
       "id": "date-and-time-picker",
       "title": "Date and time picker",
       "html": "examples/date-and-time-picker.html",
+      "css": "examples/date-and-time-picker.css",
+      "requires": ["components/input"],
       "preview": {
-        "height": 480,
+        "height": 560,
         "align": "center"
       }
     },

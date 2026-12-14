@@ -16,6 +16,8 @@ The Datepicker appends its native calendar inside the labelled container. Select
 
 Use an inline calendar in a booking panel, filter bar or narrow screen where a popup would be clipped. Use the Datepicker popup when the field should stay compact.
 
+The appointment example submits the date and two local times with seconds. The week-number example uses Sunday as the first day of each week and counts the week containing January 1 as week 01.
+
 ## Examples
 
 - `basic`

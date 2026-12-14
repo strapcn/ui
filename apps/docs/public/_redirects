@@ -1,6 +1,9 @@
 # Cloudflare Pages redirects for the old documentation routes.
 # The first matching rule wins; static files are served before redirects.
 
+/components/collapse /components/collapsible/ 301
+/components/collapse/ /components/collapsible/ 301
+/previews/components/collapse/reference.html /previews/components/collapsible/packing-note.html 301
 /docs/components/* /components/:splat/ 301
 /docs/forms/* /components/:splat/ 301
 /docs/ai-elements/base/* /components/:splat/ 301

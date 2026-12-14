@@ -49,6 +49,7 @@ Keep manual controls available and avoid putting essential content only in a tim
 - `basic`
 - `multiple`
 - `spacing`
+- `orientation` — Copy all three files for a vertical track with two visible cards, scroll snapping and keyboard controls.
 - `events`
 - `autoplay`
 - `rtl`

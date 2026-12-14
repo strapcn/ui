@@ -26,6 +26,14 @@ Use `--bs-carousel-items-gap` for the space between slides and `--bs-carousel-it
 
 <Example name="carousel" id="spacing" />
 
+## Orientation
+
+This vertical carousel shows two cards at a time. Drag, swipe or use the arrow buttons to advance one card. Focus the track to use the arrow keys, Home and End.
+
+Copy the HTML, CSS and JavaScript together. The vertical track uses browser scroll snapping and its own controls. Bootstrap’s horizontal `.carousel` and its events apply to the other examples.
+
+<Example name="carousel" id="orientation" />
+
 ## Events
 
 Listen on the carousel element for `slid.bs.carousel`. The event exposes `from`, `to`, `direction` and the active item as `relatedTarget`.
@@ -43,7 +51,3 @@ Set `data-bs-autoplay="true"` and an interval, then add `.carousel-control-play-
 Scroll direction and the previous/next controls follow the document direction. Switch languages to check Arabic, Hebrew and English.
 
 <Example name="carousel" id="rtl" />
-
-## Orientation
-
-The native carousel scrolls horizontally. A vertical slide track is not part of the scroll-snap engine; use a vertical list or a scroll area when the content should move on the other axis. Controls must stay visible so a keyboard or switch user can move the track.

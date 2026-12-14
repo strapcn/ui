@@ -9,8 +9,8 @@ Copy an example from `examples/`, or start with the basic markup:
 ```html
 <nav aria-label="Breadcrumb">
   <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="/">Home</a></li>
-    <li class="breadcrumb-item"><a href="/components/">Components</a></li>
+    <li class="breadcrumb-item"><a href="#">Home</a></li>
+    <li class="breadcrumb-item"><a href="#">Components</a></li>
     <li class="breadcrumb-item active" aria-current="page">Breadcrumb</li>
   </ol>
 </nav>

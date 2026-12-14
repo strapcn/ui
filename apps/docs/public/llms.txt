@@ -59,7 +59,6 @@ License: MIT
 - Password strength: Show a native strength estimate without displaying the phrase. — https://strapcn.com/components/password-strength/
 - Breadcrumb: Show the current page within a hierarchy of links. — https://strapcn.com/components/breadcrumb/
 - Range: Use the enhanced native range wrapper with single or multiple thumbs. — https://strapcn.com/components/range/
-- Collapse: Reveal a labelled region with native Collapse behavior. — https://strapcn.com/components/collapse/
 - Select: Choose one option with a styled list and a native form value. — https://strapcn.com/components/select/
 - Chips: Represent people, places, tags and values with chips, or collect them with the chips input. — https://strapcn.com/components/chips/
 - List group: Present related rows with clear link or action semantics. — https://strapcn.com/components/list-group/

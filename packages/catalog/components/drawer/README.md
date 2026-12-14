@@ -31,6 +31,7 @@ Use `data-bs-toggle="drawer"` and `data-bs-target` on the trigger. Close control
 - `styling`
 - `position`
 - `swipe-handle`
+- `nested`
 - `non-modal`
 - `scrollable-content`
 - `rtl`

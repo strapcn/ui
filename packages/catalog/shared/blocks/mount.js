@@ -19,3 +19,14 @@ export function ownsShortcut(shell, event) {
 export function sameDocument(link) {
   return link.origin === window.location.origin && link.pathname === window.location.pathname;
 }
+
+// Sample sidebar links keep their selection in history without a navigation target.
+// An application that supplies a real href keeps its own URL and query string.
+export function sidebarUrl(link) {
+  const url = new URL(link.href);
+  if (link.getAttribute('href') === '#' && link.dataset.sidebarQuery) {
+    url.search = link.dataset.sidebarQuery;
+    url.hash = '';
+  }
+  return url;
+}

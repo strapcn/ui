@@ -1,0 +1,27 @@
+.nested-drawers > .drawer {
+  --bs-drawer-backdrop-blur: 0px;
+  --bs-drawer-height: min(24rem, 75dvh);
+  --stack-offset: -1.5rem;
+}
+
+.nested-drawers > .drawer:dir(rtl) {
+  --stack-offset: 1.5rem;
+}
+
+.nested-drawers > .drawer:has(~ .drawer[open]) {
+  --depth: 1;
+  scale: calc(1 - var(--depth) * 0.05);
+  translate: calc(var(--depth) * var(--stack-offset));
+}
+
+.nested-drawers > .drawer-bottom:has(~ .drawer[open]) {
+  translate: 0 calc(var(--depth) * -1.5rem);
+}
+
+.nested-drawers > .drawer:has(~ .drawer[open] ~ .drawer[open]) {
+  --depth: 2;
+}
+
+.nested-drawers > .drawer:has(~ .drawer[open] ~ .drawer[open] ~ .drawer[open]) {
+  --depth: 3;
+}

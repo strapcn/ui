@@ -1,4 +1,4 @@
-import { sameDocument, bindBlocks, ownsShortcut } from '../mount.js';
+import { sameDocument, sidebarUrl, bindBlocks, ownsShortcut } from '../mount.js';
 export default function init(root = document) {
   bindBlocks(root, '[data-special-block]', (shell) => {
     const e = shell;
@@ -118,14 +118,14 @@ export default function init(root = document) {
           if (sameDocument(e) && !(t.button !== 0 || t.ctrlKey || t.metaKey || t.altKey || t.shiftKey)) {
             t.preventDefault();
             try {
-              window.history.pushState({}, ``, e.href);
+              window.history.pushState({}, ``, sidebarUrl(e));
             } catch {}
             (a(e), !i.matches && n.open && n.close());
           }
         });
       let o = () => {
         let e = new URL(window.location.href).searchParams.get(`page`);
-        if (e) a(r.find((t) => new URL(t.href).searchParams.get(`page`) === e));
+        if (e) a(r.find((t) => sidebarUrl(t).searchParams.get(`page`) === e));
         else {
           d(`Project Management & Task Tracking`);
           for (let e of r) e.removeAttribute(`aria-current`);

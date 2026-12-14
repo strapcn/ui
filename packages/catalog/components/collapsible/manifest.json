@@ -32,6 +32,13 @@
       }
     },
     {
+      "id": "packing-note",
+      "title": "Bootstrap Collapse",
+      "html": "examples/packing-note.html",
+      "requires": ["components/button"],
+      "preview": { "align": "center" }
+    },
+    {
       "id": "settings-panel",
       "title": "Settings panel",
       "html": "examples/settings-panel.html",
@@ -72,7 +79,13 @@
   ],
   "runtime": {
     "edition": "lite",
-    "requires": ["components/collapse"],
+    "styles": [
+      {
+        "file": "styles.scss",
+        "emit": [{ "phase": "components", "order": 450 }]
+      }
+    ],
+    "plugins": ["Collapse"],
     "shadcn": "collapsible"
   },
   "overview": {

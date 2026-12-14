@@ -1,4 +1,4 @@
-import { sameDocument, bindBlocks, ownsShortcut } from '../mount.js';
+import { sameDocument, sidebarUrl, bindBlocks, ownsShortcut } from '../mount.js';
 export default function init(root = document) {
   bindBlocks(root, '[data-workspace-block]', (shell) => {
     const e = shell;
@@ -63,7 +63,7 @@ export default function init(root = document) {
       },
       u = () => {
         let t = new URL(window.location.href).searchParams.get(`topic`);
-        if (t) l(c.find((e) => new URL(e.href).searchParams.get(`topic`) === t));
+        if (t) l(c.find((e) => sidebarUrl(e).searchParams.get(`topic`) === t));
         else {
           ((e.querySelector(`[data-workspace-group]`).textContent = `Build Your Application`),
             (e.querySelector(`[data-workspace-current]`).textContent = `Data Fetching`),
@@ -76,7 +76,7 @@ export default function init(root = document) {
         if (sameDocument(e) && !(n.button !== 0 || n.ctrlKey || n.metaKey || n.shiftKey || n.altKey)) {
           n.preventDefault();
           try {
-            window.history.pushState({}, ``, e.href);
+            window.history.pushState({}, ``, sidebarUrl(e));
           } catch {}
           (l(e), !r.matches && t.open && t.close());
         }

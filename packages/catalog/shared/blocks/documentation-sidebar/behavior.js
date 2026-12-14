@@ -1,4 +1,4 @@
-import { sameDocument, bindBlocks, ownsShortcut } from '../mount.js';
+import { sameDocument, sidebarUrl, bindBlocks, ownsShortcut } from '../mount.js';
 export default function init(root = document) {
   bindBlocks(root, '[data-sidebar-block]', (shell) => {
     const e = shell;
@@ -65,14 +65,14 @@ export default function init(root = document) {
       },
       u = () => {
         let e = new URL(window.location.href).searchParams.get(`topic`) || `data-fetching`;
-        l(c.find((t) => new URL(t.href).searchParams.get(`topic`) === e));
+        l(c.find((t) => sidebarUrl(t).searchParams.get(`topic`) === e));
       };
     for (let e of c)
       e.addEventListener(`click`, (n) => {
         if (sameDocument(e) && !(n.button !== 0 || n.ctrlKey || n.metaKey || n.shiftKey || n.altKey)) {
           n.preventDefault();
           try {
-            window.history.pushState({}, ``, e.href);
+            window.history.pushState({}, ``, sidebarUrl(e));
           } catch {}
           (l(e), !i.matches && t.open && t.close());
         }

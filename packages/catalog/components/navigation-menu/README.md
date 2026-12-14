@@ -7,12 +7,12 @@ Build a responsive site navigation with menus and a mobile Drawer.
 ```html
 <nav class="navbar sm:navbar-expand bg-1" aria-label="Product documentation">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/">strapcn</a>
+    <a class="navbar-brand" href="#">strapcn</a>
     <div class="navbar-nav nav">
       <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">Getting started</button>
       <div class="menu" id="nav-getting-started">
-        <a class="menu-item" href="/guide/introduction/">Introduction</a>
-        <a class="menu-item" href="/guide/installation/">Installation</a>
+        <a class="menu-item" href="#">Introduction</a>
+        <a class="menu-item" href="#">Installation</a>
       </div>
     </div>
   </div>

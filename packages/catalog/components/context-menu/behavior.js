@@ -35,11 +35,6 @@ class ContextMenu extends BaseComponent {
     this._element.setAttribute('aria-expanded', 'false');
     EventHandler.on(this._element, 'contextmenu.bs.context-menu', (event) => this._onContextMenu(event));
     EventHandler.on(this._element, 'keydown.bs.context-menu', (event) => this._onTriggerKeydown(event));
-    EventHandler.on(this._element, 'click.bs.context-menu', (event) => {
-      if (event.button !== 0 || event.defaultPrevented) return;
-      event.preventDefault();
-      this._showAtElement();
-    });
 
     // Menu also dismisses itself after a selection or an outside click. Keep
     // our state in step with those paths, not just calls to ContextMenu.hide().

@@ -16,9 +16,17 @@ Use `<details>` for a disclosure with a built-in trigger. The first `<summary>` 
 
 <Example name="collapsible" id="basic" />
 
+## Bootstrap Collapse
+
+Use a separate button to toggle a panel by ID. Match `data-bs-target` and `aria-controls` to the panel. Bootstrap keeps `aria-expanded` in sync with its visibility.
+
+<Example name="collapsible" id="packing-note" />
+
+Use `strapcn.Collapse.getOrCreateInstance(panel)` to get the instance without changing its state. Call `show()`, `hide()` or `toggle()` after the previous transition finishes. Add `.collapse-instant` to skip the animation or `data-bs-hash` to open the target from a matching URL fragment.
+
 ## Settings panel
 
-The first two radius fields stay visible. The button uses [Bootstrap Collapse](/components/collapse/) to reveal a second pair. Close the panel and reopen it to see that both pairs retain their values.
+The first two radius fields stay visible. The button uses Bootstrap Collapse to reveal a second pair. Close the panel and reopen it to see that both pairs retain their values.
 
 <Example name="collapsible" id="settings-panel" />
 
@@ -49,6 +57,5 @@ Set the initial state consistently. A closed Bootstrap panel uses `class="collap
 ## Related
 
 - [Accordion](/components/accordion/)
-- [Collapse](/components/collapse/)
 - [File Tree](/components/file-tree/)
 - [Drawer](/components/drawer/)

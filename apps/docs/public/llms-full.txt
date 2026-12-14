@@ -1197,8 +1197,8 @@ Copy an example from `examples/`, or start with the basic markup:
 ```html
 <nav aria-label="Breadcrumb">
   <ol class="breadcrumb">
-    <li class="breadcrumb-item"><a href="/">Home</a></li>
-    <li class="breadcrumb-item"><a href="/components/">Components</a></li>
+    <li class="breadcrumb-item"><a href="#">Home</a></li>
+    <li class="breadcrumb-item"><a href="#">Components</a></li>
     <li class="breadcrumb-item active" aria-current="page">Breadcrumb</li>
   </ol>
 </nav>
@@ -1275,53 +1275,6 @@ Use Components or higher for all examples on this page. Load one matching CSS an
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `controlled.js`, `rtl.js`.
-
-# Collapse
-
-Reveal a labelled region with native Collapse behavior.
-
-URL: https://strapcn.com/components/collapse/
-
-# Collapse
-
-Reveal a labelled region with native Collapse behavior.
-
-## Usage
-
-Copy `examples/reference.html`:
-
-```html
-<button
-  class="btn-outline theme-primary"
-  type="button"
-  data-bs-toggle="collapse"
-  data-bs-target="#details"
-  aria-expanded="false"
-  aria-controls="details"
->
-  Show details
-</button>
-<div class="collapse mt-3" id="details">
-  <div class="border rounded-5 p-5">Hidden content.</div>
-</div>
-```
-
-Keep the trigger a button and the target a unique `.collapse` element.
-
-## Examples
-
-- `reference`
-
-## Requirements
-
-- strapcn base CSS
-- strapcn base JavaScript
-
-## Copying the examples
-
-Use Lite or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
-
-Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
 # Select
 
@@ -1430,10 +1383,8 @@ Copy `examples/reference.html`:
 
 ```html
 <nav class="list-group" aria-label="Guide links">
-  <a class="list-group-item list-group-item-action" href="/components/">Build the request form</a>
-  <a class="list-group-item list-group-item-action active" href="/components/list-group/" aria-current="page"
-    >List group</a
-  >
+  <a class="list-group-item list-group-item-action" href="#">Build the request form</a>
+  <a class="list-group-item list-group-item-action active" href="#" aria-current="page">List group</a>
 </nav>
 ```
 
@@ -1469,8 +1420,8 @@ Copy `examples/reference.html`:
 
 ```html
 <nav class="nav nav-pills" aria-label="Documentation paths">
-  <a class="nav-link" href="/components/">Start a page</a>
-  <a class="nav-link active" href="/components/nav/" aria-current="page">Navigation</a>
+  <a class="nav-link" href="#">Start a page</a>
+  <a class="nav-link active" href="#" aria-current="page">Navigation</a>
 </nav>
 ```
 
@@ -1688,6 +1639,7 @@ Use `data-bs-toggle="drawer"` and `data-bs-target` on the trigger. Close control
 - `styling`
 - `position`
 - `swipe-handle`
+- `nested`
 - `non-modal`
 - `scrollable-content`
 - `rtl`
@@ -1703,9 +1655,9 @@ Use Lite or higher for all examples on this page. Load one matching CSS and Java
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching CSS file after the main stylesheet. Available styles include `basic.css`, `responsive-dialog.css`, `rtl.css`.
+Load the matching CSS file after the main stylesheet. Available styles include `basic.css`, `responsive-dialog.css`, `nested.css`, `rtl.css`.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `responsive-dialog.js`, `rtl.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `responsive-dialog.js`, `nested.js`, `rtl.js`.
 
 # Menu
 
@@ -2186,7 +2138,7 @@ Open a native menu at the pointer or from the keyboard.
 </div>
 ```
 
-The menu opens at the pointer on right-click and at the trigger for Shift+F10 or the Menu key. It is clamped to the viewport, focuses the first item, and dismisses on Escape, an outside press, scroll or resize.
+Right-click or press and hold on touch to open the menu at the pointer. Shift+F10 and the Menu key open it at the focused trigger. A primary click or quick tap leaves it closed. The menu stays inside the viewport, focuses the first item and dismisses on Escape, an outside press, scroll or resize.
 
 ## Examples
 
@@ -2241,6 +2193,8 @@ The Datepicker appends its native calendar inside the labelled container. Select
 
 Use an inline calendar in a booking panel, filter bar or narrow screen where a popup would be clipped. Use the Datepicker popup when the field should stay compact.
 
+The appointment example submits the date and two local times with seconds. The week-number example uses Sunday as the first day of each week and counts the week containing January 1 as week 01.
+
 ## Examples
 
 - `basic`
@@ -2264,7 +2218,7 @@ Use Components or higher for all examples on this page. Load one matching CSS an
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching CSS file after the main stylesheet. Available styles include `custom-cell-size.css`, `week-numbers.css`.
+Load the matching CSS file after the main stylesheet. Available styles include `date-and-time-picker.css`, `custom-cell-size.css`, `week-numbers.css`.
 
 Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `range-calendar.js`, `month-and-year-selector.js`, `booked-dates.js`, `rtl.js`, `presets.js`, `week-numbers.js`.
 
@@ -2325,6 +2279,7 @@ Keep manual controls available and avoid putting essential content only in a tim
 - `basic`
 - `multiple`
 - `spacing`
+- `orientation` — Copy all three files for a vertical track with two visible cards, scroll snapping and keyboard controls.
 - `events`
 - `autoplay`
 - `rtl`
@@ -2340,9 +2295,9 @@ Use Lite or higher for all examples on this page. Load one matching CSS and Java
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching CSS file after the main stylesheet. Available styles include `multiple.css`.
+Load the matching CSS file after the main stylesheet. Available styles include `multiple.css`, `orientation.css`.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `multiple.js`, `spacing.js`, `events.js`, `autoplay.js`, `rtl.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `multiple.js`, `spacing.js`, `orientation.js`, `events.js`, `autoplay.js`, `rtl.js`.
 
 # Data table
 
@@ -2761,6 +2716,7 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 ## Examples
 
 - `a-chart-card-with-a-summary-table`
+- `tooltip` — Compare four tooltip layouts and three indicator styles.
 - `rtl`
 
 ## Requirements
@@ -2772,6 +2728,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 Use Components or higher for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching CSS file after the main stylesheet. Available styles include `tooltip.css`.
 
 # Button group
 
@@ -2922,6 +2880,7 @@ Copy the HTML and any CSS and JavaScript shown with it. In the download, each ex
 | ---------------- | -------------------------------------------------------------------------------- |
 | `reference`      | Show the shipping address and items while keeping the order status visible.      |
 | `basic`          | Reveal product details and a Learn More link with a native summary.              |
+| `packing-note`   | Toggle a separate panel by ID with Bootstrap Collapse.                           |
 | `settings-panel` | Expand two radius inputs to four without losing edits.                           |
 | `file-tree`      | Toggle nested folders, select a file and switch tabs without resetting the tree. |
 | `rtl`            | Change the order language and direction without resetting the open state.        |
@@ -3043,15 +3002,15 @@ Move overflowing native navigation items into a More menu.
 ```html
 <div class="nav-overflow" data-bs-toggle="nav-overflow" style="max-width: 16rem">
   <ul class="nav">
-    <li class="nav-item"><a class="nav-link" href="/components/table/">Manifest</a></li>
-    <li class="nav-item"><a class="nav-link" href="/components/input/">Contact</a></li>
-    <li class="nav-item"><a class="nav-link" href="/components/collapse/">Packing</a></li>
-    <li class="nav-item"><a class="nav-link" href="/components/accordion/">Help</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Manifest</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Packing</a></li>
+    <li class="nav-item"><a class="nav-link" href="#">Help</a></li>
   </ul>
 </div>
 ```
 
-Native NavOverflow measures the available width and moves excess items into its menu; the real links remain reachable. Use the More button with the keyboard. `update()` recalculates after application changes, and `strapcn.init(wrapper)` initializes a late-mounted wrapper.
+Native NavOverflow measures the available width and moves excess items into the More menu. Replace the `#` links with your own destinations. Use the More button with the keyboard. `update()` recalculates after application changes, and `strapcn.init(wrapper)` initializes a late-mounted wrapper.
 
 ## Examples
 
@@ -3083,12 +3042,12 @@ Build a responsive site navigation with menus and a mobile Drawer.
 ```html
 <nav class="navbar sm:navbar-expand bg-1" aria-label="Product documentation">
   <div class="container-fluid">
-    <a class="navbar-brand" href="/">strapcn</a>
+    <a class="navbar-brand" href="#">strapcn</a>
     <div class="navbar-nav nav">
       <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">Getting started</button>
       <div class="menu" id="nav-getting-started">
-        <a class="menu-item" href="/guide/introduction/">Introduction</a>
-        <a class="menu-item" href="/guide/installation/">Installation</a>
+        <a class="menu-item" href="#">Introduction</a>
+        <a class="menu-item" href="#">Installation</a>
       </div>
     </div>
   </div>
@@ -3261,15 +3220,15 @@ Compose an application sidebar from nav, details and a Drawer.
 
 ```html
 <aside class="app-sidebar d-flex flex-column" aria-label="Workspace sidebar">
-  <a class="sidebar-brand" href="/">Parcel desk</a>
+  <a class="sidebar-brand" href="#">Parcel desk</a>
   <details class="sidebar-section" open>
     <summary class="sidebar-summary">
       <span>Workspace</span>
       <span class="sidebar-chevron" aria-hidden="true"></span>
     </summary>
     <nav class="nav flex-column" aria-label="Workspace">
-      <a class="nav-link active" href="/" aria-current="page">Overview</a>
-      <a class="nav-link" href="/components/table/">Manifests</a>
+      <a class="nav-link active" href="#" aria-current="page">Overview</a>
+      <a class="nav-link" href="#">Manifests</a>
     </nav>
   </details>
 </aside>

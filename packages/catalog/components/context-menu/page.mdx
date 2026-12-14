@@ -8,7 +8,7 @@ import Example from '../../../components/catalog/Example.astro';
 
 A context menu offers actions for one specific area without moving the primary navigation. strapcn positions an existing Bootstrap `.menu` at the pointer, clamps it to the viewport and keeps the first item focused. Right-click is the familiar entry point; Shift+F10 and the Menu key provide the same menu for keyboard users.
 
-Attach `data-bs-toggle="context-menu"` and point `data-bs-target` at the menu. The trigger area should be focusable so the keyboard shortcut can reach it.
+Attach `data-bs-toggle="context-menu"` and point `data-bs-target` at the menu. Keep the trigger focusable. A primary click or quick tap leaves the menu closed. On a touch screen, press and hold to open it.
 
 ## Basic
 

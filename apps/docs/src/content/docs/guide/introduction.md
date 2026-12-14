@@ -26,9 +26,9 @@ You can [use the CDN or host the files yourself](/guide/cdn/). Both options work
 
 ## What is included
 
-- 95 components, including 27 AI element patterns
+- 94 components, including 27 AI element patterns
 - 43 blocks for navigation, authentication and marketing
-- 651 examples across components and blocks
+- 655 examples across components and blocks
 - A standalone [Default admin template](/guide/admin/default/) with 26 pages, including dashboards, data tables, chats and settings
 - [Forma](/guide/website/forma/) for studios and [Pip & Play](/guide/website/pip-and-play/) for play centres, both built with strapcn Lite
 

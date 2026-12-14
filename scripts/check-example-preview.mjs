@@ -162,7 +162,7 @@ export async function checkExamplePreview(page, origin) {
   await page.goto(origin + '/components/nav/');
   const start = frame.getByRole('link', { name: 'Start a page' });
   const navUrl = origin + '/previews/components/nav/reference.html';
-  assert.equal(await start.getAttribute('href'), '/guide/introduction/');
+  assert.equal(await start.getAttribute('href'), '#');
   const openedPages = page.context().pages().length;
   await start.tap();
   await start.press('Enter');
@@ -171,7 +171,7 @@ export async function checkExamplePreview(page, origin) {
   assert.equal(await frame.locator('html').evaluate(() => location.href), navUrl);
   assert.equal(page.url(), origin + '/components/nav/');
   await page.getByRole('button', { name: 'View Code' }).click();
-  assert.match(await page.locator('[data-raw-code]').first().textContent(), /href="\/guide\/introduction\/"/);
+  assert.match(await page.locator('[data-raw-code]').first().textContent(), /href="#"/);
   await page.goto(origin + '/components/chips/');
   const chips = page.frameLocator('iframe[src$="/chips/active-and-interactive.html"]');
   const external = chips.getByRole('link', { name: 'Link chip' });

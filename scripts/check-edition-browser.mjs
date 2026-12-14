@@ -180,6 +180,20 @@ async function verify() {
       for (const variant of entry.examples) {
         try {
           await load(variant.html, variant.edition);
+          if (/<a\s/i.test(variant.html)) {
+            // Scrollspy fragments and the footer's mail and phone links have real actions.
+            const navigation =
+              /^(navbar|nav|nav-overflow|navigation-menu|breadcrumb|sidebar(-\d+)?|footer|list-group|separator|button-group)$/.test(
+                entry.name
+              );
+            const links = page.locator(
+              navigation ? 'a[href]' : '.menu a[href], a.menu-item[href], [role=menu] a[href]'
+            );
+            const destinations = await links.evaluateAll((anchors) =>
+              anchors.map((a) => a.getAttribute('href')).filter((href) => href !== '#' && !/^(mailto|tel):/.test(href))
+            );
+            assert.deepEqual(destinations, [], 'Sample menu links must stay in the example');
+          }
           if (copyable) {
             await loadMarketing(entry.name, variant);
             const missingIcons = await page.locator('[class*="ri-"]').evaluateAll((elements) =>
@@ -514,8 +528,36 @@ async function verify() {
   assert.equal(await page.locator('dialog[open]').count(), 0);
   await page.locator('[data-settings-open]').click();
   await page.waitForSelector('[data-settings-dialog][open]');
+  await page.setViewportSize({ width: 1024, height: 844 });
+  await page.locator('[data-sidebar-query="section=notifications"]').click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  assert.equal(await page.locator('[data-settings-select]').inputValue(), 'notifications');
+  await page.locator('[data-settings-select]').selectOption('appearance');
+  assert.equal(await page.locator('[data-settings-current]').textContent(), 'Appearance');
+  await page.goBack();
+  assert.equal(await page.locator('[data-settings-current]').textContent(), 'Notifications');
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => !document.querySelector('dialog[open]'));
+  await page.setViewportSize({ width: 1440, height: 844 });
+  for (const [block, first, second] of [
+    ['sidebar-06', 'topic=installation', 'topic=project-structure'],
+    ['sidebar-07', 'topic=history', 'topic=starred'],
+    ['sidebar-15', 'page=search', 'page=inbox']
+  ]) {
+    await load(item('blocks', block).examples[0].html, 'full');
+    const link = (query) => page.locator('[data-sidebar-query="' + query + '"]');
+    for (const query of [first, second]) {
+      if (block === 'sidebar-06') await page.locator('[data-bs-toggle=menu]').first().click();
+      await link(query).click();
+      assert.equal(page.url(), origin + '/fixture?' + query);
+      assert.equal(await link(query).getAttribute('aria-current'), 'page');
+    }
+    await page.goBack();
+    assert.equal(await link(first).getAttribute('aria-current'), 'page', block);
+    await page.goForward();
+    assert.equal(await link(second).getAttribute('aria-current'), 'page', block);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   // Scoped rules must reach both the block root and its descendants.
   const blockRoots = [
     ['sidebar-01', '[data-sidebar-block]', '--sb-bg'],

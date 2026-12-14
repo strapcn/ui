@@ -6,7 +6,7 @@ const translations = {
   en: {
     withIcon: 'With icon',
     dir: 'ltr',
-    brand: 'Strap CN',
+    brand: 'strapcn',
     start: 'Getting started',
     intro: 'Introduction',
     install: 'Installation',

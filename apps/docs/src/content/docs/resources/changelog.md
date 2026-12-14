@@ -15,9 +15,20 @@ All 0.x versions of strapcn are beta releases.
 
 These changes are planned for the next release.
 
+### Added
+
+- The Drawer guide shows four nested panels with focus return. Carousel adds a vertical example, and Chart shows four annotated tooltip layouts.
+
 ### Changed
 
 - All 26 admin pages include complete HTML in the demo and standalone ZIP. When served over HTTP or HTTPS, page changes keep the header, sidebar and saved appearance in place. Direct links work without JavaScript, and existing hash bookmarks still work with JavaScript enabled.
+- The calendar example now collects separate start and end times with seconds. The week-number example opens in January with Sunday-first weeks numbered from 01.
+- The Collapsible guide now includes Bootstrap Collapse alongside native disclosures. Existing guide links redirect to Collapsible, and the Collapse JavaScript API remains available.
+
+### Fixed
+
+- Context menus stay closed on primary clicks and quick taps. Right-click, keyboard shortcuts and touch long-press still open them.
+- Sample navigation, dropdown and submenu links keep you in the example. Sidebar selections still work with browser history.
 
 ## 0.2.2
 

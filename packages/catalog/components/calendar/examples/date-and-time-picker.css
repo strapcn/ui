@@ -1,0 +1,32 @@
+.appointment-picker {
+  padding: 0.75rem;
+  border-radius: 1rem;
+}
+
+.appointment-times {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0.75rem -0.75rem 0;
+  padding: 0.75rem 0.75rem 0;
+  border-top: 1px solid var(--bs-border-color);
+}
+
+.appointment-times .form-control {
+  min-width: 0;
+  height: 2rem;
+  padding-inline: 0.5rem;
+}
+
+@supports selector(input::-webkit-calendar-picker-indicator) {
+  .appointment-times .form-control {
+    position: relative;
+    padding-left: 1.875rem;
+  }
+
+  .appointment-times input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    left: 0.375rem;
+    margin: 0;
+    opacity: 0.65;
+  }
+}

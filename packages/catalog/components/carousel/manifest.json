@@ -43,6 +43,15 @@
       }
     },
     {
+      "id": "orientation",
+      "title": "Orientation",
+      "html": "examples/orientation.html",
+      "css": "examples/orientation.css",
+      "js": "examples/orientation.js",
+      "requires": ["components/button", "components/card"],
+      "preview": { "height": 480, "align": "center" }
+    },
+    {
       "id": "events",
       "title": "Events",
       "html": "examples/events.html",

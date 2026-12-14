@@ -79,6 +79,15 @@
       }
     },
     {
+      "id": "nested",
+      "title": "Nested",
+      "html": "examples/nested.html",
+      "css": "examples/nested.css",
+      "js": "examples/nested.js",
+      "requires": ["components/button"],
+      "preview": { "height": 600, "align": "center" }
+    },
+    {
       "id": "non-modal",
       "title": "Non Modal",
       "html": "examples/non-modal.html",

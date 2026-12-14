@@ -52,6 +52,14 @@ Place `.drawer-handle` inside `.drawer-header`. On touch devices the panel follo
 
 <Example name="drawer" id="swipe-handle" />
 
+## Nested
+
+Open up to four drawers from the same edge. They slide in from the side on wide screens and from below on small screens. Each parent stays open behind the next panel. Escape, the backdrop and the Close button dismiss one level and return focus to its trigger.
+
+Keep the dialogs as siblings. Use `data-bs-toggle="drawer"` for the first panel and call `strapcn.Drawer.getOrCreateInstance(panel).show(trigger)` for each child. The standard toggle switches panels and closes the previous drawer.
+
+<Example name="drawer" id="nested" />
+
 ## Non Modal
 
 Set `data-bs-backdrop="false"` and `data-bs-scroll="true"` on the trigger to leave the page interactive. Use this sparingly: focus is still moved into the drawer.
@@ -70,9 +78,9 @@ Placement classes use logical edges, so `.drawer-start` and `.drawer-end` follow
 
 <Example name="drawer" id="rtl" />
 
-## Snap points and nested drawers
+## Snap points
 
-The native drawer does not implement snap-point physics or stacking a second drawer over an open one. For a compact peek that expands, size the drawer with `--bs-drawer-height` and keep the body scrollable. For step-by-step content that must stay on screen together, use a [Dialog](/components/dialog) or a page instead of nesting drawers.
+The native drawer does not implement snap points. For a compact panel, size the drawer with `--bs-drawer-height` and keep the body scrollable.
 
 ## Accessibility
 
@@ -80,4 +88,4 @@ The native drawer does not implement snap-point physics or stacking a second dra
 - Name the close button and make it a real button.
 - Keep the primary action in the footer and do not hide the cancel control.
 - Test Tab and Shift+Tab containment, Escape and focus return.
-- Do not nest a sheet inside another sheet or a dialog.
+- Keep only the front drawer interactive while a stack is open.

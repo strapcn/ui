@@ -8,8 +8,8 @@ Copy `examples/reference.html`:
 
 ```html
 <nav class="nav nav-pills" aria-label="Documentation paths">
-  <a class="nav-link" href="/components/">Start a page</a>
-  <a class="nav-link active" href="/components/nav/" aria-current="page">Navigation</a>
+  <a class="nav-link" href="#">Start a page</a>
+  <a class="nav-link active" href="#" aria-current="page">Navigation</a>
 </nav>
 ```
 

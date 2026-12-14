@@ -26,6 +26,7 @@ Copy the HTML and any CSS and JavaScript shown with it. In the download, each ex
 | ---------------- | -------------------------------------------------------------------------------- |
 | `reference`      | Show the shipping address and items while keeping the order status visible.      |
 | `basic`          | Reveal product details and a Learn More link with a native summary.              |
+| `packing-note`   | Toggle a separate panel by ID with Bootstrap Collapse.                           |
 | `settings-panel` | Expand two radius inputs to four without losing edits.                           |
 | `file-tree`      | Toggle nested folders, select a file and switch tabs without resetting the tree. |
 | `rtl`            | Change the order language and direction without resetting the open state.        |

@@ -1,6 +1,6 @@
 import { routeCdn, cdn } from './route-cdn.mjs';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
@@ -48,6 +48,224 @@ async function copied(ids, edition, wrap = (html) => html) {
 }
 
 try {
+  await test('Nested drawers keep parents open and return focus one level at a time', async () => {
+    assert.ok(existsSync(path.join(dist, 'previews/components/drawer/nested.html')));
+    await preview('drawer/nested');
+    const dialogs = page.locator('dialog.drawer');
+    assert.equal(await dialogs.count(), 4);
+    const openers = page.getByRole('button', { name: /^Open .*Drawer$/, includeHidden: true });
+    for (let i = 0; i < 4; i++) {
+      await openers.nth(i).press('Enter');
+      await dialogs.nth(i).waitFor();
+      assert.equal(await page.locator('dialog:modal').count(), i + 1);
+      assert.ok(await dialogs.nth(i).evaluate((dialog) => dialog.contains(document.activeElement)));
+    }
+    const first = await dialogs.first().boundingBox();
+    const front = await dialogs.last().boundingBox();
+    assert.ok(first.y < front.y && first.width < front.width, 'Parent should peek out above the child');
+    for (let i = 3; i >= 0; i--) {
+      if (i === 1) await dialogs.nth(i).getByRole('button', { name: 'Close' }).click();
+      else await page.keyboard.press('Escape');
+      await dialogs.nth(i).waitFor({ state: 'hidden' });
+      await page.waitForFunction((depth) => document.querySelectorAll('dialog:modal').length === depth, i);
+      assert.equal(await page.locator('dialog:modal').count(), i);
+      assert.ok(await openers.nth(i).evaluate((button) => button === document.activeElement));
+    }
+  });
+
+  await test('An appointment submits its date and both editable times with seconds', async () => {
+    await preview('calendar/date-and-time-picker');
+    const start = page.getByLabel('Start Time');
+    const end = page.getByLabel('End Time');
+    assert.equal(await page.locator('input[type=time]:visible').count(), 2);
+    assert.equal(await start.inputValue(), '10:30:00');
+    assert.equal(await end.inputValue(), '12:30:00');
+    for (const dir of ['rtl', 'ltr']) {
+      await page.locator('form').evaluate((form, dir) => (form.dir = dir), dir);
+      for (const field of [start, end]) {
+        const padding = await field.evaluate((input) => parseFloat(getComputedStyle(input).paddingLeft));
+        assert.ok(padding >= 24, 'Leave space on the left for the native clock in ' + dir);
+      }
+    }
+    const day = page.locator('[data-vc-date-month=current]').nth(10);
+    await day.locator('button').click();
+    await start.fill('09:15:22');
+    await end.fill('11:30:12');
+    assert.deepEqual(await page.locator('form').evaluate((form) => Object.fromEntries(new FormData(form))), {
+      appointment: await day.getAttribute('data-vc-date'),
+      start_time: '09:15:22',
+      end_time: '11:30:12'
+    });
+  });
+
+  await test('Calendar week numbers follow Sunday weeks across year boundaries', async () => {
+    await preview('calendar/week-numbers');
+    const rows = page.locator('[data-week-number]:visible');
+    const weeks = () =>
+      rows.evaluateAll((all) => all.map((el) => getComputedStyle(el, '::before').content.replaceAll('"', '')));
+    assert.deepEqual(await weeks(), ['01', '02', '03', '04', '05']);
+    const date = page.locator('[name=week_day]');
+    assert.equal(await date.inputValue(), '2026-01-12');
+    const arrows = page.locator('[data-vc-arrow]');
+    await arrows.first().click();
+    assert.deepEqual(await weeks(), ['49', '50', '51', '52', '01']);
+    await arrows.last().click();
+    await arrows.last().click();
+    assert.deepEqual(await weeks(), ['06', '07', '08', '09']);
+    assert.equal(await date.inputValue(), '2026-01-12');
+  });
+
+  await test('Vertical carousel advances one card, keeps two visible and stops at either end', async () => {
+    assert.ok(existsSync(path.join(dist, 'previews/components/carousel/orientation.html')));
+    await preview('carousel/orientation');
+    const track = page.locator('[data-vertical-track]');
+    const previous = page.getByRole('button', { name: /Previous/ });
+    const next = page.getByRole('button', { name: /Next/ });
+    assert.equal(await track.count(), 1);
+    const pair = () =>
+      track.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return [...el.children]
+          .filter((card) => {
+            const rect = card.getBoundingClientRect();
+            return rect.top >= box.top - 1 && rect.bottom <= box.bottom + 1;
+          })
+          .map((card) => card.innerText.trim())
+          .join('');
+      });
+    assert.equal(await pair(), '12');
+    assert.ok(await previous.isDisabled());
+    for (const visible of ['23', '34', '45']) {
+      await next.click();
+      assert.equal(await pair(), visible);
+    }
+    assert.ok(await next.isDisabled());
+    await track.press('ArrowUp');
+    assert.equal(await pair(), '34');
+    await previous.click();
+    assert.equal(await pair(), '23');
+    await track.press('Home');
+    assert.equal(await pair(), '12');
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    try {
+      await track.focus();
+      for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown');
+      await page.waitForFunction(() => {
+        const el = document.querySelector('[data-vertical-track]');
+        return el.scrollTop + el.clientHeight >= el.scrollHeight - 1;
+      });
+      assert.equal(await pair(), '45');
+    } finally {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+    }
+  });
+
+  await test('Chart tooltip examples show each label, series and value without hover', async () => {
+    assert.ok(existsSync(path.join(dist, 'previews/components/chart/tooltip.html')));
+    await preview('chart/tooltip');
+    const samples = page.locator('figure:visible');
+    assert.equal(await samples.count(), 4);
+    const text = await page.locator('main').innerText();
+    for (const label of [
+      'Label',
+      'Name',
+      'Indicator',
+      'Page Views',
+      'Desktop',
+      '186',
+      'Mobile',
+      '80',
+      'Chrome',
+      '1,286',
+      'Firefox',
+      '1,000',
+      '12,486'
+    ])
+      assert.ok(text.includes(label), label);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.locator('main').evaluate((main) => {
+      main.style.padding = '0';
+      main.dir = 'rtl';
+    });
+    const viewport = page.viewportSize();
+    try {
+      for (const width of [271, 432, 448, 512, 768]) {
+        await page.setViewportSize({ ...viewport, width });
+        const clipped = await page
+          .locator('figure .chart-tooltip, figure figcaption:not(.visually-hidden)')
+          .evaluateAll((items) =>
+            items
+              .filter((item) => {
+                const rect = item.getBoundingClientRect();
+                const bounds = item.closest('.tooltip-examples').getBoundingClientRect();
+                return rect.left < bounds.left - 1 || rect.right > bounds.right + 1;
+              })
+              .map((item) => item.textContent.trim())
+          );
+        assert.deepEqual(clipped, [], 'Clipped tooltip samples at ' + width + 'px');
+      }
+      const swatch = await page.locator('.tooltip-indicator .chart-swatch').boundingBox();
+      const arrow = await page.locator('.tooltip-indicator svg').boundingBox();
+      assert.ok(
+        arrow.x < swatch.x + swatch.width && arrow.x + arrow.width > swatch.x,
+        'Arrow points to the series indicator'
+      );
+    } finally {
+      await page.setViewportSize(viewport);
+    }
+  });
+
+  await test('Collapsible is the single guide and retains the Bootstrap example', async () => {
+    await page.goto(origin + '/components/collapsible/');
+    assert.equal(await page.locator('a[href="/components/collapse/"]').count(), 0);
+    assert.match(
+      readFileSync(path.join(dist, '_redirects'), 'utf8'),
+      /^\/components\/collapse\/ \/components\/collapsible\/ 301$/m
+    );
+    const frame = page.frameLocator('iframe[src$="/collapsible/packing-note.html"]');
+    const button = frame.getByRole('button', { name: 'Packing instructions' });
+    await button.press('Space');
+    await frame.getByText(/Seal the parcel/).waitFor();
+    assert.equal(await button.getAttribute('aria-expanded'), 'true');
+    await button.press('Enter');
+    await frame.getByText(/Seal the parcel/).waitFor({ state: 'hidden' });
+  });
+
+  await test('Context triggers ignore primary clicks and simple taps but respond to right-click', async () => {
+    const examples = readdirSync(path.join(dist, 'previews/components/context-menu')).filter((file) =>
+      file.endsWith('.html')
+    );
+    assert.ok(examples.length);
+    for (const id of examples) {
+      await preview('context-menu/' + id.slice(0, -5));
+      const triggers = page.locator('[data-bs-toggle=context-menu]');
+      assert.ok(await triggers.count(), id);
+      for (const trigger of await triggers.all()) {
+        await trigger.click();
+        assert.equal(await page.locator('.menu.show').count(), 0, id);
+        await trigger.tap();
+        assert.equal(await trigger.getAttribute('aria-expanded'), 'false', id);
+        await trigger.click({ button: 'right' });
+        await page.locator('.menu.show').first().waitFor();
+        assert.equal(await trigger.getAttribute('aria-expanded'), 'true', id);
+        await page.keyboard.press('Escape');
+        assert.equal(await trigger.getAttribute('aria-expanded'), 'false', id);
+      }
+    }
+  });
+
+  await test('Example menu links keep the preview open', async () => {
+    await preview('navigation-menu/grouped-links');
+    const url = page.url();
+    const trigger = page.locator('[data-bs-toggle=menu]').first();
+    await trigger.press('Enter');
+    const link = page.locator('.menu.show a').first();
+    assert.equal(await link.getAttribute('href'), '#');
+    await link.click();
+    assert.equal(page.url().split('#')[0], url);
+    assert.equal(await page.locator('.menu.show').count(), 0);
+  });
+
   const colors = (locator) =>
     locator.evaluate((el) => [
       ...new Set(
@@ -519,7 +737,8 @@ try {
       const nav = page.locator('[data-rtl-nav]');
       assert.equal(await nav.getAttribute('dir'), lang === 'en' ? 'ltr' : 'rtl');
       await nav.getByRole('button').click();
-      const link = page.locator('[data-rtl-menu] a[href="https://strapcn.com/"]');
+      const link = page.locator('[data-rtl-menu] a[data-rtl-label="strapcn"]');
+      assert.equal(await link.getAttribute('href'), '#');
       await link.waitFor({ state: 'visible' });
       assert.match(await link.innerText(), /\p{L}/u);
       await page.keyboard.press('Escape');
