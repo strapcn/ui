@@ -56,7 +56,7 @@ By default, an example iframe follows its content height. In a component's `page
 
 ```mdx
 <Example name="collapsible" id="reference" minHeight={280} />
-<Example name="accordion" id="basic" minHeight={{ wide: 288, narrow: 376 }} />
+<Example name="accordion" id="basic" minHeight={{ wide: 288, narrow: 392 }} />
 ```
 
 Use separate values when text wraps. The narrow value applies when the preview is less than 28rem wide. For trees and stacked messages, reserve space for the first interaction and let the iframe grow as more content opens.

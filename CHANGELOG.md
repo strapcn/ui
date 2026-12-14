@@ -24,7 +24,7 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 
 - Context menus stay closed on primary clicks and quick taps. Right-click, keyboard shortcuts and touch long-press still open them.
 - Sample navigation, dropdown and submenu links keep you in the example. Sidebar selections still work with browser history.
-- Expanding compact examples such as Collapsible and Accordion keeps the surrounding guide in place. Larger previews can still grow to fit their content.
+- Compact examples such as Collapsible and Accordion reserve room to expand, even when a fallback font wraps text onto another line. Larger previews can still grow to fit their content.
 
 ## [0.2.2] - 2026-12-14
 
