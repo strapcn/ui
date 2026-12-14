@@ -19,13 +19,13 @@ const resources = [
     <div class="docs-topbar-start">
       <div class="docs-topbar-brand"><SiteTitle /></div>
       <details class="docs-version">
-        <summary title="Version and setup" aria-label={`v${catalog.version} Beta, version and setup`}>
-          v{catalog.version}<span aria-hidden="true" set:html={ChevronDown} />
+        <summary title="Version and setup" aria-label={`${catalog.label} ${catalog.badge}, version and setup`}>
+          {catalog.label}<span aria-hidden="true" set:html={ChevronDown} />
         </summary>
         <div class="docs-version-menu">
           <div class="docs-release">
-            <strong>v{catalog.version}</strong><span>Beta</span>
-            <p>v1.0 will be the first stable release.</p>
+            <strong>{catalog.label}</strong><span>{catalog.badge}</span>
+            <p>{catalog.nightly ? 'This preview updates with each push to main.' : 'v1.0 will be the first stable release.'}</p>
           </div>
           {resources.map(({ label, href, icon }) => (
             <a href={href}><span aria-hidden="true" set:html={icon} />{label}</a>

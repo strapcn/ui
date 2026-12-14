@@ -16,7 +16,7 @@ export function getStaticPaths() {
 }
 
 const document = renderSite(Astro.props.route, { icons, base: defaultAdmin.source, title: pageTitle });
-const html = await format(templateAssets(withRobots(document), catalog), {
+const html = await format(templateAssets(withRobots(document), { baseUrl: catalog.previewUrl, integrity: catalog.integrity }), {
   parser: 'html', printWidth: 110, htmlWhitespaceSensitivity: 'ignore'
 });
 ---

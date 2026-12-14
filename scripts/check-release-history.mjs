@@ -4,7 +4,8 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { materializeReleases } from '../apps/docs/build/releases.mjs';
+import { materializeNightly, materializeReleases } from '../apps/docs/build/releases.mjs';
+import { buildChannel } from '../apps/docs/build/channel.mjs';
 import { createRequire } from 'node:module';
 
 const JSZip = createRequire(new URL('../apps/docs/package.json', import.meta.url))('jszip');
@@ -79,9 +80,27 @@ try {
   await writeFile(path.join(publicDir, 'downloads', name), old);
   await writeFile(historyFile, JSON.stringify([{ version: '1.1.0', sha256: sha256(old) }]));
   await assert.rejects(materializeReleases(opts), /has changed/);
-  console.log(
-    'Fresh two-version deployment, GitHub and mirror downloads, archived blocks and immutable ZIP checks passed.'
-  );
+  const production = 'https://strapcn.com';
+  const env = { STRAPCN_BUILD_CHANNEL: 'nightly', STRAPCN_NIGHTLY_URL: 'https://nightly.example.org/' };
+  const release = buildChannel(opts.version, production, {});
+  assert.equal(release.baseUrl, 'https://cdn.jsdelivr.net/npm/strapcn@1.1.0/dist');
+  assert.throws(() => buildChannel(opts.version, production, { STRAPCN_BUILD_CHANNEL: 'preview' }));
+  assert.throws(() => buildChannel(opts.version, production, { ...env, STRAPCN_BUILD_ID: '../cdn/' }));
+  assert.throws(() => buildChannel(opts.version, production, { ...env, STRAPCN_NIGHTLY_URL: production }));
+  await assert.rejects(materializeNightly(opts), /Invalid nightly/);
+  const ledger = await readFile(historyFile);
+  for (const sha of ['abcde12345', 'abcde98765']) {
+    const nightly = buildChannel(opts.version, production, { ...env, GITHUB_SHA: sha });
+    assert.equal(nightly.baseUrl, 'https://nightly.example.org/cdn/nightly-' + sha);
+    assert.equal(nightly.previewUrl, '/cdn/nightly-' + sha);
+    await materializeNightly({ ...opts, ...nightly });
+    assert.deepEqual(await readFile(path.join(publicDir, 'downloads/strapcn-nightly-' + sha + '.zip')), current);
+    assert.equal(await readFile(path.join(publicDir, nightly.previewUrl, 'strapcn.min.js'), 'utf8'), 'current');
+  }
+  assert.deepEqual(await readFile(historyFile), ledger);
+  assert.deepEqual(await readFile(path.join(publicDir, 'downloads', name)), old);
+  await assert.rejects(materializeReleases(opts), /has changed/);
+  console.log('Verified isolated nightly builds, GitHub and mirror downloads, archived blocks and immutable releases.');
 } finally {
   await rm(root, { recursive: true, force: true });
 }

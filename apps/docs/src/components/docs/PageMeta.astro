@@ -49,7 +49,7 @@ const badges = pageEdition
     ]
   : [{ id: section, ...categoryBadge }];
 const repository = site.repository;
-const issueBody = encodeURIComponent(`Page: ${new URL(Astro.url.pathname, site.url).href}\n\n`);
+const issueBody = encodeURIComponent(`Page: ${new URL(Astro.url.pathname, Astro.site ?? site.url).href}\n\n`);
 
 let repoRoot = process.cwd();
 while (!existsSync(join(repoRoot, 'packages/catalog')) && dirname(repoRoot) !== repoRoot) {

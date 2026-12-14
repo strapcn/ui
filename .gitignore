@@ -41,6 +41,3 @@ Thumbs.db
 /.codex/
 /.multica/
 /.opencode/
-
-# Cloudflare
-.wrangler/

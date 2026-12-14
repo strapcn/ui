@@ -6,7 +6,9 @@ description: Choose a strapcn edition and copy its versioned CSS and JavaScript.
 import EditionInstall from '../../../components/catalog/EditionInstall.astro';
 import catalog from '../../../data/catalog.json';
 
-Choose one pair for the whole page. Every edition includes its Bootstrap foundation. The snippets use [jsDelivr](https://www.jsdelivr.com/package/npm/strapcn) to serve an exact [npm release](https://www.npmjs.com/package/strapcn) with SHA-384 integrity checks. Keep the CSS and JavaScript from the same build.
+Choose one pair for the whole page. Every edition includes its Bootstrap foundation. Keep the CSS and JavaScript from the same build.
+
+{catalog.nightly ? <p>The snippets use the current nightly build with SHA-384 integrity checks. These URLs change with each deployment. Download the ZIP to keep this build.</p> : <p>The snippets use <a href="https://www.jsdelivr.com/package/npm/strapcn">jsDelivr</a> to serve an exact <a href="https://www.npmjs.com/package/strapcn">npm release</a> with SHA-384 integrity checks.</p>}
 
 The edition badges below each component or block title show which bundles include all the examples on that page.
 
@@ -38,7 +40,9 @@ For self-hosting, the same copyable assets are available as `dist/blocks/marketi
 
 Download the <a href={catalog.bundle}>full ZIP</a> and copy its `dist/` directory to your server. Reference your chosen files at that location. Use the matching RTL CSS for a right-to-left page. Each edition shares its JS between directions.
 
-The archive includes component and block markup. Replace sample destinations and images with your own and connect forms to your own endpoints. Preview-only confirmations run in the documentation. Use unique versioned URLs for long-lived caches. To install this same release from npm, run <code>npm install --save-exact strapcn@{catalog.version}</code>.
+The archive includes component and block markup. Replace sample destinations and images with your own and connect forms to your own endpoints. Preview-only confirmations run in the documentation. Use unique versioned URLs for long-lived caches.
+
+{!catalog.nightly && <p>To install this same release from npm, run <code>npm install --save-exact strapcn@{catalog.version}</code>.</p>}
 
 For example, put `index.html` next to `dist/` in the extracted folder. This page uses Full. For RTL, set `dir="rtl"` and the appropriate language on `<html>` and change the stylesheet to `strapcn.rtl.min.css`.
 

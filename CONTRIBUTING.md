@@ -20,15 +20,15 @@ Include a blog index and individual posts in the demo and offline ZIP. Design bo
 
 Set `blogIndex` to the index route and link to the posts from the index and back from each post. Register the site and its niche in [the template list](apps/docs/build/templates.mjs). See [Fern](examples/website/fern/site.mjs) for an example using the shared navigation, themes and email draft form.
 
-Run `bun run generate`, then `node scripts/capture-website-previews.mjs` to refresh the gallery screenshots. After building, run `bun run verify:website` and `bun run verify:mobile-header` to check both versions and the gallery.
+Run `bun run build:nightly`, then `node scripts/capture-website-previews.mjs` to refresh the gallery screenshots. After building, run `bun run verify:website` and `bun run verify:mobile-header` to check both versions and the gallery.
 
 ## Verify before opening a pull request
 
 ```sh
 bunx playwright install chromium
-bun run verify
+bun run verify:nightly
 ```
 
-For a focused check, use `bun run verify:catalog` to validate manifests. After `bun run build`, use `bun run verify:editions` to check bundle membership and `bun run verify:edition-browser` to run the copied examples against their shipped bundles.
+For a focused check, use `bun run verify:catalog` to validate manifests. After `bun run build:nightly`, use `bun run verify:editions` to check bundle membership and `bun run verify:edition-browser` to run the copied examples against their shipped bundles.
 
-On Windows, if Bun's Astro launcher reports `Tsconfig not found astro/tsconfigs/strict`, run `bun run build:assets` and `bun run generate` from the repository root. Then run `node node_modules/astro/bin/astro.mjs build` from `apps/docs`. The [Docker build](docs/self-hosting.md#docker-compose) also verifies the production build.
+Use `bun run build` and `bun run verify` for releases. Both enforce the ZIP hashes in `releases/history.json`. For Windows launcher issues, set `$env:STRAPCN_BUILD_CHANNEL = 'nightly'` for the development shell, run `bun run build:assets` and `bun run generate` from the repository root, then run `node node_modules/astro/bin/astro.mjs build` from `apps/docs`. See the [Docker build](docs/self-hosting.md#docker-compose) for deployment settings.

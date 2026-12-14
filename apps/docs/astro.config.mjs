@@ -12,9 +12,6 @@ const catalog = existsSync(catalogPath)
   ? JSON.parse(readFileSync(catalogPath, 'utf8'))
   : { components: [], blocks: [] };
 
-// Cloudflare preview deployments must not compete with the canonical domain.
-const isCloudflarePreview = process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH !== 'main';
-
 const blockCategories = [
   ['navigation', 'Navigation'],
   ['authentication', 'Authentication'],
@@ -53,7 +50,8 @@ const componentGroups = [
 const blockGroups = groupItems(catalog.blocks, 'blocks', blockCategories);
 
 export default defineConfig({
-  site: siteConfig.url,
+  site: catalog.siteUrl ?? siteConfig.url,
+  publicDir: catalog.nightly ? './.cache/nightly' : './public',
   markdown: { shikiConfig: docsCode() },
   integrations: [
     // Demo subpages duplicate each other across templates and must not compete
@@ -104,7 +102,7 @@ export default defineConfig({
       ],
       head: [
         { tag: 'meta', attrs: { name: 'theme-color', content: '#18181b' } },
-        ...(isCloudflarePreview
+        ...(catalog.nightly
           ? [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }]
           : [
               {

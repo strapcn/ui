@@ -18,6 +18,7 @@ These changes are planned for the next release.
 ### Added
 
 - The Drawer guide shows four nested panels with focus return. Carousel adds a vertical example, and Chart shows four annotated tooltip layouts.
+- Nightly previews provide the latest examples, matching install links and a downloadable ZIP after each push to main.
 
 ### Changed
 

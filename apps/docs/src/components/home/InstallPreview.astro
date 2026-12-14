@@ -40,7 +40,7 @@ const editions = (['full', 'components', 'lite'] as const).map(id => {
             type ? <span class={type}>{text}</span> : text
           )}</code></pre>
           <div class="stats">
-            <span>strapcn v{catalog.version}</span>
+            <span>strapcn {catalog.nightly ? catalog.version : catalog.label}</span>
             <span>{size} KiB gzipped</span>
           </div>
         </div>

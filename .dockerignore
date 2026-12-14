@@ -9,7 +9,6 @@
 **/.npmrc
 **/.cache
 **/.astro
-**/.wrangler
 **/.vscode
 **/node_modules
 **/dist

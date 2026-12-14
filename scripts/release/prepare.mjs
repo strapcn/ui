@@ -70,7 +70,7 @@ export function exportSource(dir, tree) {
   mkdirSync(root);
   run('git', ['archive', '--format=tar', '--output=' + archive, tree]);
   run('tar', ['-xf', archive, '-C', root]);
-  const env = { ...process.env, ASTRO_TELEMETRY_DISABLED: '1' };
+  const env = { ...process.env, ASTRO_TELEMETRY_DISABLED: '1', STRAPCN_BUILD_CHANNEL: 'release' };
   for (const key of [
     'GIT_INDEX_FILE',
     'GIT_DIR',

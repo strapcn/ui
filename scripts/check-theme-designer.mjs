@@ -473,7 +473,7 @@ try {
   await website.waitFor({ state: 'attached' });
   assert.equal(await template.inputValue(), '/website/forma/');
   assert.equal(new URL(page.url()).searchParams.get('template'), 'website/forma');
-  const lite = site.baseUrl + '/' + site.editions.lite.stem + '.min';
+  const lite = site.previewUrl + '/' + site.editions.lite.stem + '.min';
   assert.equal(await frame.locator('link[href$=".min.css"]').getAttribute('href'), lite + '.css');
   assert.equal(await frame.locator('script[src$=".min.js"]').getAttribute('src'), lite + '.js');
   assert.equal(await frame.locator('[href*="/showcase/"], [src*="/showcase/"], [href*="marketing.css"]').count(), 0);

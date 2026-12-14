@@ -1,6 +1,11 @@
 services:
   strapcn:
-    build: .
+    build:
+      context: .
+      args:
+        STRAPCN_BUILD_CHANNEL: ${STRAPCN_BUILD_CHANNEL:-release}
+        STRAPCN_NIGHTLY_URL: ${STRAPCN_NIGHTLY_URL:-}
+        STRAPCN_BUILD_ID: ${STRAPCN_BUILD_ID:-}
     restart: unless-stopped
     # Dokploy routes to this port over its internal network.
     expose:
@@ -28,7 +33,9 @@ services:
     restart: 'no'
     entrypoint: ['/bin/sh', '/usr/local/bin/purge-bunny-cache']
     environment:
+      STRAPCN_BUILD_CHANNEL: ${STRAPCN_BUILD_CHANNEL:-release}
       BUNNY_PULL_ZONE_ID: ${BUNNY_PULL_ZONE_ID:-}
+      BUNNY_NIGHTLY_PULL_ZONE_ID: ${BUNNY_NIGHTLY_PULL_ZONE_ID:-}
     configs:
       - source: bunny_purge_script
         target: /usr/local/bin/purge-bunny-cache

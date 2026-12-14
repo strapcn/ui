@@ -218,9 +218,10 @@ try {
   await test('Collapsible is the single guide and retains the Bootstrap example', async () => {
     await page.goto(origin + '/components/collapsible/');
     assert.equal(await page.locator('a[href="/components/collapse/"]').count(), 0);
-    assert.match(
-      readFileSync(path.join(dist, '_redirects'), 'utf8'),
-      /^\/components\/collapse\/ \/components\/collapsible\/ 301$/m
+    assert.ok(
+      readFileSync('docker/nginx.conf', 'utf8').includes(
+        'rewrite ^/components/collapse/?$ /components/collapsible/ permanent;'
+      )
     );
     const frame = page.frameLocator('iframe[src$="/collapsible/packing-note.html"]');
     const button = frame.getByRole('button', { name: 'Packing instructions' });

@@ -10,9 +10,30 @@ function check(ok, message) {
   if (!ok) failures.push(message);
 }
 
-const url = `https://cdn.jsdelivr.net/npm/strapcn@${catalog.version}/dist`;
+const url = catalog.nightly
+  ? catalog.siteUrl + '/cdn/' + catalog.version
+  : `https://cdn.jsdelivr.net/npm/strapcn@${catalog.version}/dist`;
 check(catalog.baseUrl === url, `Installation URL does not point to the built assets: ${catalog.baseUrl}`);
 const cdn = readFileSync(join(dist, 'guide/cdn/index.html'), 'utf8');
+const install = readFileSync(join(dist, 'guide/installation/index.html'), 'utf8');
+const home = readFileSync(join(dist, 'index.html'), 'utf8');
+const robots = readFileSync(join(dist, 'robots.txt'), 'utf8');
+if (process.env.STRAPCN_BUILD_CHANNEL)
+  check(catalog.nightly === (process.env.STRAPCN_BUILD_CHANNEL === 'nightly'), 'Unexpected build channel');
+check(catalog.bundle === '/downloads/strapcn-' + catalog.version + '.zip', 'Unexpected bundle name');
+check(install.includes(catalog.bundle) && cdn.includes(catalog.bundle), 'Missing matching download link');
+if (catalog.nightly) {
+  check(/^nightly-[\da-f]{7,10}$/i.test(catalog.version), 'Invalid nightly version');
+  check(robots.includes('Disallow: /') && home.includes('noindex, nofollow'), 'Nightly must be noindex');
+  check(![home, cdn, install].some((page) => page.includes('strapcn@')), 'Nightly must not advertise npm pins');
+  check(
+    readFileSync(join(dist, 'llms.txt'), 'utf8').includes(catalog.siteUrl + catalog.bundle),
+    'Stale nightly reference'
+  );
+} else {
+  check(robots.includes('Allow: /') && home.includes('index, follow'), 'Release must remain indexable');
+  check(install.includes('strapcn@' + catalog.version), 'Missing npm install version');
+}
 for (const { stem } of Object.values(catalog.editions)) {
   for (const suffix of ['.min.css', '.min.js', '.rtl.min.css']) {
     const file = stem + suffix;

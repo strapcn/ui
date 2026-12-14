@@ -61,7 +61,7 @@ The docs publish `/llms.txt` and `/llms-full.txt` for machine-readable discovery
 
 Try [Forma](https://strapcn.com/preview/website/forma/) ([ZIP](https://strapcn.com/downloads/strapcn-website-forma.zip)) or [Pip & Play](https://strapcn.com/preview/website/pip-and-play/) ([ZIP](https://strapcn.com/downloads/strapcn-website-pip-and-play.zip)). Extract the ZIP and open `index.html`. Each website includes strapcn Lite, local fonts and sample content. Most forms prepare email drafts. Mira Sen, Relay, Oliva, Roam, Fern, Hearth, Pressroom and Common Room include optional Node.js and SQLite services for hiring enquiries, walkthroughs, table bookings, shop orders, garden visits, property appointments, class requests and library services. See the README in each download for setup. After building the docs, run `node scripts/preview-pressroom.mjs` to preview the class request service locally on port 4387.
 
-To add another website, put its files in a new `examples/website/<slug>/` directory and register its renderer and preview details in [templates.mjs](apps/docs/build/templates.mjs). Add a matching guide under `apps/docs/src/content/docs/guide/website/`. Run `bun run generate` and `node scripts/capture-website-previews.mjs` before building the docs. The template list drives the hosted pages, previews, ZIP files and navigation.
+To add another website, put its files in a new `examples/website/<slug>/` directory and register its renderer and preview details in [templates.mjs](apps/docs/build/templates.mjs). Add a matching guide under `apps/docs/src/content/docs/guide/website/`. Run `bun run build:nightly` and `node scripts/capture-website-previews.mjs` to refresh the gallery images. The template list drives the hosted pages, previews, ZIP files and navigation.
 
 ## Development
 
@@ -74,12 +74,13 @@ Edit a feature in `packages/catalog/components/` or `packages/catalog/blocks/`. 
 
 ```bash
 bun run build:assets   # CSS, JS, RTL, SRI and block assets
-bun run generate       # previews, docs pages, downloads and catalog data
-bun run build          # assets + generate + Astro build
+bun run build:nightly  # current docs, previews, assets and a temporary ZIP
+bun run build          # strict release build with immutable version checks
 bun run preview        # serve the built docs
 bun run format
 bun run format:check
-bun run verify         # format, build, integrity, links, catalog, size and browser checks
+bun run verify:nightly # full checks for development and pull requests
+bun run verify         # full checks for a release
 ```
 
 Install Chromium once with `bunx playwright install chromium` to run the edition browser checks. A local Chrome or Edge installation can also be selected with `STRAPCN_BROWSER_CHANNEL=chrome` or `msedge`.

@@ -1,4 +1,4 @@
-import { routeCdn } from './route-cdn.mjs';
+import { routeCdn, catalog } from './route-cdn.mjs';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -187,13 +187,13 @@ try {
   assert.equal(await page.locator('.home-contribute, .docs-footer section').count(), 0);
   const issue = new URL(await page.getByRole('link', { name: 'Report issue' }).getAttribute('href'));
   assert.equal(issue.origin + issue.pathname, site.repository + '/issues/new');
-  assert.ok(issue.searchParams.get('body').includes(site.url + '/guide/introduction/'));
+  assert.ok(issue.searchParams.get('body').includes(catalog.siteUrl + '/guide/introduction/'));
   assert.equal(
     await footer.getByRole('link', { name: 'Open a pull request' }).getAttribute('href'),
     site.repository + '/compare'
   );
   const [bundle] = await Promise.all([page.waitForEvent('download'), download.click()]);
-  assert.match(bundle.suggestedFilename(), /^strapcn-\d+\.\d+\.\d+\.zip$/);
+  assert.equal(bundle.suggestedFilename(), 'strapcn-' + catalog.version + '.zip');
   assert.equal(await bundle.failure(), null);
   await footer.getByRole('link', { name: 'Back to top' }).press('Enter');
   await page.waitForFunction(() => document.querySelector('.main-frame').scrollTop === 0);

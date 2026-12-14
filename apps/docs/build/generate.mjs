@@ -1,8 +1,9 @@
-import { readdir, readFile, rm } from 'node:fs/promises';
+import { cp, readdir, readFile, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readCatalog } from '../../../packages/catalog/catalog.mjs';
-import { materializeReleases } from './releases.mjs';
+import { materializeNightly, materializeReleases } from './releases.mjs';
+import { buildChannel, publicAssets } from './channel.mjs';
 import { changelogPage, parseChangelog } from './changelog.mjs';
 import { fullDownload } from './download.mjs';
 import { buildAdmin } from './admin.mjs';
@@ -19,7 +20,16 @@ import { site } from '../src/site.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const docsDir = path.resolve(here, '..');
 const rootDir = path.resolve(docsDir, '../..');
-const publicDir = path.join(docsDir, 'public');
+const { version } = JSON.parse(await readFile(path.join(rootDir, 'packages/strapcn/package.json'), 'utf8'));
+const build = buildChannel(version, site.url);
+const dev = process.argv.includes('--dev');
+const publicDir = path.join(docsDir, build.nightly ? '.cache/nightly' : 'public');
+if (build.nightly) {
+  // Never overwrite tracked release metadata or copy old ZIPs into a nightly image.
+  if (!dev) await prune(publicDir, new Set());
+  for (const name of publicAssets)
+    await cp(path.join(docsDir, 'public', name), path.join(publicDir, name), { recursive: true });
+}
 const contentDir = path.join(docsDir, 'src/content/docs');
 const changelog = parseChangelog(await readFile(path.join(rootDir, 'CHANGELOG.md'), 'utf8'));
 await writeChanged(path.join(contentDir, 'resources/changelog.md'), changelogPage(changelog));
@@ -27,13 +37,11 @@ const dataDir = path.join(docsDir, 'src/data');
 const distDir = path.join(rootDir, 'packages/strapcn/dist');
 const json = async (f) => JSON.parse(await readFile(f, 'utf8'));
 const format = (o) => JSON.stringify(o, null, 2) + '\n';
-const { version } = await json(path.join(rootDir, 'packages/strapcn/package.json'));
 const coverage = await json(path.join(distDir, 'editions.json'));
 if (coverage.version !== version) throw new Error('Rebuild assets before generating the catalog.');
 const integrity = await json(path.join(distDir, 'integrity.json'));
 const readAsset = async (file) => (await readFile(path.join(distDir, file), 'utf8')).trimEnd();
 const { items: copyableBlocks, css: copyCss, scripts: copyScripts } = coverage.marketingCopy;
-const baseUrl = `https://cdn.jsdelivr.net/npm/strapcn@${version}/dist`;
 const demoDir = path.join(here, 'demos');
 const demoScripts = Object.fromEntries(
   await Promise.all(
@@ -43,16 +51,14 @@ const demoScripts = Object.fromEntries(
   )
 );
 const options = {
-  version,
+  ...build,
   coverage,
   rootDir,
   publicDir,
   distDir,
-  baseUrl,
   integrity,
   demoScripts,
   siteName: site.name,
-  siteUrl: site.url,
   siteDescription: site.description
 };
 const items = await docsItems(readCatalog());
@@ -91,9 +97,8 @@ for (const item of items) {
   await output(path.join(dataDir, 'items', item.id + '.json'), format(item.examples));
 }
 const index = {
-  version,
-  baseUrl,
-  bundle: '/downloads/strapcn-' + version + '.zip',
+  ...build,
+  bundle: '/downloads/strapcn-' + build.version + '.zip',
   integrity,
   editions: coverage.editions
 };
@@ -123,24 +128,20 @@ await output(
 );
 await output(
   path.join(publicDir, 'robots.txt'),
-  'User-agent: *\nAllow: /\n\nSitemap: ' + site.url + '/sitemap-index.xml\n'
+  build.nightly
+    ? 'User-agent: *\nDisallow: /\n'
+    : 'User-agent: *\nAllow: /\n\nSitemap: ' + site.url + '/sitemap-index.xml\n'
 );
 await writeLlms(items, options);
-await buildAdmin(options);
+await buildAdmin({ ...options, dataDir });
 await buildWebsite(options);
-const dev = process.argv.includes('--dev');
-await materializeReleases({
-  ...options,
-  dev,
-  repository: site.repository,
-  buildZip: () => fullDownload(items, options)
-});
+const buildZip = () => fullDownload(items, options);
+if (build.nightly) await materializeNightly({ ...options, buildZip });
+else await materializeReleases({ ...options, dev, repository: site.repository, buildZip });
 for (const file of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
   await output(
     path.join(publicDir, 'downloads', file === 'LICENSE' ? 'LICENSE.txt' : file),
     await readFile(path.join(rootDir, file), 'utf8')
   );
 }
-console.log(
-  'Generated ' + index.components.length + ' components and ' + index.blocks.length + ' blocks for ' + version + '.'
-);
+console.log(`Generated ${index.components.length} components and ${index.blocks.length} blocks for ${build.version}.`);

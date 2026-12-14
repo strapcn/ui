@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
-const catalog = JSON.parse(readFileSync('apps/docs/src/data/catalog.json'));
-export const cdn = 'https://cdn.jsdelivr.net/npm/strapcn@' + catalog.version + '/dist/';
+export const catalog = JSON.parse(readFileSync('apps/docs/src/data/catalog.json'));
+export const cdn = catalog.baseUrl + '/';
 
-// Resolve only the exact pinned release against its local build in offline browser tests.
+// Resolve the exact public URL against the local build in offline browser tests.
 // Chromium still checks the same SRI values and CORS policy as on the public CDN.
 export function routeCdn(page) {
   return page.route(cdn + '**', (route) => {

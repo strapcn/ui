@@ -103,7 +103,7 @@ test('the release recorder and the standalone command produce identical GitHub n
     execFileSync(process.execPath, ['scripts/' + script + '.mjs', ...args], {
       cwd: root,
       stdio: 'pipe',
-      env: { ...process.env, STRAPCN_RELEASE_STORE: '' }
+      env: { ...process.env, STRAPCN_RELEASE_STORE: '', STRAPCN_BUILD_CHANNEL: 'release' }
     });
   const docs = 'apps/docs/src/content/docs/resources/changelog.md';
   const notes = '.cache/release/strapcn-0.10.0.md';

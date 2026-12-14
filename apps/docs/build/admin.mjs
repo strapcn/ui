@@ -36,7 +36,7 @@ async function iconSet() {
   return Object.fromEntries(entries);
 }
 
-export async function buildAdmin({ rootDir, publicDir, distDir, baseUrl, integrity }) {
+export async function buildAdmin({ rootDir, publicDir, dataDir, distDir, baseUrl, integrity }) {
   const source = path.join(rootDir, 'examples/admin', defaultAdmin.slug);
   const target = path.join(publicDir, 'admin', defaultAdmin.slug);
   const zip = new JSZip();
@@ -50,7 +50,7 @@ export async function buildAdmin({ rootDir, publicDir, distDir, baseUrl, integri
     }
   }
   const icons = await iconSet();
-  await writeChanged(path.join(publicDir, '../src/data/admin-icons.json'), JSON.stringify(icons));
+  await writeChanged(path.join(dataDir, 'admin-icons.json'), JSON.stringify(icons));
   // Astro renders the same templates with directory URLs. Files in the ZIP are siblings.
   for (const route of defaultAdmin.routes) {
     const html = templateAssets(renderSite(route, { icons }), { baseUrl, integrity, localWithoutJs: true }, true);

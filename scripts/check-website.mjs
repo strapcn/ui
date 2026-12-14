@@ -1,4 +1,4 @@
-import { routeCdn, cdn } from './route-cdn.mjs';
+import { routeCdn, cdn, catalog } from './route-cdn.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { once } from 'node:events';
@@ -9,7 +9,6 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import { websites } from '../apps/docs/build/templates.mjs';
-import pkg from '../packages/strapcn/package.json' with { type: 'json' };
 
 const require = createRequire(new URL('../apps/docs/package.json', import.meta.url));
 const JSZip = require('jszip');
@@ -51,7 +50,7 @@ async function checkWebsite({ routes, slug, name, source, fonts, blogIndex, arch
     bundle.map((name) => 'assets/' + name)
   );
   for (const name of bundle) {
-    const lite = await readFile(path.join(dist, 'cdn', pkg.version, name));
+    const lite = await readFile(path.join(dist, 'cdn', catalog.version, name));
     assert.ok(files.get('assets/' + name).equals(lite), name + ' matches the published Lite build');
   }
   for (const file of ['LICENSE', 'THIRD_PARTY_NOTICES.md', 'assets/inter-LICENSE.txt', 'assets/remixicon-LICENSE.txt'])
@@ -103,7 +102,8 @@ async function checkWebsite({ routes, slug, name, source, fonts, blogIndex, arch
       const url = new URL(r.request().url());
       if (url.origin !== origin) return r.abort();
       const file = url.pathname.slice(1) + (url.pathname.endsWith('/') ? 'index.html' : '');
-      if (!url.pathname.startsWith(source)) return r.fulfill({ status: 404 });
+      if (!url.pathname.startsWith(source) && !url.pathname.startsWith('/cdn/' + catalog.version + '/'))
+        return r.fulfill({ status: 404 });
       return r.fulfill({ path: path.join(dist, file) });
     });
     await routeCdn(page);
@@ -150,7 +150,8 @@ async function checkWebsite({ routes, slug, name, source, fonts, blogIndex, arch
         const assets = await loc('link[rel="stylesheet"][href*="strapcn."], script[src*="strapcn."]').evaluateAll(
           (nodes) => nodes.map((node) => node.href || node.src)
         );
-        for (const asset of assets) assert.ok(asset.startsWith(hosted ? cdn : 'file:'), asset);
+        const hostedAssets = new URL(catalog.previewUrl + '/', origin).href;
+        for (const asset of assets) assert.ok(asset.startsWith(hosted ? hostedAssets : 'file:'), asset);
         assert.deepEqual(
           assets.map((asset) => new URL(asset).pathname.split('/').pop()),
           bundle,

@@ -1,11 +1,20 @@
 import { spawn } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
 import { watch, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { publicAssets } from '../apps/docs/build/channel.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const docs = path.join(root, 'apps/docs');
 const args = process.argv.slice(2);
+// Serve the working tree even when the package version is already published.
+process.env.STRAPCN_BUILD_CHANNEL = 'nightly';
+process.env.STRAPCN_BUILD_ID ||= randomBytes(5).toString('hex');
+const port =
+  args.find((arg) => arg.startsWith('--port='))?.slice(7) ??
+  (args.includes('--port') ? args[args.indexOf('--port') + 1] : '4321');
+process.env.STRAPCN_NIGHTLY_URL ??= 'http://127.0.0.1:' + port;
 const watchers = [];
 let astro,
   building,
@@ -102,6 +111,7 @@ const sources = [
   ['packages/strapcn/build', true],
   ['packages/strapcn', false],
   ['apps/docs/build', true],
+  ['apps/docs/public', true],
   ['examples/admin', true],
   ['examples/website', true],
   ['.', false]
@@ -111,6 +121,10 @@ for (const [base, recursive] of sources) {
     watch(path.join(root, base), { recursive }, (event, name) => {
       if (!name) return;
       const rel = String(name).split(path.sep).join('/');
+      if (base === 'apps/docs/public') {
+        if (publicAssets.includes(rel.split('/')[0])) changed(false);
+        return;
+      }
       if (!recursive && !['catalog.mjs', 'build.mjs', 'package.json', 'CHANGELOG.md'].includes(rel)) return;
       const featureFolder = /^packages\/catalog\/(components|blocks)$/.test(base) && /^[\w-]+$/.test(rel);
       if (!/\.(?:js|mjs|scss|css|mdx?|json|html|webp)$/.test(rel) && !(event === 'rename' && featureFolder)) return;

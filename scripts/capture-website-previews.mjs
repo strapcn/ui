@@ -1,4 +1,5 @@
-// Run after bun run generate to refresh the guide and homepage screenshots.
+// Run after bun run build:nightly to refresh the guide and homepage screenshots.
+import catalog from '../apps/docs/src/data/catalog.json' with { type: 'json' };
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -18,7 +19,8 @@ try {
         contentType: 'text/html',
         body: website.renderSite(url.pathname.slice(website.source.length, -1), { base: website.source })
       });
-    return route.fulfill({ path: fileURLToPath(new URL('public' + url.pathname, docs)) });
+    const folder = catalog.nightly ? '.cache/nightly' : 'public';
+    return route.fulfill({ path: fileURLToPath(new URL(folder + url.pathname, docs)) });
   });
   for (const { slug, source, phonePage } of websites) {
     // Keep the restaurant's opening-hours indicator stable in the gallery.

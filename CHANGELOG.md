@@ -9,6 +9,7 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 ### Added
 
 - The Drawer guide shows four nested panels with focus return. Carousel adds a vertical example, and Chart shows four annotated tooltip layouts.
+- Nightly previews provide the latest examples, matching install links and a downloadable ZIP after each push to main.
 
 ### Changed
 

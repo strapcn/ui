@@ -60,7 +60,7 @@ const title = pageTitle('Component showcase');
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css" rel="stylesheet" />
-    <link rel="stylesheet" href={catalog.baseUrl + '/' + stem + '.min.css'} integrity={catalog.integrity[stem + '.min.css']} crossorigin="anonymous" />
+    <link rel="stylesheet" href={catalog.previewUrl + '/' + stem + '.min.css'} integrity={catalog.integrity[stem + '.min.css']} crossorigin="anonymous" />
     <link rel="stylesheet" href="/previews/preview.css" />
     <link rel="stylesheet" href="/showcase/showcase.css" />
   </head>
@@ -87,7 +87,7 @@ const title = pageTitle('Component showcase');
       </section>
     </div>
 
-    <script is:inline defer src={catalog.baseUrl + '/' + stem + '.min.js'} integrity={catalog.integrity[stem + '.min.js']} crossorigin="anonymous"></script>
+    <script is:inline defer src={catalog.previewUrl + '/' + stem + '.min.js'} integrity={catalog.integrity[stem + '.min.js']} crossorigin="anonymous"></script>
     <script is:inline src="/showcase/showcase.js"></script>
   </body>
 </html>

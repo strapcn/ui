@@ -6,6 +6,7 @@ import { validateHistory } from '../apps/docs/build/releases.mjs';
 import { parseChangelog, releaseNotes } from '../apps/docs/build/changelog.mjs';
 import { writeChanged } from '../apps/docs/build/files.mjs';
 
+if (process.env.STRAPCN_BUILD_CHANNEL === 'nightly') throw new Error('A nightly build cannot record a release.');
 const root = fileURLToPath(new URL('../', import.meta.url));
 const { version } = JSON.parse(await readFile(path.join(root, 'packages/strapcn/package.json')));
 const name = 'strapcn-' + version + '.zip';

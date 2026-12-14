@@ -81,6 +81,25 @@ async function restore({ version, sha256 }, { rootDir, publicDir, store, reposit
   await writeChanged(archivePath, bytes);
 }
 
+async function writeBundle({ version, publicDir, distDir }, bytes) {
+  const entries = [];
+  for (const e of await readdir(distDir, { recursive: true, withFileTypes: true })) {
+    if (e.isFile()) {
+      const file = path.join(e.parentPath, e.name);
+      entries.push([path.relative(distDir, file), await readFile(file)]);
+    }
+  }
+  await writeChanged(path.join(publicDir, 'downloads', filename(version)), bytes);
+  await mirror(path.join(publicDir, 'cdn', version), entries);
+}
+
+// Nightly never restores or replaces published archives. A release commit can
+// arrive on main before its GitHub download is available.
+export async function materializeNightly(options) {
+  if (!/^nightly-[0-9a-f]{7,10}$/i.test(options.version)) throw new Error('Invalid nightly build ID.');
+  await writeBundle(options, await options.buildZip());
+}
+
 export async function materializeReleases({
   version,
   rootDir,
@@ -99,18 +118,10 @@ export async function materializeReleases({
     for (const release of history.filter((r) => r.version !== version))
       await restore(release, { rootDir, publicDir, store, repository, siteUrl });
   }
-  const entries = [];
-  for (const e of await readdir(distDir, { recursive: true, withFileTypes: true })) {
-    if (e.isFile()) {
-      const file = path.join(e.parentPath, e.name);
-      entries.push([path.relative(distDir, file), await readFile(file)]);
-    }
-  }
   const active = history.find((r) => r.version === version);
   // A recorded version is immutable. Production generation must agree byte-for-byte.
   const bytes = await buildZip();
   if (active && digest(bytes) !== active.sha256)
     throw new Error('Release ' + version + ' has changed. Bump the package version.');
-  await writeChanged(path.join(publicDir, 'downloads', filename(version)), bytes);
-  await mirror(path.join(publicDir, 'cdn', version), entries);
+  await writeBundle({ version, publicDir, distDir }, bytes);
 }

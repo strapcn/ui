@@ -38,6 +38,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "bun run build:assets && bun run generate && bun run --cwd apps/docs build",
+    "build:nightly": "STRAPCN_BUILD_CHANNEL=nightly bun run build",
     "build:assets": "bun run --cwd packages/strapcn build",
     "generate": "bun apps/docs/build/generate.mjs",
     "preview": "bun run --cwd apps/docs preview",
@@ -54,9 +55,9 @@
     "verify:website": "node scripts/check-website.mjs",
     "verify:theme-designer": "node scripts/check-theme-designer.mjs",
     "verify": "bun run verify:source && bun run release:pack && bun run build && bun run verify:site",
+    "verify:nightly": "STRAPCN_BUILD_CHANNEL=nightly bun run verify",
     "verify:source": "bun run format:check && bun run verify:brand && bun run verify:changelog && bun run verify:release",
     "verify:site": "bun run verify:integrity && bun run verify:links && bun run verify:showcase && bun run verify:docs-meta && bun run verify:component-guides && bun run verify:mobile-header && bun run verify:admin && bun run verify:website && bun run verify:theme-designer && bun run verify:editions && bun run verify:catalog && bun run verify:history && bun run verify:edition-browser && bun run verify:parity-overlays && bun run verify:collapsible && bun run verify:launch-parity && bun run verify:component-parity",
-    "deploy:docs": "bun run build && npx wrangler pages deploy apps/docs/dist --project-name strapcn",
     "verify:editions": "bun scripts/check-editions.mjs",
     "verify:edition-browser": "node scripts/check-edition-browser.mjs",
     "verify:component-parity": "node scripts/check-component-parity.mjs",

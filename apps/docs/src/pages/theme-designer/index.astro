@@ -2,6 +2,7 @@
 import ThemeProvider from '@astrojs/starlight/components/ThemeProvider.astro';
 import ThemeDesigner from '../../components/theme-designer/ThemeDesigner.astro';
 import { pageTitle, site } from '../../site.mjs';
+import catalog from '../../data/catalog.json';
 import '../../styles/docs-tokens.css';
 
 const name = 'Theme designer';
@@ -9,7 +10,6 @@ const title = pageTitle(name);
 const description = 'Shuffle a Bootstrap 6 theme, edit its global and component CSS variables, and export it for Bootstrap or strapcn.';
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
 const image = new URL(site.ogImage, canonical);
-const isPreview = process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH !== 'main';
 ---
 
 <!doctype html>
@@ -21,7 +21,7 @@ const isPreview = process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH !=
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
-    {isPreview && <meta name="robots" content="noindex, nofollow" />}
+    {catalog.nightly && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" />

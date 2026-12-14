@@ -6,7 +6,7 @@ description: Install strapcn with jsDelivr, npm or a self-hosted bundle.
 import catalog from '../../../data/catalog.json';
 import EditionInstall from '../../../components/catalog/EditionInstall.astro';
 
-strapcn ships as plain CSS and JavaScript. The links below load an exact npm release from jsDelivr. You can paste them into an HTML page without a build step.
+strapcn ships as plain CSS and JavaScript. {catalog.nightly ? 'These links preview the current nightly build and change on the next deployment. Download the ZIP to keep a copy.' : 'The links below load an exact npm release from jsDelivr.'} You can paste them into an HTML page without a build step.
 
 ## Choose an edition
 
@@ -20,7 +20,9 @@ strapcn includes its configured Bootstrap 6 foundation. Do not add a second Boot
 
 ## Install with npm
 
-Run <code>npm install --save-exact strapcn@{catalog.version}</code> to install this release locally. Copy one CSS and JavaScript pair from `node_modules/strapcn/dist/` into your public assets. For the full edition, use `strapcn.min.css` and `strapcn.min.js`. The script runs in the browser and exposes `window.strapcn`.
+{catalog.nightly ? <p>Nightly builds are available as a <a href={catalog.bundle}>ZIP</a>. For npm, follow the <a href="https://strapcn.com/guide/installation/#install-with-npm">published release guide</a>.</p> : <p>Run <code>npm install --save-exact strapcn@{catalog.version}</code> to install this release locally. Copy one CSS and JavaScript pair from <code>node_modules/strapcn/dist/</code> into your public assets.</p>}
+
+For the full edition, use `strapcn.min.css` and `strapcn.min.js`. The script runs in the browser and exposes `window.strapcn`.
 
 ## Copy an example
 
@@ -50,7 +52,7 @@ LICENSE
 THIRD_PARTY_NOTICES.md
 ```
 
-In each component and block folder, open an HTML file in `pages/` or copy a fragment from `examples/`. Pages and templates served over HTTP or HTTPS load strapcn from jsDelivr. When you open a file directly, the page uses the matching assets in the ZIP. Extract the whole archive to keep relative paths intact.
+In each component and block folder, open an HTML file in `pages/` or copy a fragment from `examples/`. Pages and templates served over HTTP or HTTPS load strapcn from the CDN. When you open a file directly, the page uses the matching assets in the ZIP. Extract the whole archive to keep relative paths intact.
 
 ## Admin template
 
@@ -70,7 +72,7 @@ The installation guide uses an exact version and a `sha384` integrity hash. Copy
 
 ## Versioning
 
-Use an exact version in production. Do not use `@latest`:
+{catalog.nightly ? 'This address is temporary. Use a published release in production.' : 'Use an exact version in production. Avoid @latest.'}
 
 <code>{catalog.baseUrl}/</code>
 

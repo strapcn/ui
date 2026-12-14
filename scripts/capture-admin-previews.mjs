@@ -1,4 +1,5 @@
-// After bun run generate, run node scripts/capture-admin-previews.mjs to refresh the guides and homepage.
+// After bun run build:nightly, run node scripts/capture-admin-previews.mjs to refresh the guides and homepage.
+import build from '../apps/docs/src/data/catalog.json' with { type: 'json' };
 import { mkdir, readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,8 @@ import { themeCss } from '../apps/docs/src/components/theme-designer/stylesheet.
 const docs = new URL('../apps/docs/', import.meta.url);
 const sharp = createRequire(new URL('package.json', docs))('sharp');
 const assets = new URL('src/assets/admin-hero/', docs);
-const catalog = JSON.parse(await readFile(new URL('public/theme-designer/tokens.json', docs), 'utf8'));
+const folder = build.nightly ? '.cache/nightly' : 'public';
+const catalog = JSON.parse(await readFile(new URL(folder + '/theme-designer/tokens.json', docs), 'utf8'));
 catalog.index = new Map(catalog.tokens.map((token) => [token.name, token]));
 await mkdir(assets, { recursive: true });
 
@@ -28,7 +30,7 @@ try {
     if (url.origin !== 'http://localhost' || !url.pathname.startsWith('/admin/default/')) return route.abort();
     if (url.pathname === '/admin/default/')
       return route.fulfill({ contentType: 'text/html', body: renderSite('', { icons }) });
-    const file = new URL('public' + url.pathname, docs);
+    const file = new URL(folder + url.pathname, docs);
     return route.fulfill({ path: fileURLToPath(file) });
   });
   await page.goto('http://localhost/admin/default/');

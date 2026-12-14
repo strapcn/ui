@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 const sharp = createRequire(new URL('../apps/docs/package.json', import.meta.url))('sharp');
 const read = (file) => readFileSync(file, 'utf8');
 const examples = JSON.parse(read('apps/docs/src/data/items/components/collapsible.json'));
-const { editions, version } = JSON.parse(read('packages/strapcn/dist/editions.json'));
+const { editions, version } = JSON.parse(read('apps/docs/src/data/catalog.json'));
 const origin = 'http://localhost';
 const browser = await chromium.launch(
   process.env.STRAPCN_BROWSER_CHANNEL ? { channel: process.env.STRAPCN_BROWSER_CHANNEL } : {}
@@ -54,7 +54,7 @@ page.on('pageerror', (error) => errors.push(error));
 await page.route('**/*', (route) => {
   const url = new URL(route.request().url());
   if (url.origin !== origin) return route.abort();
-  return route.fulfill({ path: 'apps/docs/public' + url.pathname });
+  return route.fulfill({ path: 'apps/docs/dist' + url.pathname });
 });
 await routeCdn(page);
 

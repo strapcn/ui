@@ -1,7 +1,10 @@
 import { templates } from './templates.mjs';
 import { writeChanged as writeFile } from './files.mjs';
 import path from 'node:path';
-export async function writeLlms(items, { siteUrl, siteDescription, siteName, publicDir, version, baseUrl, coverage }) {
+export async function writeLlms(
+  items,
+  { siteUrl, siteDescription, siteName, publicDir, version, baseUrl, coverage, nightly }
+) {
   const site = siteUrl;
   const components = items.filter((item) => item.type === 'component');
   const blocks = items.filter((item) => item.type === 'block');
@@ -47,8 +50,9 @@ export async function writeLlms(items, { siteUrl, siteDescription, siteName, pub
   const full = [
     `# ${siteName} full reference`,
     '',
-    `Install with npm install --save-exact strapcn@${version}`,
-    `jsDelivr: ${baseUrl}/`,
+    ...(nightly
+      ? [`Nightly download: ${site}/downloads/strapcn-${version}.zip`, `Nightly assets: ${baseUrl}/`]
+      : [`Install with npm install --save-exact strapcn@${version}`, `jsDelivr: ${baseUrl}/`]),
     '',
     ...items.flatMap((item) => [
       `# ${item.title}`,

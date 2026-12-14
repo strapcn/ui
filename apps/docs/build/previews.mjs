@@ -52,7 +52,7 @@ function indent(value, spaces) {
     .join('\n');
 }
 
-export function previewHtml(item, example, { baseUrl, integrity, coverage, demoScripts }) {
+export function previewHtml(item, example, { previewUrl: baseUrl, integrity, coverage, demoScripts }) {
   const isBlock = item.type === 'block';
   const fixed = Boolean(example.previewHeight ?? example.preview?.height);
   const centered = !isBlock && (example.previewAlign === 'center' || example.preview?.align === 'center');

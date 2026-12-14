@@ -7,8 +7,8 @@ const JSZip = createRequire(new URL('../apps/docs/package.json', import.meta.url
 const read = (file) => readFileSync('packages/strapcn/dist/' + file);
 const coverage = JSON.parse(read('editions.json'));
 const integrity = JSON.parse(read('integrity.json'));
-const zip = await JSZip.loadAsync(readFileSync('apps/docs/public/downloads/strapcn-' + coverage.version + '.zip'));
 const catalog = JSON.parse(readFileSync('apps/docs/src/data/catalog.json', 'utf8'));
+const zip = await JSZip.loadAsync(readFileSync('apps/docs/dist' + catalog.bundle));
 const marketing = JSON.parse(readFileSync('apps/docs/src/data/marketing.json', 'utf8'));
 const { items: copyableBlocks, css: copyCss, scripts: copyScripts } = coverage.marketingCopy;
 // Lite includes the shared modal keyboard-focus behavior in Dialog and Drawer.
@@ -23,7 +23,7 @@ for (const name of ['lite', 'components', 'full']) {
     assert.ok(integrity[file], file);
     assert.deepEqual(await zip.file('dist/' + file).async('nodebuffer'), read(file), file + ' ZIP mismatch');
     assert.deepEqual(
-      readFileSync('apps/docs/public/cdn/' + coverage.version + '/' + file),
+      readFileSync('apps/docs/dist/cdn/' + catalog.version + '/' + file),
       read(file),
       file + ' mirror mismatch'
     );
@@ -56,7 +56,7 @@ assert.deepEqual(
 for (const file of new Set([copyCss, ...Object.values(copyScripts)])) {
   assert.ok(integrity[file], file);
   assert.deepEqual(await zip.file('dist/' + file).async('nodebuffer'), read(file), file + ' ZIP mismatch');
-  assert.deepEqual(readFileSync('apps/docs/public/cdn/' + coverage.version + '/' + file), read(file));
+  assert.deepEqual(readFileSync('apps/docs/dist/cdn/' + catalog.version + '/' + file), read(file));
 }
 for (const block of copyableBlocks) {
   assert.ok(!coverage.editions.lite.items.includes(block), block + ' should be opt-in for Lite');
@@ -97,12 +97,15 @@ for (const [kind, entries] of Object.entries({ components: catalog.components, b
       const edition = coverage.examples[kind + '/' + item.name + '/' + example.id];
       assert.equal(example.edition, edition);
       const { stem } = coverage.editions[edition];
-      const html = readFileSync('apps/docs/public' + example.preview, 'utf8');
+      const html = readFileSync('apps/docs/dist' + example.preview, 'utf8');
       const page = await zip.file(kind + '/' + item.name + '/pages/' + example.id + '.html').async('string');
       for (const type of ['css', 'js']) {
         const file = stem + '.min.' + type;
-        const url = 'https://cdn.jsdelivr.net/npm/strapcn@' + coverage.version + '/dist/' + file;
-        for (const document of [html, page]) {
+        for (const [document, base] of [
+          [html, catalog.previewUrl],
+          [page, catalog.baseUrl]
+        ]) {
+          const url = base + '/' + file;
           assert.ok(document.includes(url), example.preview + ' must load ' + url);
           assert.ok(document.includes(integrity[file]), example.preview + ' integrity for ' + file);
         }

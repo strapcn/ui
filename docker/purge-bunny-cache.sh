@@ -1,9 +1,26 @@
 #!/bin/sh
 set -eu
 
+case "${STRAPCN_BUILD_CHANNEL:-release}" in
+  release) warm=yes ;;
+  nightly)
+    # Never inherit the production target when the nightly zone is missing.
+    if [ -z "${BUNNY_NIGHTLY_PULL_ZONE_ID:-}" ] || [ "$BUNNY_NIGHTLY_PULL_ZONE_ID" = "${BUNNY_PULL_ZONE_ID:-}" ]; then
+      printf '%s\n' 'Set BUNNY_NIGHTLY_PULL_ZONE_ID to a dedicated nightly pull zone.' >&2
+      exit 2
+    fi
+    BUNNY_PULL_ZONE_ID=$BUNNY_NIGHTLY_PULL_ZONE_ID
+    warm=no
+    ;;
+  *)
+    printf '%s\n' 'STRAPCN_BUILD_CHANNEL must be release or nightly.' >&2
+    exit 2
+    ;;
+esac
+
 case "${BUNNY_PULL_ZONE_ID:-}" in
-  ''|*[!0-9]*)
-    printf '%s\n' 'Set BUNNY_PULL_ZONE_ID to the numeric Bunny pull zone ID.' >&2
+  ''|0*|*[!0-9]*)
+    printf '%s\n' 'Set a numeric Bunny pull zone ID for the selected build channel.' >&2
     exit 2
     ;;
 esac
@@ -39,6 +56,11 @@ case "$status" in
   2??) printf 'Bunny accepted the cache purge for pull zone %s (HTTP %s).\n' "$BUNNY_PULL_ZONE_ID" "$status" ;;
   *) printf 'Bunny cache purge returned HTTP %s.\n' "$status" >&2; exit 1 ;;
 esac
+
+if [ "$warm" = no ]; then
+  printf '%s\n' 'Nightly purge complete. Skipping cache warmup.'
+  exit 0
+fi
 
 # Read the new build's URLs directly from Nginx so the CDN cannot provide an old list.
 manifest=$(curl --fail --silent --show-error --connect-timeout 5 --max-time 15 \
