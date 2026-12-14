@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { ArrowRight, Blocks, BookOpen, Box, ChevronDown, LayoutTemplate, Palette } from 'lucide-static';
 import StarLink from './StarLink.astro';
+import VersionLinks from './VersionLinks.astro';
 import admin from '../../assets/admin-hero/graphite-light.webp';
 import darkAdmin from '../../assets/admin-hero/graphite-dark.webp';
 import { featuredTemplates } from '../../../build/templates.mjs';
@@ -57,6 +58,9 @@ const sections = [
 </nav>
 
 {mobile && (
+  <nav class="docs-mobile-links" aria-label="Versions">
+    <VersionLinks />
+  </nav>
   <div class="docs-mobile-actions">
     <a class="docs-mobile-version" href="/resources/changelog/">{catalog.label} {catalog.badge}</a>
     <StarLink />

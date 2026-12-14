@@ -16,7 +16,6 @@
       "title": "Reference",
       "html": "examples/reference.html",
       "preview": {
-        "height": 600,
         "align": "center"
       }
     },

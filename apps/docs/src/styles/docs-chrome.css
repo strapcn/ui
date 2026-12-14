@@ -334,6 +334,12 @@ html[data-has-sidebar] header.header {
   width: 15rem;
 }
 
+.docs-version-links {
+  border-top: 1px solid var(--docs-border);
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+}
+
 .docs-release {
   display: flex;
   align-items: center;

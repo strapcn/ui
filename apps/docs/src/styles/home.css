@@ -138,6 +138,12 @@ main > .content-panel:has(.home-hero) > .sl-container {
   text-decoration: none;
 }
 
+.home-section-heading p a {
+  color: var(--docs-fg);
+  font-weight: 550;
+  text-underline-offset: 0.18em;
+}
+
 .home-section-heading code {
   font-size: 0.9em;
   color: var(--docs-fg);

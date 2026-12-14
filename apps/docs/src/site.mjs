@@ -8,6 +8,7 @@ const fallback = {
   name: 'strapcn',
   tagline: 'bootstrap with shadcn vibes',
   url: 'https://strapcn.com',
+  nightlyUrl: 'https://nightly.strapcn.com',
   description: 'shadcn-inspired components and blocks for Bootstrap 6.',
   author: 'Azad Shaikh',
   publisher: 'Azad Shaikh',

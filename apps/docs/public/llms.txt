@@ -28,6 +28,7 @@ License: MIT
 - Hearth website template — https://strapcn.com/guide/website/hearth/ (demo: https://strapcn.com/preview/website/hearth/, ZIP: https://strapcn.com/downloads/strapcn-website-hearth.zip)
 - Common Room website template — https://strapcn.com/guide/website/common/ (demo: https://strapcn.com/preview/website/common/, ZIP: https://strapcn.com/downloads/strapcn-website-common.zip)
 - CDN and self-hosting — https://strapcn.com/guide/cdn/
+- Nightly builds — https://strapcn.com/guide/nightly/
 - Theming — https://strapcn.com/guide/theming/
 - RTL — https://strapcn.com/guide/rtl/
 - Coming from shadcn/ui — https://strapcn.com/guide/coming-from-shadcn/

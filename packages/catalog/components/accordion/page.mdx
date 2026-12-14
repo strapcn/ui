@@ -12,19 +12,19 @@ Keep the question in summary and the answer in `.accordion-body`. Avoid placing 
 
 Use `.accordion-header` on each summary and `.accordion-body` for its content. The `name` attribute controls native exclusive groups; omit it for independently expandable items. Opening and closing animate in supporting browsers, with reduced-motion and no-JavaScript fallbacks.
 
-<Example name="accordion" id="reference" />
+<Example name="accordion" id="reference" minHeight={{ wide: 288, narrow: 376 }} />
 
 ## Basic
 
 Use a common `name` for mutually exclusive disclosures.
 
-<Example name="accordion" id="basic" />
+<Example name="accordion" id="basic" minHeight={{ wide: 288, narrow: 376 }} />
 
 ## Multiple
 
 Omit `name` when visitors may keep more than one section open.
 
-<Example name="accordion" id="multiple" />
+<Example name="accordion" id="multiple" minHeight={{ wide: 416, narrow: 464 }} />
 
 ## Disabled
 
@@ -32,25 +32,25 @@ Use `aria-disabled="true"` on a button that should remain discoverable by keyboa
 
 For browser-enforced disabling without JavaScript, use the native `disabled` attribute instead. A natively disabled button is skipped by Tab.
 
-<Example name="accordion" id="disabled" />
+<Example name="accordion" id="disabled" minHeight={{ wide: 288, narrow: 376 }} />
 
 ## Borders
 
 Add `.accordion-bordered` to frame the group and keep dividers between items.
 
-<Example name="accordion" id="borders" />
+<Example name="accordion" id="borders" minHeight={{ wide: 304, narrow: 432 }} />
 
 ## Card
 
 Put an accordion inside a card when the questions need an introduction.
 
-<Example name="accordion" id="card" />
+<Example name="accordion" id="card" minHeight={{ wide: 424, narrow: 608 }} />
 
 ## RTL
 
 The accordion uses logical alignment. Switch the language to compare directions; see the [RTL guide](/guide/rtl/) for setup.
 
-<Example name="accordion" id="rtl" />
+<Example name="accordion" id="rtl" minHeight={{ wide: 344, narrow: 432 }} />
 
 ## Accessibility
 

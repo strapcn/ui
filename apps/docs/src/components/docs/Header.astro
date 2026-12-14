@@ -6,6 +6,7 @@ import { BookOpen, ChevronDown, Cloud, History, Menu, X } from 'lucide-static';
 import catalog from '../../data/catalog.json';
 import PrimaryNav from './PrimaryNav.astro';
 import StarLink from './StarLink.astro';
+import VersionLinks from './VersionLinks.astro';
 
 const resources = [
   { label: 'Installation guide', href: '/guide/installation/', icon: BookOpen },
@@ -25,11 +26,12 @@ const resources = [
         <div class="docs-version-menu">
           <div class="docs-release">
             <strong>{catalog.label}</strong><span>{catalog.badge}</span>
-            <p>{catalog.nightly ? 'This preview updates with each push to main.' : 'v1.0 will be the first stable release.'}</p>
+            <p>{catalog.nightly ? 'Test the latest changes on main. Use a release in production.' : 'v1.0 will be the first stable release.'}</p>
           </div>
           {resources.map(({ label, href, icon }) => (
             <a href={href}><span aria-hidden="true" set:html={icon} />{label}</a>
           ))}
+          <div class="docs-version-links"><VersionLinks /></div>
         </div>
       </details>
       <PrimaryNav />

@@ -45,7 +45,9 @@ BUNNY_NIGHTLY_PULL_ZONE_ID=<numeric-nightly-zone-id>
 BUNNY_PURGE_API_KEY=<nightly-only-purge-key>
 ```
 
-Use the public hostname for `STRAPCN_NIGHTLY_URL`. It appears in copied install snippets, downloads and metadata. Leave `BUNNY_PULL_ZONE_ID` unset on nightly. Missing, malformed or conflicting zone IDs stop the purge job. The key is a runtime Compose secret available only to that job.
+Use the public hostname for `STRAPCN_NIGHTLY_URL`. It appears in copied install snippets, download links and issue reports. Nightly canonical URLs point to the same paths on `strapcn.com`. The release site's version menu uses `strapcn.site.nightlyUrl` in [package.json](../package.json) to link to the public preview.
+
+Leave `BUNNY_PULL_ZONE_ID` unset on nightly. Missing, malformed or conflicting zone IDs stop the purge job. The key is a runtime Compose secret available only to that job.
 
 Configure Bunny to respect the origin's cache policy and avoid browser cache overrides. Mutable pages revalidate on reload and allow five minutes of shared caching. Build-specific URLs can be cached long term. After Nginx becomes healthy, the job purges the nightly zone and exits. The next request fills the edge cache. Nightly emits no warmup list, sends no warmup requests and disables search indexing.
 

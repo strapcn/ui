@@ -50,7 +50,9 @@ const componentGroups = [
 const blockGroups = groupItems(catalog.blocks, 'blocks', blockCategories);
 
 export default defineConfig({
-  site: catalog.siteUrl ?? siteConfig.url,
+  // Canonicals, social metadata and the sitemap always describe the public site.
+  // Nightly downloads and issue reports use catalog.siteUrl separately.
+  site: siteConfig.url,
   publicDir: catalog.nightly ? './.cache/nightly' : './public',
   markdown: { shikiConfig: docsCode() },
   integrations: [
@@ -78,7 +80,6 @@ export default defineConfig({
       },
       favicon: '/favicon.svg',
       social: siteConfig.repository ? [{ icon: 'github', label: 'GitHub', href: siteConfig.repository }] : [],
-      editLink: siteConfig.repository ? { baseUrl: `${siteConfig.repository}/edit/main/apps/docs/` } : undefined,
       lastUpdated: true,
       pagination: true,
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
@@ -130,6 +131,7 @@ export default defineConfig({
             { label: 'Installation', slug: 'guide/installation' },
             { label: 'Templates', slug: 'guide/templates' },
             { label: 'CDN and self-hosting', slug: 'guide/cdn' },
+            { label: 'Nightly builds', slug: 'guide/nightly' },
             { label: 'Theming', slug: 'guide/theming' },
             { label: 'Theme designer', link: '/theme-designer/' },
             { label: 'RTL', slug: 'guide/rtl' },

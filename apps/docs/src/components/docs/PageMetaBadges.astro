@@ -20,7 +20,7 @@ const { badges } = Astro.props;
           {href ? <a {...attrs} href={href}>{label}</a> : <button {...attrs} type="button">{label}</button>}
           <span id={tooltipId} class="docs-page-meta-tooltip" role="tooltip" popover="manual">
             {description}
-            {href && <span class="docs-page-meta-touch-hint" aria-hidden="true">Tap again for bundle setup.</span>}
+            {href && <span class="docs-page-meta-touch-hint" aria-hidden="true">Tap again for installation instructions.</span>}
           </span>
         </>
       );

@@ -1,7 +1,6 @@
 ---
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import EditLink from 'virtual:starlight/components/EditLink';
 import LastUpdated from 'virtual:starlight/components/LastUpdated';
 import { CircleDot } from 'lucide-static';
 import { editionNames } from '../../../../../packages/catalog/catalog.mjs';
@@ -16,18 +15,8 @@ const item =
   section === 'components' || section === 'blocks'
     ? catalog[section].find(({ name }) => name === slug)
     : undefined;
-const exampleEditions = item?.examples.map(({ edition }) => edition);
-const pageEdition = editionNames.findLast((edition) => exampleEditions?.includes(edition)) ?? item?.edition;
 type BadgeCopy = { label: string; description: string };
 
-const editionBadges: Record<string, BadgeCopy> = {
-  full: { label: 'Full', description: 'Includes all examples on this page and the complete strapcn library.' },
-  components: {
-    label: 'Components',
-    description: 'Includes all examples on this page, with Bootstrap, shadcn-style components and marketing blocks.'
-  },
-  lite: { label: 'Lite', description: 'Includes all examples on this page in the bundle for websites and landing pages.' }
-};
 const sourceBadges = [
   { id: 'bootstrap', label: 'Bootstrap', description: 'This page documents a Bootstrap component, control or utility.' },
   { id: 'shadcn', label: 'shadcn', description: 'This component is strapcn’s counterpart to a shadcn/ui component.' }
@@ -39,17 +28,26 @@ const categoryBadges: Record<string, BadgeCopy> = {
   resources: { label: 'Resource', description: 'Find project information and contributor resources.' }
 };
 const categoryBadge = categoryBadges[section] ?? { label: 'Page', description: 'A page in the strapcn documentation.' };
-const badges = pageEdition
+// Individual examples can depend on additional components. Their requirements appear in View Code.
+const badges = item
   ? [
       ...editionNames
-        .slice(editionNames.indexOf(pageEdition))
+        .slice(editionNames.indexOf(item.edition))
         .reverse()
-        .map((id) => ({ id, ...editionBadges[id], href: `/guide/cdn/#${id}` })),
-      ...sourceBadges.filter(({ id }) => item?.sources?.includes(id))
+        .map((id) => {
+          const label = id[0].toUpperCase() + id.slice(1);
+          return {
+            id,
+            label,
+            description: `${item.title} is available in strapcn ${label}.`,
+            href: `/guide/cdn/#${id}`
+          };
+        }),
+      ...sourceBadges.filter(({ id }) => item.sources.includes(id))
     ]
   : [{ id: section, ...categoryBadge }];
 const repository = site.repository;
-const issueBody = encodeURIComponent(`Page: ${new URL(Astro.url.pathname, Astro.site ?? site.url).href}\n\n`);
+const issueBody = encodeURIComponent(`Page: ${new URL(Astro.url.pathname, catalog.siteUrl).href}\n\n`);
 
 let repoRoot = process.cwd();
 while (!existsSync(join(repoRoot, 'packages/catalog')) && dirname(repoRoot) !== repoRoot) {
@@ -80,7 +78,6 @@ if (repository && (section === 'components' || section === 'blocks') && slug) {
       <a href={`${repository}/issues/new?body=${issueBody}`} title="Report a problem with this page on GitHub">
         <span aria-hidden="true" set:html={CircleDot} />Report issue
       </a>
-      <EditLink />
       <a href={viewUrl} rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path

@@ -4,13 +4,16 @@ description: Choose a strapcn edition and copy its versioned CSS and JavaScript.
 ---
 
 import EditionInstall from '../../../components/catalog/EditionInstall.astro';
+import NightlyNotice from '../../../components/docs/NightlyNotice.astro';
 import catalog from '../../../data/catalog.json';
 
 Choose one pair for the whole page. Every edition includes its Bootstrap foundation. Keep the CSS and JavaScript from the same build.
 
-{catalog.nightly ? <p>The snippets use the current nightly build with SHA-384 integrity checks. These URLs change with each deployment. Download the ZIP to keep this build.</p> : <p>The snippets use <a href="https://www.jsdelivr.com/package/npm/strapcn">jsDelivr</a> to serve an exact <a href="https://www.npmjs.com/package/strapcn">npm release</a> with SHA-384 integrity checks.</p>}
+{catalog.nightly ? <NightlyNotice /> : <p>The snippets use <a href="https://www.jsdelivr.com/package/npm/strapcn">jsDelivr</a> to serve an exact <a href="https://www.npmjs.com/package/strapcn">npm release</a> with SHA-384 integrity checks.</p>}
 
-The edition badges below each component or block title show which bundles include all the examples on that page.
+The badges below a component or block title show which editions include it. For example, [Avatar](/components/avatar/) is available in Full, Components and Lite. Select a badge to see the installation instructions for that edition.
+
+Some component examples use additional controls. Open **View Code** to check the minimum edition for an example.
 
 ## Full
 

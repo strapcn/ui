@@ -294,6 +294,7 @@ html:not([data-has-hero]) main .docs-page-meta-links a:focus-visible {
 }
 
 html:not([data-has-hero]) main .docs-page-meta-links svg {
+  display: block;
   width: 0.875rem;
   height: 0.875rem;
 }

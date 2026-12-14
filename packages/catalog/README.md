@@ -50,8 +50,21 @@ Blocks can declare local CSS and a default-exported root initializer under `runt
 
 The docs show a Bootstrap badge for components that select Bootstrap Sass or a Bootstrap plugin. Set `meta.bootstrap: true` for a direct Bootstrap counterpart whose styles are already available through the base styles or a larger edition. Set `runtime.shadcn` to the shadcn/ui counterpart's slug to show the shadcn badge.
 
+## Size an example preview
+
+By default, an example iframe follows its content height. In a component's `page.mdx`, use `minHeight` to reserve space for a short expansion, such as a disclosure or a toast. Measure the open state in pixels, including the preview padding.
+
+```mdx
+<Example name="collapsible" id="reference" minHeight={280} />
+<Example name="accordion" id="basic" minHeight={{ wide: 288, narrow: 376 }} />
+```
+
+Use separate values when text wraps. The narrow value applies when the preview is less than 28rem wide. For trees and stacked messages, reserve space for the first interaction and let the iframe grow as more content opens.
+
+Use `preview.height` in the manifest for a fixed viewport. Remove it before setting `minHeight` so the preview can report changes in content height.
+
 ## Develop and verify
 
-Run `bun run dev --host 127.0.0.1 --port 4387` from the workspace root. Changes to feature code, manifests and examples regenerate assets and previews. CSS and JS that belong to an individual example can be declared via `examples[].css` or `examples[].js`. A `preview.height` sets a fixed iframe height. Other previews report their height to the parent page.
+Run `bun run dev --host 127.0.0.1 --port 4387` from the workspace root. Changes to feature code, manifests and examples regenerate assets and previews. CSS and JS that belong to an individual example can be declared via `examples[].css` or `examples[].js`.
 
 Run `bun run verify` to build the production docs, check tier membership, load the examples in a browser and install the release tarball into a clean consumer. `dist/editions.json` records support per item and example. Release and archive commands are in the [workspace README](../../README.md).

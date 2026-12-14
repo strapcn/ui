@@ -32,6 +32,7 @@ export async function writeLlms(
         `- ${label} — ${site}${docs} (demo: ${site}/preview${source}, ZIP: ${site}/downloads/${archive})`
     ),
     `- CDN and self-hosting — ${site}/guide/cdn/`,
+    `- Nightly builds — ${site}/guide/nightly/`,
     `- Theming — ${site}/guide/theming/`,
     `- RTL — ${site}/guide/rtl/`,
     `- Coming from shadcn/ui — ${site}/guide/coming-from-shadcn/`,

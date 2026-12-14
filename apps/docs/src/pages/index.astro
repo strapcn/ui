@@ -8,6 +8,8 @@ import HomeTemplates from '../components/home/HomeTemplates.astro';
 import LibraryLinks from '../components/home/LibraryLinks.astro';
 import InstallPreview from '../components/home/InstallPreview.astro';
 import Contribute from '../components/home/Contribute.astro';
+import NightlyNotice from '../components/docs/NightlyNotice.astro';
+import catalog from '../data/catalog.json';
 import { pageTitle } from '../site.mjs';
 
 const faqs = [
@@ -39,7 +41,9 @@ const faqs = [
             <div class="home-label"><span aria-hidden="true" set:html={CodeXml} />Installation</div>
             <h2 id="home-install-title">Two links. <em>No build step.</em></h2>
           </div>
-          <p>Choose an edition and paste both tags into your page’s <code>&lt;head&gt;</code>. Each bundle includes Bootstrap 6.</p>
+          {catalog.nightly ? <NightlyNotice /> : (
+            <p>Choose an edition and paste both tags into your page’s <code>&lt;head&gt;</code>. Each bundle includes Bootstrap 6.</p>
+          )}
         </div>
         <InstallPreview />
         <div class="home-actions">

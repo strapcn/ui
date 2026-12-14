@@ -1,0 +1,14 @@
+---
+import { ArrowUpRight, FlaskConical } from 'lucide-static';
+import catalog from '../../data/catalog.json';
+import { site } from '../../site.mjs';
+
+// A page introduced on main may not exist in the published release yet.
+const destination = catalog.nightly ? site.url : site.nightlyUrl;
+---
+
+<a href="/guide/nightly/"><span aria-hidden="true" set:html={FlaskConical} />Nightly guide</a>
+<a href={new URL('/', destination)}>
+  <span aria-hidden="true" set:html={ArrowUpRight} />
+  {catalog.nightly ? 'View latest release' : 'View nightly preview'}
+</a>

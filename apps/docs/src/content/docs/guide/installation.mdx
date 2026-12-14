@@ -5,8 +5,11 @@ description: Install strapcn with jsDelivr, npm or a self-hosted bundle.
 
 import catalog from '../../../data/catalog.json';
 import EditionInstall from '../../../components/catalog/EditionInstall.astro';
+import NightlyNotice from '../../../components/docs/NightlyNotice.astro';
 
-strapcn ships as plain CSS and JavaScript. {catalog.nightly ? 'These links preview the current nightly build and change on the next deployment. Download the ZIP to keep a copy.' : 'The links below load an exact npm release from jsDelivr.'} You can paste them into an HTML page without a build step.
+strapcn ships as plain CSS and JavaScript. You can paste the tags below into an HTML page without a build step.
+
+{catalog.nightly ? <NightlyNotice /> : <p>The links below load an exact npm release from jsDelivr.</p>}
 
 ## Choose an edition
 

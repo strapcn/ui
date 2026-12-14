@@ -12,28 +12,28 @@ This example disables autohide so the message remains available until dismissed.
 
 ## Basic
 
-<Example name="toasts" id="basic" />
+<Example name="toasts" id="basic" minHeight={{ wide: 192, narrow: 216 }} />
 
 ## Types
 
 Give each result an icon and a short title, not color alone. The live region is present before the toast is shown.
 
-<Example name="toasts" id="types" />
+<Example name="toasts" id="types" minHeight={{ wide: 232, narrow: 304 }} />
 
 ## Action
 
 A short action can live in the toast body. Keep it optional; the message still makes sense without it. Use `.btn-text` so the action does not compete with the close control.
 
-<Example name="toasts" id="action" />
+<Example name="toasts" id="action" minHeight={{ wide: 232, narrow: 288 }} />
 
 ## Promise
 
 Use a toast for a short background task: show a loading title, then replace it with the result. Announce the change in the same live region.
 
-<Example name="toasts" id="promise" />
+<Example name="toasts" id="promise" minHeight={200} />
 
 ## RTL
 
 Toasts follow the document direction. Switch languages to check Arabic, Hebrew and English.
 
-<Example name="toasts" id="rtl" />
+<Example name="toasts" id="rtl" minHeight={{ wide: 232, narrow: 280 }} />

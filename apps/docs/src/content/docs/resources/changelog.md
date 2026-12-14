@@ -26,11 +26,14 @@ These changes are planned for the next release.
 - The calendar example now collects separate start and end times with seconds. The week-number example opens in January with Sunday-first weeks numbered from 01.
 - The Collapsible guide now includes Bootstrap Collapse alongside native disclosures. Existing guide links redirect to Collapsible, and the Collapse JavaScript API remains available.
 - Installation now follows the website templates on the homepage in place of the theme designer preview. Each CDN tag fits on one line in the full-width code panel, with setup links below.
+- The version menu links the published site and nightly preview. A new [nightly guide](https://strapcn.com/guide/nightly/) explains how to test changes, and nightly pages now point search engines to the matching pages on strapcn.com.
+- Edition badges now show which strapcn editions include each component or block. The GitHub actions below page titles are now **Report issue** and **View**.
 
 ### Fixed
 
 - Context menus stay closed on primary clicks and quick taps. Right-click, keyboard shortcuts and touch long-press still open them.
 - Sample navigation, dropdown and submenu links keep you in the example. Sidebar selections still work with browser history.
+- Expanding compact examples such as Collapsible and Accordion keeps the surrounding guide in place. Larger previews can still grow to fit their content.
 
 ## 0.2.2
 

@@ -72,7 +72,6 @@
       "html": "examples/show-more-collapsible.html",
       "css": "examples/show-more-collapsible.css",
       "preview": {
-        "height": 600,
         "align": "center"
       }
     },

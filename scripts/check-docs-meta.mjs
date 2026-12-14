@@ -29,13 +29,29 @@ const pages = htmlFiles
 
 const brandTitle = pageTitle();
 for (const path of htmlFiles) {
-  const route = relative(root, path);
+  const route = relative(root, path).replaceAll('\\', '/');
   const [head] = readFileSync(path, 'utf8').split('</head>', 1);
   const titles = [...head.matchAll(/<title\b[^>]*>([^<]*)<\/title>/gi)];
   const title = titles[0]?.[1];
   const branded = route === 'index.html' ? title === brandTitle : title?.endsWith(' | ' + brandTitle);
   if (titles.length !== 1 || !branded) {
     failures.push(`${path}: expected one page title with the site tagline`);
+  }
+
+  // The release and the preview share canonical URLs, but only the release is indexable.
+  if (pages.includes(path) || /^(?:theme-designer\/|website\/[^/]+\/)?index\.html$/.test(route)) {
+    const expected = new URL(route.slice(0, -'index.html'.length), site.url).href;
+    const links = head.match(/<link\b[^>]*\brel="canonical"[^>]*>/g) ?? [];
+    if (links.length !== 1 || !links[0].includes(`href="${expected}"`)) {
+      failures.push(`${path}: expected one canonical link to ${expected}`);
+    }
+    if (!route.startsWith('website/') && !head.includes(`property="og:url" content="${expected}"`)) {
+      failures.push(`${path}: expected the canonical Open Graph URL`);
+    }
+    const robots = head.match(/<meta name="robots" content="([^"]+)"/)?.[1];
+    if (catalog.nightly ? robots !== 'noindex, nofollow' : robots?.includes('noindex')) {
+      failures.push(`${path}: unexpected robots directive for ${catalog.label}`);
+    }
   }
 }
 
@@ -54,10 +70,8 @@ for (const path of pages) {
 
   const route = relative(root, path).replaceAll('\\', '/');
   const item = catalogPages.get(route);
-  const minimumEdition =
-    editionNames.findLast((edition) => item?.examples.some((example) => example.edition === edition)) ?? item?.edition;
   const expectedBadges = item
-    ? [...editionNames.slice(editionNames.indexOf(minimumEdition)).reverse(), ...item.sources]
+    ? [...editionNames.filter((id) => catalog.editions[id].items.includes(item.id)).reverse(), ...item.sources]
     : [route.split('/')[0]];
   const badges = [...bar[0].matchAll(/<(a|button)\b([^>]*\bdata-meta-badge="([^"]+)"[^>]*)>/g)];
   if (badges.map((badge) => badge[3]).join(',') !== expectedBadges.join(',')) {
@@ -70,6 +84,11 @@ for (const path of pages) {
       failures.push(`${path}: missing the tooltip for ${badgeId}`);
     }
     if (item && editionNames.includes(badgeId)) {
+      const label = badgeId[0].toUpperCase() + badgeId.slice(1);
+      const description = bar[0].split(tooltipTag)[1]?.split('<')[0];
+      if (!description?.includes(item.title) || !description.includes(`strapcn ${label}`)) {
+        failures.push(`${path}: the ${label} tooltip must name the item and its edition`);
+      }
       if (tag !== 'a' || !attributes.includes(`href="/guide/cdn/#${badgeId}"`)) {
         failures.push(`${path}: expected ${badgeId} to link to the matching CDN guide section`);
       }
@@ -82,13 +101,9 @@ for (const path of pages) {
   }
 
   const end = bar.index + bar[0].length;
-  const editLinks = site.repository
-    ? [...html.matchAll(/href="([^"]+)"/g)].filter(([, href]) => href.startsWith(`${site.repository}/edit/main/`))
-    : [];
-  const timestamps = html.matchAll(/Last updated:\s*<time\b/g);
-  for (const entry of [...editLinks, ...timestamps]) {
+  for (const entry of html.matchAll(/Last updated:\s*<time\b/g)) {
     if (entry.index < bar.index || entry.index >= end) {
-      failures.push(`${path}: edit link or updated date appears outside the title bar`);
+      failures.push(`${path}: updated date appears outside the title bar`);
     }
   }
 
@@ -97,6 +112,8 @@ for (const path of pages) {
     continue;
   }
   const prefix = site.repository + '/';
+  if (html.includes(`href="${prefix}edit/main/`)) failures.push(`${path}: unexpected Edit page link`);
+  if (!bar[0].includes(`href="${prefix}issues/new?body=`)) failures.push(`${path}: missing Report issue link`);
   const sourceLinks = [...bar[0].matchAll(/href="([^"]+)"/g)]
     .map(([, href]) => href)
     .filter((href) => href.startsWith(prefix))

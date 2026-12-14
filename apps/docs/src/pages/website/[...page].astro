@@ -19,9 +19,9 @@ const rendered = renderSite(route, { base: source, title: pageTitle });
 // The 11 template home pages are indexable: each one is a full, distinct site
 // that can rank on its own. Every subpage repeats the same about/blog/contact
 // structure across templates, so those stay out of the index.
-const html = route || catalog.nightly
-  ? withRobots(rendered)
-  : withCanonical(rendered, new URL(`/website/${slug}/`, Astro.site ?? site.url).href);
+let html = route ? rendered : withCanonical(rendered, new URL(`/website/${slug}/`, site.url).href);
+if (catalog.nightly) html = withRobots(html, 'noindex, nofollow');
+else if (route) html = withRobots(html);
 ---
 
 <Fragment set:html={templateAssets(html, { baseUrl: catalog.previewUrl, integrity: catalog.integrity })} />

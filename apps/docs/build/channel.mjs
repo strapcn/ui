@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import { site } from '../src/site.mjs';
 
 // These are the author-owned public assets. Everything else is generated per build.
 export const publicAssets = ['assets', 'scripts', 'showcase', 'favicon.svg', 'og.png'];
@@ -19,7 +20,7 @@ export function buildChannel(version, productionUrl, env = process.env) {
   }
   if (channel !== 'nightly') throw new Error('STRAPCN_BUILD_CHANNEL must be release or nightly.');
 
-  const url = new URL(env.STRAPCN_NIGHTLY_URL || 'https://nightly.strapcn.com');
+  const url = new URL(env.STRAPCN_NIGHTLY_URL || site.nightlyUrl);
   const local = url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
   if (
     (!local && url.protocol !== 'https:') ||

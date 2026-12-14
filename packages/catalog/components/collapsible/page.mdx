@@ -8,19 +8,19 @@ import Example from '../../../components/catalog/Example.astro';
 
 A collapsible lets people reveal extra information without leaving the page. In this order summary, the status stays visible while the button shows or hides the shipping address and items.
 
-<Example name="collapsible" id="reference" />
+<Example name="collapsible" id="reference" minHeight={280} />
 
 ## Basic
 
 Use `<details>` for a disclosure with a built-in trigger. The first `<summary>` is keyboard accessible and the browser manages the `open` attribute. Keep links and other actions in the content so they have their own place in the tab order.
 
-<Example name="collapsible" id="basic" />
+<Example name="collapsible" id="basic" minHeight={{ wide: 216, narrow: 240 }} />
 
 ## Bootstrap Collapse
 
 Use a separate button to toggle a panel by ID. Match `data-bs-target` and `aria-controls` to the panel. Bootstrap keeps `aria-expanded` in sync with its visibility.
 
-<Example name="collapsible" id="packing-note" />
+<Example name="collapsible" id="packing-note" minHeight={{ wide: 168, narrow: 192 }} />
 
 Use `strapcn.Collapse.getOrCreateInstance(panel)` to get the instance without changing its state. Call `show()`, `hide()` or `toggle()` after the previous transition finishes. Add `.collapse-instant` to skip the animation or `data-bs-hash` to open the target from a matching URL fragment.
 
@@ -28,13 +28,13 @@ Use `strapcn.Collapse.getOrCreateInstance(panel)` to get the instance without ch
 
 The first two radius fields stay visible. The button uses Bootstrap Collapse to reveal a second pair. Close the panel and reopen it to see that both pairs retain their values.
 
-<Example name="collapsible" id="settings-panel" />
+<Example name="collapsible" id="settings-panel" minHeight={{ wide: 224, narrow: 248 }} />
 
 ## File tree
 
 Each folder is an independent disclosure. Use Enter or Space on a folder to toggle it. Select a file and use the arrow keys on the tabs to switch views. Explorer and Outline share the tree, so the open folders and selection stay in place.
 
-<Example name="collapsible" id="file-tree" />
+<Example name="collapsible" id="file-tree" minHeight={608} />
 
 For a conversation with code attachments, see [File Tree](/components/file-tree/).
 
@@ -42,7 +42,7 @@ For a conversation with code attachments, see [File Tree](/components/file-tree/
 
 Switch between Arabic, Hebrew and English with the order open. The labels and reading direction change while the order stays expanded. The [RTL guide](/guide/rtl/) explains how to load the matching stylesheet for an entire site.
 
-<Example name="collapsible" id="rtl" />
+<Example name="collapsible" id="rtl" minHeight={328} />
 
 ## States and motion
 

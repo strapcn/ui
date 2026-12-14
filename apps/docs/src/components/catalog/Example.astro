@@ -10,9 +10,11 @@ interface Props {
   name: string;
   id: string;
   controls?: boolean;
+  /** Reserve space in pixels while allowing taller content to resize the iframe. */
+  minHeight?: number | { wide: number; narrow: number };
 }
 
-const { name, id, controls = false } = Astro.props;
+const { name, id, controls = false, minHeight } = Astro.props;
 const collections = Astro.url.pathname.includes('/blocks/')
   ? [...catalog.blocks, ...catalog.components]
   : [...catalog.components, ...catalog.blocks];
@@ -34,6 +36,22 @@ const editionLabel = edition[0].toUpperCase() + edition.slice(1);
 const liteCss = marketing.items.includes(itemId) ? `${catalog.baseUrl}/${marketing.cssFile}` : '';
 const liteJs = (marketing.scripts as Record<string, string | undefined>)[previewId];
 const fixedHeight = example.previewHeight ?? null;
+const minimum = typeof minHeight === 'object' ? minHeight : { wide: minHeight, narrow: undefined };
+if (minHeight !== undefined && fixedHeight) {
+  throw new Error(`${previewId}: remove preview.height before setting minHeight.`);
+}
+function pixels(value: number | undefined) {
+  if (value === undefined) return;
+  if (!Number.isFinite(value) || value <= 0) {
+    throw new Error(`${previewId}: minHeight must use positive pixel values.`);
+  }
+  return `${value}px`;
+}
+const frameStyle = {
+  height: fixedHeight ? `${fixedHeight}px` : undefined,
+  '--preview-min-height': pixels(minimum.wide),
+  '--preview-min-height-narrow': pixels(minimum.narrow)
+};
 const showControls = item.type === 'block' || controls;
 const panels = [
   { id: 'html', label: 'HTML', language: 'html', code: example.html },
@@ -114,7 +132,7 @@ const peek = example.html.split('\n').slice(0, 7).join('\n');
         src={example.preview}
         loading="lazy"
         data-preview-iframe
-        style={fixedHeight ? `height: ${fixedHeight}px` : undefined}
+        style={frameStyle}
       ></iframe>
     </div>
   </div>

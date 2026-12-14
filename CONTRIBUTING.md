@@ -7,6 +7,8 @@ bun install --frozen-lockfile
 bun run dev --host 127.0.0.1 --port 4387
 ```
 
+Use the [nightly preview](https://nightly.strapcn.com/) to test changes that have landed on `main`. The [nightly guide](https://nightly.strapcn.com/guide/nightly/) explains how to compare a fix with the published release and report a regression.
+
 ## Add or change a component
 
 1. Use the [catalog guide](packages/catalog/README.md) to find or create the component or block directory. Keep its manifest, examples, styles, and behavior together.

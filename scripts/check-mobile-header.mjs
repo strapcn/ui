@@ -45,6 +45,15 @@ try {
   const desktopTemplates = desktopLinks.locator('summary');
   const version = header.locator('.docs-version summary');
   const download = footer.getByRole('link', { name: 'Download ZIP' });
+  const switchLabel = catalog.nightly ? 'View latest release' : 'View nightly preview';
+
+  async function checkVersionLinks(container) {
+    const guide = container.getByRole('link', { name: 'Nightly guide' });
+    const other = container.getByRole('link', { name: switchLabel });
+    assert.ok((await guide.isVisible()) && (await other.isVisible()));
+    assert.equal(await guide.getAttribute('href'), '/guide/nightly/');
+    assert.equal(await other.getAttribute('href'), (catalog.nightly ? site.url : site.nightlyUrl) + '/');
+  }
 
   async function checkNavigation(nav) {
     assert.equal(await brandLink.getAttribute('href'), '/');
@@ -120,6 +129,7 @@ try {
       await opened.waitFor({ state: 'visible' });
       await menu.and(page.locator('[aria-expanded=true]')).waitFor();
       await checkNavigation(primaryLinks);
+      await checkVersionLinks(pane.getByRole('navigation', { name: 'Versions' }));
       await checkActions(pane.locator('.docs-mobile-actions'));
       assert.equal(await galleryLink.count(), 1);
       assert.equal(await galleryLink.getAttribute('href'), '/guide/templates/');
@@ -185,6 +195,16 @@ try {
   );
   assert.equal(await footer.getByRole('link', { name: 'Get started' }).getAttribute('href'), '/guide/installation/');
   assert.equal(await page.locator('.home-contribute, .docs-footer section').count(), 0);
+  const pageActions = page.locator('.docs-page-meta-links a');
+  assert.deepEqual(
+    (await pageActions.allInnerTexts()).map((text) => text.trim()),
+    ['Report issue', 'View']
+  );
+  for (const action of await pageActions.all()) {
+    const link = await action.boundingBox();
+    const icon = await action.locator('svg').boundingBox();
+    assert.ok(Math.abs(icon.y + icon.height / 2 - (link.y + link.height / 2)) < 1, 'Page action icon is centered');
+  }
   const issue = new URL(await page.getByRole('link', { name: 'Report issue' }).getAttribute('href'));
   assert.equal(issue.origin + issue.pathname, site.repository + '/issues/new');
   assert.ok(issue.searchParams.get('body').includes(catalog.siteUrl + '/guide/introduction/'));
@@ -216,8 +236,10 @@ try {
   await version.press('ArrowDown');
   const setup = header.getByRole('link', { name: 'Installation guide' });
   assert.ok(await setup.evaluate((el) => el === document.activeElement));
+  await checkVersionLinks(header);
+  assert.equal(await header.getByRole('link', { name: 'Changelog' }).getAttribute('href'), '/resources/changelog/');
   await page.keyboard.press('End');
-  assert.ok(await header.getByRole('link', { name: 'Changelog' }).evaluate((el) => el === document.activeElement));
+  assert.ok(await header.getByRole('link', { name: switchLabel }).evaluate((el) => el === document.activeElement));
   await page.keyboard.press('Escape');
   assert.ok(await version.evaluate((el) => el === document.activeElement));
   assert.ok(await setup.isHidden());
