@@ -32,6 +32,15 @@ export async function checkSite(origin, root, version) {
   html('/llms.txt', archive);
   html('/llms-full.txt', base);
   html('/showcase/', base);
+  tests.push(async () => {
+    const url = origin + '/sitemap.xml';
+    const res = await fetch(url, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(45000) });
+    check(
+      res.status === 301 && new URL(res.headers.get('location'), url).href === origin + '/sitemap-index.xml',
+      'Expected a 301 redirect to /sitemap-index.xml from ' + url
+    );
+  });
+  html('/sitemap-index.xml', '<sitemapindex', '/sitemap-0.xml</loc>');
   html('/sitemap-0.xml', '/guide/templates/');
   verify('/pagefind/pagefind-entry.json', (buf) => JSON.parse(buf).languages);
   for (const t of templates) {

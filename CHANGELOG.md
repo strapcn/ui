@@ -6,6 +6,10 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 
 ## [Unreleased]
 
+### Fixed
+
+- Requests to `/sitemap.xml` now return a permanent (301) redirect to [the sitemap index](https://strapcn.com/sitemap-index.xml).
+
 ## [0.2.3] - 2026-12-14
 
 ### Added

@@ -11,6 +11,14 @@ tableOfContents:
 
 All 0.x versions of strapcn are beta releases.
 
+## Unreleased
+
+These changes are planned for the next release.
+
+### Fixed
+
+- Requests to `/sitemap.xml` now return a permanent (301) redirect to [the sitemap index](https://strapcn.com/sitemap-index.xml).
+
 ## 0.2.3
 
 2026-12-14 · [GitHub release](https://github.com/strapcn/ui/releases/tag/v0.2.3)
