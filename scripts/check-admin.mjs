@@ -335,6 +335,8 @@ async function checkInteractions(root) {
   await press('Shift+Tab');
   assert.equal(await page.evaluate(() => document.activeElement.dataset.action), 'reset-all');
   for (const value of ['light', 'dark', 'sidebar', 'floating', 'full', 'compact', 'rtl']) await choose(value);
+  // Enabling the RTL stylesheet starts a request that the upcoming reload can cancel.
+  await page.waitForFunction(() => Boolean(document.getElementById('rtl').sheet));
   assert.deepEqual(await prefs(), ['dark', 'floating', 'compact', 'rtl']);
   assert.equal((await loc('#modal').boundingBox()).x, 0);
   await press('Escape');
