@@ -1,18 +1,23 @@
 # strapcn
 
-strapcn is a collection of shadcn-inspired components and blocks for **Bootstrap 6**.
+**shadcn-inspired components for Bootstrap 6.** Add two CDN tags and copy plain HTML into a static page, a PHP view or a CMS template. No Node.js or build step required.
 
-The product is **CDN-first and copy-paste**:
+[**Quick start**](#quick-start) · [94 components](https://strapcn.com/components/) · [43 blocks](https://strapcn.com/blocks/) · [11 templates](https://strapcn.com/guide/templates/) · [npm](https://www.npmjs.com/package/strapcn)
 
-- Load an exact npm release from jsDelivr or install locally with `npm install --save-exact strapcn@0.2.4`.
-- No Node.js or build step in the consuming project.
-- Copy the versioned CSS and JavaScript from the [CDN guide](https://strapcn.com/guide/cdn/) or self-host the files from the full ZIP.
-- Components and blocks are copied into plain HTML, PHP, CMS or static pages.
-- No wrapper class is required.
+<a href="https://strapcn.com/preview/admin/default/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/admin-hero/iris-dark.webp">
+    <img src="https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/admin-hero/iris-light.webp" alt="strapcn admin dashboard with a monthly revenue chart, recent sales and sidebar navigation" width="100%">
+  </picture>
+</a>
 
-> **Status:** Beta. All v0.x releases are beta releases; v1.0 will be the first production release.
+[**Explore the admin dashboard**](https://strapcn.com/preview/admin/default/) · [Download ZIP](https://strapcn.com/downloads/strapcn-admin-default.zip) · [Source and demo notes](examples/admin/default/README.md)
+
+Open `index.html` from the extracted ZIP to explore 26 pages, including data tables, chats, sign-in screens and theme settings.
 
 ## Quick start
+
+Add the Full stylesheet and script to your page’s `<head>`. The bundle includes Bootstrap 6. Paste a [button](https://strapcn.com/components/button/) or [card](https://strapcn.com/components/card/) directly into the page without a wrapper class.
 
 ```html
 <!-- strapcn Full CSS -->
@@ -22,29 +27,74 @@ The product is **CDN-first and copy-paste**:
 <script defer src="https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.min.js"></script>
 ```
 
-See [strapcn on npm](https://www.npmjs.com/package/strapcn) for package files. Each downloaded example includes a ready-to-open page in `pages/` and the original fragment in `examples/`. The pages and all template ZIPs use jsDelivr when served. Opening a file directly uses the bundled assets.
+Try the [one-file launch dashboard](https://strapcn.com/previews/launch-dashboard.html) or [adapt the prompt](https://strapcn.com/guide/introduction/#one-file-dashboard) to build your own.
 
-## Repository layout
+For a local install, run `npm install --save-exact strapcn@0.2.4` and copy the files from `node_modules/strapcn/dist/`. See the [CDN and self-hosting guide](https://strapcn.com/guide/cdn/) for integrity hashes and other editions.
 
-```text
-apps/docs                       Astro + Starlight documentation and download generation
-examples/admin/default          Standalone Bootstrap admin template and demo data
-examples/website                Multi-page website templates and their standalone assets
-packages/catalog                Component and block manifests, examples, styles and behaviors
-packages/strapcn                Package source and built assets
-```
+> **Beta** · All v0.x releases are beta releases. The first production release will be v1.0.
 
-One release offers Full (`strapcn.min.*`), Components (`strapcn.components.min.*`), and Lite (`strapcn.lite.min.*`). Use one matching CSS/JS pair. If you use marketing blocks with Lite, copy the [optional block styles and scripts](https://strapcn.com/guide/cdn/#use-marketing-blocks-with-lite). The generated `dist/editions.json` lists the minimum edition for each example and the compressed sizes of each pair.
+## Components
 
-The docs publish `/llms.txt` and `/llms-full.txt` for machine-readable discovery.
+<a href="https://strapcn.com/components/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/strapcn/ui/main/docs/images/components-dark.webp">
+    <img src="https://raw.githubusercontent.com/strapcn/ui/main/docs/images/components-light.webp" alt="A command menu with keyboard shortcuts, a calendar, an AI prompt input and settings switches" width="100%">
+  </picture>
+</a>
 
-## Default admin template
-
-[Preview the dashboard](https://strapcn.com/preview/admin/default/) or [download the standalone ZIP](https://strapcn.com/downloads/strapcn-admin-default.zip). Open the extracted `index.html` to explore the dashboard, tables, chats, auth screens and theme settings. See [the example guide](examples/admin/default/README.md) for source files and demo limitations.
+Try the [command menu](https://strapcn.com/components/command/), [calendar](https://strapcn.com/components/calendar/), [AI prompt input](https://strapcn.com/components/prompt-input/) or [switches](https://strapcn.com/components/switch/). Each guide includes a live example and the HTML to copy.
 
 ## Website templates
 
-[Browse all templates](https://strapcn.com/guide/templates/) to preview a site, read its guide or download a standalone ZIP. Every website includes a blog index and individual articles designed for its audience.
+Select a screenshot to explore the site. [Browse all templates](https://strapcn.com/guide/templates/) for setup guides and standalone ZIPs.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://strapcn.com/preview/website/forma/">
+        <picture>
+          <source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/forma-phone-light.webp">
+          <img src="https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/forma-desktop-light.webp" alt="A timber house among trees">
+        </picture>
+        <br><strong>Forma</strong>
+      </a><br>Architecture
+    </td>
+    <td width="50%" align="center">
+      <a href="https://strapcn.com/preview/website/pip-and-play/">
+        <picture>
+          <source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/pip-and-play-phone-light.webp">
+          <img src="https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/pip-and-play-desktop-light.webp" alt="Children at play">
+        </picture>
+        <br><strong>Pip &amp; Play</strong>
+      </a><br>Play centre
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://strapcn.com/preview/website/roam/">
+        <picture>
+          <source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/roam-phone-light.webp">
+          <img src="https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/roam-desktop-light.webp" alt="Hiking gear from the Roam shop">
+        </picture>
+        <br><strong>Roam</strong>
+      </a><br>Outdoor gear
+    </td>
+    <td width="50%" align="center">
+      <a href="https://strapcn.com/preview/website/oliva/">
+        <picture>
+          <source media="(max-width: 540px)" srcset="https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/oliva-phone-light.webp">
+          <img src="https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/oliva-desktop-light.webp" alt="Fresh pasta from the Oliva kitchen">
+        </picture>
+        <br><strong>Oliva</strong>
+      </a><br>Restaurant
+    </td>
+  </tr>
+</table>
+
+Download [Forma](https://strapcn.com/downloads/strapcn-website-forma.zip) or [Pip & Play](https://strapcn.com/downloads/strapcn-website-pip-and-play.zip), extract the ZIP and open `index.html`. Each website includes strapcn Lite, local fonts, sample content and a blog.
+
+<details>
+<summary>Source and features for all 10 website templates</summary>
 
 | Template                                              | Example features                                  | Blog                                       |
 | ----------------------------------------------------- | ------------------------------------------------- | ------------------------------------------ |
@@ -59,9 +109,31 @@ The docs publish `/llms.txt` and `/llms-full.txt` for machine-readable discovery
 | [Hearth](examples/website/hearth/README.md)           | Property search, comparisons and viewing requests | Mapped neighbourhood walks                 |
 | [Common Room](examples/website/common/README.md)      | Book loans, events, volunteering and pledges      | Noticeboard and project accounts           |
 
-Try [Forma](https://strapcn.com/preview/website/forma/) ([ZIP](https://strapcn.com/downloads/strapcn-website-forma.zip)) or [Pip & Play](https://strapcn.com/preview/website/pip-and-play/) ([ZIP](https://strapcn.com/downloads/strapcn-website-pip-and-play.zip)). Extract the ZIP and open `index.html`. Each website includes strapcn Lite, local fonts and sample content. Most forms prepare email drafts. Mira Sen, Relay, Oliva, Roam, Fern, Hearth, Pressroom and Common Room include optional Node.js and SQLite services for hiring enquiries, walkthroughs, table bookings, shop orders, garden visits, property appointments, class requests and library services. See the README in each download for setup. After building the docs, run `node scripts/preview-pressroom.mjs` to preview the class request service locally on port 4387.
+Most forms prepare email drafts. Mira Sen, Relay, Oliva, Roam, Fern, Hearth, Pressroom and Common Room also include optional Node.js and SQLite services. See each template’s README for setup. After building the docs, run `node scripts/preview-pressroom.mjs` to preview the class request service locally on port 4387.
 
-To add another website, put its files in a new `examples/website/<slug>/` directory and register its renderer and preview details in [templates.mjs](apps/docs/build/templates.mjs). Add a matching guide under `apps/docs/src/content/docs/guide/website/`. Run `bun run build:nightly` and `node scripts/capture-website-previews.mjs` to refresh the gallery images. The template list drives the hosted pages, previews, ZIP files and navigation.
+</details>
+
+## Editions and downloads
+
+Use one matching CSS and JavaScript pair from the same release.
+
+- **Full** (`strapcn.min.*`) includes all components and blocks, including AI elements and application layouts.
+- **Components** (`strapcn.components.min.*`) includes Bootstrap components, shadcn-inspired components and marketing blocks.
+- **Lite** (`strapcn.lite.min.*`) covers public websites. To add marketing blocks, copy the [optional styles and scripts](https://strapcn.com/guide/cdn/#use-marketing-blocks-with-lite).
+
+`dist/editions.json` lists the minimum edition for each example and the compressed sizes of each pair. The [full ZIP](https://strapcn.com/guide/installation/#full-bundle) includes ready-to-open pages in `pages/` and the original fragments in `examples/`. These pages and all template ZIPs use jsDelivr when served and bundled assets when opened directly.
+
+For AI tools, see [llms.txt](https://strapcn.com/llms.txt) and [llms-full.txt](https://strapcn.com/llms-full.txt).
+
+## Repository layout
+
+```text
+apps/docs                       Astro + Starlight documentation and download generation
+examples/admin/default          Standalone Bootstrap admin template and demo data
+examples/website                Multi-page website templates and their standalone assets
+packages/catalog                Component and block manifests, examples, styles and behaviors
+packages/strapcn                Package source and built assets
+```
 
 ## Development
 
@@ -84,6 +156,10 @@ bun run verify         # full checks for a release
 ```
 
 Install Chromium once with `bunx playwright install chromium` to run the edition browser checks. A local Chrome or Edge installation can also be selected with `STRAPCN_BROWSER_CHANNEL=chrome` or `msedge`.
+
+Run `node scripts/capture-readme-previews.mjs` after `bun run build:assets` to refresh the component screenshots in both READMEs.
+
+To add another website, put its files in a new `examples/website/<slug>/` directory and register its renderer and preview details in [templates.mjs](apps/docs/build/templates.mjs). Add a matching guide under `apps/docs/src/content/docs/guide/website/`. Run `bun run build:nightly` and `node scripts/capture-website-previews.mjs` to refresh the gallery images. The template list drives the hosted pages, previews, ZIP files and navigation.
 
 ## Hosting the docs
 

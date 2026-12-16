@@ -9,6 +9,7 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 ### Changed
 
 - Edit the launch dashboard prompt in the [introduction guide](https://strapcn.com/guide/introduction/#one-file-dashboard), then copy it into your AI chat or reset it to the original wording.
+- Preview the admin dashboard, components and website templates directly in the GitHub and npm READMEs.
 
 ## [0.2.4] - 2026-12-16
 

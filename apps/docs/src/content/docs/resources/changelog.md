@@ -18,6 +18,7 @@ These changes are planned for the next release.
 ### Changed
 
 - Edit the launch dashboard prompt in the [introduction guide](https://strapcn.com/guide/introduction/#one-file-dashboard), then copy it into your AI chat or reset it to the original wording.
+- Preview the admin dashboard, components and website templates directly in the GitHub and npm READMEs.
 
 ## 0.2.4
 
