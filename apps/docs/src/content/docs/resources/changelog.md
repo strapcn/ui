@@ -11,6 +11,14 @@ tableOfContents:
 
 All 0.x versions of strapcn are beta releases.
 
+## Unreleased
+
+These changes are planned for the next release.
+
+### Changed
+
+- Edit the launch dashboard prompt in the [introduction guide](https://strapcn.com/guide/introduction/#one-file-dashboard), then copy it into your AI chat or reset it to the original wording.
+
 ## 0.2.4
 
 2026-12-16 · [GitHub release](https://github.com/strapcn/ui/releases/tag/v0.2.4)

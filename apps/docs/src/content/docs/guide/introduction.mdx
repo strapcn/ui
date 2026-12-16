@@ -3,6 +3,8 @@ title: Introduction
 description: Build a dashboard in one HTML file by hand or with an AI agent, or use strapcn for a Bootstrap 6 website.
 ---
 
+import AiPrompt from '../../../components/docs/AiPrompt.astro';
+
 strapcn gives **Bootstrap 6** a shadcn-inspired look with plain HTML, CSS and vanilla JavaScript. You can use it without React, npm or a build step.
 
 ## One-file dashboard
@@ -11,16 +13,12 @@ strapcn gives **Bootstrap 6** a shadcn-inspired look with plain HTML, CSS and va
 
 To build your own, put the [Components tags](/guide/cdn/#components) in the document head. Combine [cards](/components/card/), [checkboxes](/components/checkbox/) and a [progress bar](/components/progress/). A few lines of JavaScript update the totals and save your changes in the browser.
 
-Or copy this prompt into your AI agent and change the tasks to suit your project.
+<AiPrompt
+  id="launch-dashboard-prompt"
+  prompt={`Build me a launch dashboard with strapcn. Let me add tasks, check them off and take notes. Show a progress bar and how many tasks are left. Save my changes in localStorage.
 
-```text
-Build a launch dashboard in one HTML file using strapcn.
-Read https://strapcn.com/llms.txt and use the matching
-Components CSS and JS links. Do not install packages.
-Show tasks left, a checklist, a progress bar and notes.
-Save changes in localStorage. Make it work on phones.
-Return the complete HTML so I can open it in a browser.
-```
+Use the matching Components CSS and JavaScript links from https://strapcn.com/llms.txt. Return one HTML file I can open on my phone or desktop without installing anything.`}
+/>
 
 ## Bootstrap websites
 

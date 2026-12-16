@@ -1,0 +1,229 @@
+---
+import { Check, Copy, PencilLine, RotateCcw, Sparkles } from 'lucide-static';
+
+interface Props {
+  id: string;
+  prompt: string;
+}
+
+const { id, prompt } = Astro.props;
+---
+
+<div class="ai-prompt not-content" role="group" aria-label="AI prompt">
+  <div class="intro">
+    <span class="sparkles" aria-hidden="true" set:html={Sparkles} />
+    <label for={id}>AI prompt</label>
+    <span id={id + '-hint'}>Paste it into your AI chat.</span>
+  </div>
+  <div class="composer">
+    <textarea
+      id={id}
+      aria-describedby={id + '-hint'}
+      rows="5"
+      placeholder="What would you like to build?"
+      spellcheck="false"
+      autocomplete="off"
+    >{prompt}</textarea>
+    <div class="actions" data-pagefind-ignore hidden>
+      <button type="button" class="edit">
+        <span aria-hidden="true" set:html={PencilLine} />
+        Edit
+      </button>
+      <button type="button" class="reset" hidden>
+        <span aria-hidden="true" set:html={RotateCcw} />
+        Reset
+      </button>
+      <button type="button" class="copy">
+        <span class="clipboard" aria-hidden="true" set:html={Copy} />
+        <span class="check" aria-hidden="true" set:html={Check} />
+        <span aria-live="polite">Copy prompt</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  for (const card of document.querySelectorAll('.ai-prompt')) {
+    const input = card.querySelector('textarea')!;
+    const edit = card.querySelector<HTMLButtonElement>('.edit')!;
+    const reset = card.querySelector<HTMLButtonElement>('.reset')!;
+    const copy = card.querySelector<HTMLButtonElement>('.copy')!;
+    const label = copy.querySelector('[aria-live]')!;
+    let timer: number;
+
+    function clearFeedback() {
+      window.clearTimeout(timer);
+      copy.removeAttribute('data-copied');
+      if (label.textContent !== 'Copy prompt') label.textContent = 'Copy prompt';
+    }
+
+    const autoSize = CSS.supports('field-sizing: content');
+    function fit() {
+      if (autoSize) return;
+      input.style.height = '0';
+      input.style.height = input.scrollHeight + 'px';
+    }
+
+    function update() {
+      fit();
+      clearFeedback();
+      edit.hidden = input.value !== input.defaultValue;
+      reset.hidden = !edit.hidden;
+      copy.disabled = !input.value.trim();
+    }
+
+    input.addEventListener('input', update);
+    if (!autoSize) {
+      document.fonts.ready.then(fit);
+      window.addEventListener('resize', fit);
+    }
+    edit.addEventListener('click', () => input.focus());
+    reset.addEventListener('click', () => {
+      input.value = input.defaultValue;
+      update();
+      input.focus();
+      input.setSelectionRange(0, 0);
+    });
+    copy.addEventListener('click', async () => {
+      clearFeedback();
+      const text = input.value;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (input.value !== text) return;
+        copy.toggleAttribute('data-copied', true);
+        label.textContent = 'Copied';
+      } catch {
+        if (input.value !== text) return;
+        input.focus();
+        input.select();
+        label.textContent = 'Copy selection';
+      }
+      timer = window.setTimeout(clearFeedback, 2400);
+    });
+    update();
+    card.querySelector<HTMLElement>('.actions')!.hidden = false;
+  }
+</script>
+
+<style>
+  .ai-prompt {
+    --accent: light-dark(#7047cc, #c4adff);
+    --inset: clamp(.625rem, 2vw, 1rem);
+    margin-block-start: 1.5rem;
+    padding: var(--inset);
+    border-radius: 1.75rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 12%, var(--docs-border));
+    background:
+      radial-gradient(ellipse 55% 12rem at 5% 0%, color-mix(in srgb, var(--accent) 11%, transparent), transparent),
+      radial-gradient(ellipse 52% 11rem at 100% 0%, rgb(96 165 250 / 9%), transparent),
+      var(--docs-bg-subtle);
+  }
+  .intro, .sparkles, .actions:not([hidden]), button:not([hidden]) {
+    display: flex;
+    align-items: center;
+  }
+  .intro {
+    gap: .625rem;
+    padding: .125rem .375rem var(--inset);
+    color: var(--docs-nav-fg);
+    font-size: .875rem;
+    line-height: 1.45;
+  }
+  label {
+    color: var(--docs-fg);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+    cursor: text;
+  }
+  @media (width > 40rem) {
+    label {
+      padding-inline-end: .75rem;
+      border-inline-end: 1px solid var(--docs-border-strong);
+      line-height: 1.1;
+    }
+  }
+  .sparkles {
+    color: var(--accent);
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    background: var(--docs-bg);
+    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    border-radius: .625rem;
+    box-shadow: var(--docs-shadow);
+  }
+  .sparkles :global(svg) { width: 1.125rem; height: 1.125rem; }
+  .composer {
+    background: var(--docs-bg);
+    border: 1px solid var(--docs-border-strong);
+    box-shadow: var(--docs-shadow), 0 4px 14px -8px rgb(0 0 0 / 16%);
+    border-radius: 1.25rem;
+    padding: .875rem;
+  }
+  .composer:has(textarea:focus) {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 3lh;
+    max-height: 18lh;
+    field-sizing: content;
+    resize: none;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: var(--docs-fg);
+    caret-color: var(--accent);
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.55;
+    padding: .1875rem .375rem;
+    overflow-wrap: anywhere;
+    scroll-margin-block-start: 8rem;
+  }
+  .actions {
+    justify-content: space-between;
+    gap: .5rem;
+    margin-block-start: 1rem;
+  }
+  button {
+    gap: .5rem;
+    justify-content: center;
+    min-height: 2.375rem;
+    padding: .5rem .875rem;
+    border: 1px solid var(--docs-border);
+    border-radius: 999px;
+    font: inherit;
+    font-size: .875rem;
+    line-height: 1.25;
+    font-weight: 500;
+    background: var(--docs-bg);
+    color: var(--sl-color-gray-2);
+    cursor: pointer;
+  }
+  button :global(svg) { display: block; width: 1rem; height: 1rem; }
+  button:not(.copy):hover { background: var(--docs-bg-muted); color: var(--docs-fg); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .copy {
+    min-width: 8.875rem;
+    background: var(--docs-fg);
+    border-color: transparent;
+    color: var(--docs-bg);
+    font-weight: 550;
+  }
+  .copy:hover { background: var(--sl-color-gray-2); }
+  .copy:disabled { opacity: .45; cursor: default; }
+  .copy[data-copied] .clipboard, .copy:not([data-copied]) .check { display: none; }
+  @media (max-width: 40rem) {
+    .intro { display: grid; grid-template-columns: auto 1fr; gap: .125rem .625rem; }
+    .sparkles { grid-row: span 2; align-self: start; }
+    .composer { padding: .75rem; }
+    textarea { padding-inline: .125rem; }
+    button { gap: .375rem; padding-inline: .625rem; font-size: .8125rem; }
+    .copy { min-width: 7.875rem; }
+  }
+</style>

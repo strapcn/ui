@@ -8,7 +8,29 @@ async function checkLaunchDashboard(page, origin) {
   await page.goto(origin + '/guide/introduction/#one-file-dashboard');
   await page.locator('#one-file-dashboard').waitFor();
   assert.equal(await page.locator('#bootstrap-websites').count(), 1);
-  assert.match(await page.locator('main pre code').first().innerText(), /strapcn\.com\/llms\.txt/);
+  const card = page.getByRole('group', { name: 'AI prompt' });
+  assert.equal(await card.locator('pre, code').count(), 0);
+  const input = card.getByRole('textbox', { name: 'AI prompt' });
+  const original = await input.inputValue();
+  assert.match(original, /\n\nUse .*https:\/\/strapcn\.com\/llms\.txt/);
+  await page.evaluate(() => {
+    navigator.clipboard.writeText = async (text) => {
+      window.copiedPrompt = text;
+    };
+  });
+  await card.getByRole('button', { name: 'Edit' }).click();
+  assert.ok(await input.evaluate((el) => el === document.activeElement));
+  const edited = original + '\nAdd a due date to each task.';
+  await input.fill(edited);
+  const copy = card.getByRole('button', { name: 'Copy prompt' });
+  await copy.press('Enter');
+  await card.getByRole('button', { name: 'Copied' }).waitFor();
+  assert.equal(await page.evaluate(() => window.copiedPrompt), edited);
+  await input.fill('  ');
+  assert.ok(await copy.isDisabled());
+  await card.getByRole('button', { name: 'Reset' }).click();
+  assert.equal(await input.inputValue(), original);
+  assert.ok(await copy.isEnabled());
   const download = page.locator('main a[download="launch-dashboard.html"]');
   assert.equal(await download.getAttribute('href'), '/previews/launch-dashboard.html');
   await page.getByRole('link', { name: 'Try the launch dashboard' }).click();
