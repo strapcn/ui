@@ -6,6 +6,8 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-16
+
 ### Added
 
 - Try a launch dashboard in one HTML file, copy a prompt for an AI agent and learn which strapcn edition to use for a Bootstrap website.
@@ -87,7 +89,8 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 - Light, dark and right-to-left layouts.
 - A full download with every component, block, example and license.
 
-[Unreleased]: https://github.com/strapcn/ui/compare/v0.2.3...HEAD
+[Unreleased]: https://github.com/strapcn/ui/compare/v0.2.4...HEAD
+[0.2.4]: https://github.com/strapcn/ui/releases/tag/v0.2.4
 [0.2.3]: https://github.com/strapcn/ui/releases/tag/v0.2.3
 [0.2.2]: https://github.com/strapcn/ui/releases/tag/v0.2.2
 [0.2.1]: https://github.com/strapcn/ui/releases/tag/v0.2.1

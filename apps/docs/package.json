@@ -2,7 +2,7 @@
   "name": "@strapcn/docs",
   "private": true,
   "type": "module",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "strapcn documentation.",
   "scripts": {
     "dev": "astro dev",
