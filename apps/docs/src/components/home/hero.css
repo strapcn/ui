@@ -20,7 +20,8 @@
 
 .home-hero h1 {
   margin: 2.15rem 0 1.4rem -0.05em;
-  /* Allow about seven em per line even with a wide system font. */
+  /* Keep both lines intact when Geist is unavailable on systems with wide UI fonts. */
+  font-family: 'Geist', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(3.2rem, 14.25cqi, 5.15rem);
   font-weight: 660;
   letter-spacing: -0.05em;
