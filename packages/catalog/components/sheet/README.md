@@ -35,5 +35,5 @@ Use `.drawer-start` or `.drawer-end` for the logical side. Only the body should 
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

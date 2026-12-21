@@ -2,7 +2,7 @@
   "name": "datepicker",
   "type": "component",
   "title": "Datepicker",
-  "description": "Select dates with the calendar included in strapcn.",
+  "description": "Select dates with the calendar included in Strapcn.",
   "categories": ["forms"],
   "requirements": ["strapcn base CSS", "strapcn base JavaScript"],
   "meta": {

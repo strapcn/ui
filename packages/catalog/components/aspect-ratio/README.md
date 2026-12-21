@@ -21,4 +21,4 @@ Bootstrap's ratio utilities use the native `aspect-ratio` property and need no J
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

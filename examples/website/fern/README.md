@@ -1,6 +1,6 @@
 # Fern · Garden design and care
 
-Extract the archive and open `index.html`. The 21 pages include a service finder, four detailed services, four garden transformations, four seasonal articles, a postcode checker and an enquiry workflow. The ZIP includes strapcn Lite, Inter, 14 local photographs and the source for rebuilding the pages.
+Extract the archive and open `index.html`. The 21 pages include a service finder, four detailed services, four garden transformations, four seasonal articles, a postcode checker and an enquiry workflow. The ZIP includes Strapcn Lite, Inter, 14 local photographs and the source for rebuilding the pages.
 
 ## Set up the studio
 

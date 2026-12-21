@@ -23,5 +23,5 @@ Native NavOverflow measures the available width and moves excess items into the 
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

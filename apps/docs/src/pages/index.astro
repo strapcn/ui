@@ -10,15 +10,15 @@ import InstallPreview from '../components/home/InstallPreview.astro';
 import Contribute from '../components/home/Contribute.astro';
 import NightlyNotice from '../components/docs/NightlyNotice.astro';
 import catalog from '../data/catalog.json';
-import { pageTitle } from '../site.mjs';
+import { pageTitle, site } from '../site.mjs';
 
 const faqs = [
-  ['What is strapcn?', 'strapcn gives Bootstrap 6 a shadcn-inspired look. Use it for a quick dashboard you can open in a browser or for a complete site built with HTML, Laravel Blade or a CMS.'],
-  ['Can I use strapcn instead of Bootstrap?', 'Yes. Components and Full include the Bootstrap 6 stack plus extras like a command menu, calendar and data table. Use the matching strapcn stylesheet and script on their own. If you’re migrating an older Bootstrap site, check the markup and interactions on one page first.'],
+  ['What is Strapcn?', 'Strapcn gives Bootstrap 6 a shadcn-inspired look. Use it for a quick dashboard you can open in a browser or for a complete site built with HTML, Laravel Blade or a CMS.'],
+  ['Can I use Strapcn instead of Bootstrap?', 'Yes. Components and Full include the Bootstrap 6 stack plus extras like a command menu, calendar and data table. Use the matching Strapcn stylesheet and script on their own. If you’re migrating an older Bootstrap site, check the markup and interactions on one page first.'],
   ['What comes with a template?', 'Each ZIP includes editable HTML, CSS and JavaScript. Website templates include a blog index and individual posts. The admin template includes dashboard, account and settings pages.'],
   ['Do I need React or Tailwind?', 'No. The examples use plain HTML, CSS and vanilla JavaScript. You can use them in static pages, server-rendered templates or a frontend framework.'],
   ['Do I need npm to use it?', 'No. Add a matching stylesheet and script from the CDN, then copy the example markup. You can also download the bundle and host the files yourself.'],
-  ['Can I use strapcn in commercial projects?', 'Yes. The MIT license allows commercial use, modification and redistribution. Keep the copyright and license notice with copies or substantial portions of the software.']
+  ['Can I use Strapcn in commercial projects?', 'Yes. The MIT license allows commercial use, modification and redistribution. Keep the copyright and license notice with copies or substantial portions of the software.']
 ];
 ---
 
@@ -26,7 +26,7 @@ const faqs = [
   hasSidebar={false}
   frontmatter={{
     title: pageTitle(),
-    description: 'Build a dashboard in one HTML file or a complete Bootstrap 6 website with shadcn-inspired components. Write the HTML yourself or start with an AI prompt.',
+    description: site.homeDescription,
     template: 'splash',
     hero: {}
   }}

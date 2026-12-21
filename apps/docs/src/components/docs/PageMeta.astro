@@ -19,15 +19,15 @@ type BadgeCopy = { label: string; description: string };
 
 const sourceBadges = [
   { id: 'bootstrap', label: 'Bootstrap', description: 'This page documents a Bootstrap component, control or utility.' },
-  { id: 'shadcn', label: 'shadcn', description: 'This component is strapcn’s counterpart to a shadcn/ui component.' }
+  { id: 'shadcn', label: 'shadcn', description: 'This component is Strapcn’s counterpart to a shadcn/ui component.' }
 ];
 const categoryBadges: Record<string, BadgeCopy> = {
-  components: { label: 'Component', description: 'Browse the strapcn component catalog.' },
+  components: { label: 'Component', description: 'Browse the Strapcn component catalog.' },
   blocks: { label: 'Block', description: 'Browse ready-to-use layouts and sections.' },
-  guide: { label: 'Guide', description: 'Learn how to install, use and customize strapcn.' },
+  guide: { label: 'Guide', description: 'Learn how to install, use and customize Strapcn.' },
   resources: { label: 'Resource', description: 'Find project information and contributor resources.' }
 };
-const categoryBadge = categoryBadges[section] ?? { label: 'Page', description: 'A page in the strapcn documentation.' };
+const categoryBadge = categoryBadges[section] ?? { label: 'Page', description: 'A page in the Strapcn documentation.' };
 // Individual examples can depend on additional components. Their requirements appear in View Code.
 const badges = item
   ? [
@@ -39,7 +39,7 @@ const badges = item
           return {
             id,
             label,
-            description: `${item.title} is available in strapcn ${label}.`,
+            description: `${item.title} is available in Strapcn ${label}.`,
             href: `/guide/cdn/#${id}`
           };
         }),

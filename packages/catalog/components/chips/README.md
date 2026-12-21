@@ -18,5 +18,5 @@ Copy the example JavaScript to register the `formdata` handler. Set `data-strapc
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers

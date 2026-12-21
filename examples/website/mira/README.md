@@ -1,6 +1,6 @@
 # Mira Sen
 
-A personal portfolio built with strapcn Lite. The download includes the finished site, editable source, local fonts and photographs, a one-page résumé and an optional private enquiry inbox.
+A personal portfolio built with Strapcn Lite. The download includes the finished site, editable source, local fonts and photographs, a one-page résumé and an optional private enquiry inbox.
 
 ## Open the portfolio
 

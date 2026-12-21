@@ -119,7 +119,7 @@ export function changelogPage({ pending, releases }) {
   const lines = [
     `---
 title: Changelog
-description: Release dates, changes and downloads for strapcn.
+description: Release dates, changes and downloads for Strapcn.
 editUrl: ${site.repository ? repository + '/edit/main/CHANGELOG.md' : 'false'}
 lastUpdated: false
 tableOfContents:
@@ -128,7 +128,7 @@ tableOfContents:
 
 <!-- Generated from CHANGELOG.md. Edit the root changelog and run bun run changelog:sync. -->
 
-All 0.x versions of strapcn are beta releases.`
+All 0.x versions of Strapcn are beta releases.`
   ];
   if (pending.groups.size)
     lines.push('## Unreleased', 'These changes are planned for the next release.', changes(pending));
@@ -144,12 +144,12 @@ export function releaseNotes(log, version, sha256) {
   const entry = log.releases.find((r) => r.version === version);
   check(entry, 'no release entry for ' + version);
   check(/^[0-9a-f]{64}$/.test(sha256), 'missing recorded ZIP checksum for ' + version);
-  const links = [`[Install strapcn](${site.url}/guide/installation/)`];
+  const links = [`[Install Strapcn](${site.url}/guide/installation/)`];
   if (version !== '0.1.0') links.push(`[npm](https://www.npmjs.com/package/strapcn/v/${version})`);
   links.push(`[Changelog](${site.url}/resources/changelog/)`);
   return (
     [
-      `strapcn ${version} · ${entry.date}`,
+      `Strapcn ${version} · ${entry.date}`,
       changes(entry),
       links.join(' · '),
       'SHA-256 for `strapcn-' + version + '.zip`',

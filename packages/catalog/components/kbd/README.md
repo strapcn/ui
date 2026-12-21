@@ -23,4 +23,4 @@ Wrap related keys in `.strapcn-kbd-group`, keep the `+` separators decorative, a
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

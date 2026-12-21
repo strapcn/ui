@@ -35,5 +35,5 @@ Keep the trigger named and focusable. The tooltip supplements the label and must
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

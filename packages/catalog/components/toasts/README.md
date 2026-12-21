@@ -31,5 +31,5 @@ Components and Full wire up `data-show-toast` triggers. You can also show a toas
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

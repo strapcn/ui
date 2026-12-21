@@ -40,7 +40,7 @@ try {
   const expectedLinks = ['Docs', 'Components', 'Blocks', 'Designer'];
   const main = page.locator('.main-frame');
   const footer = page.locator('.docs-footer');
-  const brandLink = header.getByRole('link', { name: 'strapcn', exact: true });
+  const brandLink = header.getByRole('link', { name: 'Strapcn', exact: true });
   const galleryLink = pane.getByRole('link', { name: 'Templates', exact: true });
   const desktopTemplates = desktopLinks.locator('summary');
   const version = header.locator('.docs-version summary');

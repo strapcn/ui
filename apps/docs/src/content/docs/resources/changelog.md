@@ -1,6 +1,6 @@
 ---
 title: Changelog
-description: Release dates, changes and downloads for strapcn.
+description: Release dates, changes and downloads for Strapcn.
 editUrl: https://github.com/strapcn/ui/edit/main/CHANGELOG.md
 lastUpdated: false
 tableOfContents:
@@ -9,7 +9,7 @@ tableOfContents:
 
 <!-- Generated from CHANGELOG.md. Edit the root changelog and run bun run changelog:sync. -->
 
-All 0.x versions of strapcn are beta releases.
+All 0.x versions of Strapcn are beta releases.
 
 ## Unreleased
 
@@ -19,6 +19,7 @@ These changes are planned for the next release.
 
 - Edit the launch dashboard prompt in the [introduction guide](https://strapcn.com/guide/introduction/#one-file-dashboard), then copy it into your AI chat or reset it to the original wording.
 - Preview the admin dashboard, components and website templates directly in the GitHub and npm READMEs.
+- The homepage heading now reads “Strapcn UI for Bootstrap 6.” The page title and description highlight components and templates. Other page titles end with just the brand name, now spelled Strapcn.
 
 ## 0.2.4
 

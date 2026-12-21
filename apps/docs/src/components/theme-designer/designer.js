@@ -270,7 +270,7 @@ function start(root, catalog) {
     }
     const choice = template.selectedOptions[0];
     exportTarget.options[0].textContent =
-      choice.text + ' · ' + (choice.dataset.edition === 'lite' ? 'strapcn Lite' : 'strapcn');
+      choice.text + ' · ' + (choice.dataset.edition === 'lite' ? 'Strapcn Lite' : 'Strapcn');
     exportTarget.value = 'strapcn';
     prepareExport();
     dialog.showModal();

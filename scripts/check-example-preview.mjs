@@ -82,7 +82,7 @@ export async function checkExamplePreview(page, origin) {
   await page.locator('main a[href="/preview/admin/default/tasks/"]').click();
   await frame.getByRole('heading', { name: 'Tasks', exact: true }).waitFor();
   await checkLocation('/admin/default/tasks/');
-  assert.equal((await page.locator('.tool-brand').textContent()).trim(), 'strapcn');
+  assert.equal((await page.locator('.tool-brand').textContent()).trim(), 'Strapcn');
   assert.equal((await switcher.innerText()).trim(), 'Default admin');
   assert.equal(await page.locator('.tool-bar').evaluate((el) => el.offsetHeight), 68);
   await frame.locator('a[href="/admin/default/users/"]').first().click();

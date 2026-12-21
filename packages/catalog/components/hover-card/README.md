@@ -34,5 +34,5 @@ Listen for `show.bs.hover-card` and `hide.bs.hover-card` on the trigger; the car
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

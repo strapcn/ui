@@ -35,5 +35,5 @@ Use `strapcn.Select.getOrCreateInstance(wrapper)` for `show()`, `hide()`, `getVa
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

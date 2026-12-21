@@ -36,4 +36,4 @@ Do not imitate selection with an `.active` class alone. The native input keeps t
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

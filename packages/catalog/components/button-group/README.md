@@ -35,5 +35,5 @@ For a split action, keep the primary action and the menu trigger as separate but
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript for menus, popovers and selects
+- Strapcn base CSS
+- Strapcn base JavaScript for menus, popovers and selects

@@ -53,7 +53,7 @@ export function launchDashboard({ baseUrl, coverage, integrity, siteUrl }) {
       </div>
       <footer class="d-flex flex-wrap justify-content-between gap-2 fg-2 mt-4">
         <small id="storage" role="status">Changes stay in this browser.</small>
-        <small>Built with <a href="${siteUrl}/guide/introduction/#one-file-dashboard">strapcn</a></small>
+        <small>Built with <a href="${siteUrl}/guide/introduction/#one-file-dashboard">Strapcn</a></small>
       </footer>
     </main>
 

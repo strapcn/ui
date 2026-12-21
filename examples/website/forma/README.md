@@ -1,6 +1,6 @@
 # Forma website template
 
-Forma is a 15-page static HTML website built with [strapcn Lite](https://strapcn.com/guide/cdn/#lite) for Bootstrap 6. The Portland studio, projects, people and address are fictional. The eight architectural illustrations were generated for this example.
+Forma is a 15-page static HTML website built with [Strapcn Lite](https://strapcn.com/guide/cdn/#lite) for Bootstrap 6. The Portland studio, projects, people and address are fictional. The eight architectural illustrations were generated for this example.
 
 ## Download and edit
 
@@ -13,7 +13,7 @@ Forma is a 15-page static HTML website built with [strapcn Lite](https://strapcn
 - The form prepares an email draft. It does not submit or store inquiries. Replace every occurrence of `hello@forma.example` with your address before publishing. For server delivery, replace the submit handler in `website.js` and connect your own endpoint with server-side validation.
 - Replace the sample brand and project details. Keep the included license files and notices.
 
-## Working in the strapcn repository
+## Working in the Strapcn repository
 
 Edit `examples/website/forma/content.mjs` for shared copy, project records, services and journal posts. Edit `site.mjs` for page layouts, `website.css` for styling and `website.js` for interactions. The strings in the page templates are trusted HTML. Use them only with content you control.
 

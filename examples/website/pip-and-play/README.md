@@ -1,6 +1,6 @@
 # Pip & Play
 
-A fictional Bristol play centre for children aged 1–6. The 11 pages use strapcn Lite, local Inter and Fredoka fonts, eight generated photographs and inline drawings.
+A fictional Bristol play centre for children aged 1–6. The 11 pages use Strapcn Lite, local Inter and Fredoka fonts, eight generated photographs and inline drawings.
 
 Extract the full ZIP and open `index.html` in a modern browser. All site links work locally. Keep `assets/`, `images/`, `website.css` and `website.js` alongside the home page. Retain the licenses when redistributing.
 

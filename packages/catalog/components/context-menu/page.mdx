@@ -6,7 +6,7 @@ editUrl: false
 
 import Example from '../../../components/catalog/Example.astro';
 
-A context menu offers actions for one specific area without moving the primary navigation. strapcn positions an existing Bootstrap `.menu` at the pointer, clamps it to the viewport and keeps the first item focused. Right-click is the familiar entry point; Shift+F10 and the Menu key provide the same menu for keyboard users.
+A context menu offers actions for one specific area without moving the primary navigation. Strapcn positions an existing Bootstrap `.menu` at the pointer, clamps it to the viewport and keeps the first item focused. Right-click is the familiar entry point; Shift+F10 and the Menu key provide the same menu for keyboard users.
 
 Attach `data-bs-toggle="context-menu"` and point `data-bs-target` at the menu. Keep the trigger focusable. A primary click or quick tap leaves the menu closed. On a touch screen, press and hold to open it.
 
@@ -14,7 +14,7 @@ Attach `data-bs-toggle="context-menu"` and point `data-bs-target` at the menu. K
 
 <Example name="context-menu" id="a-route-area-with-a-context-menu" />
 
-The menu is shown through Bootstrap `Menu` when it is available, so its normal styling and submenu behavior stay intact. strapcn adds fixed positioning, focus transfer, viewport edge clamping and dismissal on Escape, an outside pointer press, scroll or resize. Use `strapcn.ContextMenu.getOrCreateInstance(trigger)` when you need the instance explicitly.
+The menu is shown through Bootstrap `Menu` when it is available, so its normal styling and submenu behavior stay intact. Strapcn adds fixed positioning, focus transfer, viewport edge clamping and dismissal on Escape, an outside pointer press, scroll or resize. Use `strapcn.ContextMenu.getOrCreateInstance(trigger)` when you need the instance explicitly.
 
 ## Submenu
 

@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.2.4",
-  "description": "strapcn documentation.",
+  "description": "Strapcn documentation.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

@@ -32,5 +32,5 @@ The default scorer is a heuristic, not breach detection or a guarantee of securi
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

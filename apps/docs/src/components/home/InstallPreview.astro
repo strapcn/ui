@@ -6,10 +6,10 @@ const editions = (['full', 'components', 'lite'] as const).map(id => {
   const { stem, css, js } = catalog.editions[id];
   const url = catalog.baseUrl + '/' + stem;
   const name = id[0].toUpperCase() + id.slice(1);
-  const snippet = `<!-- strapcn ${name} CSS -->
+  const snippet = `<!-- Strapcn ${name} CSS -->
 <link rel="stylesheet" href="${url}.min.css" />
 
-<!-- strapcn ${name} JavaScript -->
+<!-- Strapcn ${name} JavaScript -->
 <script defer src="${url}.min.js"></script>`;
   return {
     id, name,
@@ -40,7 +40,7 @@ const editions = (['full', 'components', 'lite'] as const).map(id => {
             type ? <span class={type}>{text}</span> : text
           )}</code></pre>
           <div class="stats">
-            <span>strapcn {catalog.nightly ? catalog.version : catalog.label}</span>
+            <span>Strapcn {catalog.nightly ? catalog.version : catalog.label}</span>
             <span>{size} KiB gzipped</span>
           </div>
         </div>

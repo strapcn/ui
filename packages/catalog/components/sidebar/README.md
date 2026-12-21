@@ -32,5 +32,5 @@ A sidebar should answer “where can I go?” not “what can I do here?”. Kee
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript for the compact drawer
+- Strapcn base CSS
+- Strapcn base JavaScript for the compact drawer

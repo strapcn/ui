@@ -438,7 +438,7 @@ try {
     }
     assert.ok(await html.evaluate((el) => el.scrollWidth > el.clientWidth));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    assert.match(await html.textContent(), /^<!-- strapcn Full CSS -->\n<link rel="stylesheet"[\s\S]+<\/script>/);
+    assert.match(await html.textContent(), /^<!-- Strapcn Full CSS -->\n<link rel="stylesheet"[\s\S]+<\/script>/);
     await copyCode(blocks.first(), await html.textContent());
     const tree = await blocks.last().locator('pre').textContent();
     assert.match(
@@ -460,8 +460,8 @@ try {
         const parts = snippet.split('\n\n');
         assert.equal(parts.length, 2);
         const direction = guide === 'rtl' ? ' (RTL)' : '';
-        assert.ok(parts[0].startsWith(`<!-- strapcn ${name} CSS${direction} -->\n<link rel="stylesheet"`));
-        assert.ok(parts[1].startsWith(`<!-- strapcn ${name} JavaScript -->\n<script defer`));
+        assert.ok(parts[0].startsWith(`<!-- Strapcn ${name} CSS${direction} -->\n<link rel="stylesheet"`));
+        assert.ok(parts[1].startsWith(`<!-- Strapcn ${name} JavaScript -->\n<script defer`));
         await copyCode(block, snippet);
       }
     }

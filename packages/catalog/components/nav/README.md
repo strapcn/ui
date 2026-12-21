@@ -21,4 +21,4 @@ Use a navigation label and meaningful destinations. Set `aria-current` only for 
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

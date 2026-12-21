@@ -1,6 +1,6 @@
 # Project conventions
 
-Always write the project name as `strapcn`, including at the start of a sentence, in headings, in screenshots, and in accessible labels. The browser API is `window.strapcn`. Examples can use the shorthand `strapcn`. Keep environment variable names uppercase.
+Write the project name as `Strapcn` in titles, prose, screenshots and accessible labels. Keep technical identifiers lowercase, including the npm package `strapcn`, URLs, filenames, CSS classes and the browser API `window.strapcn`. Examples can use the shorthand `strapcn`. Keep environment variable names uppercase.
 
 Run `bun run verify:brand` after changing copy or examples. Regenerate previews when the text shown in them changes.
 
@@ -11,7 +11,7 @@ Run `bun run verify:brand` after changing copy or examples. Regenerate previews 
 - Describe the effect on users. Combine related edits, update an existing bullet when appropriate and preserve other agents' entries. For breaking changes, lead with **Breaking** and give the migration steps. Keep undisclosed security details private. Use absolute links that work on GitHub and the docs site.
 - For manual edits, use one Markdown bullet per change and indent continuation lines by two spaces. Run `bun run changelog:sync` afterwards. The public page at `apps/docs/src/content/docs/resources/changelog.md` is generated. Include it with the source, leave released entries intact and run `bun run verify:changelog` and `bun run verify:brand`.
 
-## Releasing strapcn
+## Releasing Strapcn
 
 Use the release command when the user asks to publish a version. A push to `main` runs CI. **Dokploy deploys from a new release tag** on `strapcn/ui`. Keep ordinary changes on the normal Git history. The original history reset was a one-time migration.
 

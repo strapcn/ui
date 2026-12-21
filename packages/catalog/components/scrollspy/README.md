@@ -34,5 +34,5 @@ Give the region a name and keyboard access, and keep its height bounded. Call `r
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

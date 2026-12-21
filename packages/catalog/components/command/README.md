@@ -41,5 +41,5 @@ Every `[data-command-item]` is matched against its visible label plus optional `
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

@@ -26,5 +26,5 @@ Store the state in your application when it needs to persist.
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

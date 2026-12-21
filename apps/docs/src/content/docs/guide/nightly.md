@@ -1,6 +1,6 @@
 ---
 title: Nightly builds
-description: Preview the latest changes to strapcn, compare a fix with the published release, and report problems with a nightly build.
+description: Preview the latest changes to Strapcn, compare a fix with the published release, and report problems with a nightly build.
 ---
 
 [nightly.strapcn.com](https://nightly.strapcn.com/) lets developers, maintainers and contributors try changes before a release. Each push to [`main`](https://github.com/strapcn/ui/commits/main/) starts a build. The preview shows the latest successful deployment.

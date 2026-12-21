@@ -1,6 +1,6 @@
 ---
 title: LLM docs
-description: Machine-readable indexes of the strapcn catalog.
+description: Machine-readable indexes of the Strapcn catalog.
 ---
 
 The docs publish two plain-text indexes for language models and other tools:

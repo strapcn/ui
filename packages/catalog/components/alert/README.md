@@ -31,5 +31,5 @@ Communicate the meaning in text as well as color, and use `role="status"` or `ro
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript for dismissal
+- Strapcn base CSS
+- Strapcn base JavaScript for dismissal

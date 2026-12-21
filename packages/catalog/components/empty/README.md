@@ -33,4 +33,4 @@ Keep the title specific and offer one primary action. Add `.strapcn-empty-outlin
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

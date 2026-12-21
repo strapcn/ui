@@ -3,15 +3,15 @@ title: Theming
 description: Set the color mode, use theme classes and override tokens safely.
 ---
 
-strapcn sets its default palette through Bootstrap 6’s `--bs-` theme tokens. [Design a theme and export its CSS](/theme-designer/).
+Strapcn sets its default palette through Bootstrap 6’s `--bs-` theme tokens. [Design a theme and export its CSS](/theme-designer/).
 
-Use the template picker in the top bar to try [Default admin](/theme-designer/?template=admin/default), [Forma](/theme-designer/?template=website/forma) or [Pip & Play](/theme-designer/?template=website/pip-and-play). Each preview loads the same strapcn edition as its download. You can navigate the template, switch modes or change templates without losing applied edits.
+Use the template picker in the top bar to try [Default admin](/theme-designer/?template=admin/default), [Forma](/theme-designer/?template=website/forma) or [Pip & Play](/theme-designer/?template=website/pip-and-play). Each preview loads the same Strapcn edition as its download. You can navigate the template, switch modes or change templates without losing applied edits.
 
 The buttons beside the template picker toggle the **Token library** on the left and the **Inspector** on the right. **Expand preview** hides both and restores your previous layout when you press it again. On small screens, open one panel at a time. Tap its button again to return to the preview.
 
 Select a palette swatch to edit that color in the current mode. In the **Inspector**, choose **Both modes** for a shared value or select a single mode. Use **Apply value** to see the result. **Shuffle theme** keeps your applied edits.
 
-Choose **Export CSS** to download or copy the stylesheet for the selected template. Follow the setup instructions for [Default admin](/guide/admin/default/#apply-a-custom-theme), [Forma](/guide/website/forma/#apply-a-custom-theme) or [Pip & Play](/guide/website/pip-and-play/#apply-a-custom-theme). For a project that uses Bootstrap without strapcn, select **Bootstrap 6 only** in the export dialog. This leaves out strapcn component rules and keeps the preview unchanged.
+Choose **Export CSS** to download or copy the stylesheet for the selected template. Follow the setup instructions for [Default admin](/guide/admin/default/#apply-a-custom-theme), [Forma](/guide/website/forma/#apply-a-custom-theme) or [Pip & Play](/guide/website/pip-and-play/#apply-a-custom-theme). For a project that uses Bootstrap without Strapcn, select **Bootstrap 6 only** in the export dialog. This leaves out Strapcn component rules and keeps the preview unchanged.
 
 ## Color mode
 
@@ -77,4 +77,4 @@ Without it, the system font stack remains usable. The documentation also loads R
 
 ## Motion
 
-Respect `prefers-reduced-motion`. strapcn already reduces transitions and disclosure motion when that preference is set. Keep any application animations behind the same check.
+Respect `prefers-reduced-motion`. Strapcn already reduces transitions and disclosure motion when that preference is set. Keep any application animations behind the same check.

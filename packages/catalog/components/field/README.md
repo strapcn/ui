@@ -33,4 +33,4 @@ Copy an example from `examples/`, or start with the basic markup:
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

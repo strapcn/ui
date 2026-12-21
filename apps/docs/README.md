@@ -1,6 +1,6 @@
-# strapcn documentation
+# Strapcn documentation
 
-Astro + Starlight documentation for strapcn.
+Astro + Starlight documentation for Strapcn.
 
 Run it from the repository root so the assets and catalog pages are generated first:
 

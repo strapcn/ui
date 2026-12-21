@@ -40,4 +40,4 @@ Use a real input, textarea or native `<select>` and keep its label, name, value,
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

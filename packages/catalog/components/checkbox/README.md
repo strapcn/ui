@@ -29,4 +29,4 @@ Use a real checkbox input, give it a stable `name` and `value`, and pair it with
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.2.4",
   "type": "module",
-  "description": "Internal source catalog for strapcn components, blocks and themes.",
+  "description": "Internal source catalog for Strapcn components, blocks and themes.",
   "scripts": {
     "generate": "bun ../../apps/docs/build/generate.mjs"
   },

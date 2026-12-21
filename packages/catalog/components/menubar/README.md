@@ -30,5 +30,5 @@ The `.menubar` wrapper supplies the shared rail. The bundled JavaScript adds rol
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

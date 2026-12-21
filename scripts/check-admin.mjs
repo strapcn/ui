@@ -299,7 +299,7 @@ async function checkInteractions(root) {
   assert.ok(await loc('#preferences [name=font]').isVisible());
   await go('dashboard');
   // Reopen a workspace saved before the brand changed, including a custom team and active selection.
-  for (const active of ['Northwind', 'strapcn Admin']) {
+  for (const active of ['Northwind', 'Strapcn Admin']) {
     await page.evaluate((active) => {
       const previous = 'Strap' + 'CN Admin';
       localStorage.setItem(
@@ -313,12 +313,12 @@ async function checkInteractions(root) {
     await page.reload();
     await ready('dashboard');
     await action('team');
-    assert.equal(await loc('[data-choice="0"]').innerText(), 'strapcn Admin');
+    assert.equal(await loc('[data-choice="0"]').innerText(), 'Strapcn Admin');
     assert.equal(await loc('.team .identity strong').innerText(), active);
     await press('Escape');
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('strapcn-admin-v1')));
     assert.equal(saved.team, active);
-    assert.deepEqual(saved.teams, ['strapcn Admin', 'Acme Inc.', 'Northwind', 'Studio']);
+    assert.deepEqual(saved.teams, ['Strapcn Admin', 'Acme Inc.', 'Northwind', 'Studio']);
   }
   await loc('.metric').first().waitFor();
   await page.evaluate(() => document.fonts.ready);

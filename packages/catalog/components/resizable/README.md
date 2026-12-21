@@ -32,5 +32,5 @@ Each change dispatches `resize.bs.resizable` with the current `event.percent`. A
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

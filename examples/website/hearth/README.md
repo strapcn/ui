@@ -1,6 +1,6 @@
 # Hearth
 
-Hearth is a 25-page real estate website built with strapcn Lite. Extract the ZIP and open `index.html`. The pages, fonts, maps, photos, search, shortlist, printable comparisons and text downloads work locally. Keep the directories together.
+Hearth is a 25-page real estate website built with Strapcn Lite. Extract the ZIP and open `index.html`. The pages, fonts, maps, photos, search, shortlist, printable comparisons and text downloads work locally. Keep the directories together.
 
 ## Replace the example material
 
@@ -17,7 +17,7 @@ Alder Bay, the team, listings, walk descriptions, prices and contact details are
 
 Use trusted editorial content. Some fields intentionally accept HTML. Give each home a stable lowercase key, a distinct address, a valid agent and an area. A home named `pine` uses `images/pine.webp` and a photo for each gallery entry, for example `images/pine-deck.webp`. Update the matching alt text. Adjust the featured home, named images, links and area guides when retiring a listing or district. Remove any retired page directories from the publication copy. Keep the schedule labels, closed days and time zone consistent with your office hours. Days run from Sunday (0) to Saturday (6).
 
-From the extracted folder, rebuild after editing the source modules with Node.js 24 and `node build.mjs`. It rewrites the generated HTML, including the data used by search and forms. It leaves assets and scripts in place. Restart the optional server after a change. From the strapcn repository, edit `examples/website/hearth/` instead and run `bun run generate`.
+From the extracted folder, rebuild after editing the source modules with Node.js 24 and `node build.mjs`. It rewrites the generated HTML, including the data used by search and forms. It leaves assets and scripts in place. Restart the optional server after a change. From the Strapcn repository, edit `examples/website/hearth/` instead and run `bun run generate`.
 
 ## Choose how to receive enquiries
 

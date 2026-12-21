@@ -29,4 +29,4 @@ Keep pagination in a labelled `<nav>` and mark the current page with `aria-curre
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

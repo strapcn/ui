@@ -8,7 +8,7 @@ const siteHost = new URL(siteConfig.url).host;
 const path = Astro.url.pathname;
 const canonicalUrl = new URL(path, site).href;
 const ogImage = new URL(siteConfig.ogImage, site).href;
-const siteDescription = siteConfig.description;
+const siteDescription = siteConfig.homeDescription ?? siteConfig.description;
 const title = data.title?.trim() || siteConfig.name;
 
 const isHome = path === '/';
@@ -22,7 +22,7 @@ const isGuide = path.startsWith('/guide');
 const isResource = path.startsWith('/resources');
 
 const clean = (value) => value.replace(/\s+/g, ' ').trim();
-const baseDescription = clean(data.description || siteDescription);
+const baseDescription = clean(data.description || siteConfig.description);
 
 let suffix = `Learn how to use ${siteConfig.name} with Bootstrap 6.`;
 if (isHome) {
@@ -211,7 +211,6 @@ const jsonLd = JSON.stringify({
 <meta name="publisher" content={publisher} />
 <meta name="keywords" content={keywords} />
 <meta name="application-name" content={siteConfig.name} />
-<meta property="og:site_name" content={siteConfig.name} />
 <meta property="og:image" content={ogImage} />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />

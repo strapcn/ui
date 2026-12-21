@@ -6,7 +6,7 @@ import { renderWorkspace } from './workspace.js';
 import { renderSettings } from './settings.js';
 
 // One document per page. Only the hosted demo uses directory paths.
-export function renderSite(path, { icons, base = '', title = (name) => name + ' | strapcn Admin' }) {
+export function renderSite(path, { icons, base = '', title = (name) => name + ' | Strapcn Admin' }) {
   const route = path || 'dashboard';
   const root = base || './';
   const admin = { ...ui(icons, base), route, state: demoState(), root };
@@ -24,14 +24,14 @@ export function renderSite(path, { icons, base = '', title = (name) => name + ' 
     return `<aside class="rail" aria-label="Workspace">
       <button type="button" data-action="team" class="team" aria-label="Switch workspace" title="Switch workspace">
         <img src="${root}assets/strapcn.svg" alt="" width="32" height="32">
-        <span class="identity"><strong>${html(state.team)}</strong><span>Bootstrap 6 + strapcn</span></span>${icon('chevrons-up-down')}
+        <span class="identity"><strong>${html(state.team)}</strong><span>Bootstrap 6 + Strapcn</span></span>${icon('chevrons-up-down')}
       </button>
       <nav aria-label="Main navigation">
         <section><h2>General</h2>${links.map(link).join('')}</section>
         <section><h2>Pages</h2>${group('Auth', 'shield-check', auth)}${group('Errors', 'bug', errorLinks)}</section>
         <section><h2>Other</h2>${group('Settings', 'settings', sections)}${link(help)}</section>
       </nav>
-      <section class="resource"><h2>Resources</h2><a href="https://strapcn.com/blocks/" target="_blank" rel="noopener" title="strapcn blocks">${icon('package')}<span>strapcn blocks</span>${icon('arrow-up-right', 14)}</a></section>
+      <section class="resource"><h2>Resources</h2><a href="https://strapcn.com/blocks/" target="_blank" rel="noopener" title="Strapcn blocks">${icon('package')}<span>Strapcn blocks</span>${icon('arrow-up-right', 14)}</a></section>
       <button type="button" data-action="profile" class="account" title="My account" aria-label="My account">${profile(state)}${icon('chevrons-up-down')}</button>
     </aside>`;
   }
@@ -98,7 +98,7 @@ export function renderSite(path, { icons, base = '', title = (name) => name + ' 
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="A responsive, standalone Bootstrap 6 admin template built with strapcn." />
+    <meta name="description" content="A responsive, standalone Bootstrap 6 admin template built with Strapcn." />
     <title>${html(title(page.title))}</title>
     ${bookmarks}
     <link rel="icon" href="${root}assets/strapcn.svg" />

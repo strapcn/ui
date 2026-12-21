@@ -30,4 +30,4 @@ Use `<nav>` with a label and mark the current page with `aria-current="page"`.
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

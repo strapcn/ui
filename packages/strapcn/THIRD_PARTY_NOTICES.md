@@ -6,7 +6,7 @@ The docs load Geist from Google Fonts. Geist is distributed under the SIL Open F
 
 ## Demo media
 
-The bundled avatar silhouettes and aspect-ratio placeholders are original graphics prepared for strapcn. The four blog covers were created for the catalog using OpenAI ImageGen. Some catalog examples link to images hosted elsewhere. The linked image providers’ terms apply to those images.
+The bundled avatar silhouettes and aspect-ratio placeholders are original graphics prepared for Strapcn. The four blog covers were created for the catalog using OpenAI ImageGen. Some catalog examples link to images hosted elsewhere. The linked image providers’ terms apply to those images.
 
 ## Bootstrap
 

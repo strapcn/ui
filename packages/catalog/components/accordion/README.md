@@ -18,7 +18,7 @@ Copy an example from `examples/`, or start with the basic markup:
         aria-expanded="true"
         aria-controls="faq-1"
       >
-        What is strapcn?
+        What is Strapcn?
       </button>
     </h2>
     <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq">
@@ -42,5 +42,5 @@ Use a unique `id` per panel and keep the trigger, panel and `aria-controls` rela
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

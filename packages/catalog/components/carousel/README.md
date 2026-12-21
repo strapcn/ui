@@ -56,5 +56,5 @@ Keep manual controls available and avoid putting essential content only in a tim
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

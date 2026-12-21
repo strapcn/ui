@@ -45,4 +45,4 @@ Use a table for comparable rows, not page layout. Add a caption, column headers 
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

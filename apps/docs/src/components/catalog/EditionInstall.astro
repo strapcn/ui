@@ -23,13 +23,13 @@ const groups = [
 ]
   .map(group => ({ ...group, items: group.items.filter(item => included.has(group.collection + '/' + item.name)) }))
   .filter(group => group.items.length);
-const snippet = `<!-- strapcn ${name} CSS${rtl ? ' (RTL)' : ''} -->
+const snippet = `<!-- Strapcn ${name} CSS${rtl ? ' (RTL)' : ''} -->
 <link rel="stylesheet"
   href="${mirror}/${css}"
   integrity="${catalog.integrity[css]}"
   crossorigin="anonymous" />
 
-<!-- strapcn ${name} JavaScript -->
+<!-- Strapcn ${name} JavaScript -->
 <script defer
   src="${mirror}/${js}"
   integrity="${catalog.integrity[js]}"

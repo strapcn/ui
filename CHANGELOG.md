@@ -1,6 +1,6 @@
 # Changelog
 
-This file records notable changes to strapcn. It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+This file records notable changes to Strapcn. It follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 All 0.x versions are beta releases. The date for 0.1.0 marks the first public snapshot, before release tags were introduced.
 
@@ -10,6 +10,7 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 
 - Edit the launch dashboard prompt in the [introduction guide](https://strapcn.com/guide/introduction/#one-file-dashboard), then copy it into your AI chat or reset it to the original wording.
 - Preview the admin dashboard, components and website templates directly in the GitHub and npm READMEs.
+- The homepage heading now reads “Strapcn UI for Bootstrap 6.” The page title and description highlight components and templates. Other page titles end with just the brand name, now spelled Strapcn.
 
 ## [0.2.4] - 2026-12-16
 

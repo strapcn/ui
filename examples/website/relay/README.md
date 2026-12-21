@@ -1,6 +1,6 @@
 # Relay
 
-Relay is a software website for a team selling webhook delivery tools. It includes a product tour, an integration library, a developer journal, an event workspace, pricing, support and a walkthrough request form. It uses strapcn Lite and local fonts.
+Relay is a software website for a team selling webhook delivery tools. It includes a product tour, an integration library, a developer journal, an event workspace, pricing, support and a walkthrough request form. It uses Strapcn Lite and local fonts.
 
 Extract the whole ZIP and open `index.html` in a browser. You can publish the static pages on their own. Run the optional inbox if you want to receive requests directly.
 
@@ -58,6 +58,6 @@ node server.mjs remove 42
 - For a public single-instance site, proxy the site root and `/requests` to the loopback listener over HTTPS. Limit submission traffic at the proxy. The built-in service caps the whole inbox at 30 requests per minute and 8 KB per submission.
 - Restrict database and backup access, choose a retention period, publish your own contact and privacy information, and remove requests when you no longer need them. Restart the service after changing the catalogue.
 
-## Working in the strapcn repository
+## Working in the Strapcn repository
 
 Edit `examples/website/relay/` and run `bun run generate` at the repository root. The website builder includes the shared shell in the download and combines the shared styles and behaviour with Relay’s files. Use `node build.mjs` only in an extracted ZIP.

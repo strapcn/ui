@@ -83,7 +83,7 @@ export async function fullDownload(items, options) {
 
   put(
     'README-BUNDLE.md',
-    `# strapcn ${version} full bundle\n\nOpen the HTML files in each pages/ folder for complete examples. When served, these pages load strapcn from ${baseUrl}/ with integrity checks. Opening a file directly uses the local dist/ assets. The examples/ folders contain the original copyable fragments.\n\n- \`dist/\` compiled CSS and JavaScript\n- \`components/\` component examples and notes\n- \`blocks/\` block examples and notes\n\nLicense: MIT.\n`
+    `# Strapcn ${version} full bundle\n\nOpen the HTML files in each pages/ folder for complete examples. When served, these pages load Strapcn from ${baseUrl}/ with integrity checks. Opening a file directly uses the local dist/ assets. The examples/ folders contain the original copyable fragments.\n\n- \`dist/\` compiled CSS and JavaScript\n- \`components/\` component examples and notes\n- \`blocks/\` block examples and notes\n\nLicense: MIT.\n`
   );
 
   return zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });

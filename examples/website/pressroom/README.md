@@ -1,6 +1,6 @@
 # Pressroom
 
-Pressroom is a design school website built with strapcn Lite. It includes live course listings, a timetable, three interactive lessons, six printable workbook sheets and editable project files. All fonts, images and learning materials are included.
+Pressroom is a design school website built with Strapcn Lite. It includes live course listings, a timetable, three interactive lessons, six printable workbook sheets and editable project files. All fonts, images and learning materials are included.
 
 ## Open the site
 
@@ -14,7 +14,7 @@ Keep a working copy of the ZIP. Use Node.js 24 or later. No package installation
 2. Edit the home, school and course pages in `site.mjs`, shared sections and questions in `sections.mjs`, lessons in `learning.mjs`, printable exercises in `workbook.mjs` and request pages in `enrolment.mjs`. Replace the WebP photos in `images/`. HTML in these files is trusted school content.
 3. From the extracted folder, run `node build.mjs`. This overwrites the generated HTML files. Keep your changes in the source modules. Check the timetable, the contact link and the request flow before publishing. Restart the server if it is running.
 
-For a static host, publish the HTML pages, `assets/`, `files/`, `images/`, `website.css`, `website.js` and licence files. Keep the `.mjs` files private. If you use the strapcn repository instead of the ZIP, edit `examples/website/pressroom/` and run `bun run generate`.
+For a static host, publish the HTML pages, `assets/`, `files/`, `images/`, `website.css`, `website.js` and licence files. Keep the `.mjs` files private. If you use the Strapcn repository instead of the ZIP, edit `examples/website/pressroom/` and run `bun run generate`.
 
 ## Receive requests
 

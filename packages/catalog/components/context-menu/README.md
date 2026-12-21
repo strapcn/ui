@@ -34,5 +34,5 @@ Right-click or press and hold on touch to open the menu at the pointer. Shift+F1
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

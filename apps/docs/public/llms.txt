@@ -1,4 +1,4 @@
-# strapcn
+# Strapcn
 
 > shadcn-inspired components and blocks for Bootstrap 6. Plain HTML, CSS and vanilla JavaScript. No npm install or build step is required in the consuming project.
 
@@ -11,7 +11,7 @@ components: https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.components.m
 full: https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.min.js
 License: MIT
 
-## Using strapcn
+## Using Strapcn
 
 - Build a dashboard in one HTML file with the Components CSS and JS pair. See https://strapcn.com/previews/launch-dashboard.html for a checklist, progress bar, dialog and local notes. No npm or React setup is required.
 - For a Bootstrap site, load one matching pair in place of the standard Bootstrap files. Components and Full include the Bootstrap 6 stack and extra controls. Lite includes a subset for simpler sites.
@@ -59,7 +59,7 @@ License: MIT
 - Radio: Choose one value from a named group. — https://strapcn.com/components/radio/
 - Switch: Present an on/off choice using the native switch treatment. — https://strapcn.com/components/switch/
 - Combobox: Autocomplete input with a list of suggestions. — https://strapcn.com/components/combobox/
-- Datepicker: Select dates with the calendar included in strapcn. — https://strapcn.com/components/datepicker/
+- Datepicker: Select dates with the calendar included in Strapcn. — https://strapcn.com/components/datepicker/
 - OTP input: Use one real input behind the native OTP slots. — https://strapcn.com/components/otp-input/
 - Accordion: Group disclosures with native details and summary. — https://strapcn.com/components/accordion/
 - Password strength: Show a native strength estimate without displaying the phrase. — https://strapcn.com/components/password-strength/

@@ -160,7 +160,7 @@ try {
   assert.equal(await page.locator('header, footer, h1, .main-frame, .docs-page-meta').count(), 0);
   assert.equal(await page.title(), pageTitle('Theme designer'));
   assert.equal(await home.getAttribute('href'), '/');
-  assert.equal(await home.textContent().then((text) => text.trim()), 'strapcn');
+  assert.equal(await home.textContent().then((text) => text.trim()), 'Strapcn');
   assert.equal(await docsLink.getAttribute('href'), '/guide/introduction/');
 
   async function checkDashboard() {

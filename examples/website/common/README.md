@@ -1,6 +1,6 @@
 # Common Room
 
-A 36-page volunteer-run library website built with strapcn Lite. Extract the entire archive and open `index.html`. No external assets or package installation are needed. The website supports light and dark themes, local search, a saved reading list, printable lists, visit notes, calendar reminders and reviewed email drafts.
+A 36-page volunteer-run library website built with Strapcn Lite. Extract the entire archive and open `index.html`. No external assets or package installation are needed. The website supports light and dark themes, local search, a saved reading list, printable lists, visit notes, calendar reminders and reviewed email drafts.
 
 ## Prepare your library
 

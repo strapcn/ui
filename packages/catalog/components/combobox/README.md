@@ -62,5 +62,5 @@ Search, arrow keys, Enter and Escape belong to the bundled Combobox.
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

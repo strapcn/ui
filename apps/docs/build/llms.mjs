@@ -9,7 +9,7 @@ export async function writeLlms(
   const components = items.filter((item) => item.type === 'component');
   const blocks = items.filter((item) => item.type === 'block');
   const usage = [
-    '## Using strapcn',
+    `## Using ${siteName}`,
     '',
     `- Build a dashboard in one HTML file with the Components CSS and JS pair. See ${site}/previews/launch-dashboard.html for a checklist, progress bar, dialog and local notes. No npm or React setup is required.`,
     '- For a Bootstrap site, load one matching pair in place of the standard Bootstrap files. Components and Full include the Bootstrap 6 stack and extra controls. Lite includes a subset for simpler sites.',

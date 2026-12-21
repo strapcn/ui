@@ -1,4 +1,4 @@
-# strapcn Admin
+# Strapcn Admin
 
 Extract the ZIP and open `index.html` for the dashboard. All 26 pages include their own HTML, navigation and sample content. Open `tasks.html`, `users.html` or `settings-appearance.html` directly, or serve the directory on any static host. Styles, scripts, icons and fonts are included for offline use.
 
@@ -23,4 +23,4 @@ In a [source checkout](https://github.com/strapcn/ui/tree/main/examples/admin/de
 
 ## Credits
 
-Built with [strapcn](https://github.com/strapcn/ui) and Bootstrap 6. The design and settings are adapted from [Shadcn Admin](https://github.com/satnaing/shadcn-admin) by Sat Naing. See [the MIT license](LICENSE-shadcn-admin.txt). The download contains the library licenses and the Inter, Lucide and Remix Icon notices.
+Built with [Strapcn](https://github.com/strapcn/ui) and Bootstrap 6. The design and settings are adapted from [Shadcn Admin](https://github.com/satnaing/shadcn-admin) by Sat Naing. See [the MIT license](LICENSE-shadcn-admin.txt). The download contains the library licenses and the Inter, Lucide and Remix Icon notices.

@@ -1,5 +1,5 @@
 import { pageUrl } from './navigation.mjs';
-const adminName = 'strapcn Admin';
+const adminName = 'Strapcn Admin';
 export const workspaceName = (team) => (/^strapcn admin$/i.test(team) ? adminName : team);
 export const defaults = { theme: 'system', sidebar: 'inset', layout: 'default', direction: 'ltr' };
 export function demoState() {

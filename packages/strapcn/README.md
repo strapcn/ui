@@ -1,10 +1,10 @@
-# strapcn
+# Strapcn
 
 **shadcn-inspired components for Bootstrap 6.** Add two CDN tags and copy plain HTML into a static page, a PHP view or a CMS template. No Node.js or build step required.
 
 [**Install**](https://strapcn.com/guide/installation/) · [94 components](https://strapcn.com/components/) · [43 blocks](https://strapcn.com/blocks/) · [11 templates](https://strapcn.com/guide/templates/) · [GitHub](https://github.com/strapcn/ui)
 
-[![strapcn admin dashboard with a monthly revenue chart, recent sales and sidebar navigation](https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/admin-hero/iris-light.webp)](https://strapcn.com/preview/admin/default/)
+[![Strapcn admin dashboard with a monthly revenue chart, recent sales and sidebar navigation](https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/admin-hero/iris-light.webp)](https://strapcn.com/preview/admin/default/)
 
 [**Explore the admin dashboard**](https://strapcn.com/preview/admin/default/) · [Download ZIP](https://strapcn.com/downloads/strapcn-admin-default.zip) · [Setup guide](https://strapcn.com/guide/admin/default/)
 
@@ -13,10 +13,10 @@
 This public beta ships browser assets. Add the Full stylesheet and script to your page’s `<head>`.
 
 ```html
-<!-- strapcn Full CSS -->
+<!-- Strapcn Full CSS -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.min.css" />
 
-<!-- strapcn Full JavaScript -->
+<!-- Strapcn Full JavaScript -->
 <script defer src="https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.min.js"></script>
 ```
 

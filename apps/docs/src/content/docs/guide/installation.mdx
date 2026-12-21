@@ -1,13 +1,13 @@
 ---
 title: Installation
-description: Install strapcn with jsDelivr, npm or a self-hosted bundle.
+description: Install Strapcn with jsDelivr, npm or a self-hosted bundle.
 ---
 
 import catalog from '../../../data/catalog.json';
 import EditionInstall from '../../../components/catalog/EditionInstall.astro';
 import NightlyNotice from '../../../components/docs/NightlyNotice.astro';
 
-strapcn ships as plain CSS and JavaScript. You can paste the tags below into an HTML page without a build step.
+Strapcn ships as plain CSS and JavaScript. You can paste the tags below into an HTML page without a build step.
 
 {catalog.nightly ? <NightlyNotice /> : <p>The links below load an exact npm release from jsDelivr.</p>}
 
@@ -19,7 +19,7 @@ Full supplies every component and block. Choose [Components or Lite](/guide/cdn/
 
 No wrapper class is required. The component styles apply to their regular Bootstrap class names.
 
-strapcn includes its configured Bootstrap 6 foundation. Do not add a second Bootstrap CSS or JavaScript bundle alongside the matching strapcn pair.
+Strapcn includes its configured Bootstrap 6 foundation. Do not add a second Bootstrap CSS or JavaScript bundle alongside the matching Strapcn pair.
 
 ## Install with npm
 
@@ -29,7 +29,7 @@ For the full edition, use `strapcn.min.css` and `strapcn.min.js`. The script run
 
 ## Copy an example
 
-Choose **View Code** on a [component page](/components/). Copy the HTML into the body. If the example includes a CSS tab, load it after the strapcn stylesheet. Copy any JavaScript into a script after the example or a second deferred file after strapcn. The Copy button copies only the selected tab.
+Choose **View Code** on a [component page](/components/). Copy the HTML into the body. If the example includes a CSS tab, load it after the Strapcn stylesheet. Copy any JavaScript into a script after the example or a second deferred file after Strapcn. The Copy button copies only the selected tab.
 
 Links in embedded examples stay on the preview so you can test the controls without leaving the example. The copied HTML keeps the original destinations. Replace them with your own URLs.
 
@@ -43,7 +43,7 @@ Use Full for application and authentication blocks. Components and Full bundle t
 
 Download every component and block, the examples, and the compiled CSS and JavaScript in one archive:
 
-<a href={catalog.bundle}>Download the full strapcn bundle</a>
+<a href={catalog.bundle}>Download the full Strapcn bundle</a>
 
 The archive contains:
 
@@ -55,11 +55,11 @@ LICENSE
 THIRD_PARTY_NOTICES.md
 ```
 
-In each component and block folder, open an HTML file in `pages/` or copy a fragment from `examples/`. Pages and templates served over HTTP or HTTPS load strapcn from the CDN. When you open a file directly, the page uses the matching assets in the ZIP. Extract the whole archive to keep relative paths intact.
+In each component and block folder, open an HTML file in `pages/` or copy a fragment from `examples/`. Pages and templates served over HTTP or HTTPS load Strapcn from the CDN. When you open a file directly, the page uses the matching assets in the ZIP. Extract the whole archive to keep relative paths intact.
 
 ## Admin template
 
-The [admin template](/guide/admin/default/) has its own [standalone ZIP](/downloads/strapcn-admin-default.zip). Extract it and open `index.html`. The archive includes the strapcn stylesheets, JavaScript, icons and font, so you can work offline.
+The [admin template](/guide/admin/default/) has its own [standalone ZIP](/downloads/strapcn-admin-default.zip). Extract it and open `index.html`. The archive includes the Strapcn stylesheets, JavaScript, icons and font, so you can work offline.
 
 ## Website templates
 
@@ -87,4 +87,4 @@ The examples use the Geist font. Load it in your application to match their typo
 
 ## Browser support
 
-strapcn targets the Bootstrap 6 browser baseline. Component pages list any additional requirements.
+Strapcn targets the Bootstrap 6 browser baseline. Component pages list any additional requirements.

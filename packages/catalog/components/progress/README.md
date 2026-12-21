@@ -33,4 +33,4 @@ Keep the visible label, `aria-valuenow` and the bar width in step. A zero value 
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

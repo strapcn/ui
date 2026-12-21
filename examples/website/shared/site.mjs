@@ -89,7 +89,7 @@ export function website({
   <dialog id="navigation" aria-label="Site menu"><button type="button" class="tool" data-close aria-label="Close menu">${icon('close')}</button>${brand}<nav aria-label="Mobile">${menu}${action}</nav></dialog>
   <main id="main">${current.body}</main>
   <footer class="end"><div class="wrap"><div>${brand}<p>${tagline}</p></div><nav aria-label="Footer">${menu}${link(cta[0], cta[1], '', '')}</nav>
-  ${footer}${base ? '<a class="credit" target="_top" href="/guide/website/' + slug + '/">Website template by strapcn ↗</a>' : ''}</div></footer></body></html>`;
+  ${footer}${base ? '<a class="credit" target="_top" href="/guide/website/' + slug + '/">Website template by Strapcn ↗</a>' : ''}</div></footer></body></html>`;
     return html.replaceAll('@root/', root).replace(/@\/([\w/-]*)/g, (_, key) => {
       if (!routes.includes(key)) throw new Error('Unknown route in ' + slug + ': ' + key);
       return url(key);

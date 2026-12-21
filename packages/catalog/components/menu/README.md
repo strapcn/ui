@@ -36,5 +36,5 @@ Place the `.menu` immediately after its trigger. The bundled JavaScript adds act
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

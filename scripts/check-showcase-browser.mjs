@@ -102,7 +102,7 @@ export async function verifyShowcaseBrowser(origin) {
     const hero = page.locator('.home-hero');
     const preview = hero.locator('.hero-screen img');
     await preview.evaluate((el) => el.decode());
-    assert.match(await hero.locator('h1').innerText(), /shadcn style\.\s+Bootstrap 6\./);
+    assert.equal((await hero.locator('h1').innerText()).replace(/\s+/g, ' '), 'Strapcn UI for Bootstrap 6.');
     const pitch = (await hero.locator('p').innerText()).replace(/\s+/g, ' ');
     assert.match(pitch, /dashboard in one HTML file/);
     assert.match(pitch, /\d+ components, \d+ blocks and \d+ templates\. Two CDN links\. No build step\./);
@@ -238,8 +238,8 @@ export async function verifyShowcaseBrowser(origin) {
       const snippet = await install.locator('code:visible').textContent();
       assert.equal(
         snippet,
-        `<!-- strapcn ${name} CSS -->\n<link rel="stylesheet" href="${cdn}${stem}.min.css" />\n\n` +
-          `<!-- strapcn ${name} JavaScript -->\n<script defer src="${cdn}${stem}.min.js"></script>`,
+        `<!-- Strapcn ${name} CSS -->\n<link rel="stylesheet" href="${cdn}${stem}.min.css" />\n\n` +
+          `<!-- Strapcn ${name} JavaScript -->\n<script defer src="${cdn}${stem}.min.js"></script>`,
         name
       );
       await install.getByRole('button', { name: 'Copy', exact: true }).click();

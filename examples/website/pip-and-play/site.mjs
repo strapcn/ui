@@ -273,6 +273,6 @@ export function renderSite(route, { base, title = (name) => name } = {}) {
  <dialog id="navigation" aria-label="Site menu"><button type="button" aria-label="Close menu" data-close>${icon('close')}</button>${logo}<nav aria-label="Mobile">${nav}${book}</nav></dialog>
  <main id="main">${post ? playIdea(post) : content[route]()}</main>
  <footer class="scallop"><div class="wrap"><div class="signoff">${logo}<nav aria-label="Footer">${nav}</nav>${book}</div>
- <div class="info"><span>${centre.address}</span><a href="mailto:${centre.email}">${centre.email}</a>${base ? '<a href="/guide/website/pip-and-play/" target="_top">Website template by strapcn ↗</a>' : ''}</div></div></footer>
+ <div class="info"><span>${centre.address}</span><a href="mailto:${centre.email}">${centre.email}</a>${base ? '<a href="/guide/website/pip-and-play/" target="_top">Website template by Strapcn ↗</a>' : ''}</div></div></footer>
  </body></html>`;
 }

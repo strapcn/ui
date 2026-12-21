@@ -19,5 +19,5 @@ Give every repeated navbar its own drawer and title IDs, and test resizing, clos
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

@@ -1,4 +1,4 @@
-# strapcn
+# Strapcn
 
 **shadcn-inspired components for Bootstrap 6.** Add two CDN tags and copy plain HTML into a static page, a PHP view or a CMS template. No Node.js or build step required.
 
@@ -7,7 +7,7 @@
 <a href="https://strapcn.com/preview/admin/default/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/admin-hero/iris-dark.webp">
-    <img src="https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/admin-hero/iris-light.webp" alt="strapcn admin dashboard with a monthly revenue chart, recent sales and sidebar navigation" width="100%">
+    <img src="https://raw.githubusercontent.com/strapcn/ui/main/apps/docs/src/assets/admin-hero/iris-light.webp" alt="Strapcn admin dashboard with a monthly revenue chart, recent sales and sidebar navigation" width="100%">
   </picture>
 </a>
 
@@ -20,10 +20,10 @@ Open `index.html` from the extracted ZIP to explore 26 pages, including data tab
 Add the Full stylesheet and script to your page’s `<head>`. The bundle includes Bootstrap 6. Paste a [button](https://strapcn.com/components/button/) or [card](https://strapcn.com/components/card/) directly into the page without a wrapper class.
 
 ```html
-<!-- strapcn Full CSS -->
+<!-- Strapcn Full CSS -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.min.css" />
 
-<!-- strapcn Full JavaScript -->
+<!-- Strapcn Full JavaScript -->
 <script defer src="https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.min.js"></script>
 ```
 
@@ -91,7 +91,7 @@ Select a screenshot to explore the site. [Browse all templates](https://strapcn.
   </tr>
 </table>
 
-Download [Forma](https://strapcn.com/downloads/strapcn-website-forma.zip) or [Pip & Play](https://strapcn.com/downloads/strapcn-website-pip-and-play.zip), extract the ZIP and open `index.html`. Each website includes strapcn Lite, local fonts, sample content and a blog.
+Download [Forma](https://strapcn.com/downloads/strapcn-website-forma.zip) or [Pip & Play](https://strapcn.com/downloads/strapcn-website-pip-and-play.zip), extract the ZIP and open `index.html`. Each website includes Strapcn Lite, local fonts, sample content and a blog.
 
 <details>
 <summary>Source and features for all 10 website templates</summary>

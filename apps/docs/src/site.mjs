@@ -5,8 +5,8 @@
 import rootPackage from '../../../package.json' with { type: 'json' };
 
 const fallback = {
-  name: 'strapcn',
-  tagline: 'bootstrap with shadcn vibes',
+  name: 'Strapcn',
+  homeTitle: 'Bootstrap 6 UI Components and Templates',
   url: 'https://strapcn.com',
   nightlyUrl: 'https://nightly.strapcn.com',
   description: 'shadcn-inspired components and blocks for Bootstrap 6.',
@@ -14,7 +14,7 @@ const fallback = {
   publisher: 'Azad Shaikh',
   repository: null,
   ogImage: '/og.png',
-  ogImageAlt: 'strapcn - shadcn-inspired components and blocks for Bootstrap 6',
+  ogImageAlt: 'Strapcn – Bootstrap 6 UI Components and Templates',
   locale: 'en'
 };
 
@@ -22,6 +22,5 @@ const metadata = { ...fallback, ...rootPackage.strapcn?.site };
 export const site = { ...metadata, repository: metadata.repository?.replace(/\/+$/, '') || null };
 
 export function pageTitle(name = '') {
-  const brandTitle = `${site.name} - ${site.tagline}`;
-  return name ? `${name} | ${brandTitle}` : brandTitle;
+  return name ? `${name} | ${site.name}` : `${site.name} – ${site.homeTitle}`;
 }

@@ -37,4 +37,4 @@ Use a native `<button>` for an action and an `<a>` when the destination is anoth
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

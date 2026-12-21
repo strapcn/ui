@@ -55,5 +55,5 @@ Add `data-strapcn-tab-activation="manual"` to move focus with arrow keys without
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

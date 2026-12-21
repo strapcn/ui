@@ -23,4 +23,4 @@ Use a native `<label for="...">` tied to the control. Put optional help in `.for
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

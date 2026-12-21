@@ -33,4 +33,4 @@ Use `.input-group-text` for a fixed prefix or suffix and `.input-group-action` f
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

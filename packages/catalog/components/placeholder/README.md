@@ -19,4 +19,4 @@ Keep the live region present and describe what is loading. Placeholders are deco
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

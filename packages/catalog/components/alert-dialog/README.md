@@ -43,5 +43,5 @@ Add `.alert-dialog-sm` for a compact dialog with equal-width actions. Use `.aler
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

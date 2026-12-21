@@ -32,5 +32,5 @@ The appointment example submits the date and two local times with seconds. The w
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

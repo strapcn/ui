@@ -27,5 +27,5 @@ After changing an input programmatically, call `Range.update()` or dispatch `inp
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

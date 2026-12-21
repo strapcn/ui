@@ -102,7 +102,7 @@ export function renderWorkspace(admin) {
       title: 'Help Center',
       content: `${heading('Help Center', 'Find your way around the admin template.')}
     <section class="help-list">${questions.map(([q, a]) => `<details><summary>${q}${icon('chevron-right')}</summary><p>${a}</p></details>`).join('')}
-    <a href="https://strapcn.com/guide/introduction/" target="_blank" rel="noopener">strapcn documentation ${icon('external-link', 14)}</a></section>`
+    <a href="https://strapcn.com/guide/introduction/" target="_blank" rel="noopener">Strapcn documentation ${icon('external-link', 14)}</a></section>`
     };
 
   if (Object.hasOwn(errors, route)) {
@@ -122,7 +122,7 @@ export function renderWorkspace(admin) {
     'forgot-password': ['Forgot password', 'Enter a sample email to preview the recovery flow.', 'Continue'],
     otp: ['Two-factor authentication', 'Enter the six-digit demo code 123456.', 'Verify']
   };
-  const brand = `<a class="auth-brand" href="${url('dashboard')}"><img src="${root}assets/strapcn.svg" width="28" height="28" alt="">strapcn Admin</a>`;
+  const brand = `<a class="auth-brand" href="${url('dashboard')}"><img src="${root}assets/strapcn.svg" width="28" height="28" alt="">Strapcn Admin</a>`;
   const [title, description, button] = auth[route];
   const split = route === 'sign-in-2',
     otp = route === 'otp',

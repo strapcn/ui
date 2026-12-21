@@ -34,5 +34,5 @@ Use `.avatar-sm` or `.avatar-lg` for size, `.avatar-badge` for a status marker, 
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

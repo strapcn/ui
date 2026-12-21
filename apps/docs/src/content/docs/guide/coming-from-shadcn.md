@@ -1,15 +1,15 @@
 ---
 title: Coming from shadcn/ui
-description: Map shadcn/ui ideas onto Bootstrap 6 primitives and strapcn components.
+description: Map shadcn/ui ideas onto Bootstrap 6 primitives and Strapcn components.
 ---
 
-strapcn is inspired by shadcn/ui, but it is not a React compatibility layer. The components are plain HTML, CSS and optional vanilla JavaScript on top of Bootstrap 6.
+Strapcn is inspired by shadcn/ui, but it is not a React compatibility layer. The components are plain HTML, CSS and optional vanilla JavaScript on top of Bootstrap 6.
 
-Start with the browser primitive. A dialog is a `<dialog>`, a disclosure is `<details>`, a menu is a list of buttons and a table is a table. Bootstrap supplies the behavior; strapcn supplies the tokens, styles and a few adapters.
+Start with the browser primitive. A dialog is a `<dialog>`, a disclosure is `<details>`, a menu is a list of buttons and a table is a table. Bootstrap supplies the behavior; Strapcn supplies the tokens, styles and a few adapters.
 
 ## Component map
 
-| shadcn/ui    | strapcn                                   |
+| shadcn/ui    | Strapcn                                   |
 | ------------ | ----------------------------------------- |
 | Accordion    | [Accordion](/components/accordion/)       |
 | Alert        | [Alert](/components/alert/)               |

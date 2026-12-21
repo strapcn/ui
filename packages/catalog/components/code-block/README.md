@@ -40,5 +40,5 @@ For syntax highlighting, use Shiki with `themes: { light: "github-light-default"
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers

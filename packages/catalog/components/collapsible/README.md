@@ -1,6 +1,6 @@
 # Collapsible
 
-Reveal extra content with native HTML or Bootstrap Collapse. All examples work with strapcn Lite, Components and Full.
+Reveal extra content with native HTML or Bootstrap Collapse. All examples work with Strapcn Lite, Components and Full.
 
 ## Native disclosure
 
@@ -31,4 +31,4 @@ Copy the HTML and any CSS and JavaScript shown with it. In the download, each ex
 | `file-tree`      | Toggle nested folders, select a file and switch tabs without resetting the tree. |
 | `rtl`            | Change the order language and direction without resetting the open state.        |
 
-Load the strapcn script for Bootstrap Collapse, tabs and the translation popover. Keep panel IDs unique, update each trigger’s `aria-controls` and `data-bs-target` together, and load example scripts after the markup.
+Load the Strapcn script for Bootstrap Collapse, tabs and the translation popover. Keep panel IDs unique, update each trigger’s `aria-controls` and `data-bs-target` together, and load example scripts after the markup.

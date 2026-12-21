@@ -2,14 +2,15 @@
   "name": "strapcn-monorepo",
   "private": true,
   "version": "0.2.4",
-  "description": "strapcn — shadcn-inspired components and blocks for Bootstrap 6.",
+  "description": "Strapcn — shadcn-inspired components and blocks for Bootstrap 6.",
   "license": "MIT",
   "author": "Azad Shaikh",
   "homepage": "https://strapcn.com",
   "strapcn": {
     "site": {
-      "name": "strapcn",
-      "tagline": "bootstrap with shadcn vibes",
+      "name": "Strapcn",
+      "homeTitle": "Bootstrap 6 UI Components and Templates",
+      "homeDescription": "Build dashboards and websites with shadcn-inspired Bootstrap 6 components, blocks, and templates. Copy the HTML, add two CDN links, and skip the build step.",
       "url": "https://strapcn.com",
       "nightlyUrl": "https://nightly.strapcn.com",
       "description": "shadcn-inspired components and blocks for Bootstrap 6.",
@@ -17,7 +18,7 @@
       "publisher": "Azad Shaikh",
       "repository": "https://github.com/strapcn/ui",
       "ogImage": "/og.png",
-      "ogImageAlt": "strapcn - shadcn-inspired components and blocks for Bootstrap 6",
+      "ogImageAlt": "Strapcn – Bootstrap 6 UI Components and Templates",
       "locale": "en"
     }
   },

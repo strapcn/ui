@@ -17,5 +17,5 @@ Replace the `/messages` POST action with your own endpoint. Only the docs previe
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers

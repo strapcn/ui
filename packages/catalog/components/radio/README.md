@@ -32,4 +32,4 @@ Use real radio inputs with the same `name`, wrap related choices in a fieldset w
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

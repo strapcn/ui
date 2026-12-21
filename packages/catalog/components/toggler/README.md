@@ -27,5 +27,5 @@ Mirror the attribute into `aria-pressed` in your application when the control ha
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

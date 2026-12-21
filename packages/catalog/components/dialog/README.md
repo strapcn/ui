@@ -39,5 +39,5 @@ The modal backdrop is frosted: `--bs-dialog-backdrop-bg` sets the tint and `--bs
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

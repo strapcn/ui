@@ -21,4 +21,4 @@ Add `.list-group-item-action` only when the row is interactive, and use a real l
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

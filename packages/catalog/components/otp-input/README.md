@@ -37,5 +37,5 @@ Add `data-bs-groups="[3,3]"` and `data-bs-separator="-"` for grouped slots, or `
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
 import { editionNames } from '../packages/catalog/catalog.mjs';
-import { pageTitle, site } from '../apps/docs/src/site.mjs';
+import { site } from '../apps/docs/src/site.mjs';
 
 const failures = [];
 const root = process.argv[2] ?? 'apps/docs/dist';
@@ -27,15 +27,29 @@ const pages = htmlFiles
     );
   });
 
-const brandTitle = pageTitle();
+const homeTitle = `${site.name} – ${site.homeTitle}`;
 for (const path of htmlFiles) {
   const route = relative(root, path).replaceAll('\\', '/');
   const [head] = readFileSync(path, 'utf8').split('</head>', 1);
   const titles = [...head.matchAll(/<title\b[^>]*>([^<]*)<\/title>/gi)];
   const title = titles[0]?.[1];
-  const branded = route === 'index.html' ? title === brandTitle : title?.endsWith(' | ' + brandTitle);
+  const branded = route === 'index.html' ? title === homeTitle : title?.endsWith(' | ' + site.name);
   if (titles.length !== 1 || !branded) {
-    failures.push(`${path}: expected one page title with the site tagline`);
+    failures.push(`${path}: unexpected page title "${title}"`);
+  }
+  if (route === 'index.html') {
+    for (const key of ['name="description"', 'property="og:description"', 'name="twitter:description"']) {
+      if (!head.includes(`${key} content="${site.homeDescription}"`)) failures.push(`${path}: incorrect ${key}`);
+    }
+  }
+  if (route === 'index.html' || pages.includes(path)) {
+    const names = head.match(/<meta property="og:site_name"[^>]*>/g) ?? [];
+    if (names.length !== 1 || !names[0].includes(`content="${site.name}"`)) {
+      failures.push(`${path}: expected one Open Graph site name`);
+    }
+    for (const key of ['property="og:title"', 'name="twitter:title"']) {
+      if (!head.includes(`${key} content="${title}"`)) failures.push(`${path}: incorrect ${key}`);
+    }
   }
 
   // The release and the preview share canonical URLs, but only the release is indexable.
@@ -86,7 +100,7 @@ for (const path of pages) {
     if (item && editionNames.includes(badgeId)) {
       const label = badgeId[0].toUpperCase() + badgeId.slice(1);
       const description = bar[0].split(tooltipTag)[1]?.split('<')[0];
-      if (!description?.includes(item.title) || !description.includes(`strapcn ${label}`)) {
+      if (!description?.includes(item.title) || !description.includes(`Strapcn ${label}`)) {
         failures.push(`${path}: the ${label} tooltip must name the item and its edition`);
       }
       if (tag !== 'a' || !attributes.includes(`href="/guide/cdn/#${badgeId}"`)) {
@@ -136,5 +150,5 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`docs title: ${htmlFiles.length} pages use the site tagline`);
+console.log(`docs title: verified homepage metadata and ${htmlFiles.length - 1} branded page titles`);
 console.log(`docs meta: ${pages.length} pages have valid title metadata, edition badges and source links`);

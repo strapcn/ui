@@ -55,7 +55,7 @@ try {
   await page.addScriptTag({ content: example('command', 'inline.js') });
   await page.evaluate(() => window.strapcn.init(document.body));
   await page.evaluate(() => document.fonts.ready);
-  await page.locator('textarea').fill('Build a launch dashboard with strapcn. Show open tasks and a progress bar.');
+  await page.locator('textarea').fill('Build a launch dashboard with Strapcn. Show open tasks and a progress bar.');
   await page.getByRole('button', { name: 'June 18, 2026' }).click();
   await page.mouse.move(0, 0);
   await page.evaluate(() => document.activeElement.blur());

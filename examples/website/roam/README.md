@@ -1,6 +1,6 @@
 # Roam · Outdoor shop
 
-Extract the full archive and open `index.html`. The site includes strapcn Lite, Inter, local WebP photography, eight products, five field articles and the source to rebuild the pages. No build step is needed to explore the shop.
+Extract the full archive and open `index.html`. The site includes Strapcn Lite, Inter, local WebP photography, eight products, five field articles and the source to rebuild the pages. No build step is needed to explore the shop.
 
 ## Choose how to take orders
 

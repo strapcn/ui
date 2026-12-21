@@ -26,4 +26,4 @@ The spinner is decorative; the surrounding status region carries the message. Sc
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

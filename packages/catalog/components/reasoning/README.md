@@ -16,5 +16,5 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers

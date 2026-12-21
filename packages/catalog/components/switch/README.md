@@ -29,4 +29,4 @@ Use a real checkbox with `role="switch"`, keep the label, and use `.switch-sm` f
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

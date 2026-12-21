@@ -1,6 +1,6 @@
 # Datepicker
 
-Select dates with the calendar included in strapcn.
+Select dates with the calendar included in Strapcn.
 
 ## Usage
 
@@ -18,7 +18,7 @@ Attach `data-bs-toggle="datepicker"` to a text input or a button:
 </button>
 ```
 
-The calendar JavaScript and styling ship in the strapcn bundle. `getSelectedDates()` returns ISO date strings; `setSelectedDates([...])` updates the selection.
+The calendar JavaScript and styling ship in the Strapcn bundle. `getSelectedDates()` returns ISO date strings; `setSelectedDates([...])` updates the selection.
 
 Add `data-strapcn-calendar` for compact weekday labels and `data-strapcn-calendar-caption="static"` for a static month caption. Containers with `data-strapcn-date-range` connect a ranged selection to hidden native form fields.
 
@@ -35,5 +35,5 @@ Add `data-strapcn-calendar` for compact weekday labels and `data-strapcn-calenda
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript

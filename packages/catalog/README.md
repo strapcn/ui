@@ -1,4 +1,4 @@
-# strapcn catalog
+# Strapcn catalog
 
 Each component or block has one authoring directory. The compiler and docs generator both read its `manifest.json` through `catalog.mjs`.
 

@@ -32,4 +32,4 @@ Use `.card-sm` for a tighter card, `.card-action` for an action beside the heade
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

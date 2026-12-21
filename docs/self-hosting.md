@@ -1,4 +1,4 @@
-# Self-host the strapcn docs
+# Self-host the Strapcn docs
 
 Use Node 24 and the Bun version pinned in [package.json](../package.json). Run `bun install --frozen-lockfile` from the repository root.
 

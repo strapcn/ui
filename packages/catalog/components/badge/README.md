@@ -27,4 +27,4 @@ Use `theme-primary`, `theme-secondary` or `theme-danger` for intent, and `badge-
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS

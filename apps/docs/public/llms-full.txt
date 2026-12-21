@@ -1,9 +1,9 @@
-# strapcn full reference
+# Strapcn full reference
 
 jsDelivr: https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/
 For an optional local install, run npm install --save-exact strapcn@0.2.4
 
-## Using strapcn
+## Using Strapcn
 
 - Build a dashboard in one HTML file with the Components CSS and JS pair. See https://strapcn.com/previews/launch-dashboard.html for a checklist, progress bar, dialog and local notes. No npm or React setup is required.
 - For a Bootstrap site, load one matching pair in place of the standard Bootstrap files. Components and Full include the Bootstrap 6 stack and extra controls. Lite includes a subset for simpler sites.
@@ -47,8 +47,8 @@ Communicate the meaning in text as well as color, and use `role="status"` or `ro
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript for dismissal
+- Strapcn base CSS
+- Strapcn base JavaScript for dismissal
 
 ## Copying the examples
 
@@ -82,8 +82,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
 
 ## Copying the examples
 
@@ -135,8 +135,8 @@ Use `.avatar-sm` or `.avatar-lg` for size, `.avatar-badge` for a status marker, 
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -170,8 +170,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
 
 ## Copying the examples
 
@@ -216,7 +216,7 @@ Use `theme-primary`, `theme-secondary` or `theme-danger` for intent, and `badge-
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -273,7 +273,7 @@ Use a native `<button>` for an action and an `<a>` when the destination is anoth
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -325,7 +325,7 @@ Use `.card-sm` for a tighter card, `.card-action` for an action beside the heade
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -382,8 +382,8 @@ The modal backdrop is frosted: `--bs-dialog-backdrop-bg` sets the tint and `--bs
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -424,7 +424,7 @@ Wrap related keys in `.strapcn-kbd-group`, keep the `+` separators decorative, a
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -475,7 +475,7 @@ Keep the visible label, `aria-valuenow` and the bar width in step. A zero value 
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -521,7 +521,7 @@ The spinner is decorative; the surrounding status region carries the message. Sc
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -568,7 +568,7 @@ Use a real checkbox input, give it a stable `name` and `value`, and pair it with
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -621,7 +621,7 @@ Copy an example from `examples/`, or start with the basic markup:
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -679,7 +679,7 @@ Use a real input, textarea or native `<select>` and keep its label, name, value,
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -730,7 +730,7 @@ Use `.input-group-text` for a fixed prefix or suffix and `.input-group-action` f
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -773,7 +773,7 @@ Use a native `<label for="...">` tied to the control. Put optional help in `.for
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -823,7 +823,7 @@ Use real radio inputs with the same `name`, wrap related choices in a fieldset w
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -870,7 +870,7 @@ Use a real checkbox with `role="switch"`, keep the label, and use `.switch-sm` f
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -950,8 +950,8 @@ Search, arrow keys, Enter and Escape belong to the bundled Combobox.
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -963,13 +963,13 @@ Load the matching JavaScript file after the markup and the bundle. If you defer 
 
 # Datepicker
 
-Select dates with the calendar included in strapcn.
+Select dates with the calendar included in Strapcn.
 
 URL: https://strapcn.com/components/datepicker/
 
 # Datepicker
 
-Select dates with the calendar included in strapcn.
+Select dates with the calendar included in Strapcn.
 
 ## Usage
 
@@ -987,7 +987,7 @@ Attach `data-bs-toggle="datepicker"` to a text input or a button:
 </button>
 ```
 
-The calendar JavaScript and styling ship in the strapcn bundle. `getSelectedDates()` returns ISO date strings; `setSelectedDates([...])` updates the selection.
+The calendar JavaScript and styling ship in the Strapcn bundle. `getSelectedDates()` returns ISO date strings; `setSelectedDates([...])` updates the selection.
 
 Add `data-strapcn-calendar` for compact weekday labels and `data-strapcn-calendar-caption="static"` for a static month caption. Containers with `data-strapcn-date-range` connect a ranged selection to hidden native form fields.
 
@@ -1004,8 +1004,8 @@ Add `data-strapcn-calendar` for compact weekday labels and `data-strapcn-calenda
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1060,8 +1060,8 @@ Add `data-bs-groups="[3,3]"` and `data-bs-separator="-"` for grouped slots, or `
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1099,7 +1099,7 @@ Copy an example from `examples/`, or start with the basic markup:
         aria-expanded="true"
         aria-controls="faq-1"
       >
-        What is strapcn?
+        What is Strapcn?
       </button>
     </h2>
     <div id="faq-1" class="accordion-collapse collapse show" data-bs-parent="#faq">
@@ -1123,8 +1123,8 @@ Use a unique `id` per panel and keep the trigger, panel and `aria-controls` rela
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1174,8 +1174,8 @@ The default scorer is a heuristic, not breach detection or a guarantee of securi
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1223,7 +1223,7 @@ Use `<nav>` with a label and mark the current page with `aria-current="page"`.
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -1270,8 +1270,8 @@ After changing an input programmatically, call `Range.update()` or dispatch `inp
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1324,8 +1324,8 @@ Use `strapcn.Select.getOrCreateInstance(wrapper)` for `show()`, `hide()`, `getVa
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1361,8 +1361,8 @@ Copy the example JavaScript to register the `formdata` handler. Set `data-strapc
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
 
 ## Copying the examples
 
@@ -1401,7 +1401,7 @@ Add `.list-group-item-action` only when the row is interactive, and use a real l
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -1438,7 +1438,7 @@ Use a navigation label and meaningful destinations. Set `aria-current` only for 
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -1473,8 +1473,8 @@ Give every repeated navbar its own drawer and title IDs, and test resizing, clos
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1521,7 +1521,7 @@ Keep pagination in a labelled `<nav>` and mark the current page with `aria-curre
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -1594,8 +1594,8 @@ Add `data-strapcn-tab-activation="manual"` to move focus with arrow keys without
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1651,8 +1651,8 @@ Use `data-bs-toggle="drawer"` and `data-bs-target` on the trigger. Close control
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1708,8 +1708,8 @@ Place the `.menu` immediately after its trigger. The bundled JavaScript adds act
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1771,8 +1771,8 @@ Bootstrap's `data-bs-toggle="popover"` API remains available for short, non-inte
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1823,8 +1823,8 @@ Components and Full wire up `data-show-toast` triggers. You can also show a toas
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1877,8 +1877,8 @@ Keep the trigger named and focusable. The tooltip supplements the label and must
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1939,8 +1939,8 @@ Add `.alert-dialog-sm` for a compact dialog with equal-width actions. Use `.aler
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -1993,8 +1993,8 @@ Use `.drawer-start` or `.drawer-end` for the logical side. Only the body should 
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -2053,8 +2053,8 @@ Every `[data-command-item]` is matched against its visible label plus optional `
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -2108,8 +2108,8 @@ Listen for `show.bs.hover-card` and `hide.bs.hover-card` on the trigger; the car
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -2161,8 +2161,8 @@ Right-click or press and hold on touch to open the menu at the pointer. Shift+F1
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -2214,8 +2214,8 @@ The appointment example submits the date and two local times with seconds. The w
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -2291,8 +2291,8 @@ Keep manual controls available and avoid putting essential content only in a tim
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -2401,7 +2401,7 @@ Keep the title specific and offer one primary action. Add `.strapcn-empty-outlin
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -2451,8 +2451,8 @@ Use `.strapcn-item-media` for an avatar or thumbnail, `.strapcn-item-group` for 
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript for dropdowns
+- Strapcn base CSS
+- Strapcn base JavaScript for dropdowns
 
 ## Copying the examples
 
@@ -2502,8 +2502,8 @@ Each change dispatches `resize.bs.resizable` with the current `event.percent`. A
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -2590,7 +2590,7 @@ There is no Stepper JavaScript class. The application owns step transitions, val
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -2651,7 +2651,7 @@ Use a table for comparable rows, not page layout. Add a caption, column headers 
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -2690,7 +2690,7 @@ Bootstrap's ratio utilities use the native `aspect-ratio` property and need no J
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -2779,8 +2779,8 @@ For a split action, keep the primary action and the menu trigger as separate but
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript for menus, popovers and selects
+- Strapcn base CSS
+- Strapcn base JavaScript for menus, popovers and selects
 
 ## Copying the examples
 
@@ -2840,8 +2840,8 @@ For syntax highlighting, use Shiki with `themes: { light: "github-light-default"
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
 
 ## Copying the examples
 
@@ -2859,7 +2859,7 @@ URL: https://strapcn.com/components/collapsible/
 
 # Collapsible
 
-Reveal extra content with native HTML or Bootstrap Collapse. All examples work with strapcn Lite, Components and Full.
+Reveal extra content with native HTML or Bootstrap Collapse. All examples work with Strapcn Lite, Components and Full.
 
 ## Native disclosure
 
@@ -2890,7 +2890,7 @@ Copy the HTML and any CSS and JavaScript shown with it. In the download, each ex
 | `file-tree`      | Toggle nested folders, select a file and switch tabs without resetting the tree. |
 | `rtl`            | Change the order language and direction without resetting the open state.        |
 
-Load the strapcn script for Bootstrap Collapse, tabs and the translation popover. Keep panel IDs unique, update each trigger’s `aria-controls` and `data-bs-target` together, and load example scripts after the markup.
+Load the Strapcn script for Bootstrap Collapse, tabs and the translation popover. Keep panel IDs unique, update each trigger’s `aria-controls` and `data-bs-target` together, and load example scripts after the markup.
 
 ## Copying the examples
 
@@ -2930,8 +2930,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
 
 ## Copying the examples
 
@@ -2981,8 +2981,8 @@ The `.menubar` wrapper supplies the shared rail. The bundled JavaScript adds rol
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -3023,8 +3023,8 @@ Native NavOverflow measures the available width and moves excess items into the 
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -3047,7 +3047,7 @@ Build a responsive site navigation with menus and a mobile Drawer.
 ```html
 <nav class="navbar sm:navbar-expand bg-1" aria-label="Product documentation">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#">strapcn</a>
+    <a class="navbar-brand" href="#">Strapcn</a>
     <div class="navbar-nav nav">
       <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">Getting started</button>
       <div class="menu" id="nav-getting-started">
@@ -3069,8 +3069,8 @@ Compose it from `.navbar`, `.nav`, `.nav-link`, native `.menu` and the responsiv
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -3107,7 +3107,7 @@ Keep the live region present and describe what is loading. Placeholders are deco
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -3157,8 +3157,8 @@ Give the region a name and keyboard access, and keep its height bounded. Call `r
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -3180,7 +3180,7 @@ Divide content with native rules, `.vr` and explicit roles.
 
 ```html
 <div style="max-width: 28rem">
-  <h2 class="fs-lg mb-1">strapcn</h2>
+  <h2 class="fs-lg mb-1">Strapcn</h2>
   <p class="fg-2">The foundation for your design system.</p>
   <hr class="my-4" />
   <p class="mb-0">A set of reusable components you can extend.</p>
@@ -3201,7 +3201,7 @@ Do not use a separator as the only way to create space. Start with margins and p
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -3251,8 +3251,8 @@ A sidebar should answer “where can I go?” not “what can I do here?”. Kee
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript for the compact drawer
+- Strapcn base CSS
+- Strapcn base JavaScript for the compact drawer
 
 ## Copying the examples
 
@@ -3298,8 +3298,8 @@ Store the state in your application when it needs to persist.
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -3353,7 +3353,7 @@ Do not imitate selection with an `.active` class alone. The native input keeps t
 
 ## Requirements
 
-- strapcn base CSS
+- Strapcn base CSS
 
 ## Copying the examples
 
@@ -3400,8 +3400,8 @@ Mirror the attribute into `aria-pressed` in your application when the control ha
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript
+- Strapcn base CSS
+- Strapcn base JavaScript
 
 ## Copying the examples
 
@@ -3437,8 +3437,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3472,8 +3472,8 @@ Replace the `/messages` POST action with your own endpoint. Only the docs previe
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3507,8 +3507,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3540,8 +3540,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3573,8 +3573,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3606,8 +3606,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3639,8 +3639,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3676,8 +3676,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3710,8 +3710,8 @@ Replace the `/messages` POST action with your own endpoint. Only the docs previe
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3745,8 +3745,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3780,8 +3780,8 @@ Replace the `/messages` POST action with your own endpoint. Only the docs previe
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3817,8 +3817,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3850,8 +3850,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3883,8 +3883,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3915,8 +3915,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3948,8 +3948,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -3983,8 +3983,8 @@ Replace the `/messages` POST action with your own endpoint. Only the docs previe
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -4019,8 +4019,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -4052,8 +4052,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -4085,8 +4085,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -4119,8 +4119,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses menus, drawers or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses menus, drawers or scrollers
 
 ## Copying the examples
 
@@ -4156,8 +4156,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
 
 ## Copying the examples
 
@@ -4200,8 +4200,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
 
 ## Copying the examples
 
@@ -4242,8 +4242,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
 
 ## Copying the examples
 
@@ -4287,8 +4287,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
 
 ## Copying the examples
 
@@ -4333,8 +4333,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
 
 ## Copying the examples
 
@@ -4382,8 +4382,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
+- Strapcn base CSS
+- Strapcn base JavaScript where the example uses copy, chips, questionnaires or scrollers
 
 ## Copying the examples
 
@@ -4407,7 +4407,7 @@ Load the Full stylesheet and deferred script, then copy the block markup. Replac
 
 ## Requirements
 
-- strapcn Full CSS and JavaScript.
+- Strapcn Full CSS and JavaScript.
 
 # Login 01
 
@@ -4785,7 +4785,7 @@ Introduce Acme with a focused headline, supporting copy and a primary action.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # Features
 
@@ -4799,7 +4799,7 @@ Explain what Acme does with a restrained feature grid or list.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # CTA
 
@@ -4813,7 +4813,7 @@ Ask for one clear next step with a bordered card or a short newsletter form.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # Clients
 
@@ -4827,7 +4827,7 @@ Show a quiet logo row and a short proof statement.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # Testimonials
 
@@ -4841,7 +4841,7 @@ Build trust with customer quotes and ratings.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # Pricing
 
@@ -4855,7 +4855,7 @@ Compare plans, features and prices.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # FAQ
 
@@ -4869,7 +4869,7 @@ Answer common questions with an accordion.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # About Us
 
@@ -4883,7 +4883,7 @@ Introduce the team, story and mission behind the product.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # Team
 
@@ -4897,7 +4897,7 @@ Introduce people with roles and social links.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # Contact Us
 
@@ -4911,7 +4911,7 @@ Collect messages with a contact form and clear team details.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # Blog
 
@@ -4925,7 +4925,7 @@ Show a featured story, recent posts and a newsletter signup.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # Portfolio
 
@@ -4939,7 +4939,7 @@ Showcase work with a filterable project gallery.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # Process
 
@@ -4953,7 +4953,7 @@ Explain how the product works in ordered steps.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # Facts
 
@@ -4967,7 +4967,7 @@ Summarize key numbers and achievements.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # Navbar
 
@@ -4981,7 +4981,7 @@ Give a marketing site a compact header with links and search.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
 
 # Footer
 
@@ -4995,4 +4995,4 @@ Close the page with navigation, a newsletter and legal links.
 
 ## Usage
 
-Copy an example from `examples/` into a page. Load the strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.
+Copy an example from `examples/` into a page. Load the Strapcn base CSS and JavaScript, then replace the sample copy, links and images with your own content.

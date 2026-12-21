@@ -32,5 +32,5 @@ Use `.strapcn-item-media` for an avatar or thumbnail, `.strapcn-item-group` for 
 
 ## Requirements
 
-- strapcn base CSS
-- strapcn base JavaScript for dropdowns
+- Strapcn base CSS
+- Strapcn base JavaScript for dropdowns

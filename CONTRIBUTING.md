@@ -1,4 +1,4 @@
-# Contributing to strapcn
+# Contributing to Strapcn
 
 Use the Bun version listed in [package.json](package.json). The Dockerfile and CI workflow document the production and test environments.
 

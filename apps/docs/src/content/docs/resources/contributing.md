@@ -1,6 +1,6 @@
 ---
 title: Contributing
-description: Work on strapcn locally.
+description: Work on Strapcn locally.
 ---
 
 ## Requirements

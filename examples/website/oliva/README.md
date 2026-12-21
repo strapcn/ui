@@ -1,6 +1,6 @@
 # Oliva
 
-Oliva is a restaurant website built with strapcn Lite. It includes a seasonal food menu, a drinks list, private dining, reservations, a kitchen story, visit information and a recipe book with six full recipes. The site works offline. The optional Node.js service adds a shared reservation book.
+Oliva is a restaurant website built with Strapcn Lite. It includes a seasonal food menu, a drinks list, private dining, reservations, a kitchen story, visit information and a recipe book with six full recipes. The site works offline. The optional Node.js service adds a shared reservation book.
 
 ## Customise the restaurant
 
@@ -55,4 +55,4 @@ The default rules use a 90-day window, 90 minutes’ notice, two days’ notice 
 
 ## Repository source
 
-In the strapcn repository, edit `examples/website/oliva/` and run `bun run generate` from the root. The website builder bundles shared navigation, styles, local fonts, images and editable source into the ZIP. The standalone `node build.mjs` command is for an extracted download.
+In the Strapcn repository, edit `examples/website/oliva/` and run `bun run generate` from the root. The website builder bundles shared navigation, styles, local fonts, images and editable source into the ZIP. The standalone `node build.mjs` command is for an extracted download.
