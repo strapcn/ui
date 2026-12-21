@@ -21,15 +21,15 @@ Add the Full stylesheet and script to your page’s `<head>`. The bundle include
 
 ```html
 <!-- Strapcn Full CSS -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.min.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/strapcn@0.2.5/dist/strapcn.min.css" />
 
 <!-- Strapcn Full JavaScript -->
-<script defer src="https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/strapcn@0.2.5/dist/strapcn.min.js"></script>
 ```
 
 Try the [one-file launch dashboard](https://strapcn.com/previews/launch-dashboard.html) or [adapt the prompt](https://strapcn.com/guide/introduction/#one-file-dashboard) to build your own.
 
-For a local install, run `npm install --save-exact strapcn@0.2.4` and copy the files from `node_modules/strapcn/dist/`. See the [CDN and self-hosting guide](https://strapcn.com/guide/cdn/) for integrity hashes and other editions.
+For a local install, run `npm install --save-exact strapcn@0.2.5` and copy the files from `node_modules/strapcn/dist/`. See the [CDN and self-hosting guide](https://strapcn.com/guide/cdn/) for integrity hashes and other editions.
 
 > **Beta** · All v0.x releases are beta releases. The first production release will be v1.0.
 

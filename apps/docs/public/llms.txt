@@ -3,12 +3,12 @@
 > shadcn-inspired components and blocks for Bootstrap 6. Plain HTML, CSS and vanilla JavaScript. No npm install or build step is required in the consuming project.
 
 Docs: https://strapcn.com
-Full bundle: https://strapcn.com/downloads/strapcn-0.2.4.zip
-Base CSS: https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.min.css
-Base JS: https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.min.js
-lite: https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.lite.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.lite.min.js
-components: https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.components.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.components.min.js
-full: https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.2.4/dist/strapcn.min.js
+Full bundle: https://strapcn.com/downloads/strapcn-0.2.5.zip
+Base CSS: https://cdn.jsdelivr.net/npm/strapcn@0.2.5/dist/strapcn.min.css
+Base JS: https://cdn.jsdelivr.net/npm/strapcn@0.2.5/dist/strapcn.min.js
+lite: https://cdn.jsdelivr.net/npm/strapcn@0.2.5/dist/strapcn.lite.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.2.5/dist/strapcn.lite.min.js
+components: https://cdn.jsdelivr.net/npm/strapcn@0.2.5/dist/strapcn.components.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.2.5/dist/strapcn.components.min.js
+full: https://cdn.jsdelivr.net/npm/strapcn@0.2.5/dist/strapcn.min.css and https://cdn.jsdelivr.net/npm/strapcn@0.2.5/dist/strapcn.min.js
 License: MIT
 
 ## Using Strapcn

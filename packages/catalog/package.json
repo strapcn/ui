@@ -1,7 +1,7 @@
 {
   "name": "@strapcn/catalog",
   "private": true,
-  "version": "0.2.4",
+  "version": "0.2.5",
   "type": "module",
   "description": "Internal source catalog for Strapcn components, blocks and themes.",
   "scripts": {

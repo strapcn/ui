@@ -6,6 +6,8 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-21
+
 ### Changed
 
 - Edit the launch dashboard prompt in the [introduction guide](https://strapcn.com/guide/introduction/#one-file-dashboard), then copy it into your AI chat or reset it to the original wording.
@@ -95,7 +97,8 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 - Light, dark and right-to-left layouts.
 - A full download with every component, block, example and license.
 
-[Unreleased]: https://github.com/strapcn/ui/compare/v0.2.4...HEAD
+[Unreleased]: https://github.com/strapcn/ui/compare/v0.2.5...HEAD
+[0.2.5]: https://github.com/strapcn/ui/releases/tag/v0.2.5
 [0.2.4]: https://github.com/strapcn/ui/releases/tag/v0.2.4
 [0.2.3]: https://github.com/strapcn/ui/releases/tag/v0.2.3
 [0.2.2]: https://github.com/strapcn/ui/releases/tag/v0.2.2
