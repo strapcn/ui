@@ -30,6 +30,7 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 - Move the nearest slider thumb on track clicks, keep long choices readable and let nested dividers reset independently. Restore saved chat positions and show complete list markers in replies.
 - Leave room at the edges of short windows, keep focused menu items visible and anchor context menus to the pointer in both reading directions. Restore missing groups and separators in complex menus. Respect canceled context menu dismissals on Escape, Tab and outside clicks.
 - Wrap radio selections at both ends in WebKit and make the Right arrow increase vertical sliders in Firefox.
+- Start typing in the responsive profile editor as soon as it opens. The first keystroke replaces the sample email, and the animation no longer reselects your edits.
 - Use the bundled stylesheet when opening downloaded component and block examples offline with JavaScript disabled.
 - Keep seconds and AM/PM visible in Firefox, match native menu colors to the system theme and align the date, time and file controls.
 

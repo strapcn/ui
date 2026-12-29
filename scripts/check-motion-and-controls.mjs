@@ -6,6 +6,27 @@ const desktop = { width: 900 };
 const press = (key) => page.keyboard.press(key);
 
 try {
+  for (const width of [390, 1080]) {
+    await check(
+      'drawer/responsive-dialog',
+      async () => {
+        const panel = page.locator('#responsive-editor');
+        const email = panel.locator('#editor-email');
+        await panel.evaluate((el) => {
+          // Keep the opening transition active across the first keystroke.
+          el.style.setProperty('transition-duration', '1s', 'important');
+          el.addEventListener('shown.bs.dialog', () => (el.dataset.shown = 'true'), { once: true });
+        });
+        await page.locator('[data-bs-target="#responsive-editor"]').click();
+        await page.keyboard.type('x');
+        assert.equal(await email.inputValue(), 'x', 'Typing immediately replaces the original address');
+        await page.locator('#responsive-editor[data-shown]').waitFor();
+        await page.keyboard.type('y');
+        assert.equal(await email.inputValue(), 'xy', 'Opening must not reselect new input');
+      },
+      { width }
+    );
+  }
   await check('context-menu/simple', async () => {
     const trigger = page.locator('[data-bs-toggle=context-menu]');
     const menu = page.locator('#simple-context');
