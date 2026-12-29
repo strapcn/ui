@@ -17,6 +17,24 @@
       min-width: 0;
     }
 
+    // Keep native details behavior where intrinsic-size animation is unavailable.
+    @supports (interpolate-size: allow-keywords) {
+      @media (prefers-reduced-motion: no-preference) {
+        [data-replay] .strapcn-trace-entry::details-content {
+          interpolate-size: allow-keywords;
+          block-size: 0;
+          overflow: clip;
+          transition:
+            block-size 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+            content-visibility 0.2s allow-discrete;
+        }
+
+        [data-replay] .strapcn-trace-entry[open]::details-content {
+          block-size: auto;
+        }
+      }
+    }
+
     .strapcn-file-tree {
       width: min(100%, 20rem);
       margin-inline: auto;
@@ -98,8 +116,13 @@
       height: 1rem;
     }
 
+    // The corners of a rotating chevron can extend past the viewport mid-turn.
+    summary.strapcn-trace-trigger {
+      overflow-x: clip;
+    }
+
     .strapcn-trace-chevron {
-      transition: transform 0.2s ease;
+      transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     .strapcn-trace-entry[open] > summary .strapcn-trace-chevron {
@@ -154,7 +177,13 @@
       animation: strapcn-trace-shimmer 2s linear infinite;
     }
 
+    // Rotate only the glyph. Keep its layout box fixed at the edge of an RTL host.
     .strapcn-trace-line[data-status='running'] .strapcn-trace-icon.ri-loader-4-line {
+      overflow: clip;
+    }
+
+    .strapcn-trace-line[data-status='running'] .strapcn-trace-icon.ri-loader-4-line::before {
+      display: block;
       animation: strapcn-trace-spin 1s linear infinite;
     }
 
@@ -197,7 +226,7 @@
         animation: none;
       }
 
-      .strapcn-trace-line[data-status='running'] .strapcn-trace-icon.ri-loader-4-line {
+      .strapcn-trace-line[data-status='running'] .strapcn-trace-icon.ri-loader-4-line::before {
         animation: none;
       }
     }

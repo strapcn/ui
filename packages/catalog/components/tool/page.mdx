@@ -14,6 +14,8 @@ Tool is built with [Trace](/components/trace) and [Code Block](/components/code-
 
 Put the command or action in the title and the output in a small code block inside the content. The block scrolls, so long output does not widen the row.
 
+Use Replay to step through a local example of the response. All output is simulated.
+
 <Example name="tool" id="usage" />
 
 An empty output is still output. Show a short line such as “No changes” rather than an empty block.
@@ -49,7 +51,7 @@ A pending approval is a question for the person, not a step the agent took. Put 
 
 <Example name="tool" id="approval" />
 
-The two buttons are the two answers the application sends. Wire them to the tool approval response; this static example does not submit anything. Once the person answers, the call returns to being a line in the trace.
+Send message starts a simulated turn. Choose Deny or Approve to see the result. Reset cancels a pending request and returns focus to the start. The example never runs a command.
 
 ## AI SDK
 

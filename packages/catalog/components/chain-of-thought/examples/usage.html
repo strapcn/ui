@@ -1,9 +1,9 @@
-<div style="width: 100%; max-width: 30rem; margin-inline: auto">
+<div id="chain-of-thought-usage-turn" data-replay style="width: min(100%, 24rem); margin-inline: auto">
   <div class="chat-bubble ms-auto mb-3" data-variant="muted">
     <div class="chat-bubble-content">Why is the checkout deploy so slow?</div>
   </div>
   <div class="strapcn-trace" aria-label="Chain of thought">
-    <details class="strapcn-trace-entry" open>
+    <details class="strapcn-trace-entry">
       <summary class="strapcn-trace-trigger">
         <span class="strapcn-trace-line"
           ><i class="ri-check-double-line strapcn-trace-icon" aria-hidden="true"></i
@@ -17,7 +17,9 @@
             <summary class="strapcn-trace-trigger">
               <span class="strapcn-trace-line"
                 ><i class="ri-file-text-line strapcn-trace-icon" aria-hidden="true"></i
-                ><span class="strapcn-trace-title">Read the build log for dpl_8Kx2</span></span
+                ><span class="strapcn-trace-title" data-running="Reading the build log for dpl_8Kx2"
+                  >Read the build log for dpl_8Kx2</span
+                ></span
               >
               <i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
             </summary>
@@ -38,7 +40,7 @@ image optimization 3m 50s</code></pre>
           >
             <span class="strapcn-trace-line"
               ><i class="ri-global-line strapcn-trace-icon" aria-hidden="true"></i
-              ><span class="strapcn-trace-title"
+              ><span class="strapcn-trace-title" data-running="Searching the web for next.js image cache key"
                 >Searched the web for next.js image cache key
                 <span class="visually-hidden">(opens in a new tab)</span></span
               ><i class="ri-arrow-right-up-line strapcn-trace-icon" aria-hidden="true"></i
@@ -46,10 +48,33 @@ image optimization 3m 50s</code></pre>
           </a>
           <div class="strapcn-trace-line">
             <i class="ri-search-line strapcn-trace-icon" aria-hidden="true"></i
-            ><span class="strapcn-trace-title">Searched the code for cacheKey</span>
+            ><span class="strapcn-trace-title" data-running="Searching the code for cacheKey"
+              >Searched the code for cacheKey</span
+            >
           </div>
         </div>
       </div>
     </details>
   </div>
+  <p class="mb-0 mt-3" data-answer role="status">
+    Image optimization takes 3 minutes and 50 seconds. Reusing cached images should cut most of that time.
+  </p>
+  <button
+    type="button"
+    class="btn-outline theme-secondary btn-sm mt-3"
+    data-replay-button
+    hidden
+    style="
+      width: fit-content;
+      justify-self: start;
+      align-self: start;
+      padding-inline: 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      border-radius: 1.125rem;
+      gap: 0.25rem;
+    "
+  >
+    Replay
+  </button>
 </div>

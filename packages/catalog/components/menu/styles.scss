@@ -3,11 +3,81 @@
 @mixin base {
   @layer custom {
     .menu {
+      --menu-transition-duration: 0.1s;
+      --menu-transition-timing: ease;
       padding: 0.25rem;
       border-radius: 0.625rem;
       box-shadow:
         0 4px 6px -1px rgb(0 0 0 / 10%),
         0 2px 4px -2px rgb(0 0 0 / 10%);
+    }
+
+    // Reserve space for the outline at the viewport edge. Bootstrap still
+    // computes available space, handles flips and stacks overflowing submenus.
+    [data-strapcn-menu] + .menu,
+    [data-strapcn-menubar] [data-bs-toggle='menu'] + .menu {
+      --menu-edge: 5px;
+      max-height: min(
+        var(--menu-max-height, 100dvh),
+        max(0px, var(--bs-menu-available-height, 100dvh) - var(--menu-edge))
+      );
+
+      &[data-bs-placement^='top'] {
+        --menu-edge: 6px;
+      }
+    }
+
+    // Bootstrap resolves floating placement after adding .show. An animated
+    // translate follows that placement without replacing its scale transition.
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes strapcn-menu-enter {
+        from {
+          translate: var(--menu-enter-offset);
+        }
+        to {
+          translate: 0 0;
+        }
+      }
+
+      .menu.show {
+        --menu-enter-offset: 0 -0.5rem;
+        animation: strapcn-menu-enter var(--menu-transition-duration) var(--menu-transition-timing);
+      }
+
+      .menu.show:is([data-bs-placement^='top'], [data-strapcn-context='top']) {
+        --menu-enter-offset: 0 0.5rem;
+      }
+
+      .menu.show:is([data-bs-placement^='left'], [data-strapcn-context='left'], [data-strapcn-context='end']:dir(rtl)) {
+        --menu-enter-offset: 0.5rem 0;
+      }
+
+      .menu.show:is(
+          [data-bs-placement^='right'],
+          [data-strapcn-context='right'],
+          [data-strapcn-context='end']:dir(ltr)
+        ) {
+        --menu-enter-offset: -0.5rem 0;
+      }
+
+      .menu[data-bs-menu-stacked] .menu.show {
+        animation: none;
+      }
+    }
+
+    [data-strapcn-navigation-menu] .menu {
+      --menu-transition-duration: 0.15s;
+      --menu-transition-timing: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-strapcn-navigation-menu] .menu.show {
+      --menu-transition-duration: 0.35s;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      [data-strapcn-navigation-menu] .nav-caret {
+        transition-duration: 0.3s;
+      }
     }
 
     .menu-item {
@@ -70,6 +140,20 @@
     --bs-menu-icon-size: 1rem;
 
     line-height: 1.25rem;
+  }
+
+  // Use an outer stroke for the compact compositions so it takes no row space.
+  :is([data-strapcn-menu], [data-bs-toggle='context-menu']) + .menu,
+  .menubar .menu {
+    --menu-divider-margin-y: var(--bs-menu-divider-margin-y);
+    --menu-border-width: 0px;
+    outline: 1px solid var(--bs-menu-border-color);
+  }
+
+  // Reserve the pointer clamp before Bootstrap measures the menu. Bootstrap
+  // enables scrolling and stacks submenus only when the content overflows.
+  .menu[data-strapcn-context] {
+    --bs-menu-available-height: calc(100dvh - 10px);
   }
 
   .menu .menu-item {

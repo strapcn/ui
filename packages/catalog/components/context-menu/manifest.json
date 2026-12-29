@@ -111,6 +111,15 @@
         "height": 460,
         "align": "center"
       }
+    },
+    {
+      "id": "simple",
+      "title": "Basic actions",
+      "html": "examples/simple.html",
+      "preview": {
+        "height": 350,
+        "align": "center"
+      }
     }
   ],
   "files": [

@@ -1,9 +1,16 @@
 <div class="d-grid gap-3" style="max-width: 20rem">
   <div class="form-field">
     <label for="control-disabled-select">Disabled</label>
-    <select class="form-control" id="control-disabled-select" disabled>
+    <select
+      class="form-control"
+      id="control-disabled-select"
+      style="width: min(100%, 6.625rem); background-color: light-dark(transparent, rgb(255 255 255 / 4.5%))"
+      disabled
+    >
       <option value="">Disabled</option>
       <option value="apple">Apple</option>
+      <option value="banana">Banana</option>
+      <option value="blueberry">Blueberry</option>
     </select>
   </div>
   <div class="form-field">
@@ -11,12 +18,14 @@
     <select
       class="form-control"
       id="control-invalid-select"
+      style="width: min(100%, 6.9375rem)"
       aria-invalid="true"
       aria-describedby="control-invalid-select-error"
     >
       <option value="">Error state</option>
       <option value="apple">Apple</option>
       <option value="banana">Banana</option>
+      <option value="blueberry">Blueberry</option>
     </select>
     <p class="form-text mb-0" id="control-invalid-select-error" style="color: var(--bs-danger-fg)">
       Choose an available option.

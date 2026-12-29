@@ -22,6 +22,12 @@
       }
     },
     {
+      "id": "nested",
+      "title": "Nested panes",
+      "html": "examples/nested.html",
+      "preview": { "height": 380, "align": "center" }
+    },
+    {
       "id": "vertical",
       "title": "Vertical",
       "html": "examples/vertical.html",

@@ -746,6 +746,24 @@ try {
       await link.waitFor({ state: 'hidden' });
     }
   });
+  await test('The account menu fits in the guide without hiding its final actions', async () => {
+    await page.goto(origin + '/components/menu/');
+    const frame = page.locator('iframe[src*="/menu/reference.html"]');
+    await frame.scrollIntoViewIfNeeded();
+    const contents = frame.contentFrame();
+    await contents.locator('[data-bs-toggle=menu]').press('Enter');
+    const panel = contents.locator('.menu.show').first();
+    await panel.waitFor();
+    assert.ok(await panel.evaluate((el) => el.scrollHeight <= el.clientHeight + 1));
+    const last = contents.getByRole('menuitem', { name: 'Log out' });
+    assert.ok(
+      await last.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        return box.bottom <= innerHeight && box.top >= 0;
+      })
+    );
+    await page.keyboard.press('Escape');
+  });
   await test('Right-click menus close on a pointer press in the parent guide', async () => {
     await page.goto(origin + '/components/context-menu/');
     const frame = page.locator('iframe[src*="/context-menu/basic.html"]');
@@ -1061,17 +1079,21 @@ try {
       await page.locator('select').selectOption(lang);
       const trigger = page.locator('[data-bs-toggle=menu]');
       await trigger.press('Enter');
-      for (let index = 0; index < 3; index++) await page.keyboard.press('ArrowDown');
-      assert.equal(await page.locator(':focus').getAttribute('data-rtl-text'), 'more');
       const forward = lang === 'en' ? 'ArrowRight' : 'ArrowLeft';
       const back = lang === 'en' ? 'ArrowLeft' : 'ArrowRight';
+      assert.equal(await page.locator(':focus').getAttribute('data-rtl-text'), 'header');
+      await page.keyboard.press(forward);
+      assert.equal(await page.locator(':focus').getAttribute('data-rtl-text'), 'profile');
+      await page.keyboard.press(back);
+      for (let index = 0; index < 2; index++) await page.keyboard.press('ArrowDown');
+      assert.equal(await page.locator(':focus').getAttribute('data-rtl-text'), 'invite');
       await page.keyboard.press(back);
       assert.equal(await page.locator('.menu.show').count(), 1);
       await page.keyboard.press(forward);
       assert.equal(await page.locator('.submenu > .menu.show .menu-item:focus').count(), 1);
       await page.keyboard.press(back);
       assert.equal(await page.locator('.menu.show').count(), 1);
-      assert.equal(await page.locator(':focus').getAttribute('data-rtl-text'), 'more');
+      assert.equal(await page.locator(':focus').getAttribute('data-rtl-text'), 'invite');
       await page.keyboard.press('Escape');
       await page.locator('.menu.show').first().waitFor({ state: 'hidden' });
       assert.ok(await trigger.evaluate((el) => el.matches(':focus')));
@@ -1357,7 +1379,7 @@ try {
       await preview('toasts/types');
       for (const trigger of await page.locator('[data-show-toast]').all()) await trigger.click();
       const buttons = page.locator('.toast.show .btn-close');
-      assert.equal(await buttons.count(), 4);
+      assert.equal(await buttons.count(), 5);
       for (const button of (await buttons.all()).reverse()) {
         const reachable = await button.evaluate((e) => {
           const r = e.getBoundingClientRect();

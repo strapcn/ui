@@ -21,8 +21,8 @@ class Resizable extends BaseComponent {
     super(element, config);
     if (!this._element) return;
 
-    this._pane = this._element.querySelector('.resizable-pane');
-    this._handle = this._element.querySelector('[data-bs-resize-handle]');
+    this._pane = this._element.querySelector(':scope > .resizable-pane');
+    this._handle = this._element.querySelector(':scope > [data-bs-resize-handle]');
     this._direction = this._element.dataset.bsDirection === 'horizontal' ? 'horizontal' : 'vertical';
     this._dragging = false;
     if (!this._pane || !this._handle) return;
@@ -41,7 +41,9 @@ class Resizable extends BaseComponent {
     this._handle.setAttribute('aria-valuemin', String(this._min));
     this._handle.setAttribute('aria-valuemax', String(this._max));
 
-    const initial = Number.parseFloat(this._pane.style.flexBasis) || Number.parseFloat(this._pane.style.width);
+    const initial = Number.parseFloat(
+      this._handle.getAttribute('aria-valuenow') ?? (this._pane.style.flexBasis || this._pane.style.width)
+    );
     this._percent = clamp(Number.isNaN(initial) ? 50 : initial, this._min, this._max);
     this._apply(this._percent, false);
 
@@ -50,7 +52,8 @@ class Resizable extends BaseComponent {
 
     EventHandler.on(this._element, 'pointerdown.bs.resizable', (event) => this._startDrag(event));
     EventHandler.on(this._element, 'dblclick.bs.resizable', (event) => {
-      if (event.target.closest('[data-bs-resize-handle]')) this._apply(50);
+      if (event.target.closest('[data-bs-resize-handle]') === this._handle)
+        this._apply(clamp(50, this._min, this._max));
     });
     EventHandler.on(this._element, 'keydown.bs.resizable', (event) => this._onKeydown(event));
   }
@@ -66,10 +69,9 @@ class Resizable extends BaseComponent {
 
   _startDrag(event) {
     const handle = event.target.closest('[data-bs-resize-handle]');
-    if (!handle || !this._element.contains(handle)) return;
+    if (handle !== this._handle) return;
     event.preventDefault();
     this._dragging = true;
-    this._handle = handle;
     handle.focus({ preventScroll: true });
     this._element.setAttribute('data-resizing', '');
     handle.setAttribute('data-resizing', '');
@@ -120,7 +122,7 @@ class Resizable extends BaseComponent {
   }
 
   _onKeydown(event) {
-    if (!event.target.closest('[data-bs-resize-handle]')) return;
+    if (event.target.closest('[data-bs-resize-handle]') !== this._handle) return;
     const horizontal = this._direction === 'horizontal';
     const step = 5;
     const rtl = !horizontal && getComputedStyle(this._element).direction === 'rtl';
@@ -146,9 +148,8 @@ class Resizable extends BaseComponent {
 
   _apply(percent, dispatch = true) {
     this._percent = Math.round(percent * 10) / 10;
-    this._pane.style.flexGrow = '0';
-    this._pane.style.flexShrink = '0';
-    this._pane.style.flexBasis = `${this._percent}%`;
+    // The 1px separator occupies its own space in the flex container.
+    this._pane.style.flex = `0 0 calc(${this._percent}% - ${this._percent / 100}px)`;
     this._handle.setAttribute('aria-valuenow', String(this._percent));
     this._handle.setAttribute('aria-valuetext', `${this._percent}%`);
     if (!dispatch) return;

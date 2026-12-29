@@ -64,6 +64,27 @@
     display: none;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .popover-interactive:not(.popover-instant) {
+      --popover-transition-property: opacity, scale, display, overlay;
+      --popover-transition-duration: 0.1s;
+      --popover-transition-timing: ease;
+      transition-behavior: allow-discrete;
+    }
+
+    .popover-interactive:not(.show) {
+      scale: 0.95;
+      pointer-events: none;
+    }
+
+    @starting-style {
+      .popover-interactive.show {
+        opacity: 0;
+        scale: 0.95;
+      }
+    }
+  }
+
   .popover.popover-interactive {
     width: 20rem;
     max-width: calc(100vw - 1rem);

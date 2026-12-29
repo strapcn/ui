@@ -7,9 +7,46 @@
       <option value="he" lang="he">Hebrew (עברית)</option>
     </select>
   </div>
-  <div class="form-field" data-form-control-rtl dir="rtl" lang="ar" style="max-width: 20rem">
-    <label for="control-rtl-email" data-rtl-text="label">البريد الإلكتروني</label>
-    <input class="form-control" id="control-rtl-email" type="email" placeholder="name@example.com" />
-    <p class="form-text" data-rtl-text="description">لن نشارك بريدك الإلكتروني مع أي شخص.</p>
+  <div class="d-grid gap-3" data-form-control-rtl dir="rtl" lang="ar" style="max-width: 20rem">
+    <div class="form-field">
+      <label for="control-rtl-email" data-rtl-text="label">البريد الإلكتروني</label>
+      <input
+        class="form-control"
+        id="control-rtl-email"
+        type="email"
+        placeholder="name@example.com"
+        aria-describedby="control-rtl-description"
+      />
+      <p class="form-text" id="control-rtl-description" data-rtl-text="description">
+        لن نشارك بريدك الإلكتروني مع أي شخص.
+      </p>
+    </div>
+    <div class="form-field">
+      <label for="control-rtl-status" data-rtl-text="status">الحالة</label>
+      <select
+        class="form-control"
+        id="control-rtl-status"
+        style="width: max-content; min-width: min(100%, 6.5rem); max-width: 100%; justify-self: start"
+        name="status"
+      >
+        <option value="" data-rtl-text="placeholder">اختر الحالة</option>
+        <option value="todo" data-rtl-text="todo">مهام</option>
+        <option value="progress" data-rtl-text="progress">قيد التنفيذ</option>
+        <option value="done" data-rtl-text="done">منجز</option>
+        <option value="cancelled" data-rtl-text="cancelled">ملغي</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label for="control-rtl-comments" data-rtl-text="comments">التعليقات</label>
+      <textarea
+        class="form-control"
+        name="comments"
+        id="control-rtl-comments"
+        rows="2"
+        aria-describedby="control-rtl-hint"
+        placeholder="تعليقاتك تساعدنا على التحسين..."
+      ></textarea>
+      <p class="form-text" id="control-rtl-hint" data-rtl-text="hint">شاركنا أفكارك حول خدمتنا.</p>
+    </div>
   </div>
 </div>

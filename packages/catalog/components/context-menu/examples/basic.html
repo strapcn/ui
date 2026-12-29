@@ -2,13 +2,64 @@
   type="button"
   class="btn-outline theme-secondary"
   data-bs-toggle="context-menu"
+  data-bs-auto-close="outside"
   data-bs-target="#context-browser"
-  style="border-style: dashed; min-height: 5rem"
+  style="
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 0.5rem;
+    width: min(100%, 20rem);
+    height: auto;
+    aspect-ratio: 16/9;
+    border: 1px dashed var(--bs-border-color);
+    border-radius: 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    white-space: normal;
+  "
 >
   Right click here
 </button>
-<div class="menu" id="context-browser" style="min-width: 9rem">
-  <button type="button" class="menu-item"><span class="menu-item-content">Back</span></button
-  ><button type="button" class="menu-item" disabled><span class="menu-item-content">Forward</span></button
-  ><button type="button" class="menu-item"><span class="menu-item-content">Reload</span></button>
+<div class="menu" id="context-browser" style="min-width: 12rem">
+  <button type="button" class="menu-item">
+    <span class="menu-item-content">Back</span><span class="menu-shortcut" aria-hidden="true">⌘[</span></button
+  ><button type="button" class="menu-item" disabled>
+    <span class="menu-item-content">Forward</span><span class="menu-shortcut" aria-hidden="true">⌘]</span></button
+  ><button type="button" class="menu-item">
+    <span class="menu-item-content">Reload</span><span class="menu-shortcut" aria-hidden="true">⌘R</span>
+  </button>
+  <div class="submenu">
+    <button class="menu-item" type="button" aria-expanded="false">More tools</button>
+    <div class="menu">
+      <button class="menu-item" type="button" data-ctx-action="Save page">Save page…</button>
+      <button class="menu-item" type="button" data-ctx-action="Create shortcut">Create shortcut…</button>
+      <button class="menu-item" type="button" data-ctx-action="Developer tools">Developer tools</button>
+    </div>
+  </div>
+  <div class="menu-divider"></div>
+  <button type="button" class="menu-item selected" data-check-item aria-checked="true">
+    <span class="menu-item-content">Show Bookmarks</span
+    ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" />
+    </svg></button
+  ><button type="button" class="menu-item" data-check-item aria-checked="false">
+    <span class="menu-item-content">Show Full URLs</span
+    ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" />
+    </svg>
+  </button>
+  <div class="menu-divider"></div>
+  <div class="menu-header">People</div>
+  <button type="button" class="menu-item selected" data-radio-item aria-checked="true">
+    <span class="menu-item-content">Pedro Duarte</span
+    ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="5" fill="currentColor" />
+    </svg></button
+  ><button type="button" class="menu-item" data-radio-item aria-checked="false">
+    <span class="menu-item-content">Colm Tuite</span
+    ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="5" fill="currentColor" />
+    </svg>
+  </button>
 </div>

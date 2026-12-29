@@ -26,9 +26,19 @@
       padding-inline-end: 2rem;
     }
 
-    [dir='rtl'] :is(select.form-control, .form-control-caret),
-    :is(select.form-control, .form-control-caret)[dir='rtl'] {
-      --bs-control-select-bg-position: left 0.75rem center;
+    // Native popup rows follow the system palette, including dark themes.
+    // Leave listboxes, multiple selection and disabled text to the platform.
+    select:is(.form-control, .form-select):not([multiple]):is(:not([size]), [size='0'], [size='1'])
+      :is(option, optgroup) {
+      padding: 0;
+      background-color: Canvas;
+      &:enabled {
+        color: CanvasText;
+      }
+    }
+
+    :is(select.form-control, .form-control-caret):dir(rtl) {
+      --control-select-bg-position: left 0.75rem center;
     }
 
     textarea.form-control {

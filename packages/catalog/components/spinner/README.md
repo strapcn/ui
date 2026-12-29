@@ -18,6 +18,7 @@ The spinner is decorative; the surrounding status region carries the message. Sc
 ## Examples
 
 - `basic`
+- `customization`
 - `button`
 - `badge`
 - `input-group`

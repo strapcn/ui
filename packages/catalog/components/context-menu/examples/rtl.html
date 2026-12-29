@@ -8,21 +8,71 @@
     </select>
   </div>
   <div
-    class="p-4 text-center"
+    class="text-center"
     id="ctx-rtl-area"
     role="button"
     data-bs-toggle="context-menu"
     data-bs-target="#ctx-rtl"
+    data-bs-auto-close="outside"
     tabindex="0"
-    style="border: 1px dashed var(--bs-border-color); border-radius: 8px"
+    style="
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding: 0.5rem;
+      width: min(100%, 20rem);
+      height: auto;
+      aspect-ratio: 16/9;
+      border: 1px dashed var(--bs-border-color);
+      border-radius: 0.875rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      white-space: normal;
+    "
   >
     <strong data-rtl-text="area">مسار الميناء</strong>
     <div class="small fg-3" data-rtl-text="hint">انقر بزر الفأرة الأيمن هنا، أو اضغط Shift+F10.</div>
   </div>
   <div class="menu" id="ctx-rtl" dir="rtl" lang="ar" style="min-width: 12rem">
-    <button class="menu-item" type="button" data-rtl-text="open">فتح المسار</button>
-    <button class="menu-item" type="button" data-rtl-text="duplicate">تكرار</button>
+    <div class="submenu">
+      <button type="button" class="menu-item" data-rtl-text="navigate" aria-expanded="false">التنقل</button>
+      <div class="menu">
+        <button type="button" class="menu-item" data-rtl-text="back">رجوع</button
+        ><button type="button" class="menu-item" data-rtl-text="forward" disabled>تقدم</button
+        ><button type="button" class="menu-item" data-rtl-text="reload">إعادة تحميل</button>
+      </div>
+    </div>
+    <div class="submenu">
+      <button type="button" class="menu-item" data-rtl-text="tools" aria-expanded="false">المزيد من الأدوات</button>
+      <div class="menu">
+        <button type="button" class="menu-item" data-rtl-text="save">حفظ الصفحة</button
+        ><button type="button" class="menu-item" data-rtl-text="print">طباعة</button>
+      </div>
+    </div>
     <div class="menu-divider"></div>
-    <button class="menu-item" type="button" data-rtl-text="archive">أرشفة</button>
+    <button type="button" class="menu-item selected" data-check-item aria-checked="true">
+      <span class="menu-item-content" data-rtl-text="bookmarks">إظهار الإشارات المرجعية</span
+      ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" />
+      </svg></button
+    ><button type="button" class="menu-item" data-check-item aria-checked="false">
+      <span class="menu-item-content" data-rtl-text="urls">إظهار عناوين URL الكاملة</span
+      ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" />
+      </svg>
+    </button>
+    <div class="menu-divider"></div>
+    <div class="menu-header" data-rtl-text="people">الأشخاص</div>
+    <button type="button" class="menu-item selected" data-radio-item aria-checked="true">
+      <span class="menu-item-content">Pedro Duarte</span
+      ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="5" fill="currentColor" />
+      </svg></button
+    ><button type="button" class="menu-item" data-radio-item aria-checked="false">
+      <span class="menu-item-content">Colm Tuite</span
+      ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="5" fill="currentColor" />
+      </svg>
+    </button>
   </div>
 </div>

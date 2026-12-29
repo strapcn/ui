@@ -13,7 +13,7 @@
       overflow: hidden;
       background-color: var(--bs-bg-body);
       border: 1px solid var(--bs-border-color);
-      border-radius: 12px;
+      border-radius: 0.625rem;
 
       &[data-bs-direction='horizontal'] {
         flex-direction: column;
@@ -30,6 +30,8 @@
     }
 
     .resizable-pane {
+      // A nested separator's enlarged hit area must stay behind the outer divider.
+      isolation: isolate;
       position: relative;
       flex: 1 1 0;
       min-width: 0;
@@ -40,7 +42,15 @@
 
     .resizable-handle {
       position: relative;
-      flex: 0 0 0.75rem;
+      z-index: 1;
+      flex: 0 0 1px;
+      // Keep a forgiving pointer target without subtracting it from the pane widths.
+      &::after {
+        position: absolute;
+        inset-block: 0;
+        inset-inline: -0.375rem;
+        content: '';
+      }
       touch-action: none;
       cursor: col-resize;
 
@@ -66,13 +76,16 @@
 
       &:focus-visible {
         outline: 2px solid var(--bs-focus-ring-color);
-        outline-offset: -2px;
+        outline-offset: 1px;
       }
     }
 
-    .resizable[data-bs-direction='horizontal'] .resizable-handle {
+    .resizable[data-bs-direction='horizontal'] > .resizable-handle {
       cursor: row-resize;
-
+      &::after {
+        inset-inline: 0;
+        inset-block: -0.375rem;
+      }
       &::before {
         inset-block: calc(50% - 0.5px);
         inset-inline: 0;

@@ -8,7 +8,7 @@ import Example from '../../../components/catalog/Example.astro';
 
 Drawer uses an actual `dialog` with `.drawer` and a logical placement such as `.drawer-end`. Give it a title, named close control and a real trigger.
 
-Sheet and Drawer share one native panel shell in strapcn: edge-to-edge, square outer edges and the same light scrim. This is a deliberate local choice; use Dialog when a floating rounded card is needed.
+Use `.drawer-inset` for a drawer with an eight-pixel gutter and rounded corners. Leave it off to keep the Bootstrap panel flush against the edge, as in Sheet. Both support the same placement, focus, dismissal and size options.
 
 The modal top layer owns its backdrop and focus. Test Escape, Tab/Shift+Tab and focus return. An animated drawer keeps its `open` attribute until the exit transition ends, so wait for `hidden.bs.drawer` or `await drawer.hide()` before reading the closed state. Keep long content scrollable inside `.drawer-body`; a high z-index is not a replacement for the native drawer behavior. The old Offcanvas API is now Drawer.
 
@@ -17,6 +17,12 @@ The modal top layer owns its backdrop and focus. Test Escape, Tab/Shift+Tab and 
 Adjust the activity goal in steps of ten. Submit keeps your choice until you reload the example. Cancel and Escape discard the change.
 
 <Example name="drawer" id="basic" />
+
+## Delivery time
+
+Pick a delivery window and confirm to update the summary. Escape, Cancel and the close button discard edits. The selected time stays on this page until you reload it.
+
+<Example name="drawer" id="delivery-time" />
 
 ## Responsive Dialog
 
@@ -62,7 +68,7 @@ Keep the dialogs as siblings. Use `data-bs-toggle="drawer"` for the first panel 
 
 ## Non Modal
 
-Set `data-bs-backdrop="false"` and `data-bs-scroll="true"` on the trigger to leave the page interactive. Use this sparingly: focus is still moved into the drawer.
+Set `data-bs-backdrop="false"` and `data-bs-scroll="true"` on the trigger to leave the page interactive. Focus moves into the drawer when it opens. In this example, the page checkbox also handles Escape so you can close the drawer while using that control.
 
 <Example name="drawer" id="non-modal" />
 
@@ -80,7 +86,17 @@ Placement classes use logical edges, so `.drawer-start` and `.drawer-end` follow
 
 ## Snap points
 
-The native drawer does not implement snap points. For a compact panel, size the drawer with `--bs-drawer-height` and keep the body scrollable.
+Drag the handle to switch between 60% and 90% of the viewport height. Drag down past the compact position to dismiss the drawer. You can also focus the handle and press Enter or Space to switch heights.
+
+Copy the CSS and JavaScript with this example. The script adjusts `--bs-drawer-height` on this drawer only. Bootstrap handles dismissal and focus return.
+
+<Example name="drawer" id="snap-points" />
+
+## Rounded drawer
+
+Use a local style to round the exposed corners and leave a small inset on each side. The handle, Escape key and Close button retain their normal behavior.
+
+<Example name="drawer" id="rounded" />
 
 ## Accessibility
 

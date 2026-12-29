@@ -158,6 +158,19 @@
 
     if (!window.__strapcnPreviewHeightListener) {
       window.__strapcnPreviewHeightListener = true;
+      // Hover does not move keyboard focus into a preview frame.
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || event.defaultPrevented) return;
+        const doc = document.querySelector('iframe[data-preview-iframe]:hover')?.contentDocument;
+        const api = doc?.defaultView?.strapcn;
+        if (!api) return;
+        for (const trigger of doc.querySelectorAll('[data-bs-toggle="tooltip"][aria-describedby]')) {
+          api.Tooltip?.getInstance(trigger)?.hide();
+        }
+        for (const trigger of doc.querySelectorAll('[data-bs-toggle="hover-card"][aria-expanded="true"]')) {
+          api.HoverCard?.getInstance(trigger)?.hide();
+        }
+      });
       // A click in the guide never reaches the menu's document inside the iframe.
       document.addEventListener(
         'pointerdown',

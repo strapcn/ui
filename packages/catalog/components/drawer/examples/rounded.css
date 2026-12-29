@@ -1,0 +1,6 @@
+#rounded-drawer {
+  width: calc(100% - 1rem);
+  margin-inline: auto;
+  border-start-start-radius: 1rem;
+  border-start-end-radius: 1rem;
+}

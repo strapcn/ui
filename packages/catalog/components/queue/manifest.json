@@ -18,7 +18,9 @@
       "preview": {
         "height": 600,
         "align": "center"
-      }
+      },
+      "js": "examples/usage.js",
+      "replay": true
     },
     {
       "id": "descriptions",

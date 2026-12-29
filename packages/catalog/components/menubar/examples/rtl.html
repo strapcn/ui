@@ -9,6 +9,7 @@
   </div>
   <div
     class="menubar"
+    style="width: min(100%, 18rem)"
     data-strapcn-menubar
     role="group"
     aria-label="قائمة المحرر"
@@ -17,50 +18,137 @@
     lang="ar"
   >
     <div class="btn-group">
-      <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" data-rtl-text="file">ملف</button>
-      <div class="menu" id="menubar-rtl-file" dir="rtl" lang="ar" style="min-width: 12rem">
-        <button class="menu-item" type="button" data-rtl-text="newDraft">مسودة جديدة</button>
-        <button class="menu-item" type="button" data-rtl-text="open">فتح…</button>
+      <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" aria-expanded="false">
+        <span data-rtl-text="file">ملف</span>
+      </button>
+      <div class="menu" id="menubar-rtl-file" style="width: min(9rem, 100vw - 1rem); --menu-min-width: 0">
+        <button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="tab">تبويب جديد</span></span
+          ><span class="menu-shortcut" aria-hidden="true">⌘T</span></button
+        ><button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="window">نافذة جديدة</span></span
+          ><span class="menu-shortcut" aria-hidden="true">⌘N</span></button
+        ><button class="menu-item" type="button" disabled>
+          <span class="menu-item-content"><span data-rtl-text="privateWindow">نافذة التصفح المتخفي الجديدة</span></span>
+        </button>
         <div class="menu-divider"></div>
-        <button class="menu-item" type="button" data-rtl-text="print">طباعة</button>
+        <div class="submenu">
+          <button class="menu-item" type="button" aria-expanded="false">
+            <span class="menu-item-content"><span data-rtl-text="share">مشاركة</span></span>
+          </button>
+          <div class="menu">
+            <button class="menu-item" type="button">
+              <span class="menu-item-content"><span data-rtl-text="mail">بريد إلكتروني</span></span></button
+            ><button class="menu-item" type="button">
+              <span class="menu-item-content"><span data-rtl-text="messages">رسائل</span></span>
+            </button>
+          </div>
+        </div>
+        <div class="menu-divider"></div>
+        <button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="print">طباعة…</span></span
+          ><span class="menu-shortcut" aria-hidden="true">⌘P</span>
+        </button>
       </div>
     </div>
     <div class="btn-group">
-      <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" data-rtl-text="edit">
-        تحرير
+      <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" aria-expanded="false">
+        <span data-rtl-text="edit">تحرير</span>
       </button>
-      <div class="menu" id="menubar-rtl-edit" dir="rtl" lang="ar" style="min-width: 12rem">
-        <button class="menu-item" type="button" data-rtl-text="undo">تراجع</button>
-        <button class="menu-item" type="button" data-rtl-text="redo">إعادة</button>
+      <div class="menu" id="menubar-rtl-edit" style="width: min(9rem, 100vw - 1rem); --menu-min-width: 0">
+        <button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="undo">تراجع</span></span
+          ><span class="menu-shortcut" aria-hidden="true">⌘Z</span></button
+        ><button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="redo">إعادة</span></span
+          ><span class="menu-shortcut" aria-hidden="true">⇧⌘Z</span>
+        </button>
+        <div class="menu-divider"></div>
+        <div class="submenu">
+          <button class="menu-item" type="button" aria-expanded="false">
+            <span class="menu-item-content"><span data-rtl-text="find">بحث</span></span>
+          </button>
+          <div class="menu">
+            <button class="menu-item" type="button">
+              <span class="menu-item-content"><span data-rtl-text="next">البحث عن التالي</span></span></button
+            ><button class="menu-item" type="button">
+              <span class="menu-item-content"><span data-rtl-text="previous">البحث عن السابق</span></span>
+            </button>
+          </div>
+        </div>
+        <div class="menu-divider"></div>
+        <button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="cut">قص</span></span></button
+        ><button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="copy">نسخ</span></span></button
+        ><button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="paste">لصق</span></span>
+        </button>
       </div>
     </div>
     <div class="btn-group">
-      <button
-        type="button"
-        class="btn-outline theme-secondary"
-        data-bs-toggle="menu"
-        aria-expanded="false"
-        data-rtl-text="view"
-      >
-        عرض
+      <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" aria-expanded="false">
+        <span data-rtl-text="view">عرض</span>
       </button>
-      <div class="menu" dir="rtl" lang="ar">
-        <button type="button" class="menu-item" data-rtl-text="zoom">تكبير</button>
+      <div class="menu" id="menubar-rtl-view" style="width: min(11rem, 100vw - 1rem); --menu-min-width: 0">
+        <button class="menu-item selected" type="button" data-check-item aria-checked="true">
+          <span class="menu-item-content"><span data-rtl-text="bookmarks">شريط الإشارات المرجعية</span></span
+          ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" />
+          </svg></button
+        ><button class="menu-item" type="button" data-check-item aria-checked="false">
+          <span class="menu-item-content"><span data-rtl-text="urls">عناوين URL الكاملة</span></span
+          ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" />
+          </svg>
+        </button>
+        <div class="menu-divider"></div>
+        <button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="reload">إعادة تحميل</span></span
+          ><span class="menu-shortcut" aria-hidden="true">⌘R</span></button
+        ><button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="force">فرض إعادة تحميل الصفحة</span></span
+          ><span class="menu-shortcut" aria-hidden="true">⇧⌘R</span>
+        </button>
+        <div class="menu-divider"></div>
+        <button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="screen">تبديل وضع ملء الشاشة</span></span>
+        </button>
+        <div class="menu-divider"></div>
+        <button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="sidebar">إخفاء الشريط الجانبي</span></span>
+        </button>
       </div>
     </div>
     <div class="btn-group">
-      <button
-        type="button"
-        class="btn-outline theme-secondary"
-        data-bs-toggle="menu"
-        aria-expanded="false"
-        data-rtl-text="profiles"
-      >
-        الملفات الشخصية
+      <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" aria-expanded="false">
+        <span data-rtl-text="profiles">الأشخاص</span>
       </button>
-      <div class="menu" dir="rtl" lang="ar">
-        <button type="button" class="menu-item" data-rtl-text="personal">شخصي</button
-        ><button type="button" class="menu-item" data-rtl-text="work">العمل</button>
+      <div class="menu" id="menubar-rtl-profiles" style="width: min(9rem, 100vw - 1rem); --menu-min-width: 0">
+        <button class="menu-item" type="button" data-radio-item aria-checked="false">
+          <span class="menu-item-content"><span data-rtl-text="andy">آندي</span></span
+          ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" fill="currentColor"></circle>
+          </svg></button
+        ><button class="menu-item selected" type="button" data-radio-item aria-checked="true">
+          <span class="menu-item-content"><span data-rtl-text="ben">بينوا</span></span
+          ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" fill="currentColor"></circle>
+          </svg></button
+        ><button class="menu-item" type="button" data-radio-item aria-checked="false">
+          <span class="menu-item-content"><span data-rtl-text="luis">لويس</span></span
+          ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" fill="currentColor"></circle>
+          </svg>
+        </button>
+        <div class="menu-divider"></div>
+        <button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="change">تحرير…</span></span>
+        </button>
+        <div class="menu-divider"></div>
+        <button class="menu-item" type="button">
+          <span class="menu-item-content"><span data-rtl-text="add">إضافة ملف شخصي جديد...</span></span>
+        </button>
       </div>
     </div>
   </div>

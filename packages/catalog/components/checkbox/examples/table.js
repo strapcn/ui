@@ -16,4 +16,14 @@ all.addEventListener('change', () => {
   sync();
 });
 rows.forEach((row) => row.addEventListener('change', sync));
+document.addEventListener(
+  'reset',
+  (event) => {
+    if (event.target !== all.form) return;
+    setTimeout(() => {
+      if (!event.defaultPrevented) sync();
+    }, 0);
+  },
+  { capture: true }
+);
 sync();

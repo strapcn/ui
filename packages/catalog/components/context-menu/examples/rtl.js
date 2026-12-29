@@ -6,25 +6,46 @@ const translations = {
     dir: 'ltr',
     area: 'Harbor loop',
     hint: 'Right-click here, or press Shift+F10.',
-    open: 'Open route',
-    duplicate: 'Duplicate',
-    archive: 'Archive'
+    navigate: 'Navigation',
+    back: 'Back',
+    forward: 'Forward',
+    reload: 'Reload',
+    tools: 'More Tools',
+    save: 'Save page',
+    print: 'Print',
+    bookmarks: 'Show bookmarks',
+    urls: 'Show full URLs',
+    people: 'People'
   },
   ar: {
     dir: 'rtl',
     area: 'مسار الميناء',
     hint: 'انقر بزر الفأرة الأيمن هنا، أو اضغط Shift+F10.',
-    open: 'فتح المسار',
-    duplicate: 'تكرار',
-    archive: 'أرشفة'
+    navigate: 'التنقل',
+    back: 'رجوع',
+    forward: 'تقدم',
+    reload: 'إعادة تحميل',
+    tools: 'المزيد من الأدوات',
+    save: 'حفظ الصفحة',
+    print: 'طباعة',
+    bookmarks: 'إظهار الإشارات المرجعية',
+    urls: 'إظهار عناوين URL الكاملة',
+    people: 'الأشخاص'
   },
   he: {
     dir: 'rtl',
     area: 'מסלול הנמל',
     hint: 'לחץ כאן לחיצה ימנית, או הקש Shift+F10.',
-    open: 'פתח מסלול',
-    duplicate: 'שכפל',
-    archive: 'ארכיון'
+    navigate: 'ניווט',
+    back: 'חזרה',
+    forward: 'קדימה',
+    reload: 'טעינה מחדש',
+    tools: 'כלים נוספים',
+    save: 'שמירת הדף',
+    print: 'הדפסה',
+    bookmarks: 'הצגת סימניות',
+    urls: 'הצגת כתובות מלאות',
+    people: 'אנשים'
   }
 };
 language.addEventListener('change', () => {

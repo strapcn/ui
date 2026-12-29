@@ -29,7 +29,7 @@
             </div>
           </div>
         </div>
-        <div class="chat-message" data-message-id="3">
+        <div class="chat-message" data-message-id="3" data-scroll-anchor>
           <div class="chat-message-content">
             <div class="chat-bubble" data-variant="ghost">
               <div class="chat-bubble-content">Let’s check mobile first.</div>
@@ -84,7 +84,11 @@
     </button>
   </div>
   <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
-    <button type="button" class="btn-outline theme-secondary" data-action>Open saved view</button
+    <select aria-label="Saved position" class="form-control" style="width: auto; max-width: 100%">
+      <option value="start">Start</option>
+      <option value="end">End</option>
+      <option value="last-anchor" selected>Last anchor</option></select
+    ><button type="button" class="btn-outline theme-secondary" data-action>Open saved view</button
     ><output class="form-text"></output>
   </div>
 </div>

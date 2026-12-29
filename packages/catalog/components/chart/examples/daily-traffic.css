@@ -1,0 +1,35 @@
+#traffic [data-plot] {
+  /* Reserve room for the bar tooltip below the series totals. */
+  padding-block-start: 1.25rem;
+}
+
+#traffic .chart-bars {
+  gap: 0;
+  margin-bottom: 2rem;
+}
+
+#traffic .chart-point {
+  padding-inline: 0.125rem;
+}
+
+#traffic .chart-bar {
+  border-radius: 0.25rem 0.25rem 0 0;
+}
+
+#traffic[data-stage='bars'] .chart-bars {
+  background-image: none;
+}
+
+#traffic:is([data-stage='bars'], [data-stage='grid']) .chart-bar-label {
+  display: none;
+}
+
+#traffic [data-legend]::before {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-inline-end: 0.375rem;
+  content: '';
+  background: var(--chart-series-color);
+  border-radius: 0.125rem;
+}

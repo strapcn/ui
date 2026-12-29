@@ -10,6 +10,9 @@ const translations = {
   en: {
     dir: 'ltr',
     label: 'Categories',
+    count: (n) => n + ' selected',
+    removal: (n) => (n ? n + ' selected for removal' : 'Chip selection cleared'),
+    remove: 'Remove',
     placeholder: 'Add categories',
     empty: 'No categories found.',
     technology: 'Technology',
@@ -22,6 +25,9 @@ const translations = {
   ar: {
     dir: 'rtl',
     label: 'الفئات',
+    count: (n) => 'عدد الفئات المحددة ' + n,
+    removal: (n) => (n ? 'عدد الفئات المحددة للإزالة ' + n : 'تم إلغاء تحديد الفئات'),
+    remove: 'إزالة',
     placeholder: 'أضف فئات',
     empty: 'لم يتم العثور على فئات.',
     technology: 'التكنولوجيا',
@@ -34,6 +40,9 @@ const translations = {
   he: {
     dir: 'rtl',
     label: 'קטגוריות',
+    count: (n) => 'קטגוריות שנבחרו ' + n,
+    removal: (n) => (n ? 'קטגוריות שנבחרו להסרה ' + n : 'בחירת הקטגוריות בוטלה'),
+    remove: 'הסרת',
     placeholder: 'הוסף קטגוריות',
     empty: 'לא נמצאו קטגוריות.',
     technology: 'טכנולוגיה',
@@ -44,6 +53,24 @@ const translations = {
     health: 'בריאות'
   }
 };
+function nameDismissButtons() {
+  for (const chip of control.querySelectorAll('.chip')) {
+    const button = chip.querySelector('.chip-dismiss');
+    if (button) button.setAttribute('aria-label', translations[language.value].remove + ' ' + chip.textContent.trim());
+  }
+}
+new MutationObserver(nameDismissButtons).observe(control, { childList: true, subtree: true });
+function announce(message) {
+  const status = menu.nextElementSibling;
+  if (status?.matches('[role="status"]')) status.textContent = message;
+}
+// Bootstrap writes its default announcement just after the change event.
+control.addEventListener('change.bs.combobox', (event) => {
+  queueMicrotask(() => announce(translations[language.value].count(event.value.length)));
+});
+control.addEventListener('select.bs.combobox', (event) => {
+  announce(translations[language.value].removal(event.selected.length));
+});
 const render = () => {
   const text = translations[language.value];
   group.dir = text.dir;
@@ -59,7 +86,10 @@ const render = () => {
     item.textContent = text[item.dataset.rtlValue];
   });
   // Refresh the visible chip, its accessible name and the dismiss control together.
-  strapcn.Combobox.getInstance(control)?.update();
+  const picker = strapcn.Combobox.getInstance(control);
+  picker?.update();
+  if (picker && menu.nextElementSibling?.textContent) announce(text.count(picker.getValues().length));
+  nameDismissButtons();
 };
 language.addEventListener('change', render);
 render();

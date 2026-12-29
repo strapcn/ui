@@ -1,10 +1,49 @@
-<form id="form-form-control">
+<form id="form-form-control" style="width: min(100%, 24rem)" class="d-grid gap-3">
   <div class="form-field">
-    <label for="control-email">Collection contact</label
-    ><input class="form-control" id="control-email" name="contact" type="email" autocomplete="email" required />
+    <label for="control-name">Name</label
+    ><input class="form-control" id="control-name" name="name" autocomplete="name" required />
   </div>
-  <div class="form-field mt-5">
-    <label for="control-note">Access note</label
-    ><textarea class="form-control" id="control-note" name="note" rows="3" maxlength="180"></textarea>
+  <div class="form-field">
+    <label for="control-email">Email</label
+    ><input
+      class="form-control"
+      id="control-email"
+      name="contact"
+      type="email"
+      aria-describedby="control-email-hint"
+      autocomplete="email"
+      required
+    />
+    <p class="form-text m-0" id="control-email-hint">We’ll use this email to contact you.</p>
   </div>
+  <div class="d-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: 1rem">
+    <div class="form-field">
+      <label for="control-phone">Phone</label
+      ><input class="form-control" id="control-phone" type="tel" name="phone" autocomplete="tel" />
+    </div>
+    <div class="form-field">
+      <label for="control-country">Country</label
+      ><select class="form-control" name="country" autocomplete="country-name" id="control-country">
+        <option selected>United States</option>
+        <option>United Kingdom</option>
+        <option>Canada</option>
+      </select>
+    </div>
+  </div>
+  <div class="form-field">
+    <label for="control-note">Address</label
+    ><input
+      type="text"
+      class="form-control"
+      id="control-note"
+      name="address"
+      autocomplete="street-address"
+      maxlength="180"
+    />
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <button type="reset" class="btn-outline theme-secondary">Cancel</button
+    ><button type="submit" class="btn-solid theme-primary">Submit</button>
+  </div>
+  <p class="form-text m-0" role="status" hidden></p>
 </form>

@@ -234,7 +234,7 @@ To add a gutter, set `data-line-numbers` on the generated `pre` before initializ
 
 ### Streaming
 
-Replay appends a plain text node for each new line to preserve the reader’s scroll position. Copy reads the current contents, including lines that arrived after initialization.
+Replay streams five local samples in order. Copy is disabled on the block receiving text. Finished blocks keep their syntax highlighting and can be copied while the next sample arrives.
 
 <Example name="code-block" id="streaming" />
 
@@ -242,7 +242,7 @@ Replay appends a plain text node for each new line to preserve the reader’s sc
 
 A Markdown renderer can route fenced code to this block. Keep inline code inline and render the fence as a real `pre` with a `code` child.
 
-This is the HTML output of a fenced example with a short inline snippet. Escape source text before inserting it into the code element.
+Replay shows how a fence arrives after an inline snippet. Its Copy button becomes available when the block finishes. Escape source text before inserting it into the code element.
 
 <Example name="code-block" id="markdown" />
 

@@ -1,7 +1,17 @@
 const form = document.getElementById('survey-resume');
-const saved = { source: 'notes', index: 1 };
-form.elements.source.value = saved.source;
-strapcn.Questionnaire.getOrCreateInstance(form).goTo(saved.index, { focus: false });
+const survey = strapcn.Questionnaire.getOrCreateInstance(form);
+function restore() {
+  form.elements.source.value = 'notes';
+  form.querySelectorAll('[name=delivery]').forEach((choice) => (choice.checked = true));
+  form.elements.detail.value = '';
+  form.querySelector('output').textContent = '';
+  survey.goTo(1, { focus: false });
+}
+restore();
+document.getElementById('reset-draft').addEventListener('click', () => {
+  form.reset();
+  setTimeout(restore, 0);
+});
 form.addEventListener('submit', (event) => {
   if (event.defaultPrevented) return;
   event.preventDefault();

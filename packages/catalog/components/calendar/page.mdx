@@ -16,6 +16,12 @@ The Datepicker appends its native calendar inside the labelled container. This e
 
 <Example name="calendar" id="basic" />
 
+## Persian calendar
+
+This example uses `Intl.DateTimeFormat` for a Persian (Jalali) calendar. The week starts on Saturday. Use the arrow keys to move by day or week, Page Up and Page Down to change months and Enter to select. The form retains an ISO date. Browsers without Persian calendar support keep the native date input.
+
+<Example name="calendar" id="persian" />
+
 ## Range Calendar
 
 Set `data-bs-selection-mode="multiple-ranged"` and `data-bs-display-months-count="2"` for a two-month range. Each end writes an ISO date to its own hidden field for the form.
@@ -66,7 +72,7 @@ The example opens in January 2026. Weeks start on Sunday, and the week containin
 
 ## Limits
 
-Presets and time fields are separate controls. The calendar grid uses Gregorian dates. Changing the locale affects the language and formatting, but does not provide a Jalali or Hijri calendar. Apply any booking rules on the server as well.
+Presets and time fields are separate controls. The built-in Datepicker uses Gregorian dates. Changing its locale affects language and formatting. The Persian example supplies a separate grid using the browser’s calendar support. Apply any booking rules on the server as well.
 
 ## Anatomy and states
 

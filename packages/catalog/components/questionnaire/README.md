@@ -24,6 +24,7 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - `animated-items`
 - `card`
 - `dialog`
+- `branches`
 
 ## Requirements
 

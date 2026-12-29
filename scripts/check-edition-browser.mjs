@@ -291,7 +291,7 @@ async function verify() {
   }
   for (const name of ['components', 'full']) {
     for (const [variant, role, label] of [
-      ['checkboxes', 'menuitemcheckbox', 'Show bookmarks bar'],
+      ['checkboxes', 'menuitemcheckbox', 'Show Bookmarks Bar'],
       ['radio', 'menuitemradio', 'Light']
     ]) {
       await load(
@@ -509,7 +509,10 @@ async function verify() {
   await page.locator('[data-remove-attachment]').first().click();
   assert.equal(await files.count(), fileCount - 1);
   for (const name of ['components', 'full']) {
-    await load(item('components', 'chart').examples[0].html, name);
+    await load(
+      example('components', 'chart', (e) => e.id === 'a-chart-card-with-a-summary-table'),
+      name
+    );
     await page.locator('[data-chart-series="fragile"]').click();
     assert.equal(await page.locator('[data-parcel-chart]').getAttribute('data-chart-selected'), 'fragile');
     const point = page.locator('.chart-point').first();

@@ -52,8 +52,11 @@
     }
 
     @media (forced-colors: none) {
-      .otp:has(input[aria-invalid='true']) .otp-slot-active {
+      .otp-slot-active {
         outline: none;
+      }
+
+      .otp:has(input[aria-invalid='true']) .otp-slot-active {
         box-shadow: $invalid-ring;
       }
     }
@@ -78,7 +81,8 @@
       color: transparent;
     }
 
-    .otp-spaced .otp-separator {
+    .otp-spaced .otp-separator,
+    .otp:has(.otp-separator ~ .otp-separator) .otp-separator {
       width: 1rem;
       padding: 0;
     }
@@ -89,11 +93,11 @@
 
     .otp-separator::before {
       display: block;
-      width: 1rem;
+      width: 0.6875rem;
       height: 2px;
       margin-inline: auto;
       content: '';
-      background-color: var(--bs-fg-2);
+      background-color: var(--bs-fg-body);
       border-radius: 1px;
     }
   }

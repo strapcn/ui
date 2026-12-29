@@ -19,7 +19,8 @@
         "height": 600,
         "align": "center",
         "demo": "message"
-      }
+      },
+      "js": "examples/in-a-prompt-input.js"
     },
     {
       "id": "model-and-effort",

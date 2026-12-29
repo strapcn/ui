@@ -70,7 +70,8 @@
     {
       "id": "field-group",
       "title": "Field group",
-      "html": "examples/field-group.html"
+      "html": "examples/field-group.html",
+      "js": "examples/field-group.js"
     },
     {
       "id": "inline",
@@ -116,7 +117,9 @@
     {
       "id": "form-submission",
       "title": "Form submission",
-      "html": "examples/form-submission.html"
+      "html": "examples/form-submission.html",
+      "js": "examples/form-submission.js",
+      "requires": ["components/select"]
     }
   ],
   "files": [

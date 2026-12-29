@@ -1,9 +1,8 @@
 <button type="button" class="btn-outline theme-secondary" data-bs-toggle="menu" data-bs-offset="0,4" data-strapcn-menu>
   Open
 </button>
-<div class="menu" style="--menu-min-width: 14rem">
-  <div class="menu-header">My account</div>
-  <div class="menu-divider"></div>
+<div class="menu" style="--menu-min-width: 10rem">
+  <div class="menu-header">My Account</div>
   <button class="menu-item" type="button">
     <svg
       width="16"
@@ -50,6 +49,7 @@
     >Settings<span class="menu-shortcut">⌘S</span>
   </button>
   <div class="menu-divider"></div>
+  <button class="menu-item" type="button">Team</button>
   <div class="submenu">
     <button type="button" class="menu-item" aria-expanded="false">Invite users</button>
     <div class="menu">
@@ -57,6 +57,14 @@
       ><button class="menu-item" type="button">Copy invite link</button>
     </div>
   </div>
+  <button class="menu-item" type="button">
+    <span class="menu-item-content">New Team</span><span class="menu-shortcut" aria-hidden="true">⌘+T</span>
+  </button>
   <div class="menu-divider"></div>
-  <button class="menu-item danger" type="button">Sign out</button>
+  <button class="menu-item" type="button">GitHub</button><button class="menu-item" type="button">Support</button
+  ><button class="menu-item" type="button" disabled>API</button>
+  <div class="menu-divider"></div>
+  <button class="menu-item" type="button">
+    <span class="menu-item-content">Log out</span><span class="menu-shortcut" aria-hidden="true">⇧⌘Q</span>
+  </button>
 </div>

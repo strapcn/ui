@@ -17,7 +17,9 @@
       "html": "examples/reference.html",
       "preview": {
         "align": "center"
-      }
+      },
+      "js": "examples/reference.js",
+      "replay": true
     },
     {
       "id": "trace-line",

@@ -1,4 +1,13 @@
-<div style="max-width: 32rem">
+<div style="width: min(100%, 24rem)" id="tool-run">
+  <form class="d-flex flex-wrap gap-2 mb-2">
+    <input class="form-control" aria-label="Request" required value="Run the checkout tests." /><button
+      class="btn-solid theme-primary"
+      type="submit"
+    >
+      Send</button
+    ><button type="reset" class="btn-outline theme-secondary">Reset</button>
+  </form>
+  <output class="form-text mb-2"></output>
   <div class="strapcn-trace" aria-label="Tool output">
     <button
       class="strapcn-trace-trigger"
@@ -15,7 +24,7 @@
     </button>
   </div>
   <dialog
-    class="drawer drawer-end"
+    class="drawer drawer-inset drawer-end"
     id="tool-output-drawer"
     aria-labelledby="tool-output-title"
     aria-describedby="tool-output-description"

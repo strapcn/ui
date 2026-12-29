@@ -6,37 +6,41 @@ const translations = {
   en: {
     dir: 'ltr',
     status: 'First pane',
-    first: 'First pane',
-    firstBody: 'Drag the handle or use the arrow keys.',
-    second: 'Second pane',
-    secondBody: 'The selected record details appear here.',
+    first: 'One',
+    second: 'Two',
+    third: 'Three',
+    horizontal: 'Resize upper and lower panes',
     handle: 'Resize panes'
   },
   ar: {
     dir: 'rtl',
     status: 'اللوحة الأولى',
-    first: 'اللوحة الأولى',
-    firstBody: 'اسحب المقبض أو استخدم مفاتيح الأسهم.',
-    second: 'اللوحة الثانية',
-    secondBody: 'تظهر تفاصيل السجل المحدد هنا.',
+    first: 'واحد',
+    second: 'اثنان',
+    third: 'ثلاثة',
+    horizontal: 'تغيير حجم اللوحتين العلوية والسفلية',
     handle: 'تغيير حجم اللوحات'
   },
   he: {
     dir: 'rtl',
     status: 'החלונית הראשונה',
-    first: 'החלונית הראשונה',
-    firstBody: 'גרור את הידית או השתמש במקשי החצים.',
-    second: 'החלונית השנייה',
-    secondBody: 'פרטי הרשומה הנבחרת מופיעים כאן.',
+    first: 'אחד',
+    second: 'שניים',
+    third: 'שלושה',
+    horizontal: 'שינוי גודל החלונית העליונה והתחתונה',
     handle: 'שינוי גודל החלוניות'
   }
 };
 let percent = 50;
 const renderStatus = () => {
-  status.textContent = translations[language.value].status + ': ' + percent.toFixed(1) + '%';
+  status.dir = group.dir;
+  status.lang = group.lang;
+  status.querySelector('span').textContent = translations[language.value].status;
+  status.querySelector('bdi').textContent = percent.toFixed(1) + '%';
 };
 strapcn.Resizable.getOrCreateInstance(group);
 group.addEventListener('resize.bs.resizable', (event) => {
+  if (event.target !== group) return;
   percent = event.percent;
   renderStatus();
 });

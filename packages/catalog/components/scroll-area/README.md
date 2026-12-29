@@ -19,8 +19,13 @@ The region needs a name and a visible focus treatment. Tab into it, then use Arr
 
 - `vertical`
 - `horizontal`
+- `tags`
 - `rtl`
 
 ## Requirements
 
 - Components or Full CSS
+
+## Gallery photos
+
+The download includes the three gallery images in `assets/images/scroll-area`. Copy this directory to your public assets when using the examples. Photos by [Ornella Binni](https://images.unsplash.com/photo-1465869185982-5a1a7522cbcb), [Tom Byrom](https://images.unsplash.com/photo-1548516173-3cabfa4607e9), [Vladimir Malyavko](https://images.unsplash.com/photo-1494337480532-3725c85fd2ab). See the [Unsplash License](https://unsplash.com/license).

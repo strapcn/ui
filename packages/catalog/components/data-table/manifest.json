@@ -21,12 +21,36 @@
       }
     },
     {
+      "id": "payments",
+      "title": "Payments",
+      "html": "examples/payments.html",
+      "css": "examples/payments.css",
+      "js": "examples/payments.js",
+      "requires": ["components/checkbox", "components/menu", "components/dialog"],
+      "preview": {
+        "height": 540,
+        "align": "center"
+      }
+    },
+    {
       "id": "rtl",
       "title": "Arabic delivery queue",
       "html": "examples/rtl.html",
       "js": "examples/rtl.js",
       "preview": {
         "height": 520,
+        "align": "center"
+      }
+    },
+    {
+      "id": "payments-rtl",
+      "title": "Payments in Arabic",
+      "html": "examples/payments-rtl.html",
+      "css": "examples/payments.css",
+      "js": "examples/payments.js",
+      "requires": ["components/checkbox", "components/menu", "components/dialog"],
+      "preview": {
+        "height": 580,
         "align": "center"
       }
     }

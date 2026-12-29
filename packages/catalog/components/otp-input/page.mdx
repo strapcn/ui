@@ -12,6 +12,12 @@ Pasting, editing and keyboard movement operate on that input. `getValue()`, `set
 
 This six-digit example validates only format. A real verification flow needs a server, expiry and attempt handling; no authentication occurs here.
 
+## Prefilled
+
+Set an initial value on the input to populate all six slots. Edit or replace the digits as you would in a single text field.
+
+<Example name="otp-input" id="prefilled" />
+
 ## Pattern
 
 Use `data-bs-type="numeric"` for digits, or omit it for the default numeric pattern. The input keeps the value; slots only render it.
@@ -62,6 +68,6 @@ The verification card validates all six digits as one field. Connect the submit 
 
 ## RTL
 
-Slot order and separators use logical placement. Switch languages to check Arabic, Hebrew and English.
+Edit the prefilled code. Changing the reading direction preserves the digits and updates the visible label. Switch languages to check Arabic, Hebrew and English.
 
 <Example name="otp-input" id="rtl" />

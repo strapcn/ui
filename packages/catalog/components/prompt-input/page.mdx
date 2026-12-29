@@ -18,6 +18,8 @@ The preview keeps your message on this page. The copied form uses `method="post"
 
 ## Attachments
 
+Enter a message or attach a file. The script makes the message optional while files are attached and requires it again when the last file is removed.
+
 Show each selected file as an attachment chip above the text, with its own remove button. Use a native file input so the browser supplies the picker, the accepted types and the selected files. Copy the JavaScript to render filenames and keep the file input in sync when a file is removed. Use `multipart/form-data` so the request includes the file contents. Validate types and the 5 MB per-file limit again on the server.
 
 <Example name="prompt-input" id="attachments" />

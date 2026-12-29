@@ -67,14 +67,14 @@ export function initializeChart(chart) {
     hideDetails();
     series = value;
     chart.dataset.chartSelected = value;
-    bars.setAttribute('aria-label', `${labels[series]} parcels by day`);
+    bars.setAttribute('aria-label', [controls.getAttribute('aria-label'), labels[series]].filter(Boolean).join(' · '));
     for (const button of seriesButtons) {
       button.setAttribute('aria-pressed', String(button.dataset.chartSeries === series));
     }
     points.forEach((point, index) => {
       const { day, [series]: count } = rows[index];
       point.style.setProperty('--chart-value', `${(count / scale) * 100}%`);
-      point.setAttribute('aria-label', `${day}, ${count} ${labels[series].toLowerCase()} parcels`);
+      point.setAttribute('aria-label', `${day}, ${labels[series]}, ${count}`);
     });
   };
 

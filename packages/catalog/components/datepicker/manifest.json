@@ -62,10 +62,12 @@
       "id": "time-picker",
       "title": "Time picker",
       "html": "examples/time-picker.html",
+      "css": "examples/time-picker.css",
       "preview": {
         "height": 540,
         "align": "center"
-      }
+      },
+      "js": "examples/time-picker.js"
     },
     {
       "id": "natural-language-picker",

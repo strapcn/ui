@@ -1,8 +1,10 @@
 const form = document.getElementById('survey-custom-validation');
 const input = form.querySelector('[data-strapcn-questionnaire-input]');
-input.addEventListener('input', () => {
+function validateProject() {
   input.setCustomValidity(input.validity.patternMismatch ? 'Use UI- followed by three digits.' : '');
-});
+}
+input.addEventListener('input', validateProject);
+form.addEventListener('reset', () => setTimeout(validateProject, 0));
 form.addEventListener('submit', (event) => {
   if (event.defaultPrevented) return;
   event.preventDefault();

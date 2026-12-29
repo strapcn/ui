@@ -47,7 +47,7 @@ ${example.html.replaceAll('/assets/images/', '../../../assets/images/')}
 </body>
 </html>
 `;
-  return templateAssets(html, { baseUrl, integrity }, true);
+  return templateAssets(html, { baseUrl, integrity, localWithoutJs: true }, true);
 }
 
 export async function fullDownload(items, options) {

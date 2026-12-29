@@ -24,6 +24,12 @@
       "html": "examples/basic.html"
     },
     {
+      "id": "customization",
+      "title": "Customization",
+      "html": "examples/customization.html",
+      "preview": { "height": 200, "align": "center" }
+    },
+    {
       "id": "button",
       "title": "Button",
       "html": "examples/button.html"
@@ -41,7 +47,8 @@
     {
       "id": "empty",
       "title": "Empty",
-      "html": "examples/empty.html"
+      "html": "examples/empty.html",
+      "js": "examples/empty.js"
     },
     {
       "id": "rtl",

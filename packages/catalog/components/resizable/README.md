@@ -19,13 +19,14 @@ Let people rebalance two panes with a drag or the keyboard.
 </div>
 ```
 
-The first pane keeps a percentage-based flex basis. Drag the handle or focus it and use Arrow keys. Home and End jump to the configured minimum and maximum; Shift moves in larger steps. Double-click resets the split to 50%.
+The first pane keeps a percentage-based flex basis. Drag the handle or focus it and use the arrow keys to move the split by five percentage points. Home and End jump to the configured minimum and maximum. Double-click to reset the split to 50%.
 
 Each change dispatches `resize.bs.resizable` with the current `event.percent`. Add `data-bs-direction="horizontal"` to stack the panes as rows.
 
 ## Examples
 
 - `a-route-manifest-beside-its-preview`
+- `nested`
 - `vertical`
 - `handle`
 - `rtl`

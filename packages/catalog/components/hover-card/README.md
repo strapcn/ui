@@ -31,6 +31,7 @@ Listen for `show.bs.hover-card` and `hide.bs.hover-card` on the trigger; the car
 - `sides`
 - `rtl`
 - `in-dialog`
+- `profile`
 
 ## Requirements
 

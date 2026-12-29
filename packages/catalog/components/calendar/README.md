@@ -21,6 +21,7 @@ The appointment example submits the date and two local times with seconds. The w
 ## Examples
 
 - `basic`
+- `persian`
 - `range-calendar`
 - `month-and-year-selector`
 - `booked-dates`

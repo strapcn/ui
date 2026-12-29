@@ -18,7 +18,8 @@
       "preview": {
         "height": 480,
         "align": "center"
-      }
+      },
+      "js": "examples/scrollbar.js"
     },
     {
       "id": "horizontal",
@@ -27,7 +28,20 @@
       "preview": {
         "height": 480,
         "align": "center"
-      }
+      },
+      "js": "examples/scrollbar.js"
+    },
+    {
+      "id": "tags",
+      "title": "RTL tag list",
+      "html": "examples/tags.html",
+      "preview": {
+        "height": 380,
+        "align": "center"
+      },
+      "css": "examples/tags.css",
+      "js": "examples/tags.js",
+      "setup": "examples/scrollbar.js"
     },
     {
       "id": "rtl",
@@ -37,7 +51,8 @@
       "preview": {
         "height": 480,
         "align": "center"
-      }
+      },
+      "setup": "examples/scrollbar.js"
     }
   ],
   "files": [

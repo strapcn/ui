@@ -1,0 +1,11 @@
+#otp-rtl-example .otp {
+  justify-self: start;
+  width: min(100%, 12rem);
+}
+#otp-rtl-example :is(.otp-slots, .otp-slot-group) {
+  width: 100%;
+}
+#otp-rtl-example .otp-slot {
+  flex: 1 1 0;
+  min-width: 0;
+}

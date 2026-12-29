@@ -9,7 +9,7 @@
         </div>
       </div>
       <div class="chat-message-footer">
-        <button class="btn-text btn-xs" type="button">Edit</button>
+        <button class="btn-text btn-xs" type="button" id="edit-message">Edit</button>
       </div>
     </div>
   </div>
@@ -25,11 +25,12 @@
           </p>
         </div>
       </div>
-      <div class="chat-message-footer flex-wrap">
-        <button class="btn-text btn-xs" type="button">Copy</button>
+      <div class="chat-message-footer flex-wrap" id="message-actions">
+        <button class="btn-text btn-xs" type="button" data-copy-reply>Copy</button>
         <button class="btn-text btn-xs" type="button" aria-pressed="false">Good response</button>
         <button class="btn-text btn-xs" type="button" aria-pressed="false">Bad response</button>
-        <button class="btn-text btn-xs" type="button">Retry</button>
+        <button class="btn-text btn-xs" type="button" disabled>Retry</button>
+        <span role="status" class="form-text m-0"></span>
       </div>
     </div>
   </div>

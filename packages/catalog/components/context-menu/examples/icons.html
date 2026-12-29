@@ -1,16 +1,29 @@
 <div
-  class="p-4 text-center"
+  class="text-center"
   id="ctx-icons-area"
   role="button"
   data-bs-toggle="context-menu"
   data-bs-target="#ctx-icons"
   tabindex="0"
-  style="border: 1px dashed var(--bs-border-color); border-radius: 8px"
+  style="
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 0.5rem;
+    width: min(100%, 20rem);
+    height: auto;
+    aspect-ratio: 16/9;
+    border: 1px dashed var(--bs-border-color);
+    border-radius: 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    white-space: normal;
+  "
 >
   <strong>Harbor loop</strong>
   <div class="small fg-3">Right-click here, or press Shift+F10.</div>
 </div>
-<div class="menu" id="ctx-icons" style="min-width: 12rem">
+<div class="menu" id="ctx-icons" style="width: min(9rem, 100vw - 1rem); --menu-min-width: 0">
   <button class="menu-item" type="button" data-ctx-action="Copy">
     <svg
       class="menu-item-icon"
@@ -62,4 +75,6 @@
     </svg>
     <span class="menu-item-content">Paste</span>
   </button>
+  <div class="menu-divider"></div>
+  <button class="menu-item" type="button">Delete</button>
 </div>

@@ -38,4 +38,6 @@ Each sortable header updates its `aria-sort` state. The filter operates on the r
 ## Examples
 
 - `filter-and-sort`
+- `payments`
 - `rtl`
+- `payments-rtl`

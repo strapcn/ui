@@ -30,7 +30,7 @@ Skip clears an optional answer. Use Previous to compare that with going back, wh
 
 ## Shortcuts
 
-Focus a choice and press 1 or 2. The number shortcuts apply while the questionnaire has focus. Keep normal Tab and arrow key behavior.
+Choose numbers or letters, then focus a choice and press its shortcut. Select No shortcuts to turn them off. Keep normal Tab and arrow key behavior.
 
 <Example name="questionnaire" id="shortcuts" />
 
@@ -48,7 +48,7 @@ Use `goTo(0)` to revisit an answer without resetting it. Use `next()` for forwar
 
 ## Resume
 
-This example starts on the second question with a saved answer. Restore valid values before calling `goTo` and avoid moving focus when the page loads.
+Resume on the second of three questions with both sharing options selected. Reset changes returns to the saved step and clears unsaved edits. Restore valid values before calling `goTo` and avoid moving focus when the page loads.
 
 <Example name="questionnaire" id="resume" />
 
@@ -103,3 +103,9 @@ The form remains visible without JavaScript, with its submit button and native c
 Radio and checkbox controls support their native keyboard interactions. Add `data-strapcn-shortcuts="letters"` or `"numbers"` to enable the displayed choice shortcuts while focus is inside the questionnaire. Shortcuts do not intercept typing in text controls. Enter advances from a fieldset or text input; Ctrl+Enter or Command+Enter also advances from a textarea.
 
 Use `strapcn.Questionnaire.getOrCreateInstance(form)` to call `next()`, `previous()`, `skip()`, `goTo(index)` or `dispose()`. Indexes are zero-based; `goTo()` is an explicit host-controlled navigation operation and does not validate earlier answers. The form emits `changed.strapcn.questionnaire` when its active index changes and `invalid.strapcn.questionnaire` after a failed check. Revalidate submitted data on the server.
+
+## Conditional steps
+
+Choose Cloud to add a region question. Choosing Local removes the step and its form values. The step counter follows the active questions.
+
+<Example name="questionnaire" id="branches" />

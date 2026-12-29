@@ -30,6 +30,9 @@ Copy an example from `examples/`, or start with the basic markup:
 - `rtl`
 - `validation-and-errors`
 - `form-submission`
+- `payment`
+- `payment-rtl`
+- `notifications`
 
 ## Requirements
 

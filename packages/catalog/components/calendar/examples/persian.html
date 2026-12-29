@@ -1,0 +1,42 @@
+<form id="persian-calendar" lang="fa" dir="rtl" class="strapcn-calendar-frame">
+  <input class="form-control" type="date" name="day" value="2025-06-12" aria-label="تاریخ" />
+  <div hidden data-calendar>
+    <div class="d-flex align-items-center justify-content-between">
+      <button type="button" class="btn-text" aria-label="ماه قبل">
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 4l4 4-4 4" />
+        </svg>
+      </button>
+      <strong class="small" id="persian-title" aria-live="polite"></strong>
+      <button type="button" class="btn-text" aria-label="ماه بعد">
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M10 4l-4 4 4 4" />
+        </svg>
+      </button>
+    </div>
+    <div class="fg-2 small" aria-hidden="true" data-week>
+      <span>ش</span><span>۱ش</span><span>۲ش</span><span>۳ش</span><span>۴ش</span><span>۵ش</span><span>ج</span>
+    </div>
+    <div id="persian-days" role="grid" aria-labelledby="persian-title"></div>
+  </div>
+</form>

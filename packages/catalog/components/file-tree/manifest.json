@@ -18,7 +18,8 @@
       "preview": {
         "height": 600,
         "align": "center"
-      }
+      },
+      "js": "examples/basic.js"
     },
     {
       "id": "nested-folders",
@@ -33,6 +34,7 @@
       "id": "selected-file",
       "title": "Selected file",
       "html": "examples/selected-file.html",
+      "js": "examples/selected-file.js",
       "preview": {
         "height": 600,
         "align": "center"

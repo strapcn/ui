@@ -24,6 +24,25 @@
         display: block;
       }
 
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          opacity 0.1s ease,
+          scale 0.1s ease,
+          display 0.1s allow-discrete;
+        &:not(.show) {
+          opacity: 0;
+          scale: 0.95;
+          pointer-events: none;
+        }
+
+        @starting-style {
+          &.show {
+            opacity: 0;
+            scale: 0.95;
+          }
+        }
+      }
+
       > :last-child {
         margin-bottom: 0;
       }

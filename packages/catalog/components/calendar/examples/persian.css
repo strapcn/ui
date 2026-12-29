@@ -1,0 +1,27 @@
+#persian-calendar [data-week],
+#persian-days [role='row'] {
+  display: grid;
+  grid-template-columns: repeat(7, 2rem);
+  text-align: center;
+  line-height: 2rem;
+}
+
+#persian-days {
+  display: grid;
+  row-gap: 0.5rem;
+}
+
+#persian-days [role='gridcell'] {
+  display: grid;
+}
+
+#persian-calendar button {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+}
+
+#persian-days [aria-pressed='true'] {
+  background: var(--bs-primary-base);
+  color: var(--bs-primary-contrast);
+}

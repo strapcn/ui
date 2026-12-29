@@ -18,7 +18,9 @@
       "preview": {
         "height": 600,
         "align": "center"
-      }
+      },
+      "js": "examples/usage.js",
+      "replay": true
     },
     {
       "id": "states",
@@ -36,7 +38,8 @@
       "preview": {
         "height": 600,
         "align": "center"
-      }
+      },
+      "js": "examples/output-in-a-drawer.js"
     },
     {
       "id": "approval",
@@ -45,7 +48,8 @@
       "preview": {
         "height": 600,
         "align": "center"
-      }
+      },
+      "js": "examples/approval.js"
     }
   ],
   "files": [

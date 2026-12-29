@@ -50,6 +50,12 @@
       }
     },
     {
+      "id": "with-icon",
+      "title": "With Icon",
+      "html": "examples/with-icon.html",
+      "preview": { "height": 270, "align": "center" }
+    },
+    {
       "id": "links-and-buttons",
       "title": "Links and Buttons",
       "html": "examples/links-and-buttons.html",

@@ -1,7 +1,7 @@
 <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" data-bs-offset="0,4" data-strapcn-menu>
   Open menu
 </button>
-<div class="menu" id="menu-icons" style="min-width: 12rem">
+<div class="menu" id="menu-icons" style="width: min(8rem, 100vw - 1rem); --menu-min-width: 0">
   <button class="menu-item" type="button" data-menu-action="Profile">
     <svg
       class="menu-item-icon"
@@ -52,4 +52,6 @@
     </svg>
     <span class="menu-item-content">Settings</span>
   </button>
+  <div class="menu-divider"></div>
+  <button class="menu-item" type="button">Log out</button>
 </div>

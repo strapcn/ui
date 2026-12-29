@@ -5,8 +5,38 @@ const label = root.querySelector('#calendar-rtl-label');
 const host = root.querySelector('#calendar-rtl-host');
 const translations = {
   en: { dir: 'ltr', label: 'Collection date' },
-  ar: { dir: 'rtl', label: 'تاريخ الاستلام' },
-  he: { dir: 'rtl', label: 'תאריך איסוף' }
+  ar: {
+    dir: 'rtl',
+    label: 'تاريخ الاستلام',
+    labels: {
+      application: 'التقويم',
+      navigation: 'التنقل في التقويم',
+      arrowNext: { month: 'الشهر التالي', year: 'السنوات التالية' },
+      arrowPrev: { month: 'الشهر السابق', year: 'السنوات السابقة' },
+      month: 'اختر الشهر، الشهر الحالي',
+      months: 'قائمة الأشهر',
+      year: 'اختر السنة، السنة الحالية',
+      years: 'قائمة السنوات',
+      week: 'أيام الأسبوع',
+      dates: 'أيام الشهر الحالي'
+    }
+  },
+  he: {
+    dir: 'rtl',
+    label: 'תאריך איסוף',
+    labels: {
+      application: 'לוח שנה',
+      navigation: 'ניווט בלוח השנה',
+      arrowNext: { month: 'החודש הבא', year: 'השנים הבאות' },
+      arrowPrev: { month: 'החודש הקודם', year: 'השנים הקודמות' },
+      month: 'בחירת חודש, החודש הנוכחי',
+      months: 'רשימת חודשים',
+      year: 'בחירת שנה, השנה הנוכחית',
+      years: 'רשימת שנים',
+      week: 'ימי השבוע',
+      dates: 'ימי החודש הנוכחי'
+    }
+  }
 };
 let instance = null;
 const render = () => {
@@ -22,6 +52,7 @@ const render = () => {
   instance = strapcn.Datepicker.getOrCreateInstance(host, {
     inline: true,
     locale: language.value,
+    vcpOptions: { labels: text.labels ?? {} },
     firstWeekday: 0
   });
   host.setAttribute('data-strapcn-calendar', '');

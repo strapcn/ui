@@ -20,6 +20,7 @@ Use a native `<label for="...">` tied to the control. Put optional help in `.for
 - `label-in-field`
 - `rtl`
 - `label-help-and-state`
+- `payment`
 
 ## Requirements
 

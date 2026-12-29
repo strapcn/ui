@@ -14,7 +14,8 @@ export function initializeMenuSelection(root) {
       };
       if (item.hasAttribute('data-radio-item')) {
         for (const other of menu.querySelectorAll('[data-radio-item]'))
-          if (other.closest('.menu') === menu) set(other, other === item);
+          if (other.closest('.menu') === menu && other.dataset.radioGroup === item.dataset.radioGroup)
+            set(other, other === item);
       } else {
         set(item, item.getAttribute('aria-checked') !== 'true');
       }

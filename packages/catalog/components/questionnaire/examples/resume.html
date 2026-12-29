@@ -51,7 +51,7 @@
     <legend class="strapcn-questionnaire-title">How should we share the results?</legend>
     <div class="strapcn-questionnaire-choices">
       <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
-        ><input type="radio" name="delivery" value="email" /><span
+        ><input type="checkbox" name="delivery" value="email" /><span
           class="strapcn-questionnaire-indicator"
           aria-hidden="true"
         ></span
@@ -63,7 +63,7 @@
           aria-hidden="true"
         ></span></label
       ><label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
-        ><input type="radio" name="delivery" value="meeting" /><span
+        ><input type="checkbox" name="delivery" value="meeting" /><span
           class="strapcn-questionnaire-indicator"
           aria-hidden="true"
         ></span
@@ -80,7 +80,41 @@
       hidden
     ></p>
   </fieldset>
+  <fieldset class="strapcn-questionnaire-item" data-strapcn-question data-strapcn-required>
+    <legend class="strapcn-questionnaire-title">How much detail do you need?</legend>
+    <div class="strapcn-questionnaire-choices">
+      <label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="radio" name="detail" value="summary" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Summary</span></span
+        ><span
+          class="strapcn-questionnaire-shortcut"
+          data-strapcn-questionnaire-shortcut
+          aria-hidden="true"
+        ></span></label
+      ><label class="strapcn-questionnaire-choice" data-strapcn-questionnaire-choice
+        ><input type="radio" name="detail" value="full" /><span
+          class="strapcn-questionnaire-indicator"
+          aria-hidden="true"
+        ></span
+        ><span class="strapcn-questionnaire-choice-label"
+          ><span class="strapcn-questionnaire-choice-title">Full report</span></span
+        ><span class="strapcn-questionnaire-shortcut" data-strapcn-questionnaire-shortcut aria-hidden="true"></span
+      ></label>
+    </div>
+    <p
+      class="strapcn-questionnaire-error"
+      id="survey-resume-error-2"
+      data-strapcn-questionnaire-error
+      role="alert"
+      hidden
+    ></p>
+  </fieldset>
   <div class="strapcn-questionnaire-actions">
+    <button type="button" class="btn-text theme-secondary" id="reset-draft">Reset changes</button>
     <button class="btn-outline theme-secondary" type="button" data-strapcn-questionnaire-previous hidden>
       Previous
     </button>

@@ -4,6 +4,9 @@ const nav = root.querySelector('.navbar');
 const menus = root.querySelectorAll('.menu');
 const translations = {
   en: {
+    typeInfo: 'Label a form control.',
+    installInfo: 'Add Strapcn to your project.',
+    introInfo: 'Explore the library.',
     withIcon: 'With icon',
     dir: 'ltr',
     brand: 'Strapcn',
@@ -19,6 +22,9 @@ const translations = {
     nav: 'Site navigation'
   },
   ar: {
+    typeInfo: 'أضف تسمية إلى حقل.',
+    installInfo: 'أضف المكونات إلى مشروعك.',
+    introInfo: 'استكشف المكتبة.',
     withIcon: 'مع أيقونة',
     dir: 'rtl',
     brand: 'ستراب سي إن',
@@ -34,6 +40,9 @@ const translations = {
     nav: 'التنقل في الموقع'
   },
   he: {
+    typeInfo: 'הוספת תווית לשדה.',
+    installInfo: 'הוספת רכיבים לפרויקט.',
+    introInfo: 'סיור בספרייה.',
     withIcon: 'עם סמל',
     dir: 'rtl',
     brand: 'סטראפ CN',

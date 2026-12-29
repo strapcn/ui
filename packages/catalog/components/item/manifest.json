@@ -91,6 +91,18 @@
       "preview": {
         "height": 560,
         "align": "center"
+      },
+      "js": "examples/media.js"
+    },
+    {
+      "id": "people",
+      "title": "Choose a person",
+      "html": "examples/people.html",
+      "js": "examples/people.js",
+      "requires": ["components/menu"],
+      "preview": {
+        "height": 320,
+        "align": "center"
       }
     }
   ],

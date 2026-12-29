@@ -13,6 +13,7 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - `approval-request`
 - `approved-and-denied`
 - `multiple-requests`
+- `interactive`
 
 ## Requirements
 

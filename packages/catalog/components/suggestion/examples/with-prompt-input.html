@@ -1,9 +1,20 @@
-<form method="post" action="/messages" class="mx-auto" style="width: min(100%, 32rem)" aria-label="Message the agent">
+<form
+  method="post"
+  enctype="multipart/form-data"
+  action="/messages"
+  class="mx-auto"
+  style="width: min(100%, 32rem)"
+  aria-label="Message the agent"
+>
   <div class="d-flex flex-wrap gap-3 mb-2">
     <button class="btn-outline theme-secondary btn-sm strapcn-suggestion" type="button">Add a dark mode toggle</button>
     <button class="btn-outline theme-secondary btn-sm strapcn-suggestion" type="button">Fix the failing build</button>
-    <button class="btn-outline theme-secondary btn-sm strapcn-suggestion" type="button">
-      Write tests for the form
+    <button class="btn-outline theme-secondary btn-sm strapcn-suggestion" type="button">Write tests for the form</button
+    ><button class="btn-outline theme-secondary btn-sm strapcn-suggestion" type="button">Review the form labels</button
+    ><button class="btn-outline theme-secondary btn-sm strapcn-suggestion" type="button">
+      Improve keyboard navigation</button
+    ><button class="btn-outline theme-secondary btn-sm strapcn-suggestion" type="button">
+      Check the mobile layout
     </button>
   </div>
   <div class="form-field">
@@ -13,6 +24,7 @@
         class="form-control"
         id="suggestion-prompt"
         name="message"
+        required
         rows="2"
         placeholder="Or describe your own change..."
       ></textarea>
@@ -35,5 +47,14 @@
         </button>
       </div>
     </div>
+  </div>
+  <div class="d-flex flex-wrap gap-2 align-items-center p-2">
+    <button type="button" class="btn-outline theme-secondary btn-sm" id="suggestion-attach">Attach</button
+    ><input type="file" name="attachment" id="suggestion-file" aria-label="Attachment" hidden /><span
+      data-file-name
+      class="form-text text-break"
+      role="status"
+    ></span
+    ><button id="suggestion-remove" class="btn-text theme-secondary btn-xs" type="button" hidden>Remove</button>
   </div>
 </form>

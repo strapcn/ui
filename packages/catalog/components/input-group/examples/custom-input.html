@@ -1,12 +1,30 @@
 <div class="d-grid gap-3" style="width: min(100%, 24rem)">
-  <div class="input-group">
-    <input
-      id="group-title"
-      class="form-control"
-      aria-label="Title"
-      placeholder="Title"
-      maxlength="50"
-      aria-describedby="group-counter"
-    /><span class="input-group-text"><output for="group-title" id="group-counter">0/50</output></span>
+  <div class="d-grid gap-3" style="width: min(100%, 24rem)">
+    <div class="input-group">
+      <input
+        id="group-title"
+        class="form-control"
+        aria-label="Title"
+        placeholder="Title"
+        maxlength="50"
+        aria-describedby="group-counter"
+      /><span class="input-group-text"><output for="group-title" id="group-counter">0/50</output></span>
+    </div>
   </div>
+  <div class="input-group flex-column align-items-stretch">
+    <textarea
+      rows="2"
+      style="resize: none; max-height: 10rem; line-height: 1.375rem"
+      class="form-control"
+      aria-label="Message"
+      placeholder="Write a message…"
+      id="growing-message"
+    ></textarea>
+    <div class="input-group-text justify-content-end">
+      <button class="btn-text theme-secondary btn-xs input-group-action" type="button" id="submit-message" disabled>
+        Submit
+      </button>
+    </div>
+  </div>
+  <p class="form-text text-break" id="message-preview" role="status"></p>
 </div>

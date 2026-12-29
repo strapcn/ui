@@ -1,0 +1,20 @@
+const turn = document.getElementById('test-results-usage-turn');
+replayTurn(turn, async ({ wait }) => {
+  const entry = turn.querySelector('details');
+  const title = entry.querySelector('.strapcn-trace-title');
+  const line = entry.querySelector('.strapcn-trace-line');
+  const completed = title.textContent;
+  line.dataset.status = 'running';
+  entry.open = true;
+  const steps = entry.querySelectorAll(':scope > .strapcn-trace-content > .strapcn-trace > *');
+  title.textContent = 'Running the checkout tests';
+  steps.forEach((step) => (step.hidden = true));
+  await wait(1500);
+  steps[0].hidden = false;
+  steps[0].open = false;
+  steps[1].hidden = false;
+  steps[1].open = true;
+  steps[1].querySelector('details').open = true;
+  title.textContent = completed;
+  line.dataset.status = 'error';
+});

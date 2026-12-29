@@ -40,6 +40,11 @@
 
     .input-group.flex-column {
       height: auto;
+
+      > :is(.form-control, .form-select, .form-floating) {
+        flex: 1 1 auto;
+        width: 100%;
+      }
     }
 
     .input-group > textarea.form-control {

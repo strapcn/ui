@@ -8,6 +8,8 @@ import Example from '../../../components/catalog/Example.astro';
 
 A toast is a nonmodal message, not a dialog. Keep its live region present before showing it, give it a close control, and avoid hiding critical information on a short timer.
 
+Use `.toast-stack` on the live region to anchor notifications above the bottom corner. It follows the reading direction and scrolls when the stack outgrows the viewport. Leave it off for inline alerts.
+
 This example disables autohide so the message remains available until dismissed. `show()` can be used again after hiding; it only demonstrates a local label preview, not a completed print job.
 
 ## Basic
@@ -18,7 +20,7 @@ This example disables autohide so the message remains available until dismissed.
 
 Give each result an icon and a short title, not color alone. The live region is present before the toast is shown.
 
-<Example name="toasts" id="types" minHeight={{ wide: 232, narrow: 304 }} />
+<Example name="toasts" id="types" minHeight={{ wide: 550, narrow: 600 }} />
 
 ## Action
 

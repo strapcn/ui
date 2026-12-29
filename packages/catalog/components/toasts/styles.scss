@@ -5,6 +5,73 @@
      Toasts / Sonner
      ========================================================================== */
 
+  .toast-stack {
+    position: fixed;
+    z-index: var(--bs-zindex-toast, 1090);
+    inset-inline-end: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    // Keep the shadow inside the scrollport even for a single notification.
+    box-sizing: border-box;
+    width: min(26rem, 100%);
+    max-height: 100dvh;
+    padding: 1rem;
+    overflow: auto;
+    pointer-events: none;
+  }
+  .toast-stack .toast {
+    --toast-box-shadow: var(--bs-toast-box-shadow);
+    pointer-events: auto;
+    border-radius: var(--bs-toast-border-radius);
+    background: var(--bs-toast-bg);
+    border: var(--bs-toast-border-width) solid var(--bs-toast-border-color);
+    font-size: var(--bs-toast-font-size);
+    gap: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .toast-stack .toast:not(.toast-instant) {
+      --toast-transition-duration: 0.5s;
+      --toast-transition-timing: cubic-bezier(0.21, 1.02, 0.73, 1);
+      --toast-transition-property: transform, opacity, display;
+    }
+    @starting-style {
+      .toast-stack .toast:not(.toast-instant).show {
+        transform: translateY(100%);
+      }
+    }
+  }
+
+  .toast-stack .toast-header .btn-close {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background-color: transparent;
+    mask-image: none;
+    --btn-close-opacity: 0.7;
+    --btn-close-hover-opacity: 1;
+    --btn-close-focus-opacity: 1;
+
+    &::before {
+      width: 1rem;
+      height: 1rem;
+      content: '';
+      background-color: currentColor;
+      mask: var(--overlay-close-icon) center / contain no-repeat;
+      forced-color-adjust: none;
+    }
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 1px;
+    }
+  }
+  .toast-stack .toast-header:has(.btn-sm) {
+    margin-bottom: -0.25rem;
+  }
+
   .toast {
     --bs-toast-max-width: 384px;
     --bs-toast-padding-x: 1rem;

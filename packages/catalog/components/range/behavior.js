@@ -25,24 +25,28 @@ class Range extends BootstrapRange {
     this._inputs = [...this._element.querySelectorAll(SELECTOR_INPUT)];
     this._multi = this._inputs.length > 1;
     this._orientation = this._element.dataset.rangeOrientation === 'vertical' ? 'vertical' : 'horizontal';
-    this._inputHandlers = [];
 
     if (!this._multi) return;
 
     this._element.dataset.rangeThumbs = String(this._inputs.length);
     this._element.dataset.rangeOrientation = this._orientation;
 
+    this._events = new AbortController();
+    const options = { signal: this._events.signal };
+    const update = (event) => this._updateMulti(event.target);
+    const raise = (event) => this._raise(event.target);
     for (const input of this._inputs) {
-      const inputHandler = (event) => this._updateMulti(event.target);
-      const focusHandler = () => this._raise(input);
-      this._inputHandlers.push({ input, inputHandler, focusHandler });
-      EventHandler.on(input, 'input.bs.range', inputHandler);
-      EventHandler.on(input, 'change.bs.range', inputHandler);
-      EventHandler.on(input, 'pointerdown.bs.range', focusHandler);
-      EventHandler.on(input, 'focus.bs.range', focusHandler);
+      input.addEventListener('input', update, options);
+      input.addEventListener('change', update, options);
+      input.addEventListener('focus', raise, options);
+      // Tapping a range does not always fire click. WebKit can also blur it
+      // after mousedown, so keep the activated thumb focused for arrow keys.
+      const focus = () => input.focus({ preventScroll: true });
+      input.addEventListener('pointerdown', focus, options);
+      input.addEventListener('click', focus, options);
     }
 
-    this._values = this._readValues();
+    this._values = this.getValues();
     this._updateMulti();
   }
 
@@ -53,8 +57,7 @@ class Range extends BootstrapRange {
 
   /** Return the current value(s), always as an array. */
   getValues() {
-    if (!this._inputs?.length) return [];
-    return this._inputs.map((input) => Number.parseFloat(input.value));
+    return this._inputs?.map((input) => input.valueAsNumber) ?? [];
   }
 
   update() {
@@ -67,12 +70,7 @@ class Range extends BootstrapRange {
   }
 
   dispose() {
-    for (const { input, inputHandler, focusHandler } of this._inputHandlers || []) {
-      EventHandler.off(input, 'input.bs.range', inputHandler);
-      EventHandler.off(input, 'change.bs.range', inputHandler);
-      EventHandler.off(input, 'pointerdown.bs.range', focusHandler);
-      EventHandler.off(input, 'focus.bs.range', focusHandler);
-    }
+    this._events?.abort();
     super.dispose();
   }
 
@@ -83,11 +81,11 @@ class Range extends BootstrapRange {
   _updateMulti(activeInput = null) {
     if (!this._element) return;
     const inputs = this._inputs;
-    const min = inputs[0].min === '' ? 0 : Number.parseFloat(inputs[0].min);
-    const max = inputs[0].max === '' ? 100 : Number.parseFloat(inputs[0].max);
+    const min = Number(inputs[0].min);
+    const max = Number(inputs[0].max || 100);
     const span = max - min || 1;
-    const values = this._readValues();
-    const previous = this._values || values.slice();
+    const values = this.getValues();
+    const previous = this._values;
     let changed = activeInput ? inputs.indexOf(activeInput) : -1;
 
     if (changed < 0) {
@@ -111,22 +109,24 @@ class Range extends BootstrapRange {
       }
     }
 
-    for (let index = 0; index < values.length; index++) {
-      if (Number.parseFloat(inputs[index].value) !== values[index]) inputs[index].value = String(values[index]);
-    }
+    // Give each native input the part of the track nearest its thumb.
+    // Native hit testing then handles click, touch and drag, including steps.
+    const positions = values.map((value) => (value - min) / span);
+    inputs.forEach((input, index) => {
+      if (input.valueAsNumber !== values[index]) input.value = values[index];
+      if (index) {
+        const boundary = (positions[index - 1] + positions[index]) / 2;
+        inputs[index - 1].style.setProperty('--bs-range-after', 1 - boundary);
+        input.style.setProperty('--bs-range-before', boundary);
+      }
+    });
     this._values = values.slice();
-
-    const start = Math.min(Math.max((Math.min(...values) - min) / span, 0), 1);
-    const end = Math.min(Math.max((Math.max(...values) - min) / span, 0), 1);
-    this._element.style.setProperty('--bs-range-fill', `${Math.min(Math.max((values[0] - min) / span, 0), 1)}`);
-    this._element.style.setProperty('--bs-range-start', `${start * 100}%`);
-    this._element.style.setProperty('--bs-range-end', `${end * 100}%`);
+    const style = this._element.style;
+    style.setProperty('--bs-range-fill', positions[0]);
+    style.setProperty('--bs-range-start', positions[0] * 100 + '%');
+    style.setProperty('--bs-range-end', positions[positions.length - 1] * 100 + '%');
     if (this._bubbleText) this._bubbleText.textContent = this._format(values[0]);
     EventHandler.trigger(inputs[0], 'changed.bs.range', { value: values, values });
-  }
-
-  _readValues() {
-    return this._inputs.map((input) => Number.parseFloat(input.value));
   }
 
   _update() {

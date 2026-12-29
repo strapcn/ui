@@ -1,5 +1,6 @@
 <form
   method="post"
+  enctype="multipart/form-data"
   action="/messages"
   class="mx-auto"
   style="width: min(100%, 32rem)"
@@ -12,26 +13,63 @@
         class="form-control"
         id="model-selector-prompt"
         name="message"
+        required
         rows="2"
         placeholder="Ask the agent to change your code..."
       ></textarea>
       <div class="input-group-text flex-wrap gap-2">
-        <div class="strapcn-select" data-strapcn-select style="width: 8rem; flex: none">
+        <button
+          type="button"
+          class="btn-text btn-icon rounded-pill"
+          id="selector-attach"
+          aria-label="Attach file"
+          title="Attach file"
+          style="width: 2rem; height: 2rem; flex: none"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M12 5v14" />
+          </svg>
+        </button>
+        <div
+          class="strapcn-select"
+          data-strapcn-select
+          style="
+            width: max-content;
+            min-width: min(100%, 5.6875rem);
+            max-width: 100%;
+            flex: none;
+            margin-inline-start: auto;
+          "
+        >
           <select class="form-control" name="model" aria-label="Model">
-            <option value="gpt-5" selected>GPT-5</option>
-            <option value="gpt-5-mini">GPT-5 mini</option>
-            <option value="claude-sonnet-4-5">Claude Sonnet 4.5</option>
-            <option value="claude-haiku-4-5">Claude Haiku 4.5</option>
+            <optgroup label="OpenAI">
+              <option value="gpt-5" selected>GPT-5</option>
+              <option value="gpt-5-mini">GPT-5 mini</option>
+            </optgroup>
+            <optgroup label="Anthropic">
+              <option value="claude-sonnet-4-5">Claude Sonnet 4.5</option>
+              <option value="claude-haiku-4-5">Claude Haiku 4.5</option>
+            </optgroup>
           </select>
         </div>
-        <div class="strapcn-select" data-strapcn-select style="width: 6.5rem; flex: none">
+        <div class="strapcn-select" data-strapcn-select style="width: min(100%, 9.1875rem); flex: none">
           <select class="form-control" name="effort" aria-label="Reasoning effort">
             <option value="low">Low</option>
             <option value="medium" selected>Medium</option>
             <option value="high">High</option>
           </select>
         </div>
-        <button class="btn-solid theme-primary btn-icon rounded-pill ms-auto" type="submit" aria-label="Send message">
+        <button class="btn-solid theme-primary btn-icon rounded-pill" type="submit" aria-label="Send message">
           <svg
             width="16"
             height="16"
@@ -52,5 +90,13 @@
     <p class="form-text">
       The toolbar keeps both triggers visible and wraps them below the textarea when space is tight.
     </p>
+  </div>
+  <div class="d-flex flex-wrap gap-2 align-items-center">
+    <input type="file" name="attachment" id="selector-file" aria-label="Attachment" hidden /><span
+      data-file-name
+      class="form-text text-break"
+      role="status"
+    ></span
+    ><button id="selector-remove" class="btn-text theme-secondary btn-xs" type="button" hidden>Remove</button>
   </div>
 </form>

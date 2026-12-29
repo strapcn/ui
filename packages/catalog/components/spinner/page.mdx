@@ -16,6 +16,12 @@ The spinner is decorative; the status region carries the message. Scale it with 
 
 <Example name="spinner" id="basic" />
 
+## Customization
+
+Apply the native spinner animation to a custom SVG. The partial circle inherits its color from the surrounding text.
+
+<Example name="spinner" id="customization" />
+
 ## Button
 
 Put the spinner before the label and keep the button label meaningful. A disabled button can show that work is in progress without inviting another press.
@@ -36,7 +42,7 @@ Place the spinner in an addon and disable the input until the check finishes. Th
 
 ## Empty
 
-Use a spinner as the empty state's icon while the first result loads. Switch to the real empty message when the request finishes without data.
+Use a spinner while the first result loads. Cancel and retry change the example's local state. Connect them to your request and its abort signal in an application.
 
 <Example name="spinner" id="empty" />
 

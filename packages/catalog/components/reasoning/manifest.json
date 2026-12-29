@@ -15,10 +15,12 @@
       "id": "usage",
       "title": "Usage",
       "html": "examples/usage.html",
+      "js": "examples/usage.js",
       "preview": {
         "height": 600,
         "align": "center"
-      }
+      },
+      "replay": true
     },
     {
       "id": "duration",

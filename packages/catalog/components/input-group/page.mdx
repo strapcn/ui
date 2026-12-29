@@ -32,7 +32,7 @@ Use `.input-group-text` for a fixed prefix or suffix such as a protocol or domai
 
 A button addon can perform a local action. Keep `type="button"` so it does not submit the surrounding form. The 24px addon button uses the example's CSS tab; include that CSS when copying the HTML.
 
-<Example name="input-group" id="button" minHeight={184} />
+<Example name="input-group" id="button" minHeight={336} />
 
 ## Kbd
 
@@ -58,6 +58,12 @@ Input group order follows the document direction. Switch languages to check Arab
 
 <Example name="input-group" id="rtl" />
 
+## Script editor
+
+The filename and actions sit above the editor. The footer follows the caret. Run displays a local preview message and never evaluates the entered code.
+
+<Example name="input-group" id="editor" />
+
 ## Block start
 
 Stack the addon above a textarea. Use a real label even when the addon supplies context.
@@ -72,7 +78,7 @@ Place the unit below a value. Reference its ID from the field so a screen reader
 
 ## Dropdown
 
-Pair the query with a scope selector. A native select keeps the selected value in the form and works with touch and the keyboard.
+Open the file menu with Enter or choose a search scope. Escape returns focus to the button. Settings and location actions show a local preview.
 
 <Example name="input-group" id="dropdown" />
 

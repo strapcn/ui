@@ -17,7 +17,7 @@
       "html": "examples/basic.html",
       "preview": {
         "height": 400,
-        "align": "center"
+        "align": "start"
       }
     },
     {
@@ -53,8 +53,8 @@
       "html": "examples/rtl.html",
       "js": "examples/rtl.js",
       "preview": {
-        "height": 400,
-        "align": "center"
+        "height": 440,
+        "align": "start"
       }
     }
   ],

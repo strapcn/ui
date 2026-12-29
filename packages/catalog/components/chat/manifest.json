@@ -15,6 +15,7 @@
       "id": "thread",
       "title": "Thread",
       "html": "examples/thread.html",
+      "js": "examples/thread.js",
       "preview": {
         "height": 600,
         "align": "center"
@@ -28,7 +29,8 @@
         "height": 600,
         "align": "center",
         "demo": "message"
-      }
+      },
+      "js": "examples/empty-thread.js"
     },
     {
       "id": "a-turn-with-a-tool-call",

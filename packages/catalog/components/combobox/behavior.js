@@ -198,6 +198,8 @@ class ComboboxEmpty extends BaseComponent {
         if (chips) {
           order = [];
           picker.update();
+          // Bootstrap resets the chips but leaves the last selection announcement behind.
+          if (picker._status) picker._status.textContent = '';
         }
         committed = picker.getValues()[0] || '';
         label = editor.value;
@@ -304,7 +306,15 @@ class ComboboxEmpty extends BaseComponent {
       listenButton('click', clearSelection);
       syncClear();
     }
-    this._element.closest('form')?.addEventListener('reset', onReset, { signal });
+    // Resolve the current form during capture, then run after Bootstrap's
+    // form listener even when the form stops the event from bubbling.
+    document.addEventListener(
+      'reset',
+      (event) => {
+        if (event.target === editor.form) event.target.addEventListener('reset', onReset, { once: true, signal });
+      },
+      { capture: true, signal }
+    );
     listen('keydown', onKeydown, true);
   }
 

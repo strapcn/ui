@@ -51,14 +51,15 @@ export function initializeCarouselDrag(carousel) {
 
     suppressClick = event.type === 'pointerup';
     const distance = viewport.scrollLeft - startLeft;
-    viewport.removeAttribute('data-strapcn-carousel-dragging');
     const slideWidth = items[index]?.getBoundingClientRect().width ?? 0;
-    if (!suppressClick || Math.abs(distance) < 40 || Math.abs(distance) >= slideWidth / 2) return;
-
-    // Advance after a deliberate drag even when it covers less than half a wide slide.
-    const direction = Math.sign(distance) * (viewport.matches(':dir(rtl)') ? -1 : 1);
-    const next = index + direction;
-    if (next >= 0 && next < items.length) Carousel.getOrCreateInstance(carousel).to(next);
+    // Start the transition before restoring scroll snap. WebKit otherwise
+    // snaps back to the starting item during a deliberate short drag.
+    if (suppressClick && Math.abs(distance) >= 40 && Math.abs(distance) < slideWidth / 2) {
+      const direction = Math.sign(distance) * (viewport.matches(':dir(rtl)') ? -1 : 1);
+      const next = index + direction;
+      if (next >= 0 && next < items.length) Carousel.getOrCreateInstance(carousel).to(next);
+    }
+    viewport.removeAttribute('data-strapcn-carousel-dragging');
   };
 
   viewport.addEventListener('pointerleave', (event) => {

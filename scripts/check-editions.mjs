@@ -99,6 +99,11 @@ for (const [kind, entries] of Object.entries({ components: catalog.components, b
       const { stem } = coverage.editions[edition];
       const html = readFileSync('apps/docs/dist' + example.preview, 'utf8');
       const page = await zip.file(kind + '/' + item.name + '/pages/' + example.id + '.html').async('string');
+      const fallback = page.match(/<noscript>([\s\S]*?)<\/noscript>/)?.[1];
+      assert.ok(
+        fallback?.includes('href="../../../dist/' + stem + '.min.css"'),
+        example.preview + ' ZIP must use bundled CSS without JavaScript'
+      );
       for (const type of ['css', 'js']) {
         const file = stem + '.min.' + type;
         for (const [document, base] of [

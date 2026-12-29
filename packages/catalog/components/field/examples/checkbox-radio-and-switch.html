@@ -7,12 +7,22 @@
     </div>
   </div>
   <div class="form-field">
-    <input class="radio" id="field-radio" type="radio" name="field-choice" checked />
+    <input class="radio" id="field-radio" type="radio" name="field-choice" value="daily" checked />
     <div class="form-field-content">
       <label for="field-radio">Daily summary</label>
       <p class="form-text mb-0">Receive one summary each morning.</p>
     </div>
   </div>
+  <label class="d-flex gap-2"
+    ><input type="radio" class="radio" name="field-choice" value="weekly" /> Weekly summary</label
+  >
+  <label class="d-flex gap-2"
+    ><input type="radio" class="radio" name="field-choice" value="monthly" /> Monthly summary</label
+  >
+  <label class="d-flex gap-2"><input type="checkbox" class="check" checked /> Sync settings</label>
+  <label class="d-flex gap-2"><input type="checkbox" class="check" /> Desktop alerts</label>
+  <label class="d-flex gap-2"><input type="checkbox" class="check" checked /> Assignment alerts</label>
+  <label class="d-flex gap-2"><input type="checkbox" class="check" /> Reminder alerts</label>
   <div class="form-field">
     <span class="switch"><input id="field-switch" type="checkbox" role="switch" /></span>
     <div class="form-field-content">

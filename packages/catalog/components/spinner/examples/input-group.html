@@ -1,8 +1,17 @@
-<div class="form-field" style="max-width: 24rem">
-  <label for="spinner-input">Checking availability</label>
-  <div class="input-group">
-    <input class="form-control" id="spinner-input" type="text" value="COLLECT-24" disabled />
-    <span class="input-group-text" aria-hidden="true"><span class="spinner-border"></span></span>
+<div class="d-grid gap-3" style="width: min(100%, 24rem)">
+  <div class="form-field" style="max-width: 24rem">
+    <label for="spinner-input">Checking availability</label>
+    <div class="input-group">
+      <input class="form-control" id="spinner-input" type="text" value="COLLECT-24" disabled />
+      <span class="input-group-text" aria-hidden="true"><span class="spinner-border"></span></span>
+    </div>
+    <p class="form-text mb-0" role="status">Looking up the invite code…</p>
   </div>
-  <p class="form-text mb-0" role="status">Looking up the invite code…</p>
+  <div class="input-group flex-column align-items-stretch" aria-busy="true">
+    <textarea class="form-control" aria-label="Message" placeholder="Sending…" disabled></textarea>
+    <div class="input-group-text justify-content-end gap-2">
+      <span class="spinner-border spinner-border-sm" aria-hidden="true"></span
+      ><button class="btn-outline theme-secondary btn-sm" type="button" disabled>Send</button>
+    </div>
+  </div>
 </div>

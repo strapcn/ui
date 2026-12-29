@@ -44,9 +44,11 @@
     .form-control[type='file']::file-selector-button {
       height: 1.5rem;
       min-height: 1.5rem;
-      padding: 0 0.5rem;
-      margin: 0 0.25rem 0 0;
-      color: inherit;
+      padding: 0;
+      margin: 0;
+      margin-inline-end: 0.25rem;
+      font-weight: 500;
+      color: var(--bs-fg-body);
       background-color: transparent;
       border: 0;
     }

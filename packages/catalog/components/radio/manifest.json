@@ -14,48 +14,57 @@
     {
       "id": "basic",
       "title": "Basic",
-      "html": "examples/basic.html"
+      "html": "examples/basic.html",
+      "js": "examples/navigation.js"
     },
     {
       "id": "description",
       "title": "Description",
-      "html": "examples/description.html"
+      "html": "examples/description.html",
+      "js": "examples/navigation.js"
     },
     {
       "id": "choice-card",
       "title": "Choice Card",
-      "html": "examples/choice-card.html"
+      "html": "examples/choice-card.html",
+      "js": "examples/navigation.js"
     },
     {
       "id": "fieldset",
       "title": "Fieldset",
-      "html": "examples/fieldset.html"
+      "html": "examples/fieldset.html",
+      "js": "examples/navigation.js"
     },
     {
       "id": "disabled",
       "title": "Disabled",
-      "html": "examples/disabled.html"
+      "html": "examples/disabled.html",
+      "js": "examples/navigation.js"
     },
     {
       "id": "invalid",
       "title": "Invalid",
-      "html": "examples/invalid.html"
+      "html": "examples/invalid.html",
+      "js": "examples/navigation.js"
     },
     {
       "id": "rtl",
       "title": "RTL",
       "html": "examples/rtl.html",
-      "js": "examples/rtl.js"
+      "js": "examples/rtl.js",
+      "setup": "examples/navigation.js"
     },
     {
       "id": "grid-layout",
       "title": "Grid layout",
-      "html": "examples/grid-layout.html"
+      "html": "examples/grid-layout.html",
+      "js": "examples/navigation.js"
     },
     {
       "id": "form-submission",
       "title": "Form submission",
-      "html": "examples/form-submission.html"
+      "html": "examples/form-submission.html",
+      "js": "examples/navigation.js"
     }
   ],
   "files": [

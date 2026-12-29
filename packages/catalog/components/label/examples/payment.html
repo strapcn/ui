@@ -1,0 +1,83 @@
+<form class="d-grid gap-4" style="width: min(100%, 28rem)" id="label-payment" autocomplete="off">
+  <fieldset class="d-grid gap-3">
+    <legend class="fs-6 fw-medium mb-0">Payment details</legend>
+    <p class="form-text m-0">Use fictional details only. This preview does not process payments.</p>
+    <div class="form-field">
+      <label for="label-payment-name">Name on card</label
+      ><input class="form-control" id="label-payment-name" placeholder="Alex Morgan" />
+    </div>
+    <div class="form-field">
+      <label for="label-payment-number">Card number</label
+      ><input
+        class="form-control"
+        id="label-payment-number"
+        dir="ltr"
+        inputmode="numeric"
+        maxlength="19"
+        placeholder="0000 0000 0000 0000"
+      />
+    </div>
+    <div class="d-grid gap-2" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+      <div class="form-field">
+        <label for="label-payment-month">Month</label
+        ><select class="form-control" id="label-payment-month">
+          <option value="" disabled selected>—</option>
+          <option>01</option>
+          <option>02</option>
+          <option>03</option>
+          <option>04</option>
+          <option>05</option>
+          <option>06</option>
+          <option>07</option>
+          <option>08</option>
+          <option>09</option>
+          <option>10</option>
+          <option>11</option>
+          <option>12</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="label-payment-year">Year</label
+        ><select class="form-control" id="label-payment-year">
+          <option value="" disabled selected>—</option>
+          <option>2027</option>
+          <option>2028</option>
+          <option>2029</option>
+          <option>2030</option>
+          <option>2031</option>
+          <option>2032</option>
+          <option>2033</option>
+          <option>2034</option>
+          <option>2035</option>
+          <option>2036</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="label-payment-code">CVV</label
+        ><input
+          class="form-control"
+          id="label-payment-code"
+          type="password"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="000"
+        />
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="d-grid gap-2">
+    <legend class="fs-6 fw-medium">Billing address</legend>
+    <label class="d-flex gap-2 align-items-center" style="padding-inline-start: 0.75rem" for="label-payment-billing"
+      ><input type="checkbox" class="check" id="label-payment-billing" checked />Same as shipping address</label
+    >
+  </fieldset>
+  <div class="form-field">
+    <label for="label-payment-notes">Comments</label
+    ><textarea rows="3" id="label-payment-notes" class="form-control"></textarea>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <button type="submit" class="btn-solid theme-primary">Submit</button
+    ><button type="reset" class="btn-outline theme-secondary">Cancel</button>
+  </div>
+  <p class="form-text m-0" role="status" hidden></p>
+</form>

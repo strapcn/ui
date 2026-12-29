@@ -14,30 +14,45 @@
     {
       "id": "basic",
       "title": "Basic",
-      "html": "examples/basic.html"
+      "html": "examples/basic.html",
+      "preview": {
+        "align": "center"
+      }
     },
     {
       "id": "types",
       "title": "Types",
-      "html": "examples/types.html"
+      "html": "examples/types.html",
+      "preview": {
+        "align": "start"
+      }
     },
     {
       "id": "action",
       "title": "Action",
       "html": "examples/action.html",
-      "js": "examples/action.js"
+      "js": "examples/action.js",
+      "preview": {
+        "align": "center"
+      }
     },
     {
       "id": "promise",
       "title": "Promise",
       "html": "examples/promise.html",
-      "js": "examples/promise.js"
+      "js": "examples/promise.js",
+      "preview": {
+        "align": "center"
+      }
     },
     {
       "id": "rtl",
       "title": "RTL",
       "html": "examples/rtl.html",
-      "js": "examples/rtl.js"
+      "js": "examples/rtl.js",
+      "preview": {
+        "align": "center"
+      }
     }
   ],
   "files": [

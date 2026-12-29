@@ -9,5 +9,8 @@ for (const button of document.querySelectorAll('#date-presets [data-days]')) {
       String(day.getDate()).padStart(2, '0')
     ].join('-');
     picker.setSelectedDates([date]);
+    // The Bootstrap setter changes the selection but leaves the displayed month in place.
+    // Keep the underlying calendar in sync even when a preset crosses into January.
+    picker._calendar?.set?.({ selectedMonth: day.getMonth(), selectedYear: day.getFullYear(), selectedDates: [date] });
   });
 }

@@ -62,7 +62,7 @@
     "verify:site": "bun run verify:integrity && bun run verify:links && bun run verify:showcase && bun run verify:docs-meta && bun run verify:component-guides && bun run verify:mobile-header && bun run verify:admin && bun run verify:website && bun run verify:theme-designer && bun run verify:editions && bun run verify:catalog && bun run verify:history && bun run verify:edition-browser && bun run verify:parity-overlays && bun run verify:collapsible && bun run verify:launch-parity && bun run verify:component-parity",
     "verify:editions": "bun scripts/check-editions.mjs",
     "verify:edition-browser": "node scripts/check-edition-browser.mjs",
-    "verify:component-parity": "node scripts/check-component-parity.mjs",
+    "verify:component-parity": "node scripts/check-component-parity.mjs && node scripts/check-component-states.mjs && node scripts/check-parity-examples.mjs && node scripts/check-reference-states.mjs && node scripts/check-motion-and-controls.mjs",
     "verify:launch-parity": "node scripts/check-launch-parity.mjs",
     "verify:parity-overlays": "node scripts/check-parity-overlays.mjs",
     "verify:collapsible": "node scripts/check-collapsible.mjs",

@@ -49,6 +49,15 @@
         "height": 380,
         "align": "center"
       }
+    },
+    {
+      "id": "profile",
+      "title": "Profile",
+      "html": "examples/profile.html",
+      "preview": {
+        "height": 310,
+        "align": "center"
+      }
     }
   ],
   "files": [

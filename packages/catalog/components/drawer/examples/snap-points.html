@@ -1,0 +1,26 @@
+<button
+  type="button"
+  class="btn-solid theme-secondary rounded-pill px-4"
+  data-bs-toggle="drawer"
+  data-bs-target="#snap-drawer"
+>
+  Open Snap Drawer
+</button>
+<dialog
+  class="drawer drawer-inset drawer-bottom"
+  id="snap-drawer"
+  aria-labelledby="snap-title"
+  aria-describedby="snap-help"
+>
+  <div class="drawer-header">
+    <button type="button" class="btn-text" data-snap-handle aria-label="Expand drawer"></button>
+    <h2 class="drawer-title" id="snap-title">Snap points</h2>
+    <p class="drawer-description" id="snap-help">
+      Drag or press the handle to switch between a compact and a taller drawer.
+    </p>
+  </div>
+  <div class="drawer-body"></div>
+  <div class="drawer-footer">
+    <button type="button" class="btn-outline theme-secondary rounded-pill" data-bs-dismiss="drawer">Close</button>
+  </div>
+</dialog>

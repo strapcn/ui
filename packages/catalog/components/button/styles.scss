@@ -27,12 +27,6 @@
       translate: 0 1px;
     }
 
-    @media (width < 48rem) {
-      :is(.btn-solid, .btn-outline, .btn-text):active:not(:disabled) {
-        opacity: 0.6;
-      }
-    }
-
     :is(.btn-solid, .btn-outline, .btn-text):not(.btn-xs):not(.btn-sm):not(.btn-lg) {
       box-sizing: border-box;
       display: inline-flex;
@@ -235,7 +229,8 @@
     }
 
     .btn-solid.theme-danger {
-      color: light-dark(oklch(57.7% 0.245 27.325deg), oklch(70.4% 0.191 22.216deg));
+      // Keep small labels readable over both the resting and stronger hover fills.
+      color: light-dark(#ad1919, #ff9395);
       background-color: light-dark(
         color-mix(in oklab, oklch(57.7% 0.245 27.325deg) 10%, transparent),
         color-mix(in oklab, oklch(70.4% 0.191 22.216deg) 20%, transparent)

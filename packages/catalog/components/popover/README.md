@@ -37,6 +37,7 @@ Bootstrap's `data-bs-toggle="popover"` API remains available for short, non-inte
 - `basic`
 - `align`
 - `with-form`
+- `compact-form`
 - `rtl`
 - `sides`
 - `in-dialog`

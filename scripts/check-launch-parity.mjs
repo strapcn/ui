@@ -249,7 +249,7 @@ try {
     ['button/with-icon', 'button', 0, 32],
     ['otp-input/invalid', '.otp', 224, 32],
     ['otp-input/form', '.otp', 304, 48],
-    ['otp-input/disabled', '.otp', 208, 32],
+    ['otp-input/disabled', '.otp', 224, 32],
     ['menu/avatar', '[data-bs-toggle="menu"]', 32, 32],
     ['tooltip/with-keyboard-shortcut', 'button', 28, 28],
     ['toggle/basic', 'button', 0, 28],
@@ -659,7 +659,7 @@ try {
     await page.evaluate((mode) => document.documentElement.setAttribute('data-bs-theme', mode), mode);
     await page.getByRole('button', { name: 'Actions' }).press('Enter');
     await page.locator('.menu-item:focus-visible').waitFor();
-    for (let step = 0; step < 3; step++) await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('End');
     await checkMenuContrast(page.locator('.menu-item.danger:focus-visible'), 'Delete ' + mode);
     await page.keyboard.press('Escape');
   }

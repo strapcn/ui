@@ -1,14 +1,33 @@
-<div class="form-field" style="max-width: 24rem">
-  <label for="group-text-domain">Website</label>
+<div class="d-grid gap-3" style="width: min(100%, 24rem)">
+  <div class="form-field" style="max-width: 24rem">
+    <label for="group-text-domain">Website</label>
+    <div class="input-group">
+      <span class="input-group-text" id="group-text-protocol">https://</span>
+      <input
+        class="form-control"
+        id="group-text-domain"
+        type="text"
+        placeholder="example"
+        aria-describedby="group-text-protocol group-text-suffix"
+      />
+      <span class="input-group-text" id="group-text-suffix">.com</span>
+    </div>
+  </div>
   <div class="input-group">
-    <span class="input-group-text" id="group-text-protocol">https://</span>
-    <input
-      class="form-control"
-      id="group-text-domain"
-      type="text"
-      placeholder="example"
-      aria-describedby="group-text-protocol group-text-suffix"
-    />
-    <span class="input-group-text" id="group-text-suffix">.com</span>
+    <span class="input-group-text">$</span
+    ><input class="form-control" inputmode="decimal" aria-label="Amount in US dollars" placeholder="0.00" /><span
+      class="input-group-text"
+      >USD</span
+    >
+  </div>
+  <div class="input-group">
+    <span class="input-group-text">@</span><input class="form-control" aria-label="Username" placeholder="Username" />
+  </div>
+  <div class="input-group">
+    <input class="form-control" aria-label="Bio" id="text-bio" maxlength="80" aria-describedby="bio-limit" /><span
+      class="input-group-text"
+      id="bio-limit"
+      >80 left</span
+    >
   </div>
 </div>

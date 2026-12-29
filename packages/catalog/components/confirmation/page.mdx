@@ -10,6 +10,8 @@ A confirmation asks for a yes or no before a tool runs. The request is an [Item]
 
 ## Approval request
 
+Choose Deny or Approve to record a decision in the example. Change decision reopens that request. These controls only update the page. They never execute a command.
+
 Keep the command in the title and explain its effect in the description. Put the two actions together, with the safe choice first.
 
 <Example name="confirmation" id="approval-request" />
@@ -25,6 +27,12 @@ Once answered, replace the request with a trace line. Say which command ran or w
 When several calls need an answer, keep one item per call and repeat the command in each action label. The person can approve or deny them independently.
 
 <Example name="confirmation" id="multiple-requests" />
+
+## Interactive request
+
+Send message starts a simulated turn. Approve or deny the operation, then reset to try the other choice. No commands run.
+
+<Example name="confirmation" id="interactive" />
 
 ## Accessibility
 

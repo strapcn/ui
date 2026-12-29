@@ -14,6 +14,7 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - `variants`
 - `status`
 - `shimmer`
+- `with-icon`
 - `links-and-buttons`
 - `separator`
 - `border`

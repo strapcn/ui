@@ -11,6 +11,37 @@ tableOfContents:
 
 All 0.x versions of Strapcn are beta releases.
 
+## Unreleased
+
+These changes are planned for the next release.
+
+### Added
+
+- Explore payments with filtering, paging, selection, column toggles and row actions in the [Data Table guide](https://strapcn.com/components/data-table/#row-selection-and-pagination).
+- Try a delivery-time picker, a drawer with two snap points, nested resizable panes, a compact popover form and a right-to-left scrolling list.
+- Try a Persian calendar with keyboard navigation, read quarterly visitor counts without JavaScript, build a daily traffic chart in stages, paste over a prefilled verification code, and explore custom spinners and markers with icons.
+- Try Arabic payments, a three-month traffic chart, a rounded drawer, conditional questionnaires and payment forms in both reading directions.
+
+### Changed
+
+- Replay 14 AI examples, watch code arrive block by block, try approval decisions and choose where to resume a conversation. Copy replies, rate responses and select attachments in the message examples.
+- Pick dates from typed phrases or a calendar, adjust both ends of a budget range and try grouped input menus, copy actions and a growing message field.
+- Try inset drawers, draggable scrollbars, an icon rail for collapsed sidebars, corner notifications and a right-to-left slider. Explore nested menus, shortcuts and grouped choices with a keyboard.
+- Match sheet, drawer, menu and popover transitions to their shadcn examples. Replay now shows each active step immediately, streams replies by word and reveals terminal output one line at a time. It respects reduced motion.
+
+### Fixed
+
+- Form examples now keep values, validation, counts and translated labels in sync after changes and resets, even for controls added later and forms that stop reset events from bubbling. Message forms reject empty submissions and show full model names.
+- Keep buttons legible while pressed, show one focus ring on verification codes, and prevent checkbox tables, navigation, labels and animated traces from collapsing or overflowing in narrow layouts.
+- Restore sidebar focus after resizing, dismiss hovered guide previews with Escape, keep nested dividers independent and copy working attachment links.
+- Keep stacked inputs wide enough to type in and prevent dropdown arrows from covering right-to-left values.
+- Prevent carousels from skipping a card after reversing direction and preserve code wrapping when Geist Mono is unavailable.
+- Move the nearest slider thumb on track clicks, keep long choices readable and let nested dividers reset independently. Restore saved chat positions and show complete list markers in replies.
+- Leave room at the edges of short windows, keep focused menu items visible and anchor context menus to the pointer in both reading directions. Restore missing groups and separators in complex menus. Respect canceled context menu dismissals on Escape, Tab and outside clicks.
+- Wrap radio selections at both ends in WebKit and make the Right arrow increase vertical sliders in Firefox.
+- Use the bundled stylesheet when opening downloaded component and block examples offline with JavaScript disabled.
+- Keep seconds and AM/PM visible in Firefox, match native menu colors to the system theme and align the date, time and file controls.
+
 ## 0.2.5
 
 2026-12-21 · [GitHub release](https://github.com/strapcn/ui/releases/tag/v0.2.5)

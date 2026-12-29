@@ -1,0 +1,130 @@
+<section id="payments" data-payment-table data-strapcn-data-table aria-label="Payments">
+  <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+    <input class="form-control" type="search" placeholder="Filter emails..." aria-label="Filter emails" />
+    <button
+      class="btn-outline theme-secondary"
+      type="button"
+      data-bs-toggle="menu"
+      data-strapcn-menu
+      aria-controls="payment-columns"
+      data-bs-auto-close="outside"
+    >
+      Columns
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+    <div class="menu" id="payment-columns">
+      <button type="button" class="menu-item selected" data-check-item data-column="1" aria-checked="true">
+        Status
+      </button>
+      <button type="button" class="menu-item selected" data-check-item data-column="2" aria-checked="true">
+        Email
+      </button>
+      <button type="button" class="menu-item selected" data-check-item data-column="3" aria-checked="true">
+        Amount
+      </button>
+    </div>
+  </div>
+  <div class="table-responsive position-relative border rounded-3">
+    <table class="table mb-0">
+      <caption class="visually-hidden">
+        Payments by customer email
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" hidden><input type="checkbox" class="check" aria-label="Select page" /></th>
+          <th scope="col">Status</th>
+          <th scope="col" aria-sort="none">
+            <button class="btn-text" type="button" data-sort="email">
+              Email <span data-sort-indicator aria-hidden="true">↕</span>
+            </button>
+          </th>
+          <th scope="col" class="text-end">Amount</th>
+          <th scope="col" hidden><span class="visually-hidden">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-payment="pay_104">
+          <td>Success</td>
+          <th scope="row">ken99@example.com</th>
+          <td class="text-end">$316.00</td>
+        </tr>
+        <tr data-payment="pay_101">
+          <td>Success</td>
+          <th scope="row">abe45@example.com</th>
+          <td class="text-end">$242.00</td>
+        </tr>
+        <tr data-payment="pay_109">
+          <td>Processing</td>
+          <th scope="row">monserrat44@example.com</th>
+          <td class="text-end">$837.00</td>
+        </tr>
+        <tr data-payment="pay_117">
+          <td>Success</td>
+          <th scope="row">silas22@example.com</th>
+          <td class="text-end">$874.00</td>
+        </tr>
+        <tr data-payment="pay_112">
+          <td>Failed</td>
+          <th scope="row">carmella@example.com</th>
+          <td class="text-end">$721.00</td>
+        </tr>
+        <tr data-payment="pay_127">
+          <td>Success</td>
+          <th scope="row">lee@example.com</th>
+          <td class="text-end">$96.00</td>
+        </tr>
+        <tr data-payment="pay_133">
+          <td>Processing</td>
+          <th scope="row">sasha@example.com</th>
+          <td class="text-end">$150.00</td>
+        </tr>
+        <tr data-table-empty hidden>
+          <td colspan="5" class="text-center">No results.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+    <span class="form-text m-0 me-auto" data-payment-status role="status"></span>
+    <div class="d-flex gap-2">
+      <button class="btn-outline theme-secondary btn-sm" type="button" data-previous disabled>Previous</button>
+      <button class="btn-outline theme-secondary btn-sm" type="button" data-next disabled>Next</button>
+    </div>
+  </div>
+  <div role="status" class="form-text" data-copy-result></div>
+  <template>
+    <button
+      class="btn-text btn-icon btn-xs"
+      type="button"
+      data-bs-toggle="menu"
+      data-strapcn-menu
+      data-bs-placement="bottom-end"
+    >
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="5" cy="12" r="2" />
+        <circle cx="12" cy="12" r="2" />
+        <circle cx="19" cy="12" r="2" />
+      </svg>
+    </button>
+    <div class="menu">
+      <button class="menu-item" type="button" data-copy-payment>Copy payment ID</button>
+      <button class="menu-item" type="button" data-customer>View customer</button>
+      <button class="menu-item" type="button" data-payment-details>Payment details</button>
+    </div>
+  </template>
+  <dialog class="dialog" aria-labelledby="payment-title">
+    <div class="dialog-header"><h2 id="payment-title" class="dialog-title">Payment details</h2></div>
+    <div class="dialog-body text-break"></div>
+    <button class="btn-close" type="button" data-bs-dismiss="dialog" aria-label="Close payment details"></button>
+  </dialog>
+</section>

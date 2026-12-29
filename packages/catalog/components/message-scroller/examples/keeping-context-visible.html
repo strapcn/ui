@@ -84,7 +84,13 @@
     </button>
   </div>
   <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
-    <button type="button" class="btn-outline theme-secondary" data-action>Start next turn</button
+    <label for="previous-peek">Previous context <span id="peek-value">64 px</span></label
+    ><input id="previous-peek" type="range" min="0" max="128" step="8" value="64" /><button
+      type="button"
+      class="btn-outline theme-secondary"
+      data-action
+    >
+      Start next turn</button
     ><output class="form-text"></output>
   </div>
 </div>

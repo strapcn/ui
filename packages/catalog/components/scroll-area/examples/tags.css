@@ -1,0 +1,6 @@
+#tags-example li::after {
+  display: block;
+  content: '';
+  border-bottom: 1px solid var(--bs-border-color);
+  margin-block: 0.5rem;
+}

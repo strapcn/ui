@@ -43,13 +43,45 @@
     {
       "id": "image",
       "title": "Image",
-      "html": "examples/image.html"
+      "html": "examples/image.html",
+      "js": "examples/image.js",
+      "requires": ["components/badge"]
     },
     {
       "id": "rtl",
       "title": "RTL",
       "html": "examples/rtl.html",
       "js": "examples/rtl.js"
+    },
+    {
+      "id": "login-rtl",
+      "title": "Login in Arabic",
+      "html": "examples/login-rtl.html",
+      "js": "examples/login-rtl.js",
+      "preview": {
+        "height": 480,
+        "align": "center"
+      }
+    },
+    {
+      "id": "terms",
+      "title": "Scrollable terms",
+      "html": "examples/terms.html",
+      "js": "examples/terms.js",
+      "preview": {
+        "height": 440,
+        "align": "center"
+      }
+    },
+    {
+      "id": "compact",
+      "title": "Compact actions",
+      "html": "examples/compact.html",
+      "js": "examples/compact.js",
+      "preview": {
+        "height": 370,
+        "align": "center"
+      }
     }
   ],
   "runtime": {

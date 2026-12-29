@@ -1,13 +1,16 @@
-<div class="d-grid gap-3" style="width: min(100%, 24rem)">
+<div class="d-grid gap-3" style="width: min(100%, 20rem)">
   <div class="form-field">
-    <label for="control-required">Project name <span aria-hidden="true">*</span></label>
+    <label for="control-required"
+      >Required Field <span aria-hidden="true" style="color: var(--bs-danger-fg)">*</span></label
+    >
     <input
       class="form-control"
       id="control-required"
-      name="project"
+      name="required-field"
+      placeholder="This field is required"
       required
       aria-describedby="control-required-help"
     />
-    <p class="form-text" id="control-required-help">* Required. Enter the name shown on the dashboard.</p>
+    <p class="form-text" id="control-required-help">This field must be filled out.</p>
   </div>
 </div>

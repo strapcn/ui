@@ -35,3 +35,59 @@
     display: none;
   }
 }
+
+#workspace-layout {
+  width: 100%;
+  min-height: 25rem;
+}
+#workspace-sidebar {
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+}
+#workspace-sidebar .sidebar-brand {
+  border: 0;
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  min-width: 0;
+}
+#workspace-sidebar .sidebar-brand:hover {
+  background: var(--bs-bg-1);
+}
+#workspace-sidebar .sidebar-brand svg {
+  margin-inline-start: auto;
+}
+#workspace-sidebar .nav-link {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+#workspace-sidebar .sidebar-footer-block {
+  padding: 0;
+}
+#workspace-sidebar[data-icons] {
+  width: 3rem;
+}
+#workspace-sidebar[data-icons] .sidebar-section > summary span:first-child,
+#workspace-sidebar[data-icons] .sidebar-brand > svg,
+#workspace-sidebar[data-icons] .sidebar-brand > span:not(.badge),
+#workspace-sidebar[data-icons] .nav-link span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#workspace-sidebar[data-icons] :is(.sidebar-brand, .nav-link, .sidebar-summary) {
+  padding: 0;
+  justify-content: center;
+}
+#workspace-sidebar[data-icons] .badge {
+  flex: none;
+}
+@media (max-width: 767.98px) {
+  button[aria-controls='workspace-sidebar'] {
+    display: none;
+  }
+}

@@ -24,14 +24,16 @@
     {
       "id": "text",
       "title": "Text",
-      "html": "examples/text.html"
+      "html": "examples/text.html",
+      "js": "examples/text.js"
     },
     {
       "id": "button",
       "title": "Button",
       "html": "examples/button.html",
       "css": "examples/button.css",
-      "js": "examples/button.js"
+      "js": "examples/button.js",
+      "requires": ["components/dialog"]
     },
     {
       "id": "kbd",
@@ -60,17 +62,21 @@
     {
       "id": "block-start",
       "title": "Block start",
-      "html": "examples/block-start.html"
+      "html": "examples/block-start.html",
+      "js": "examples/block-start.js"
     },
     {
       "id": "block-end",
       "title": "Block end",
-      "html": "examples/block-end.html"
+      "html": "examples/block-end.html",
+      "js": "examples/block-end.js"
     },
     {
       "id": "dropdown",
       "title": "Dropdown",
-      "html": "examples/dropdown.html"
+      "html": "examples/dropdown.html",
+      "js": "examples/dropdown.js",
+      "requires": ["components/menu"]
     },
     {
       "id": "custom-input",
@@ -82,6 +88,16 @@
       "id": "form-submission",
       "title": "Form submission",
       "html": "examples/form-submission.html"
+    },
+    {
+      "id": "editor",
+      "title": "Script editor",
+      "html": "examples/editor.html",
+      "js": "examples/editor.js",
+      "preview": {
+        "height": 340,
+        "align": "center"
+      }
     }
   ],
   "files": [

@@ -1,4 +1,4 @@
-<div style="max-width: 30rem; margin-inline: auto">
+<div id="reasoning-usage-turn" data-replay style="width: min(100%, 24rem); margin-inline: auto">
   <div class="chat-bubble ms-auto mb-3" data-variant="muted">
     <div class="chat-bubble-content">Why is the checkout deploy so slow?</div>
   </div>
@@ -7,7 +7,7 @@
       <summary class="strapcn-trace-trigger">
         <span class="strapcn-trace-line"
           ><i class="ri-brain-line strapcn-trace-icon" aria-hidden="true"></i
-          ><span class="strapcn-trace-title">Thought for 5s</span></span
+          ><span class="strapcn-trace-title">Thought for 2s</span></span
         >
         <i class="ri-arrow-right-s-line strapcn-trace-chevron" aria-hidden="true"></i>
       </summary>
@@ -15,8 +15,30 @@
         <div class="strapcn-trace-text">
           The deploy log has three phases. Install takes 38s and next build takes 52s, both normal for this repository.
           Image optimization takes 3m 50s and reruns on every deploy because its cache key includes the commit hash.
+          Every commit invalidates the cache.
         </div>
       </div>
     </details>
   </div>
+  <p class="mb-0 mt-3" data-answer role="status">
+    The image cache key changes with every commit. Base it on the image contents so unchanged files can reuse the cache.
+  </p>
+  <button
+    type="button"
+    class="btn-outline theme-secondary btn-sm mt-3"
+    data-replay-button
+    hidden
+    style="
+      width: fit-content;
+      justify-self: start;
+      align-self: start;
+      padding-inline: 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      border-radius: 1.125rem;
+      gap: 0.25rem;
+    "
+  >
+    Replay
+  </button>
 </div>

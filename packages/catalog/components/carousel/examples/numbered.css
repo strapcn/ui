@@ -1,0 +1,35 @@
+#numbered-carousel {
+  --carousel-gap: 0;
+  position: relative;
+  width: min(20rem, calc(100% - 6rem));
+  margin-inline: auto;
+  min-width: 0;
+}
+#numbered-carousel .carousel-item {
+  padding: 0.25rem;
+}
+#numbered-carousel .card {
+  padding-block: 1rem;
+}
+#numbered-carousel .card-body {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  padding: 0;
+}
+#numbered-carousel .slide-controls button {
+  position: absolute;
+  inset-block-start: 50%;
+  translate: 0 -50%;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+#numbered-carousel [data-bs-slide='prev'] {
+  inset-inline-start: -3rem;
+}
+#numbered-carousel [data-bs-slide='next'] {
+  inset-inline-end: -3rem;
+}

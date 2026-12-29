@@ -29,6 +29,9 @@ Use `.card-sm` for a tighter card, `.card-action` for an action beside the heade
 - `spacing`
 - `image`
 - `rtl`
+- `login-rtl`
+- `terms`
+- `compact`
 
 ## Requirements
 

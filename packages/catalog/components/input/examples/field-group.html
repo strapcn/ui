@@ -1,4 +1,4 @@
-<form style="width: min(100%, 22rem)" class="d-grid gap-3">
+<form id="contact-person" style="width: min(100%, 20rem)" class="d-grid gap-3">
   <div class="form-field">
     <label for="control-person">Name</label>
     <input class="form-control" id="control-person" name="name" autocomplete="name" />
@@ -15,5 +15,9 @@
     />
     <p class="form-text" id="control-contact-help">We’ll send updates to this address.</p>
   </div>
-  <div><button class="btn-outline theme-secondary" type="reset">Reset</button></div>
+  <div class="d-flex flex-wrap gap-2">
+    <button type="reset" class="btn-outline theme-secondary">Reset</button
+    ><button type="submit" class="btn-solid theme-primary">Submit</button>
+  </div>
+  <p class="form-text m-0" role="status" hidden></p>
 </form>

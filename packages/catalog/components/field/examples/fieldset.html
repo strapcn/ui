@@ -1,18 +1,35 @@
-<fieldset class="form-field" style="max-width: 24rem">
-  <legend class="form-label">Battery level</legend>
-  <p class="form-text mb-0">Choose your preferred battery level.</p>
-  <div class="d-grid gap-2">
+<div class="d-grid gap-4" style="width: min(100%, 24rem)">
+  <fieldset class="d-grid gap-3">
+    <legend class="form-label">Shipping address</legend>
     <div class="form-field">
-      <input class="radio" id="field-battery-high" type="radio" name="field-battery" value="high" />
-      <label for="field-battery-high">High</label>
+      <label for="field-street-address">Address</label
+      ><input class="form-control" id="field-street-address" autocomplete="street-address" />
     </div>
     <div class="form-field">
-      <input class="radio" id="field-battery-medium" type="radio" name="field-battery" value="medium" checked />
-      <label for="field-battery-medium">Medium</label>
+      <label for="field-address-level2">City</label
+      ><input class="form-control" id="field-address-level2" autocomplete="address-level2" />
     </div>
     <div class="form-field">
-      <input class="radio" id="field-battery-low" type="radio" name="field-battery" value="low" />
-      <label for="field-battery-low">Low</label>
+      <label for="field-postal-code">Postal code</label
+      ><input class="form-control" id="field-postal-code" autocomplete="postal-code" />
     </div>
-  </div>
-</fieldset>
+  </fieldset>
+  <fieldset class="form-field" style="max-width: 24rem">
+    <legend class="form-label">Battery level</legend>
+    <p class="form-text mb-0">Choose your preferred battery level.</p>
+    <div class="d-grid gap-2">
+      <div class="form-field">
+        <input class="radio" id="field-battery-high" type="radio" name="field-battery" value="high" />
+        <label for="field-battery-high">High</label>
+      </div>
+      <div class="form-field">
+        <input class="radio" id="field-battery-medium" type="radio" name="field-battery" value="medium" checked />
+        <label for="field-battery-medium">Medium</label>
+      </div>
+      <div class="form-field">
+        <input class="radio" id="field-battery-low" type="radio" name="field-battery" value="low" />
+        <label for="field-battery-low">Low</label>
+      </div>
+    </div>
+  </fieldset>
+</div>

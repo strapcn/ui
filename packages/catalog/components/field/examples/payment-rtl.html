@@ -1,0 +1,90 @@
+<form
+  class="d-grid gap-4"
+  style="width: min(100%, 28rem)"
+  id="field-payment-rtl"
+  autocomplete="off"
+  dir="rtl"
+  lang="ar"
+>
+  <fieldset class="d-grid gap-3">
+    <legend class="fs-6 fw-medium mb-0">تفاصيل الدفع</legend>
+    <p class="form-text m-0">استخدم بيانات وهمية فقط. هذه المعاينة لا تعالج المدفوعات.</p>
+    <div class="form-field">
+      <label for="field-payment-rtl-name">الاسم على البطاقة</label
+      ><input class="form-control" id="field-payment-rtl-name" placeholder="Alex Morgan" />
+    </div>
+    <div class="form-field">
+      <label for="field-payment-rtl-number">رقم البطاقة</label
+      ><input
+        class="form-control"
+        id="field-payment-rtl-number"
+        dir="ltr"
+        inputmode="numeric"
+        maxlength="19"
+        placeholder="0000 0000 0000 0000"
+      />
+    </div>
+    <div class="d-grid gap-2" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+      <div class="form-field">
+        <label for="field-payment-rtl-month">الشهر</label
+        ><select class="form-control" id="field-payment-rtl-month">
+          <option value="" disabled selected>—</option>
+          <option>01</option>
+          <option>02</option>
+          <option>03</option>
+          <option>04</option>
+          <option>05</option>
+          <option>06</option>
+          <option>07</option>
+          <option>08</option>
+          <option>09</option>
+          <option>10</option>
+          <option>11</option>
+          <option>12</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="field-payment-rtl-year">السنة</label
+        ><select class="form-control" id="field-payment-rtl-year">
+          <option value="" disabled selected>—</option>
+          <option>2027</option>
+          <option>2028</option>
+          <option>2029</option>
+          <option>2030</option>
+          <option>2031</option>
+          <option>2032</option>
+          <option>2033</option>
+          <option>2034</option>
+          <option>2035</option>
+          <option>2036</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="field-payment-rtl-code">CVV</label
+        ><input
+          class="form-control"
+          id="field-payment-rtl-code"
+          type="password"
+          inputmode="numeric"
+          maxlength="4"
+          placeholder="000"
+        />
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="d-grid gap-2">
+    <legend class="fs-6 fw-medium">عنوان الفاتورة</legend>
+    <label class="d-flex gap-2 align-items-center" style="padding-inline-start: 0.75rem" for="field-payment-rtl-billing"
+      ><input type="checkbox" class="check" id="field-payment-rtl-billing" checked />نفس عنوان الشحن</label
+    >
+  </fieldset>
+  <div class="form-field">
+    <label for="field-payment-rtl-notes">التعليقات</label
+    ><textarea rows="3" id="field-payment-rtl-notes" class="form-control"></textarea>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <button type="submit" class="btn-solid theme-primary">إرسال</button
+    ><button type="reset" class="btn-outline theme-secondary">إلغاء</button>
+  </div>
+  <p class="form-text m-0" role="status" hidden></p>
+</form>

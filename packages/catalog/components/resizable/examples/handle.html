@@ -1,7 +1,13 @@
-<div class="resizable" id="handle-resizable" data-bs-resizable data-bs-min="25" data-bs-max="75" style="height: 10rem">
-  <div class="resizable-pane">
-    <strong class="d-block mb-2">Sidebar</strong>
-    <p class="mb-0 small">Navigation and filters.</p>
+<div
+  class="resizable"
+  id="handle-resizable"
+  data-bs-resizable
+  data-bs-min="0"
+  data-bs-max="100"
+  style="width: min(100%, 24rem); height: 13rem"
+>
+  <div class="resizable-pane d-grid p-0 overflow-hidden" style="flex-basis: 25%; place-items: center">
+    <strong style="font-size: 0.9375rem; font-weight: 600">Sidebar</strong>
   </div>
   <div
     class="resizable-handle"
@@ -13,8 +19,7 @@
   >
     <span class="resizable-grip" aria-hidden="true"></span>
   </div>
-  <div class="resizable-pane">
-    <strong class="d-block mb-2">Content</strong>
-    <p class="mb-0 small">The selected record and its details.</p>
+  <div class="resizable-pane d-grid p-0 overflow-hidden" style="place-items: center">
+    <strong style="font-size: 0.9375rem; font-weight: 600">Content</strong>
   </div>
 </div>

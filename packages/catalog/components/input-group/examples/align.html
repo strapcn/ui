@@ -1,28 +1,51 @@
-<div class="d-grid gap-3" style="max-width: 24rem">
-  <div class="form-field">
-    <label for="group-align-start">Website</label>
-    <div class="input-group">
-      <span class="input-group-text" id="group-align-protocol">https://</span>
-      <input
-        class="form-control"
-        id="group-align-start"
-        type="text"
-        placeholder="example.com"
-        aria-describedby="group-align-protocol"
-      />
+<div class="d-grid gap-3" style="width: min(100%, 24rem)">
+  <div class="d-grid gap-3" style="max-width: 24rem">
+    <div class="form-field">
+      <label for="group-align-start">Website</label>
+      <div class="input-group">
+        <span class="input-group-text" id="group-align-protocol">https://</span>
+        <input
+          class="form-control"
+          id="group-align-start"
+          type="text"
+          placeholder="example.com"
+          aria-describedby="group-align-protocol"
+        />
+      </div>
+    </div>
+    <div class="form-field">
+      <label for="group-align-end">Budget</label>
+      <div class="input-group">
+        <input
+          class="form-control"
+          id="group-align-end"
+          type="text"
+          placeholder="0.00"
+          aria-describedby="group-align-currency"
+        />
+        <span class="input-group-text" id="group-align-currency">USD</span>
+      </div>
     </div>
   </div>
-  <div class="form-field">
-    <label for="group-align-end">Budget</label>
-    <div class="input-group">
-      <input
-        class="form-control"
-        id="group-align-end"
-        type="text"
-        placeholder="0.00"
-        aria-describedby="group-align-currency"
-      />
-      <span class="input-group-text" id="group-align-currency">USD</span>
-    </div>
+  <div class="input-group">
+    <span class="input-group-text"
+      ><svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <circle cx="10" cy="10" r="7" />
+        <path d="m15 15 6 6" /></svg></span
+    ><input
+      class="form-control"
+      type="search"
+      placeholder="Search..."
+      aria-label="Search"
+      aria-describedby="search-total"
+    /><span class="input-group-text" id="search-total">12 results</span>
   </div>
 </div>

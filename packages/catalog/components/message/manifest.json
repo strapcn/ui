@@ -61,6 +61,7 @@
       "id": "actions",
       "title": "Actions",
       "html": "examples/actions.html",
+      "js": "examples/actions.js",
       "preview": {
         "height": 600,
         "align": "center"
@@ -73,7 +74,8 @@
       "preview": {
         "height": 600,
         "align": "center"
-      }
+      },
+      "js": "examples/markdown.js"
     }
   ],
   "files": [

@@ -1,5 +1,5 @@
 <div class="d-grid gap-3" style="width: min(100%, 18rem)">
-  <label class="form-label" for="relative-date">Today or tomorrow</label>
+  <label class="form-label" for="relative-date">Schedule date</label>
   <div class="d-flex gap-2">
     <input id="relative-date" class="form-control" value="tomorrow" /><button
       class="btn-outline theme-secondary"
@@ -10,17 +10,27 @@
     </button>
   </div>
   <div class="form-field">
-    <label for="picker-resolved">Resolved date</label
-    ><input
-      class="form-control"
-      id="picker-resolved"
-      name="resolved"
-      placeholder="YYYY-MM-DD"
-      data-bs-toggle="datepicker"
-      data-strapcn-calendar
-      data-bs-placement="auto"
-      data-bs-selected-dates="[]"
-    />
+    <label for="picker-resolved">Resolved date</label>
+    <div class="input-group">
+      <input
+        class="form-control"
+        id="picker-resolved"
+        data-bs-toggle-element="#open-picker-resolved"
+        name="resolved"
+        placeholder="YYYY-MM-DD"
+        data-bs-toggle="datepicker"
+        data-strapcn-calendar
+        data-bs-placement="auto"
+        data-bs-selected-dates="[]"
+      /><button
+        type="button"
+        id="open-picker-resolved"
+        class="btn-text theme-secondary btn-sm input-group-action"
+        data-open-calendar
+      >
+        Select date
+      </button>
+    </div>
   </div>
   <p class="form-text" id="relative-result" role="status"></p>
 </div>

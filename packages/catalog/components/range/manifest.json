@@ -42,6 +42,8 @@
       "id": "vertical",
       "title": "Vertical",
       "html": "examples/vertical.html",
+      "setup": "examples/arrow-keys.js",
+      "js": "examples/vertical.js",
       "preview": {
         "height": 320,
         "align": "center"
@@ -74,7 +76,8 @@
       "preview": {
         "height": 320,
         "align": "center"
-      }
+      },
+      "setup": "examples/arrow-keys.js"
     },
     {
       "id": "form-submission",
@@ -84,6 +87,17 @@
         "height": 320,
         "align": "center"
       }
+    },
+    {
+      "id": "single-rtl",
+      "title": "Single value in RTL",
+      "html": "examples/single-rtl.html",
+      "js": "examples/single-rtl.js",
+      "preview": {
+        "height": 220,
+        "align": "center"
+      },
+      "setup": "examples/arrow-keys.js"
     }
   ],
   "files": [

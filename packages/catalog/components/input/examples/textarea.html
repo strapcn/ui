@@ -1,13 +1,13 @@
-<div class="row row-cols-1 md:row-cols-2 g-4" style="max-width: 40rem">
+<div class="row row-cols-1 md:row-cols-2 g-4" style="max-width: 40.75rem">
   <div class="col">
     <div class="form-field">
-      <label for="control-message">Message</label>
+      <label class="visually-hidden" for="control-message">Message</label>
       <textarea class="form-control" id="control-message" rows="2" placeholder="Type your message here."></textarea>
     </div>
   </div>
   <div class="col">
     <div class="form-field">
-      <label for="control-message-help">Message with help</label>
+      <label for="control-message-help">Message</label>
       <textarea
         class="form-control"
         id="control-message-help"
@@ -15,7 +15,7 @@
         placeholder="Type your message here."
         aria-describedby="control-message-help-text"
       ></textarea>
-      <p class="form-text" id="control-message-help-text">Press Enter to start a new line.</p>
+      <p class="form-text" id="control-message-help-text">Enter your message below.</p>
     </div>
   </div>
   <div class="col">
@@ -27,7 +27,11 @@
         rows="2"
         placeholder="Type your message here."
         aria-invalid="true"
+        aria-describedby="control-message-error"
       ></textarea>
+      <p class="form-text" id="control-message-error" style="color: var(--bs-danger-fg)">
+        Please enter a valid message.
+      </p>
     </div>
   </div>
   <div class="col">

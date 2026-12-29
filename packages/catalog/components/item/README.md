@@ -29,6 +29,7 @@ Use `.strapcn-item-media` for an avatar or thumbnail, `.strapcn-item-group` for 
 - `dropdown`
 - `rtl`
 - `media`
+- `people`
 
 ## Requirements
 

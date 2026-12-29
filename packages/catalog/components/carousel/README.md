@@ -53,6 +53,7 @@ Keep manual controls available and avoid putting essential content only in a tim
 - `events`
 - `autoplay`
 - `rtl`
+- `numbered`
 
 ## Requirements
 

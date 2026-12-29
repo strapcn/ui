@@ -24,6 +24,7 @@ After changing an input programmatically, call `Range.update()` or dispatch `inp
 - `disabled`
 - `rtl`
 - `form-submission`
+- `single-rtl`
 
 ## Requirements
 

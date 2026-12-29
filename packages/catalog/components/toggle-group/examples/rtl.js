@@ -42,9 +42,13 @@ function translate() {
   const lang = language.value;
   content.dir = lang === 'en' ? 'ltr' : 'rtl';
   content.lang = lang;
+  content
+    .querySelector('[role="group"]')
+    .setAttribute('aria-label', { ar: 'طريقة العرض', he: 'תצוגה', en: 'View' }[lang]);
   for (const node of content.querySelectorAll('[data-label]')) {
     node.textContent = labels[lang][node.dataset.label];
   }
 }
 language.addEventListener('change', translate);
+translate();
 language.disabled = false;

@@ -1,4 +1,4 @@
-<div id="otp-rtl-example">
+<div id="otp-rtl-example" style="width: min(100%, 20rem)">
   <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
     <label for="otp-rtl-language">Preview language</label>
     <select class="form-control" id="otp-rtl-language" style="width: 12rem; max-width: 100%" disabled>
@@ -7,15 +7,17 @@
       <option value="he" lang="he">Hebrew (עברית)</option>
     </select>
   </div>
-  <div class="d-grid gap-3" data-otp-rtl dir="rtl" lang="ar">
-    <div class="otp otp-connected" data-bs-otp data-bs-length="6" data-bs-groups="[3,3]">
+  <div class="d-grid gap-2" data-otp-rtl dir="rtl" lang="ar">
+    <label for="otp-rtl-code">رمز التحقق</label>
+    <div class="otp otp-connected" data-bs-otp data-bs-length="6">
       <input
         type="text"
         inputmode="numeric"
         autocomplete="one-time-code"
         minlength="6"
         maxlength="6"
-        aria-label="رمز التحقق"
+        id="otp-rtl-code"
+        value="123456"
         data-otp-input
       />
     </div>

@@ -5,26 +5,26 @@ const translations = {
   en: {
     dir: 'ltr',
     title: 'Featured works',
-    hint: 'Scroll sideways with the wheel, trackpad or Arrow keys.',
+    hint: 'Scroll sideways with Shift + wheel, trackpad or Arrow keys.',
     caption1: 'Photo by Ornella Binni',
     caption2: 'Photo by Tom Byrom',
-    caption3: 'Photo by Vladimir Malyav'
+    caption3: 'Photo by Vladimir Malyavko'
   },
   ar: {
     dir: 'rtl',
     title: 'الأعمال المميزة',
-    hint: 'مرّر أفقيًا باستخدام العجلة أو لوحة اللمس أو مفاتيح الأسهم.',
+    hint: 'مرّر أفقيًا باستخدام Shift مع العجلة أو لوحة اللمس أو مفاتيح الأسهم.',
     caption1: 'بقلم أورنيلا بيني',
     caption2: 'بقلم توم بايروم',
-    caption3: 'بقلم فلاديمير مالياف'
+    caption3: 'بقلم فلاديمير ماليافكو'
   },
   he: {
     dir: 'rtl',
     title: 'עבודות נבחרות',
-    hint: 'גלול לצד עם הגלגל, משטח המגע או מקשי החצים.',
+    hint: 'גלול לצד עם Shift והגלגל, משטח המגע או מקשי החצים.',
     caption1: 'צילום: אורנלה ביני',
     caption2: 'צילום: טום ביירום',
-    caption3: 'צילום: ולדימיר מליאב'
+    caption3: 'צילום: ולדימיר מליאבקו'
   }
 };
 language.addEventListener('change', () => {

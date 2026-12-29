@@ -21,6 +21,16 @@
       scroll-snap-type: none;
     }
 
+    // Round the full step including the gap down to CSS pixels. On a backwards scroll a fractional
+    // slide can miss Bootstrap's fully visible intersection threshold.
+    @supports (flex-basis: round(down, 50%, 1px)) {
+      .carousel:not(.carousel-auto, .carousel-fade) > .carousel-inner > .carousel-item {
+        flex-basis: calc(
+          round(down, calc((100% + var(--carousel-items-gap)) / var(--carousel-items)), 1px) - var(--carousel-items-gap)
+        );
+      }
+    }
+
     .carousel-item {
       border-radius: 0.875rem;
     }

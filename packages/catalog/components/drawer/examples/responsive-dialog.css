@@ -1,5 +1,7 @@
 #responsive-editor {
   --bs-dialog-width: 425px;
+  border-radius: 1.5rem;
+  gap: 1.5rem;
 }
 
 #responsive-editor .dialog-body {

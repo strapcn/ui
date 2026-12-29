@@ -57,7 +57,8 @@
     {
       "id": "responsive-layout",
       "title": "Responsive layout",
-      "html": "examples/responsive-layout.html"
+      "html": "examples/responsive-layout.html",
+      "js": "examples/responsive-layout.js"
     },
     {
       "id": "rtl",
@@ -74,6 +75,38 @@
       "id": "form-submission",
       "title": "Form submission",
       "html": "examples/form-submission.html"
+    },
+    {
+      "id": "payment",
+      "title": "Payment details",
+      "html": "examples/payment.html",
+      "js": "examples/payment.js",
+      "requires": ["components/checkbox", "components/select"],
+      "preview": {
+        "height": 680,
+        "align": "center"
+      }
+    },
+    {
+      "id": "payment-rtl",
+      "title": "Payment details in Arabic",
+      "html": "examples/payment-rtl.html",
+      "js": "examples/payment-rtl.js",
+      "requires": ["components/checkbox", "components/select"],
+      "preview": {
+        "height": 680,
+        "align": "center"
+      }
+    },
+    {
+      "id": "notifications",
+      "title": "Notification settings",
+      "html": "examples/notifications.html",
+      "requires": ["components/checkbox"],
+      "preview": {
+        "height": 300,
+        "align": "center"
+      }
     }
   ],
   "files": [

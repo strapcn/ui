@@ -1,39 +1,165 @@
-<div class="chat-message mx-auto" style="width: min(100%, 30rem)">
-  <div class="chat-message-avatar" aria-hidden="true">S</div>
-  <div class="chat-message-content">
-    <div class="chat-message-header">Strap <span class="ms-auto small fg-3">1m ago</span></div>
-    <div class="chat-bubble" data-variant="ghost">
-      <div class="chat-bubble-content">
-        <p class="mb-2">Install the dialog component, then import it in the header:</p>
-        <section class="strapcn-code-block" data-strapcn-code-block data-size="sm">
-          <div class="strapcn-code-block-header">
-            <span class="strapcn-code-block-title">bash</span>
-            <div class="strapcn-code-block-actions">
-              <button class="btn-text btn-icon btn-xs" type="button" data-strapcn-copy-code aria-label="Copy command">
-                <i class="ri-file-copy-line icon-copy" aria-hidden="true"></i
-                ><i class="ri-check-line icon-check" aria-hidden="true"></i
-                ><span class="visually-hidden" data-strapcn-copy-label>Copy</span>
-              </button>
-            </div>
-          </div>
-          <pre
-            class="strapcn-code-block-content"
-            tabindex="0"
-            aria-label="Install the dialog component"
-          ><code>npx shadcn@latest add dialog</code></pre>
-          <span class="visually-hidden" role="status" data-strapcn-copy-status></span>
-        </section>
-        <ul class="mt-3 mb-2 ps-4">
-          <li>Open the dialog from the gear button.</li>
-          <li>Keep the title and description inside the dialog.</li>
-          <li>Return focus to the gear button when the dialog closes.</li>
-        </ul>
-        <p class="mb-0">The dialog handles Esc and the focus trap; you only own the settings form.</p>
+<div id="markdown-exchange" style="width: min(100%, 24rem)" class="mx-auto">
+  <div class="chat-message mb-3" data-align="end">
+    <div class="chat-message-content">
+      <div class="chat-bubble" data-variant="muted">
+        <div class="chat-bubble-content">How do I open settings in a dialog?</div>
+      </div>
+      <div class="chat-message-footer">
+        <button
+          type="button"
+          class="btn-text btn-icon btn-sm"
+          aria-label="Edit message"
+          title="Edit message"
+          data-edit-message
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 17 17 3l4 4L7 21H3zM14 6l4 4" />
+          </svg></button
+        ><button
+          type="button"
+          class="btn-text btn-icon btn-sm"
+          aria-label="Copy message"
+          title="Copy message"
+          data-copy-message
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M8 8h12v12H8zM4 16V4h12" />
+          </svg>
+        </button>
       </div>
     </div>
-    <div class="chat-message-footer">
-      <button class="btn-text btn-xs" type="button">Copy</button>
-      <button class="btn-text btn-xs" type="button">Retry</button>
+  </div>
+  <div class="chat-message mx-auto" style="width: min(100%, 30rem)">
+    <div class="chat-message-avatar" aria-hidden="true">S</div>
+    <div class="chat-message-content">
+      <div class="chat-message-header">Strap <span class="ms-auto small fg-3">1m ago</span></div>
+      <div class="chat-bubble" data-variant="ghost">
+        <div class="chat-bubble-content">
+          <p class="mb-2">Install the dialog component, then import it in the header:</p>
+          <section class="strapcn-code-block" data-strapcn-code-block data-size="sm">
+            <div class="strapcn-code-block-header">
+              <span class="strapcn-code-block-title">bash</span>
+              <div class="strapcn-code-block-actions">
+                <button class="btn-text btn-icon btn-xs" type="button" data-strapcn-copy-code aria-label="Copy command">
+                  <i class="ri-file-copy-line icon-copy" aria-hidden="true"></i
+                  ><i class="ri-check-line icon-check" aria-hidden="true"></i
+                  ><span class="visually-hidden" data-strapcn-copy-label>Copy</span>
+                </button>
+              </div>
+            </div>
+            <pre
+              class="strapcn-code-block-content"
+              tabindex="0"
+              aria-label="Install the dialog component"
+            ><code>npx shadcn@latest add dialog</code></pre>
+            <span class="visually-hidden" role="status" data-strapcn-copy-status></span>
+          </section>
+          <ul class="mt-3 mb-2" style="padding-inline-start: 1.5rem">
+            <li>Open the dialog from the gear button.</li>
+            <li>Keep the title and description inside the dialog.</li>
+            <li>Return focus to the gear button when the dialog closes.</li>
+          </ul>
+          <p class="mb-0">The dialog handles Esc and the focus trap; you only own the settings form.</p>
+        </div>
+      </div>
+      <div class="chat-message-footer">
+        <button
+          type="button"
+          class="btn-text btn-icon btn-sm"
+          aria-label="Copy response"
+          title="Copy response"
+          data-copy-message
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M8 8h12v12H8zM4 16V4h12" />
+          </svg></button
+        ><button
+          type="button"
+          class="btn-text btn-icon btn-sm"
+          aria-label="Helpful"
+          title="Helpful"
+          aria-pressed="false"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 10h4v11H3z M7 10l5-8q3 1 1 7h6q3 0 2 3l-2 8H7" />
+          </svg></button
+        ><button
+          type="button"
+          class="btn-text btn-icon btn-sm"
+          aria-label="Not helpful"
+          title="Not helpful"
+          aria-pressed="false"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 3h4v11H3z M7 14l5 8q3-1 1-7h6q3 0 2-3l-2-8H7" />
+          </svg></button
+        ><button type="button" class="btn-text btn-icon btn-sm" aria-label="Retry" title="Retry" data-retry>
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M4 11a8 8 0 1 1 2 7M4 5v6h6" />
+          </svg>
+        </button>
+      </div>
     </div>
   </div>
+  <output class="form-text"></output>
 </div>

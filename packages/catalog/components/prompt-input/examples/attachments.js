@@ -1,8 +1,10 @@
 const files = document.getElementById('prompt-files');
+const message = document.getElementById('prompt-attachment');
 const list = document.getElementById('prompt-file-list');
 const status = document.getElementById('prompt-files-help');
 
 function renderFiles() {
+  message.required = files.files.length === 0;
   list.replaceChildren();
   list.hidden = !files.files.length;
   list.classList.toggle('d-flex', !list.hidden);

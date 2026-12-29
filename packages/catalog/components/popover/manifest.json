@@ -33,11 +33,19 @@
       "id": "with-form",
       "title": "With Form",
       "html": "examples/with-form.html",
+      "js": "examples/with-form.js",
       "css": "examples/with-form.css",
       "preview": {
         "height": 640,
         "align": "center"
       }
+    },
+    {
+      "id": "compact-form",
+      "title": "Compact form",
+      "html": "examples/compact-form.html",
+      "js": "examples/compact-form.js",
+      "preview": { "height": 440, "align": "center" }
     },
     {
       "id": "rtl",

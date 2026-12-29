@@ -1,0 +1,75 @@
+<section class="chart-card card" id="traffic" aria-labelledby="traffic-title">
+  <header class="card-header chart-header">
+    <div>
+      <h2 class="card-title" id="traffic-title">Daily visits</h2>
+      <p class="card-description">June 1–7</p>
+    </div>
+    <div class="chart-series" role="group" aria-label="Traffic source" hidden>
+      <button type="button" aria-pressed="true"><span>Desktop</span><strong></strong></button>
+      <button type="button" aria-pressed="false"><span>Mobile</span><strong></strong></button>
+    </div>
+  </header>
+  <div class="card-body">
+    <div data-plot hidden>
+      <div class="chart-bars" role="group" aria-label="Daily visits"></div>
+      <p data-legend class="small text-center mt-7"></p>
+      <label for="traffic-layers" class="form-label">Chart layers</label>
+      <select id="traffic-layers" class="form-control mb-3">
+        <option value="bars">Bars only</option>
+        <option value="grid">Add grid lines</option>
+        <option value="axis">Add date labels</option>
+        <option value="tips">Add tooltips</option>
+        <option value="legend" selected>Add the legend</option>
+      </select>
+    </div>
+    <details open>
+      <summary>Visit counts</summary>
+      <table class="table mb-0">
+        <thead>
+          <tr>
+            <th scope="col">Day</th>
+            <th scope="col">Desktop</th>
+            <th scope="col">Mobile</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Jun 1</th>
+            <td>210</td>
+            <td>165</td>
+          </tr>
+          <tr>
+            <th scope="row">Jun 2</th>
+            <td>330</td>
+            <td>175</td>
+          </tr>
+          <tr>
+            <th scope="row">Jun 3</th>
+            <td>185</td>
+            <td>215</td>
+          </tr>
+          <tr>
+            <th scope="row">Jun 4</th>
+            <td>254</td>
+            <td>138</td>
+          </tr>
+          <tr>
+            <th scope="row">Jun 5</th>
+            <td>340</td>
+            <td>196</td>
+          </tr>
+          <tr>
+            <th scope="row">Jun 6</th>
+            <td>246</td>
+            <td>220</td>
+          </tr>
+          <tr>
+            <th scope="row">Jun 7</th>
+            <td>370</td>
+            <td>280</td>
+          </tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+</section>

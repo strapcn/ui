@@ -40,7 +40,8 @@
         "height": 600,
         "align": "center",
         "demo": "message"
-      }
+      },
+      "js": "examples/model-and-effort.js"
     }
   ],
   "files": [

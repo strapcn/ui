@@ -96,7 +96,7 @@ export function configureMenuRoles(trigger, menu) {
     );
     if (!next) return;
     event.preventDefault();
-    next.focus({ preventScroll: true });
+    next.focus();
   });
 }
 
@@ -114,7 +114,7 @@ export function initializeMenuKeyboardFocus(trigger) {
 
   const isOpen = () => trigger.getAttribute('aria-expanded') === 'true';
   trigger.addEventListener('click', (event) => {
-    if (event.detail === 0 && isOpen()) getAvailableItems(menu)[0]?.focus({ preventScroll: true });
+    if (event.detail === 0 && isOpen()) getAvailableItems(menu)[0]?.focus();
   });
 
   if (

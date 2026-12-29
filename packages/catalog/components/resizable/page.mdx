@@ -14,7 +14,15 @@ Give the group `data-bs-resizable` and mark the divider with `data-bs-resize-han
 
 <Example name="resizable" id="a-route-manifest-beside-its-preview" />
 
-Drag the handle, or focus it and use Arrow keys. Home and End jump to the configured minimum and maximum; holding Shift moves in larger steps. A double-click resets the split to 50%. Each change dispatches `resize.bs.resizable` with the current `event.percent`.
+Drag the handle or focus it and use the arrow keys to move the split by five percentage points. Home and End jump to the configured minimum and maximum. Double-click to reset the split to 50%. Each change dispatches `resize.bs.resizable` with the current `event.percent`.
+
+## Nested panes
+
+The divider occupies one pixel and has a wider drag target. Set `data-bs-min="0"` and `data-bs-max="100"` to allow either pane to collapse completely. Keep minimum sizes for panes that contain interactive content.
+
+Put a second group inside a pane to divide it vertically. Each separator controls only its own group. Focus the first separator and use Left or Right, then Tab to the second and use Up or Down.
+
+<Example name="resizable" id="nested" />
 
 ## Vertical
 
@@ -30,7 +38,7 @@ A visible grip makes the divider easier to find. It is decorative; the separator
 
 ## RTL
 
-Pane order and drag direction follow the writing direction, and Arrow Left increases the first pane in RTL. Switch languages to check Arabic, Hebrew and English.
+Pane order and drag direction follow the writing direction. Arrow Left increases the first pane in RTL. Up and Down adjust the two stacked panes independently. Switch languages to check Arabic, Hebrew and English.
 
 <Example name="resizable" id="rtl" />
 

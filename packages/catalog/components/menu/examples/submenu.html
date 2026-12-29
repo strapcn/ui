@@ -6,16 +6,20 @@
   data-strapcn-menu
   aria-expanded="false"
 >
-  Choose collection desk
+  Open menu
 </button>
 <div class="menu" id="desk-menu">
-  <button class="menu-item" type="button" data-stop="Reception">Use reception</button>
-  <div class="menu-divider"></div>
+  <button class="menu-item" type="button"><span class="menu-item-content">Team</span></button>
   <div class="submenu">
-    <button class="menu-item" type="button" aria-expanded="false">More desks</button>
+    <button class="menu-item" type="button" aria-expanded="false">
+      <span class="menu-item-content">Invite users</span>
+    </button>
     <div class="menu">
-      <button class="menu-item" type="button" data-stop="Workshop">Use workshop</button
-      ><button class="menu-item" type="button" data-stop="Library">Use library</button>
+      <button class="menu-item" type="button"><span class="menu-item-content">Email</span></button
+      ><button class="menu-item" type="button"><span class="menu-item-content">Copy invite link</span></button>
     </div>
   </div>
+  <button class="menu-item" type="button">
+    <span class="menu-item-content">New team</span><span class="menu-shortcut" aria-hidden="true">⌘+T</span>
+  </button>
 </div>

@@ -1,0 +1,37 @@
+[data-payment-table] {
+  width: min(100%, 40rem);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+[data-payment-table] input[type='search'] {
+  min-width: 0;
+  max-width: 24rem;
+}
+
+[data-payment-table] :is(td, th) {
+  padding: 0.5rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+[data-payment-table] tbody th {
+  font-weight: 400;
+}
+
+[data-payment-table] tr:has(:checked) {
+  background: var(--bs-bg-1);
+}
+
+[data-payment-table] .check {
+  margin: 0;
+}
+
+[data-payment-table] [data-column]::before {
+  width: 1rem;
+  content: '';
+}
+
+[data-payment-table] [data-column][aria-checked='true']::before {
+  content: '✓';
+}

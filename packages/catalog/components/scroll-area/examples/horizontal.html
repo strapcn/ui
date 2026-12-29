@@ -1,49 +1,52 @@
-<section class="card" style="width: 100%; max-width: 38rem">
-  <div class="card-body">
-    <h2 class="fs-lg" id="horizontal-scroll-title">Featured works</h2>
-    <p class="fg-2">Scroll sideways with the wheel, trackpad or Arrow keys.</p>
-    <div
-      class="scroll-area-horizontal d-flex gap-3 pb-2"
-      tabindex="0"
-      role="region"
-      aria-labelledby="horizontal-scroll-title"
-    >
-      <figure class="m-0 flex-shrink-0" style="width: 12rem">
-        <div
-          style="aspect-ratio: 3 / 4; border-radius: 0.5rem; background: linear-gradient(135deg, #dbeafe, #93c5fd)"
-          aria-hidden="true"
-        ></div>
-        <figcaption class="pt-2 fg-2" style="font-size: 0.75rem">
-          Photo by <span class="fw-semibold">Ornella Binni</span>
-        </figcaption>
-      </figure>
-      <figure class="m-0 flex-shrink-0" style="width: 12rem">
-        <div
-          style="aspect-ratio: 3 / 4; border-radius: 0.5rem; background: linear-gradient(135deg, #dcfce7, #86efac)"
-          aria-hidden="true"
-        ></div>
-        <figcaption class="pt-2 fg-2" style="font-size: 0.75rem">
-          Photo by <span class="fw-semibold">Tom Byrom</span>
-        </figcaption>
-      </figure>
-      <figure class="m-0 flex-shrink-0" style="width: 12rem">
-        <div
-          style="aspect-ratio: 3 / 4; border-radius: 0.5rem; background: linear-gradient(135deg, #fef3c7, #fcd34d)"
-          aria-hidden="true"
-        ></div>
-        <figcaption class="pt-2 fg-2" style="font-size: 0.75rem">
-          Photo by <span class="fw-semibold">Vladimir Malyav</span>
-        </figcaption>
-      </figure>
-      <figure class="m-0 flex-shrink-0" style="width: 12rem">
-        <div
-          style="aspect-ratio: 3 / 4; border-radius: 0.5rem; background: linear-gradient(135deg, #fae8ff, #e9d5ff)"
-          aria-hidden="true"
-        ></div>
-        <figcaption class="pt-2 fg-2" style="font-size: 0.75rem">
-          Photo by <span class="fw-semibold">Avery Morgan</span>
-        </figcaption>
-      </figure>
+<section style="width: min(100%, 24rem)">
+  <div>
+    <h2 class="visually-hidden" id="horizontal-scroll-title">Featured works</h2>
+    <p class="visually-hidden">Scroll sideways with Shift + wheel, trackpad or Arrow keys.</p>
+    <div class="scroll-frame" data-scroll-frame>
+      <div
+        class="scroll-area-horizontal d-flex border rounded-3"
+        tabindex="0"
+        style="padding: 1rem; gap: 1rem; height: 28.625rem; overflow-y: hidden"
+        role="region"
+        aria-labelledby="horizontal-scroll-title"
+      >
+        <figure class="m-0 flex-shrink-0" style="width: 18.75rem">
+          <img
+            src="/assets/images/scroll-area/binni.jpg"
+            width="300"
+            height="400"
+            alt=""
+            style="display: block; object-fit: cover; border-radius: 0.5rem"
+          />
+          <figcaption class="fg-2" style="font-size: 0.75rem; padding-top: 0.5rem; line-height: 1rem">
+            Photo by <span class="fw-semibold">Ornella Binni</span>
+          </figcaption>
+        </figure>
+        <figure class="m-0 flex-shrink-0" style="width: 18.75rem">
+          <img
+            src="/assets/images/scroll-area/byrom.jpg"
+            width="300"
+            height="400"
+            alt=""
+            style="display: block; object-fit: cover; border-radius: 0.5rem"
+          />
+          <figcaption class="fg-2" style="font-size: 0.75rem; padding-top: 0.5rem; line-height: 1rem">
+            Photo by <span class="fw-semibold">Tom Byrom</span>
+          </figcaption>
+        </figure>
+        <figure class="m-0 flex-shrink-0" style="width: 18.75rem">
+          <img
+            src="/assets/images/scroll-area/malyavko.jpg"
+            width="300"
+            height="400"
+            alt=""
+            style="display: block; object-fit: cover; border-radius: 0.5rem"
+          />
+          <figcaption class="fg-2" style="font-size: 0.75rem; padding-top: 0.5rem; line-height: 1rem">
+            Photo by <span class="fw-semibold">Vladimir Malyavko</span>
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>

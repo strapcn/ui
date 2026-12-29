@@ -1,4 +1,4 @@
-<div id="input-group-rtl-example">
+<div id="input-group-rtl-example" style="width: min(100%, 24rem)">
   <div class="d-flex align-items-center justify-content-between gap-3 mb-3" dir="ltr">
     <label for="input-group-rtl-language">Preview language</label>
     <select class="form-control" id="input-group-rtl-language" style="width: 12rem; max-width: 100%" disabled>
@@ -22,5 +22,26 @@
         aria-describedby="group-rtl-prefix"
       />
     </div>
+    <div class="input-group">
+      <input type="search" class="form-control" data-search aria-label="بحث" /><span class="input-group-text" data-total
+        >12 نتيجة</span
+      >
+    </div>
+    <div class="input-group" aria-busy="true">
+      <span class="input-group-text" aria-hidden="true"><span class="spinner-border spinner-border-sm"></span></span
+      ><input aria-label="جارٍ التحميل" data-waiting disabled class="form-control" /><span
+        class="input-group-text"
+        aria-hidden="true"
+        ><span class="spinner-border spinner-border-sm"></span
+      ></span>
+    </div>
+    <div class="input-group flex-column align-items-stretch">
+      <textarea class="form-control" aria-label="رسالة" maxlength="280" rows="3"></textarea>
+      <div class="input-group-text justify-content-between">
+        <output dir="ltr">0/280</output
+        ><button type="button" class="btn-text theme-secondary btn-sm" disabled>نشر</button>
+      </div>
+    </div>
+    <p class="form-text text-break" role="status" hidden></p>
   </div>
 </div>

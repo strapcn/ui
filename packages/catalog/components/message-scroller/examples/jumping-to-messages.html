@@ -84,7 +84,12 @@
     </button>
   </div>
   <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
-    <button type="button" class="btn-outline theme-secondary" data-action>Jump to message 2</button
+    <select aria-label="Jump to" class="form-control" style="width: auto; max-width: 100%">
+      <option value="1">First message</option>
+      <option value="2" selected>First reply</option>
+      <option value="3">Review notes</option>
+      <option value="4">Latest decision</option></select
+    ><button type="button" class="btn-outline theme-secondary" data-action>Jump to message</button
     ><output class="form-text"></output>
   </div>
 </div>

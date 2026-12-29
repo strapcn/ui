@@ -1,16 +1,26 @@
 <div class="form-field" style="max-width: 20rem">
-  <label for="control-food">Select a food</label>
-  <select class="form-control" id="control-food" name="food">
-    <option value="">Select a food</option>
-    <optgroup label="Fruits">
-      <option value="apple">Apple</option>
-      <option value="banana">Banana</option>
-      <option value="blueberry">Blueberry</option>
+  <label class="visually-hidden" for="control-department">Department</label>
+  <select
+    class="form-control"
+    id="control-department"
+    style="width: max-content; min-width: min(100%, 11.75rem); max-width: 100%; justify-self: start"
+    name="department"
+  >
+    <option value="">Select department</option>
+    <optgroup label="Engineering">
+      <option value="frontend">Frontend</option>
+      <option value="backend">Backend</option>
+      <option value="devops">DevOps</option>
     </optgroup>
-    <optgroup label="Vegetables">
-      <option value="carrot">Carrot</option>
-      <option value="broccoli">Broccoli</option>
-      <option value="spinach">Spinach</option>
+    <optgroup label="Sales">
+      <option value="sales-rep">Sales Rep</option>
+      <option value="account-manager">Account Manager</option>
+      <option value="sales-director">Sales Director</option>
+    </optgroup>
+    <optgroup label="Operations">
+      <option value="customer-support">Customer Support</option>
+      <option value="product-manager">Product Manager</option>
+      <option value="operations-manager">Operations Manager</option>
     </optgroup>
   </select>
 </div>

@@ -13,22 +13,79 @@
     data-bs-toggle="menu"
     data-bs-offset="0,4"
     data-strapcn-menu
+    data-bs-auto-close="outside"
     data-rtl-text="trigger"
   >
     فتح القائمة
   </button>
-  <div class="menu" id="menu-rtl" dir="rtl" lang="ar" style="min-width: 12rem">
-    <div class="menu-header" data-rtl-text="header">الحساب</div>
-    <button class="menu-item" type="button" data-rtl-text="profile">الملف الشخصي</button>
-    <button class="menu-item" type="button" data-rtl-text="billing">الفواتير</button>
-    <button class="menu-item" type="button" data-rtl-text="settings">الإعدادات</button>
-    <div class="menu-divider"></div>
+  <div class="menu" id="menu-rtl" dir="rtl" lang="ar" style="width: min(9rem, 100vw - 1rem); --menu-min-width: 0">
     <div class="submenu">
-      <button class="menu-item" type="button" aria-expanded="false" data-rtl-text="more">المزيد</button>
+      <button class="menu-item" type="button" aria-expanded="false" data-rtl-text="header">الحساب</button>
       <div class="menu">
-        <button class="menu-item" type="button" data-rtl-text="workshop">ورشة العمل</button>
-        <button class="menu-item" type="button" data-rtl-text="library">المكتبة</button>
+        <button class="menu-item" type="button" data-rtl-text="profile">الملف الشخصي</button>
+        <button class="menu-item" type="button" data-rtl-text="billing">الفواتير</button>
+        <button class="menu-item" type="button" data-rtl-text="settings">الإعدادات</button>
       </div>
     </div>
+    <div class="menu-divider"></div>
+    <div class="menu-header" data-rtl-text="team">الفريق</div>
+    <button class="menu-item" type="button" data-rtl-text="team">الفريق</button>
+    <div class="submenu">
+      <button class="menu-item" type="button" aria-expanded="false" data-rtl-text="invite">دعوة المستخدمين</button>
+      <div class="menu">
+        <button class="menu-item" type="button" data-rtl-text="email">بريد إلكتروني</button>
+        <button class="menu-item" type="button" data-rtl-text="message">رسالة</button>
+      </div>
+    </div>
+    <button class="menu-item" type="button">
+      <span class="menu-item-content" data-rtl-text="create">فريق جديد</span
+      ><span class="menu-shortcut" dir="ltr" aria-hidden="true">⌘+T</span>
+    </button>
+    <div class="menu-divider"></div>
+    <div class="menu-header"><span data-rtl-text="view">عرض</span></div>
+    <button class="menu-item selected" type="button" data-check-item aria-checked="true">
+      <span class="menu-item-content"><span data-rtl-text="status">شريط الحالة</span></span
+      ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" />
+      </svg></button
+    ><button class="menu-item" type="button" data-check-item aria-checked="false">
+      <span class="menu-item-content"><span data-rtl-text="activity">شريط النشاط</span></span
+      ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" />
+      </svg></button
+    ><button class="menu-item selected" type="button" data-check-item aria-checked="true">
+      <span class="menu-item-content"><span data-rtl-text="panel">اللوحة</span></span
+      ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" />
+      </svg>
+    </button>
+    <div class="menu-divider"></div>
+    <div class="menu-header"><span data-rtl-text="place">الموضع</span></div>
+    <button class="menu-item selected" type="button" data-radio-item aria-checked="true">
+      <span class="menu-item-content"><span data-rtl-text="top">أعلى</span></span
+      ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="5" fill="currentColor"></circle>
+      </svg></button
+    ><button class="menu-item" type="button" data-radio-item aria-checked="false">
+      <span class="menu-item-content"><span data-rtl-text="bottom">أسفل</span></span
+      ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="5" fill="currentColor"></circle>
+      </svg></button
+    ><button class="menu-item" type="button" data-radio-item aria-checked="false">
+      <span class="menu-item-content"><span data-rtl-text="right">يمين</span></span
+      ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="5" fill="currentColor"></circle>
+      </svg>
+    </button>
+    <button type="button" class="menu-item" data-radio-item aria-checked="false">
+      <span class="menu-item-content" data-rtl-text="left">يسار</span
+      ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="5" fill="currentColor" />
+      </svg>
+    </button>
+    <div class="menu-divider"></div>
+    <button class="menu-item" type="button">
+      <span class="menu-item-content"><span data-rtl-text="exit">تسجيل الخروج</span></span>
+    </button>
   </div>
 </div>

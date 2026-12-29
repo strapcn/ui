@@ -12,7 +12,7 @@ language.addEventListener('change', () => {
   const text = translations[language.value];
   group.dir = text.dir;
   group.lang = language.value;
-  input.setAttribute('aria-label', text.label);
+  input.labels[0].textContent = text.label;
   status.textContent = text.status;
 });
 language.disabled = false;

@@ -152,6 +152,16 @@
         "height": 600,
         "align": "center"
       }
+    },
+    {
+      "id": "branches",
+      "title": "Conditional steps",
+      "html": "examples/branches.html",
+      "js": "examples/branches.js",
+      "preview": {
+        "height": 430,
+        "align": "center"
+      }
     }
   ],
   "files": [

@@ -23,6 +23,17 @@
       "css": "examples/goal.css"
     },
     {
+      "id": "delivery-time",
+      "title": "Delivery time",
+      "html": "examples/delivery-time.html",
+      "js": "examples/delivery-time.js",
+      "requires": ["components/radio", "components/field"],
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
       "id": "responsive-dialog",
       "title": "Responsive Dialog",
       "html": "examples/responsive-dialog.html",
@@ -85,12 +96,16 @@
       "css": "examples/nested.css",
       "js": "examples/nested.js",
       "requires": ["components/button"],
-      "preview": { "height": 600, "align": "center" }
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
     },
     {
       "id": "non-modal",
       "title": "Non Modal",
       "html": "examples/non-modal.html",
+      "js": "examples/non-modal.js",
       "preview": {
         "height": 600,
         "align": "center"
@@ -106,6 +121,17 @@
       }
     },
     {
+      "id": "snap-points",
+      "title": "Snap points",
+      "html": "examples/snap-points.html",
+      "css": "examples/snap-points.css",
+      "js": "examples/snap-points.js",
+      "preview": {
+        "height": 600,
+        "align": "center"
+      }
+    },
+    {
       "id": "rtl",
       "title": "RTL",
       "html": "examples/rtl.html",
@@ -115,6 +141,16 @@
         "align": "center"
       },
       "css": "examples/goal.css"
+    },
+    {
+      "id": "rounded",
+      "title": "Rounded drawer",
+      "html": "examples/rounded.html",
+      "css": "examples/rounded.css",
+      "preview": {
+        "height": 390,
+        "align": "center"
+      }
     }
   ],
   "files": [

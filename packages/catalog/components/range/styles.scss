@@ -66,6 +66,7 @@
 
     /* Multiple thumbs share one track and one fill between the outer values. */
     .form-range[data-range-thumbs] {
+      isolation: isolate;
       position: relative;
       display: flex;
       align-items: center;
@@ -106,7 +107,9 @@
       background: var(--range-track-fill-bg);
     }
 
+    // Stack the native thumbs above both generated track layers.
     .form-range[data-range-thumbs] .form-range-input {
+      z-index: 1;
       position: absolute;
       inset: 0;
       width: 100%;
@@ -114,8 +117,17 @@
       padding: 0;
       margin: 0;
       appearance: none;
-      pointer-events: none;
+      --range-hit-start: calc(
+        (100% - var(--range-thumb-width)) * var(--bs-range-before, -1) + var(--range-thumb-width) / 2
+      );
+      --range-hit-end: calc(
+        (100% - var(--range-thumb-width)) * var(--bs-range-after, -1) + var(--range-thumb-width) / 2
+      );
+      clip-path: inset(-1rem var(--range-hit-end) -1rem var(--range-hit-start));
       background: transparent;
+      &:dir(rtl) {
+        clip-path: inset(-1rem var(--range-hit-start) -1rem var(--range-hit-end));
+      }
     }
 
     .form-range[data-range-thumbs] .form-range-input::-webkit-slider-runnable-track {
@@ -130,14 +142,6 @@
 
     .form-range[data-range-thumbs] .form-range-input::-moz-range-progress {
       background: transparent;
-    }
-
-    .form-range[data-range-thumbs] .form-range-input::-webkit-slider-thumb {
-      pointer-events: auto;
-    }
-
-    .form-range[data-range-thumbs] .form-range-input::-moz-range-thumb {
-      pointer-events: auto;
     }
 
     .form-range[data-range-thumbs]:has(.form-range-input:disabled) {
@@ -174,6 +178,7 @@
     .form-range[data-range-thumbs][data-range-orientation='vertical'] .form-range-input {
       width: 0.75rem;
       height: 100%;
+      clip-path: inset(var(--range-hit-end) -1rem var(--range-hit-start));
       writing-mode: vertical-lr;
       direction: rtl;
     }

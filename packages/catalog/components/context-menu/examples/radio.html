@@ -1,17 +1,43 @@
 <div
-  class="p-4 text-center"
+  class="text-center"
   id="ctx-radio-area"
   role="button"
   data-bs-toggle="context-menu"
   data-bs-target="#ctx-radio"
   data-bs-auto-close="outside"
   tabindex="0"
-  style="border: 1px dashed var(--bs-border-color); border-radius: 8px"
+  style="
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 0.5rem;
+    width: min(100%, 20rem);
+    height: auto;
+    aspect-ratio: 16/9;
+    border: 1px dashed var(--bs-border-color);
+    border-radius: 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    white-space: normal;
+  "
 >
   <strong>Harbor loop</strong>
   <div class="small fg-3">Right-click here, or press Shift+F10.</div>
 </div>
-<div class="menu" id="ctx-radio" style="min-width: 12rem">
+<div class="menu" id="ctx-radio" style="width: min(9rem, 100vw - 1rem); --menu-min-width: 0">
+  <div class="menu-header">People</div>
+  <button class="menu-item selected" type="button" data-radio-item aria-checked="true" data-radio-group="people">
+    <span class="menu-item-content">Pedro Duarte</span
+    ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="5" fill="currentColor"></circle>
+    </svg></button
+  ><button class="menu-item" type="button" data-radio-item aria-checked="false" data-radio-group="people">
+    <span class="menu-item-content">Colm Tuite</span
+    ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="5" fill="currentColor"></circle>
+    </svg>
+  </button>
+  <div class="menu-divider"></div>
   <div class="menu-header">Theme</div>
   <button class="menu-item selected" type="button" aria-checked="true" data-radio-item data-value="Light">
     <span class="menu-item-content">Light</span>

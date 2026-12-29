@@ -25,6 +25,7 @@ Use `data-bs-toggle="drawer"` and `data-bs-target` on the trigger. Close control
 ## Examples
 
 - `basic`
+- `delivery-time`
 - `responsive-dialog`
 - `route`
 - `custom-sizes`
@@ -34,7 +35,9 @@ Use `data-bs-toggle="drawer"` and `data-bs-target` on the trigger. Close control
 - `nested`
 - `non-modal`
 - `scrollable-content`
+- `snap-points`
 - `rtl`
+- `rounded`
 
 ## Requirements
 

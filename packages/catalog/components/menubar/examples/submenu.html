@@ -1,8 +1,7 @@
-<div class="menubar" data-strapcn-menubar role="group" aria-label="Editor file menu">
+<div class="menubar" style="width: min(100%, 18rem)" data-strapcn-menubar role="group" aria-label="Editor file menu">
   <div class="btn-group">
     <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu">File</button>
-    <div class="menu" id="menubar-submenu" style="min-width: 13rem">
-      <button class="menu-item" type="button" data-command="New draft">New draft</button>
+    <div class="menu" id="menubar-submenu" style="min-width: 9rem">
       <div class="submenu">
         <button class="menu-item" type="button" aria-expanded="false">Share</button>
         <div class="menu">
@@ -12,14 +11,33 @@
         </div>
       </div>
       <div class="menu-divider"></div>
-      <button class="menu-item" type="button" data-command="Print">Print</button>
+      <button class="menu-item" type="button" data-command="Print">
+        <span class="menu-item-content">Print…</span><span class="menu-shortcut" aria-hidden="true">⌘P</span>
+      </button>
     </div>
   </div>
   <div class="btn-group">
     <button type="button" class="btn-outline theme-secondary" data-bs-toggle="menu" aria-expanded="false">Edit</button>
-    <div class="menu">
-      <button type="button" class="menu-item" data-command="Undo">Undo</button
-      ><button type="button" class="menu-item" data-command="Redo">Redo</button>
+    <div class="menu" style="width: min(9rem, 100vw - 1rem); --menu-min-width: 0">
+      <button class="menu-item" type="button">
+        <span class="menu-item-content">Undo</span><span class="menu-shortcut" aria-hidden="true">⌘Z</span></button
+      ><button class="menu-item" type="button">
+        <span class="menu-item-content">Redo</span><span class="menu-shortcut" aria-hidden="true">⇧⌘Z</span>
+      </button>
+      <div class="menu-divider"></div>
+      <div class="submenu">
+        <button class="menu-item" type="button" aria-expanded="false">
+          <span class="menu-item-content">Find</span>
+        </button>
+        <div class="menu">
+          <button class="menu-item" type="button"><span class="menu-item-content">Find next</span></button
+          ><button class="menu-item" type="button"><span class="menu-item-content">Find previous</span></button>
+        </div>
+      </div>
+      <div class="menu-divider"></div>
+      <button class="menu-item" type="button"><span class="menu-item-content">Cut</span></button
+      ><button class="menu-item" type="button"><span class="menu-item-content">Copy</span></button
+      ><button class="menu-item" type="button"><span class="menu-item-content">Paste</span></button>
     </div>
   </div>
 </div>

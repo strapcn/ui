@@ -1,36 +1,113 @@
 <div style="max-width: 34rem; margin-inline: auto">
   <p class="mb-3">
-    Next.js streams a route in chunks, so the page can appear before every request finishes.<sup
-      ><button
-        class="btn-text theme-primary p-0 align-baseline border-0"
-        style="font-size: inherit; min-height: 0; height: auto; line-height: 1"
-        type="button"
-        aria-haspopup="dialog"
-        aria-label="Show source 1: Linking and Navigating"
-        data-bs-toggle="interactive-popover"
-        data-bs-target="#citation-linking"
-        data-bs-placement="top"
-      >
-        1
-      </button></sup
+    Next.js streams a route in chunks, so the page can appear before every request finishes.
+    <button
+      class="btn-solid theme-secondary btn-xs rounded-pill align-middle"
+      type="button"
+      aria-haspopup="dialog"
+      aria-label="nextjs.org, Linking and Navigating"
+      data-bs-toggle="interactive-popover"
+      data-bs-target="#citation-linking"
+      data-bs-placement="top"
     >
+      nextjs.org
+    </button>
   </p>
   <p class="mb-0">
-    Wrap a slow part of the page in a Suspense boundary and React sends the fallback first.<sup
-      ><button
-        class="btn-text theme-primary p-0 align-baseline border-0"
-        style="font-size: inherit; min-height: 0; height: auto; line-height: 1"
-        type="button"
-        aria-haspopup="dialog"
-        aria-label="Show source 2: Suspense"
-        data-bs-toggle="interactive-popover"
-        data-bs-target="#citation-suspense"
-        data-bs-placement="top"
-      >
-        2
-      </button></sup
+    Wrap a slow part of the page in a Suspense boundary and React sends the fallback first.
+    <button
+      class="btn-solid theme-secondary btn-xs rounded-pill align-middle"
+      type="button"
+      aria-haspopup="dialog"
+      aria-label="react.dev, Suspense"
+      data-bs-toggle="interactive-popover"
+      data-bs-target="#citation-suspense"
+      data-bs-placement="top"
     >
+      react.dev
+    </button>
   </p>
+  <p class="mt-3 mb-0">
+    Explore loading states and streaming responses.
+    <button
+      type="button"
+      class="btn-solid theme-secondary btn-xs rounded-pill align-middle"
+      aria-haspopup="dialog"
+      aria-label="nextjs.org, Loading UI"
+      data-bs-toggle="interactive-popover"
+      data-bs-target="#citation-loading"
+      data-bs-placement="top"
+    >
+      nextjs.org
+    </button>
+    <button
+      type="button"
+      class="btn-solid theme-secondary btn-xs rounded-pill align-middle"
+      aria-haspopup="dialog"
+      aria-label="react.dev, Streaming HTML"
+      data-bs-toggle="interactive-popover"
+      data-bs-target="#citation-streams"
+      data-bs-placement="top"
+    >
+      react.dev
+    </button>
+    <button
+      type="button"
+      class="btn-solid theme-secondary btn-xs rounded-pill align-middle"
+      aria-haspopup="dialog"
+      aria-label="developer.mozilla.org, Readable streams"
+      data-bs-toggle="interactive-popover"
+      data-bs-target="#citation-readable"
+      data-bs-placement="top"
+    >
+      developer.mozilla.org
+    </button>
+  </p>
+  <div
+    class="popover popover-interactive"
+    id="citation-loading"
+    popover="manual"
+    role="dialog"
+    aria-labelledby="citation-loading-title"
+  >
+    <h3 class="popover-header" id="citation-loading-title">Loading UI</h3>
+    <div class="popover-body">
+      <p class="mb-2">Show progress while loading the next segment.</p>
+      <a href="https://nextjs.org/docs/app/api-reference/file-conventions/loading" target="_blank" rel="noreferrer"
+        >nextjs.org <span class="visually-hidden">(opens in a new tab)</span></a
+      >
+    </div>
+  </div>
+  <div
+    class="popover popover-interactive"
+    id="citation-streams"
+    popover="manual"
+    role="dialog"
+    aria-labelledby="citation-streams-title"
+  >
+    <h3 class="popover-header" id="citation-streams-title">Streaming HTML</h3>
+    <div class="popover-body">
+      <p class="mb-2">Render the first part of the page as it becomes available.</p>
+      <a href="https://react.dev/reference/react-dom/server/renderToPipeableStream" target="_blank" rel="noreferrer"
+        >react.dev <span class="visually-hidden">(opens in a new tab)</span></a
+      >
+    </div>
+  </div>
+  <div
+    class="popover popover-interactive"
+    id="citation-readable"
+    popover="manual"
+    role="dialog"
+    aria-labelledby="citation-readable-title"
+  >
+    <h3 class="popover-header" id="citation-readable-title">Readable streams</h3>
+    <div class="popover-body">
+      <p class="mb-2">Read response data as a sequence of chunks.</p>
+      <a href="https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream" target="_blank" rel="noreferrer"
+        >developer.mozilla.org <span class="visually-hidden">(opens in a new tab)</span></a
+      >
+    </div>
+  </div>
   <div
     class="popover popover-interactive"
     id="citation-linking"

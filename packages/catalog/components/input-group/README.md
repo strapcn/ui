@@ -30,6 +30,7 @@ Use `.input-group-text` for a fixed prefix or suffix and `.input-group-action` f
 - `dropdown`
 - `custom-input`
 - `form-submission`
+- `editor`
 
 ## Requirements
 

@@ -1,0 +1,79 @@
+<div class="d-grid gap-2 text-center">
+  <button
+    type="button"
+    class="btn-solid theme-secondary rounded-pill px-4"
+    data-bs-toggle="drawer"
+    data-bs-target="#delivery-drawer"
+  >
+    Open Drawer
+  </button>
+  <output id="delivery-summary" class="form-text">Standard delivery</output>
+</div>
+<dialog
+  class="drawer drawer-inset drawer-end"
+  id="delivery-drawer"
+  aria-labelledby="delivery-title"
+  aria-describedby="delivery-help"
+>
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="delivery-title">Pick a delivery time</h2>
+    <p class="drawer-description" id="delivery-help">
+      Choose the earliest delivery or schedule a time for later today.
+    </p>
+    <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close delivery options"></button>
+  </div>
+  <div class="drawer-body">
+    <fieldset class="d-grid gap-2">
+      <legend class="visually-hidden">Delivery time</legend>
+      <div class="form-field-card">
+        <label class="form-field d-flex align-items-center justify-content-between gap-2">
+          <span class="form-field-content"
+            ><span class="form-label">Standard delivery</span
+            ><span class="form-text">Arrives in 25–35 minutes</span></span
+          >
+          <input class="radio" type="radio" name="delivery" value="Standard delivery" checked />
+        </label>
+      </div>
+      <div class="form-field-card">
+        <label class="form-field d-flex align-items-center justify-content-between gap-2">
+          <span class="form-field-content"
+            ><span class="form-label">5:00 PM – 5:15 PM</span
+            ><span class="form-text">Ready for dispatch at 4:45 PM</span></span
+          >
+          <input class="radio" type="radio" name="delivery" value="5:00 PM – 5:15 PM" />
+        </label>
+      </div>
+      <div class="form-field-card">
+        <label class="form-field d-flex align-items-center justify-content-between gap-2">
+          <span class="form-field-content"
+            ><span class="form-label">5:30 PM – 5:45 PM</span
+            ><span class="form-text">Ready for dispatch at 5:15 PM</span></span
+          >
+          <input class="radio" type="radio" name="delivery" value="5:30 PM – 5:45 PM" />
+        </label>
+      </div>
+      <div class="form-field-card">
+        <label class="form-field d-flex align-items-center justify-content-between gap-2">
+          <span class="form-field-content"
+            ><span class="form-label">6:00 PM – 6:15 PM</span><span class="form-text">Two slots left</span></span
+          >
+          <input class="radio" type="radio" name="delivery" value="6:00 PM – 6:15 PM" />
+        </label>
+      </div>
+      <div class="form-field-card">
+        <label class="form-field d-flex align-items-center justify-content-between gap-2">
+          <span class="form-field-content"
+            ><span class="form-label">6:30 PM – 6:45 PM</span><span class="form-text">Last delivery today</span></span
+          >
+          <input class="radio" type="radio" name="delivery" value="6:30 PM – 6:45 PM" />
+        </label>
+      </div>
+    </fieldset>
+  </div>
+  <div class="drawer-footer">
+    <button class="btn-solid theme-primary rounded-pill" type="button" data-confirm-time data-bs-dismiss="drawer">
+      Confirm delivery time
+    </button>
+    <button class="btn-outline theme-secondary rounded-pill" type="button" data-bs-dismiss="drawer">Cancel</button>
+  </div>
+</dialog>

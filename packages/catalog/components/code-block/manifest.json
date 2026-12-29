@@ -214,18 +214,21 @@
       "html": "examples/streaming.html",
       "js": "examples/streaming.js",
       "preview": {
-        "height": 320,
+        "height": 1260,
         "align": "center"
-      }
+      },
+      "replay": true
     },
     {
       "id": "markdown",
       "title": "Rendered Markdown",
       "html": "examples/markdown.html",
       "preview": {
-        "height": 320,
+        "height": 600,
         "align": "center"
-      }
+      },
+      "js": "examples/markdown.js",
+      "replay": true
     }
   ],
   "files": [

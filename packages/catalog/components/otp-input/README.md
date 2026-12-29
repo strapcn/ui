@@ -25,6 +25,7 @@ Add `data-bs-groups="[3,3]"` and `data-bs-separator="-"` for grouped slots, or `
 
 ## Examples
 
+- `prefilled`
 - `pattern`
 - `separator`
 - `disabled`

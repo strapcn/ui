@@ -1,10 +1,18 @@
 <div class="d-flex flex-wrap gap-2">
+  <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-default">Show default</button>
   <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-success">Show success</button>
-  <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-types-error">Show error</button>
   <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-info">Show info</button>
   <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-warning">Show warning</button>
+  <button class="btn-outline theme-secondary" type="button" data-show-toast="#toast-types-error">Show error</button>
 </div>
-<div aria-live="polite" class="d-flex flex-column gap-2 mt-3">
+<div aria-live="polite" class="toast-stack">
+  <div class="toast" data-bs-autohide="false" id="toast-default">
+    <div class="toast-header">
+      <strong class="me-auto">Event created</strong
+      ><button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Dismiss message"></button>
+    </div>
+    <div class="toast-body visually-hidden">The meeting is on your calendar.</div>
+  </div>
   <div class="toast" data-bs-autohide="false" id="toast-success">
     <div class="toast-header">
       <span class="toast-icon" style="color: var(--bs-success-fg)" aria-hidden="true"
@@ -23,7 +31,7 @@
       <strong class="me-auto">Saved</strong>
       <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Dismiss success message"></button>
     </div>
-    <div class="toast-body">Your changes are now live.</div>
+    <div class="toast-body visually-hidden">Your changes are now live.</div>
   </div>
   <div class="toast" data-bs-autohide="false" id="toast-types-error">
     <div class="toast-header">
@@ -45,7 +53,7 @@
       <strong class="me-auto">Could not save</strong>
       <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Dismiss error message"></button>
     </div>
-    <div class="toast-body">Check your connection and try again.</div>
+    <div class="toast-body visually-hidden">Check your connection and try again.</div>
   </div>
   <div class="toast" data-bs-autohide="false" id="toast-info">
     <div class="toast-header">
@@ -67,7 +75,7 @@
       <strong class="me-auto">Heads up</strong>
       <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Dismiss info message"></button>
     </div>
-    <div class="toast-body">A new collection was shared with you.</div>
+    <div class="toast-body visually-hidden">A new collection was shared with you.</div>
   </div>
   <div class="toast" data-bs-autohide="false" id="toast-warning">
     <div class="toast-header">
@@ -89,6 +97,6 @@
       <strong class="me-auto">Storage almost full</strong>
       <button class="btn-close" type="button" data-bs-dismiss="toast" aria-label="Dismiss warning message"></button>
     </div>
-    <div class="toast-body">You have used 92% of your storage.</div>
+    <div class="toast-body visually-hidden">You have used 92% of your storage.</div>
   </div>
 </div>

@@ -16,8 +16,8 @@
       "title": "Account actions",
       "html": "examples/reference.html",
       "preview": {
-        "height": 500,
-        "align": "center"
+        "height": 440,
+        "align": "start"
       }
     },
     {
@@ -116,7 +116,7 @@
       "html": "examples/complex.html",
       "preview": {
         "height": 640,
-        "align": "center"
+        "align": "start"
       }
     },
     {
@@ -125,8 +125,8 @@
       "html": "examples/rtl.html",
       "js": "examples/rtl.js",
       "preview": {
-        "height": 420,
-        "align": "center"
+        "height": 620,
+        "align": "start"
       }
     },
     {

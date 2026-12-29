@@ -22,6 +22,14 @@
       }
     },
     {
+      "id": "persian",
+      "title": "Persian calendar",
+      "html": "examples/persian.html",
+      "css": "examples/persian.css",
+      "js": "examples/persian.js",
+      "preview": { "height": 405, "align": "center" }
+    },
+    {
       "id": "range-calendar",
       "title": "Range Calendar",
       "html": "examples/range-calendar.html",

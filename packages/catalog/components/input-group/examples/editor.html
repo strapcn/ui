@@ -1,0 +1,40 @@
+<div style="width: min(100%, 24rem)">
+  <div class="input-group flex-column align-items-stretch">
+    <div class="input-group-text justify-content-between">
+      <label for="script-text">script.js</label>
+      <div>
+        <button
+          class="btn-text theme-secondary btn-xs input-group-action"
+          type="button"
+          id="copy-script"
+          aria-label="Copy script"
+        >
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="5" y="5" width="9" height="9" rx="2" />
+            <path d="M3 11H2V2h9v1" />
+          </svg></button
+        ><button
+          class="btn-text theme-secondary btn-xs input-group-action"
+          type="button"
+          id="clear-script"
+          aria-label="Clear script"
+        >
+          ×
+        </button>
+      </div>
+    </div>
+    <textarea
+      class="form-control"
+      rows="5"
+      spellcheck="false"
+      id="script-text"
+      style="font-family: monospace"
+      dir="ltr"
+    ></textarea>
+    <div class="input-group-text justify-content-between">
+      <output for="script-text">Ln 1, Col 1</output
+      ><button class="btn-text theme-secondary btn-xs input-group-action" type="button" id="run-script">Run</button>
+    </div>
+  </div>
+  <p id="editor-status" class="form-text" role="status"></p>
+</div>

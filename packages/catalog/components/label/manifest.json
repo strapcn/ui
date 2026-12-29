@@ -26,6 +26,17 @@
       "id": "label-help-and-state",
       "title": "Label, help and state",
       "html": "examples/label-help-and-state.html"
+    },
+    {
+      "id": "payment",
+      "title": "Payment details",
+      "html": "examples/payment.html",
+      "js": "examples/payment.js",
+      "requires": ["components/checkbox", "components/select"],
+      "preview": {
+        "height": 680,
+        "align": "center"
+      }
     }
   ],
   "files": [

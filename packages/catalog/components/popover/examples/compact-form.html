@@ -1,0 +1,30 @@
+<button
+  class="btn-outline theme-secondary"
+  type="button"
+  data-bs-toggle="interactive-popover"
+  data-bs-target="#compact-dimensions"
+  data-bs-placement="bottom"
+>
+  Set dimensions
+</button>
+<div
+  class="popover popover-interactive"
+  style="width: 16rem"
+  id="compact-dimensions"
+  popover="manual"
+  role="dialog"
+  aria-labelledby="compact-title"
+  aria-describedby="compact-description"
+>
+  <h3 class="popover-header" id="compact-title" style="margin-bottom: 0.125rem">Dimensions</h3>
+  <div class="popover-body" id="compact-description">Set the dimensions for the layer.</div>
+  <div
+    class="d-grid align-items-center"
+    style="grid-template-columns: 1fr 2fr; gap: 1rem 0.25rem; margin-top: 0.625rem"
+  >
+    <label for="compact-width">Width</label>
+    <input id="compact-width" class="form-control" value="100%" />
+    <label for="compact-height">Height</label>
+    <input id="compact-height" class="form-control" value="25px" />
+  </div>
+</div>

@@ -1,11 +1,17 @@
-<div class="menubar" data-strapcn-menubar role="group" aria-label="Editor view options">
+<div class="menubar" style="width: min(100%, 18rem)" data-strapcn-menubar role="group" aria-label="Editor view options">
   <div class="btn-group">
     <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" data-bs-auto-close="outside">
       View
     </button>
-    <div class="menu" id="menubar-view-options" style="min-width: 15rem">
-      <button class="menu-item selected" type="button" aria-checked="true" data-check-item data-label="Show ruler">
-        <span class="menu-item-content">Show ruler</span>
+    <div class="menu" id="menubar-view-options" style="min-width: 16rem">
+      <button
+        class="menu-item selected"
+        type="button"
+        aria-checked="true"
+        data-check-item
+        data-label="Always Show Bookmarks Bar"
+      >
+        <span class="menu-item-content">Always Show Bookmarks Bar</span>
         <svg
           class="menu-item-check"
           width="16"
@@ -21,8 +27,8 @@
           <path d="M20 6 9 17l-5-5"></path>
         </svg>
       </button>
-      <button class="menu-item" type="button" aria-checked="false" data-check-item data-label="Show grid">
-        <span class="menu-item-content">Show grid</span>
+      <button class="menu-item" type="button" aria-checked="false" data-check-item data-label="Always Show Full URLs">
+        <span class="menu-item-content">Always Show Full URLs</span>
         <svg
           class="menu-item-check"
           width="16"
@@ -39,24 +45,27 @@
         </svg>
       </button>
       <div class="menu-divider"></div>
-      <button class="menu-item" type="button" data-command="Zoom in">Zoom in</button>
-      <button class="menu-item" type="button" data-command="Zoom out">Zoom out</button>
+      <button class="menu-item" type="button" data-command="Reload">
+        <span class="menu-item-content">Reload</span><span class="menu-shortcut" aria-hidden="true">⌘R</span>
+      </button>
+      <button class="menu-item" type="button" data-command="Force Reload">
+        <span class="menu-item-content">Force Reload</span><span class="menu-shortcut" aria-hidden="true">⇧⌘R</span>
+      </button>
     </div>
   </div>
   <div class="btn-group">
     <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" data-bs-auto-close="outside">
       Profiles
     </button>
-    <div class="menu" id="menubar-profiles" style="min-width: 12rem">
-      <div class="menu-header">People</div>
-      <button class="menu-item selected" type="button" aria-checked="true" data-radio-item data-value="Avery">
-        <span class="menu-item-content">Avery</span>
+    <div class="menu" id="menubar-profiles" style="min-width: 9rem">
+      <button class="menu-item selected" type="button" aria-checked="true" data-radio-item data-value="Andy">
+        <span class="menu-item-content">Andy</span>
         <svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <circle cx="12" cy="12" r="5"></circle>
         </svg>
       </button>
-      <button class="menu-item" type="button" aria-checked="false" data-radio-item data-value="Sam">
-        <span class="menu-item-content">Sam</span>
+      <button class="menu-item" type="button" aria-checked="false" data-radio-item data-value="Benoit">
+        <span class="menu-item-content">Benoit</span>
         <svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <circle cx="12" cy="12" r="5"></circle>
         </svg>
@@ -65,6 +74,55 @@
         <span class="menu-item-content">Luis</span>
         <svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <circle cx="12" cy="12" r="5"></circle>
+        </svg>
+      </button>
+      <div class="menu-divider"></div>
+      <button type="button" class="menu-item">Edit…</button
+      ><button type="button" class="menu-item">Add Profile…</button>
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" data-bs-auto-close="outside">
+      Format
+    </button>
+    <div class="menu" style="min-width: 9rem">
+      <button type="button" class="menu-item selected" aria-checked="true" data-check-item data-label="Strikethrough">
+        <span class="menu-item-content">Strikethrough</span
+        ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg></button
+      ><button type="button" class="menu-item" aria-checked="false" data-check-item data-label="Code">
+        <span class="menu-item-content">Code</span
+        ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg></button
+      ><button type="button" class="menu-item" aria-checked="false" data-check-item data-label="Superscript">
+        <span class="menu-item-content">Superscript</span
+        ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="btn-group">
+    <button class="btn-outline theme-secondary" type="button" data-bs-toggle="menu" data-bs-auto-close="outside">
+      Theme
+    </button>
+    <div class="menu" style="min-width: 9rem">
+      <button type="button" class="menu-item" aria-checked="false" data-radio-item data-value="Light">
+        <span class="menu-item-content">Light</span
+        ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="5" fill="currentColor" />
+        </svg></button
+      ><button type="button" class="menu-item" aria-checked="false" data-radio-item data-value="Dark">
+        <span class="menu-item-content">Dark</span
+        ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="5" fill="currentColor" />
+        </svg></button
+      ><button type="button" class="menu-item selected" aria-checked="true" data-radio-item data-value="System">
+        <span class="menu-item-content">System</span
+        ><svg class="menu-item-check" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="5" fill="currentColor" />
         </svg>
       </button>
     </div>

@@ -12,6 +12,17 @@
   "page": "page.mdx",
   "examples": [
     {
+      "id": "daily-traffic",
+      "title": "Daily traffic",
+      "html": "examples/daily-traffic.html",
+      "css": "examples/daily-traffic.css",
+      "js": "examples/daily-traffic.js",
+      "preview": {
+        "height": 660,
+        "align": "center"
+      }
+    },
+    {
       "id": "a-chart-card-with-a-summary-table",
       "title": "A chart card with a summary table",
       "html": "examples/a-chart-card-with-a-summary-table.html",
@@ -25,7 +36,10 @@
       "title": "Tooltip",
       "html": "examples/tooltip.html",
       "css": "examples/tooltip.css",
-      "preview": { "height": 350, "align": "center" }
+      "preview": {
+        "height": 350,
+        "align": "center"
+      }
     },
     {
       "id": "rtl",
@@ -33,6 +47,17 @@
       "html": "examples/rtl.html",
       "preview": {
         "height": 750,
+        "align": "center"
+      }
+    },
+    {
+      "id": "quarter",
+      "title": "Three months of traffic",
+      "html": "examples/quarter.html",
+      "css": "examples/quarter.css",
+      "js": "examples/quarter.js",
+      "preview": {
+        "height": 620,
         "align": "center"
       }
     }

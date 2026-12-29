@@ -5,8 +5,10 @@ import { format } from 'prettier';
 import { highlightExample } from './code-block.mjs';
 
 // Consumers can paste several examples as ordinary scripts in the same document.
-async function componentScript(source) {
+async function componentScript(source, setup) {
   if (!source) return '';
+  // Inline the shared driver so a copied script also works outside the guide.
+  if (setup) source = setup + '\n' + source;
   // The installation snippet defers the bundle. Inline scripts at the end of
   // the body still run before deferred scripts, including automatic mounting.
   const script = `(() => {
@@ -56,7 +58,15 @@ export async function docsItems(catalog) {
         edition: minimumEdition(catalog, [id, ...(e.requires ?? [])]),
         html: id === 'components/code-block' ? await highlightExample(await read(e.html)) : await read(e.html),
         css: await read(e.css),
-        js: manifest.type === 'component' ? await componentScript(await read(e.js)) : await read(e.js),
+        js:
+          manifest.type === 'component'
+            ? await componentScript(
+                await read(e.js),
+                e.replay
+                  ? await readFile(new URL('../../../packages/catalog/shared/replay.js', import.meta.url), 'utf8')
+                  : await read(e.setup)
+              )
+            : await read(e.js),
         preview: '/previews/' + id + (e.preview?.legacyPath ? '' : '/' + e.id) + '.html',
         previewHeight: e.preview?.height ?? null,
         previewAlign: e.preview?.align ?? 'start',

@@ -12,6 +12,15 @@
   "page": "page.mdx",
   "examples": [
     {
+      "id": "prefilled",
+      "title": "Prefilled",
+      "html": "examples/prefilled.html",
+      "preview": {
+        "height": 230,
+        "align": "center"
+      }
+    },
+    {
       "id": "pattern",
       "title": "Pattern",
       "html": "examples/pattern.html",
@@ -94,7 +103,8 @@
       "preview": {
         "height": 320,
         "align": "center"
-      }
+      },
+      "css": "examples/rtl.css"
     }
   ],
   "files": [

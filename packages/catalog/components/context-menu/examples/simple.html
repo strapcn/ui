@@ -1,0 +1,27 @@
+<button
+  type="button"
+  class="btn-outline theme-secondary"
+  data-bs-toggle="context-menu"
+  data-bs-target="#simple-context"
+  style="
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 0.5rem;
+    width: min(100%, 20rem);
+    height: auto;
+    aspect-ratio: 16/9;
+    border: 1px dashed var(--bs-border-color);
+    border-radius: 0.875rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    white-space: normal;
+  "
+>
+  Right click here
+</button>
+<div class="menu" id="simple-context" style="min-width: 9rem">
+  <button type="button" class="menu-item"><span class="menu-item-content">Back</span></button
+  ><button type="button" class="menu-item" disabled><span class="menu-item-content">Forward</span></button
+  ><button type="button" class="menu-item"><span class="menu-item-content">Reload</span></button>
+</div>

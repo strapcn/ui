@@ -14,3 +14,10 @@ root.querySelector('[data-action]').addEventListener('click', () => {
   restore.disabled = !saved;
   output.textContent = 'View saved';
 });
+
+root.querySelectorAll('[data-jump]').forEach((button) =>
+  button.addEventListener('click', () => {
+    scroller.scrollToMessage(button.dataset.jump);
+    output.textContent = 'Viewing message ' + button.dataset.jump;
+  })
+);

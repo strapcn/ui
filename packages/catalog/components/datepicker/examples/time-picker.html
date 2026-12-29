@@ -1,19 +1,38 @@
-<div class="d-grid gap-3" style="width: min(100%, 18rem)">
+<div class="meeting-picker">
   <div class="form-field">
-    <label for="picker-meeting">Meeting date</label
-    ><input
-      class="form-control"
+    <label for="picker-meeting" id="meeting-label">Date</label>
+    <button
+      class="btn-outline theme-secondary justify-content-between"
+      type="button"
+      data-open-calendar
       id="picker-meeting"
-      name="meeting"
-      placeholder="YYYY-MM-DD"
       data-bs-toggle="datepicker"
       data-strapcn-calendar
-      data-bs-placement="auto"
-      data-bs-selected-dates="[]"
-    />
+      data-strapcn-calendar-caption="static"
+      style="font-weight: 400; min-width: 0"
+      aria-labelledby="meeting-label meeting-value"
+    >
+      <span id="meeting-value" class="text-truncate" data-bs-datepicker-display style="color: inherit"
+        >Select date</span
+      >
+      <svg
+        width="16"
+        height="16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </button>
+    <input type="hidden" name="meeting" id="meeting-date" />
   </div>
   <div class="form-field">
     <label for="meeting-time">Time</label
-    ><input class="form-control" type="time" id="meeting-time" name="time" value="10:30" step="60" />
+    ><input class="form-control" type="time" id="meeting-time" name="time" value="10:30:00" step="1" />
   </div>
 </div>

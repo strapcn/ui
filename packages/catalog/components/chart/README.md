@@ -10,9 +10,11 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Examples
 
+- `daily-traffic`
 - `a-chart-card-with-a-summary-table`
 - `tooltip` — Compare four tooltip layouts and three indicator styles.
 - `rtl`
+- `quarter`
 
 ## Requirements
 

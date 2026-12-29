@@ -31,6 +31,7 @@ Right-click or press and hold on touch to open the menu at the pointer. Shift+F1
 - `shortcuts`
 - `sides`
 - `rtl`
+- `simple`
 
 ## Requirements
 

@@ -1,14 +1,34 @@
 <div class="d-grid gap-3" style="width: min(100%, 24rem)">
   <div class="input-group">
-    <input class="form-control" type="search" name="search" placeholder="Search…" aria-label="Search" /><select
-      class="form-control"
-      name="scope"
-      aria-label="Search in"
-      style="flex: 0 1 8rem"
+    <input class="form-control" aria-label="File path" id="menu-path" value="/projects/notes" /><button
+      class="btn-text theme-secondary btn-xs input-group-action"
+      type="button"
+      data-bs-toggle="menu"
+      data-strapcn-menu
+      id="file-menu"
     >
-      <option value="all">All files</option>
-      <option value="docs">Documents</option>
-      <option value="images">Images</option>
-    </select>
+      More
+    </button>
+    <div class="menu" id="file-choices">
+      <button class="menu-item" type="button">Settings</button
+      ><button class="menu-item" type="button" id="menu-copy-path">Copy path</button
+      ><button class="menu-item" type="button">Open location</button>
+    </div>
   </div>
+  <div class="input-group">
+    <input class="form-control" aria-label="Search" type="search" placeholder="Search..." /><button
+      class="btn-text theme-secondary btn-xs input-group-action"
+      type="button"
+      data-bs-toggle="menu"
+      data-strapcn-menu
+      id="scope-menu"
+    >
+      Search in…
+    </button>
+    <div class="menu" id="scope-choices">
+      <button class="menu-item" type="button">Docs</button><button class="menu-item" type="button">Blog</button
+      ><button class="menu-item" type="button">Changelog</button>
+    </div>
+  </div>
+  <div id="menu-result" class="form-text text-break" role="status"></div>
 </div>

@@ -9,4 +9,5 @@ function updateStatus() {
 }
 
 form.addEventListener('change', updateStatus);
+form.addEventListener('reset', () => setTimeout(updateStatus, 0));
 updateStatus();
