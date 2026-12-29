@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
-import { componentConsumer } from './component-consumer.mjs';
+import { assertContentWidth, componentConsumer } from './component-consumer.mjs';
 const engine = process.argv[2] || 'chromium';
 const { browser, page, check, failures } = await componentConsumer(engine);
+
 try {
   for (const id of ['nested', 'vertical', 'rtl', 'handle']) {
     await check(
@@ -380,7 +381,8 @@ try {
         const btn = page.locator('[data-bs-toggle=menu]');
         await btn.press('Enter');
         const menu = page.locator('.menu.show').first();
-        assert.equal(Math.round((await menu.boundingBox()).width), width);
+        if (id === 'submenu') await assertContentWidth(menu, width);
+        else assert.equal(Math.round((await menu.boundingBox()).width), width);
         if (id === 'rtl') assert.equal(await menu.getByRole('menuitemcheckbox').count(), 3);
         if (id === 'shortcuts' || id === 'destructive')
           assert.equal(await menu.locator(':scope > button').count(), id === 'shortcuts' ? 4 : 3);
@@ -704,7 +706,7 @@ try {
       'input/' + id,
       async () => {
         const field = page.locator(selector);
-        assert.equal((await field.boundingBox()).width, width);
+        await assertContentWidth(field, width);
         await field.selectOption({ index: 1 });
         assert.equal(await field.evaluate((e) => e.selectedIndex), 1);
         if (id === 'rtl') {

@@ -88,3 +88,23 @@ export async function componentConsumer(engine = 'chromium') {
 
   return { browser, page, check, origin, reset, failures };
 }
+
+// A native control or a menu can outgrow its design minimum when the
+// platform font, localized options or keyboard shortcuts need more room.
+export async function assertContentWidth(locator, minimum) {
+  const { actual, floor, natural } = await locator.evaluate(async (el) => {
+    await document.fonts.ready;
+    const actual = el.getBoundingClientRect().width;
+    const probe = el.cloneNode(true);
+    Object.assign(probe.style, { position: 'absolute', visibility: 'hidden', width: '0px' });
+    // Preserve the trigger + menu selector that sets the border width.
+    el.before(probe);
+    const floor = probe.getBoundingClientRect().width;
+    Object.assign(probe.style, { width: 'max-content', minWidth: '0', maxWidth: 'none' });
+    const natural = probe.getBoundingClientRect().width;
+    probe.remove();
+    return { actual, floor, natural };
+  });
+  assert.equal(floor, minimum, 'Minimum width');
+  assert.equal(actual, Math.max(minimum, natural), 'Width including the intrinsic content');
+}

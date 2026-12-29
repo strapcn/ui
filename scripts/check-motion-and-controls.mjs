@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { componentConsumer } from './component-consumer.mjs';
+import { assertContentWidth, componentConsumer } from './component-consumer.mjs';
 
 const { browser, page, check, failures } = await componentConsumer(process.argv[2]);
 const desktop = { width: 900 };
@@ -143,7 +143,7 @@ try {
     ['menu/rtl', 0, 452],
     ['menubar/basic', 2, 203],
     ['menubar/rtl', 0, 186],
-    ['menubar/rtl', 2, 243],
+    ['menubar/rtl', 2, 203],
     ['menubar/rtl', 3, 186]
   ]) {
     await check(
@@ -155,7 +155,23 @@ try {
         const panel = page.locator('.menu.show').first();
         await panel.waitFor();
         const size = await panel.evaluate((el) => [el.scrollHeight, el.clientHeight]);
-        assert.deepEqual(size, [height, height], id + ' panel ' + index + ' ' + size);
+        let expected = height;
+        if (id === 'menubar/rtl' && index === 2) {
+          // Six rows and three dividers. Each extra line in a localized
+          // label adds one 20px line box, depending on the Arabic font.
+          const labels = await panel.locator(':scope > .menu-item > .menu-item-content').evaluateAll((items) =>
+            items.map((el) => ({
+              height: el.clientHeight,
+              clipped: el.scrollWidth > el.clientWidth || el.scrollHeight > el.clientHeight
+            }))
+          );
+          assert.equal(labels.length, 6);
+          for (const label of labels) {
+            assert.ok(!label.clipped && (label.height === 20 || label.height === 40), JSON.stringify(label));
+            expected += label.height - 20;
+          }
+        }
+        assert.deepEqual(size, [expected, expected], id + ' panel ' + index + ' ' + size);
         await press('End');
         assert.ok(await panel.evaluate((el) => el.contains(document.activeElement)));
         await press('Escape');
@@ -250,8 +266,9 @@ try {
             const vertical = side === 'top' || side === 'bottom';
             const above = side === 'top' || (!side && y === 702);
             const left = side === 'left' || id === 'rtl';
-            assert.equal(box.x, 640 + (vertical ? 4 : 0) - (left ? box.width : 0));
-            assert.equal(box.y, y + (vertical ? 0 : above ? -4 : 4) - (above ? box.height : 0));
+            // Positioning uses integer offset dimensions even with fractional glyph widths.
+            assert.equal(box.x, 640 + (vertical ? 4 : 0) - (left ? Math.round(box.width) : 0));
+            assert.equal(box.y, y + (vertical ? 0 : above ? -4 : 4) - (above ? Math.round(box.height) : 0));
             await press('Escape');
             assert.ok(await trigger.evaluate((el) => el.matches(':focus')));
             if (side) await trigger.evaluate((el) => (el.style.visibility = 'hidden'));
@@ -419,7 +436,7 @@ try {
         )
       );
       assert.equal((await date.boundingBox()).width, 210);
-      if (browser.browserType().name() === 'chromium') assert.equal((await time.boundingBox()).width, 90);
+      if (browser.browserType().name() === 'chromium') await assertContentWidth(time, 90);
       await page.setViewportSize({ width: 320, height: 540 });
       await time.evaluate((el) => (el.closest('.meeting-picker').style.maxWidth = '260px'));
       assert.ok(
