@@ -441,10 +441,17 @@ try {
     assert.match(await html.textContent(), /^<!-- Strapcn Full CSS -->\n<link rel="stylesheet"[\s\S]+<\/script>/);
     await copyCode(blocks.first(), await html.textContent());
     const tree = await blocks.last().locator('pre').textContent();
-    assert.match(
-      tree,
-      /^dist\/ +compiled CSS.*\ncomponents\/<name>\/ +fragments, runnable pages.*\nblocks\/<name>\/ +fragments, runnable pages/
-    );
+    const lines = tree.split('\n');
+    const column = lines[0].indexOf('compiled CSS');
+    const folders = [
+      ['dist/', 'compiled CSS'],
+      ['assets/images/', 'images used by the examples'],
+      ['components/<name>/', 'fragments, runnable pages'],
+      ['blocks/<name>/', 'fragments, runnable pages']
+    ];
+    for (const [index, [folder, description]] of folders.entries()) {
+      assert.ok(column > folder.length && lines[index]?.startsWith(folder.padEnd(column) + description), tree);
+    }
     await copyCode(blocks.last(), tree);
   });
   await test('CDN snippets copy labelled CSS and JavaScript with one blank line between them', async () => {
