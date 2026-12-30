@@ -29,9 +29,6 @@ let markup = '',
 const requests = new Set();
 await page.route('**/*', async (route) => {
   const { pathname, origin: requestOrigin } = new URL(route.request().url());
-  // Portraits are replaceable consumer content. Exercise the UI offline with a local photo.
-  if (requestOrigin !== origin && route.request().resourceType() === 'image')
-    return route.fulfill({ path: path.join(assets, 'images/avatars/avatar1.png') });
   assert.equal(requestOrigin, origin, 'Unexpected external dependency ' + route.request().url());
   if (pathname === '/form-test') {
     posted = route.request().postData() ?? '';

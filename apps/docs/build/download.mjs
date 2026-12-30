@@ -3,10 +3,15 @@ import path from 'node:path';
 import JSZip from 'jszip';
 import { templateAssets } from './cdn.mjs';
 
+// Both pages/ and examples/ sit three levels below the extracted archive root.
+function localImages(html) {
+  return html.replaceAll('/assets/images/', '../../../assets/images/');
+}
+
 function itemEntries(item) {
   const entries = [];
   for (const example of item.examples) {
-    entries.push({ path: `examples/${example.id}.html`, contents: example.html });
+    entries.push({ path: `examples/${example.id}.html`, contents: localImages(example.html) });
     if (example.css) entries.push({ path: `examples/${example.id}.css`, contents: example.css });
     if (example.js) entries.push({ path: `examples/${example.id}.js`, contents: example.js });
   }
@@ -43,7 +48,7 @@ function examplePage(item, example, { coverage, baseUrl, integrity }) {
   ${js}
 </head>
 <body>
-${example.html.replaceAll('/assets/images/', '../../../assets/images/')}
+${localImages(example.html)}
 </body>
 </html>
 `;
@@ -83,7 +88,19 @@ export async function fullDownload(items, options) {
 
   put(
     'README-BUNDLE.md',
-    `# Strapcn ${version} full bundle\n\nOpen the HTML files in each pages/ folder for complete examples. When served, these pages load Strapcn from ${baseUrl}/ with integrity checks. Opening a file directly uses the local dist/ assets. The examples/ folders contain the original copyable fragments.\n\n- \`dist/\` compiled CSS and JavaScript\n- \`components/\` component examples and notes\n- \`blocks/\` block examples and notes\n\nLicense: MIT.\n`
+    `# Strapcn ${version} full bundle
+
+Extract the whole ZIP and open the HTML files in each \`pages/\` folder to use the examples offline. When served, these pages load Strapcn from ${baseUrl}/ with integrity checks.
+
+The \`examples/\` folders contain copyable fragments. Their image paths are relative to the extracted folders. When copying a fragment into your site, copy its images from \`assets/images/\` and adjust the paths to match.
+
+- \`dist/\` compiled CSS and JavaScript
+- \`assets/images/\` example images
+- \`components/\` component examples and notes
+- \`blocks/\` block examples and notes
+
+License: MIT.
+`
   );
 
   return zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });

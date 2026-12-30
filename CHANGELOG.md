@@ -6,6 +6,10 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 
 ## [Unreleased]
 
+### Fixed
+
+- Avatar, Aspect Ratio, Attachment and Sidebar examples now show their images offline in the full ZIP, including full-size attachment previews.
+
 ## [0.2.6] - 2026-12-30
 
 ### Added

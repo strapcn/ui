@@ -116,10 +116,10 @@ for (const [kind, entries] of Object.entries({ components: catalog.components, b
         }
         assert.ok(page.includes('data-local="../../../dist/' + file + '"'));
       }
-      assert.ok(
-        zip.file(kind + '/' + item.name + '/examples/' + example.id + '.html'),
-        example.preview + ' missing from ZIP'
-      );
+      const fragment = zip.file(kind + '/' + item.name + '/examples/' + example.id + '.html');
+      assert.ok(fragment, example.preview + ' missing from ZIP');
+      // Both files have the same directory depth, so the offline page must use the copyable markup verbatim.
+      assert.ok(page.includes(await fragment.async('string')), example.preview + ' ZIP fragment differs from page');
     }
   }
 }

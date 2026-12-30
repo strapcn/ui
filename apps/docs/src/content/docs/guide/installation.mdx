@@ -49,6 +49,7 @@ The archive contains:
 
 ```text
 dist/                 compiled CSS, JS, RTL CSS and integrity hashes
+assets/images/        images used by the examples
 components/<name>/    fragments, runnable pages and notes for each component
 blocks/<name>/        fragments, runnable pages and notes for each block
 LICENSE
@@ -56,6 +57,8 @@ THIRD_PARTY_NOTICES.md
 ```
 
 In each component and block folder, open an HTML file in `pages/` or copy a fragment from `examples/`. Pages and templates served over HTTP or HTTPS load Strapcn from the CDN. When you open a file directly, the page uses the matching assets in the ZIP. Extract the whole archive to keep relative paths intact.
+
+Image paths in the ZIP are relative to the extracted folders. When copying a fragment into your site, copy its images from `assets/images/` and adjust the paths to match.
 
 ## Admin template
 

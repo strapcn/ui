@@ -11,6 +11,14 @@ tableOfContents:
 
 All 0.x versions of Strapcn are beta releases.
 
+## Unreleased
+
+These changes are planned for the next release.
+
+### Fixed
+
+- Avatar, Aspect Ratio, Attachment and Sidebar examples now show their images offline in the full ZIP, including full-size attachment previews.
+
 ## 0.2.6
 
 2026-12-30 · [GitHub release](https://github.com/strapcn/ui/releases/tag/v0.2.6)

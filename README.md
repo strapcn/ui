@@ -121,7 +121,7 @@ Use one matching CSS and JavaScript pair from the same release.
 - **Components** (`strapcn.components.min.*`) includes Bootstrap components, shadcn-inspired components and marketing blocks.
 - **Lite** (`strapcn.lite.min.*`) covers public websites. To add marketing blocks, copy the [optional styles and scripts](https://strapcn.com/guide/cdn/#use-marketing-blocks-with-lite).
 
-`dist/editions.json` lists the minimum edition for each example and the compressed sizes of each pair. The [full ZIP](https://strapcn.com/guide/installation/#full-bundle) includes ready-to-open pages in `pages/` and the original fragments in `examples/`. These pages and all template ZIPs use jsDelivr when served and bundled assets when opened directly.
+`dist/editions.json` lists the minimum edition for each example and the compressed sizes of each pair. The [full ZIP](https://strapcn.com/guide/installation/#full-bundle) includes ready-to-open pages in `pages/` and copyable fragments in `examples/`. Both use relative paths to bundled images in `assets/images/`. The pages and all template ZIPs use jsDelivr when served and bundled assets when opened directly.
 
 For AI tools, see [llms.txt](https://strapcn.com/llms.txt) and [llms-full.txt](https://strapcn.com/llms-full.txt).
 

@@ -16,7 +16,7 @@ The docs and previews serve Geist Mono from Fontsource. Copyright 2024 The Geist
 
 ## Demo media
 
-The bundled avatar silhouettes and aspect-ratio placeholders are original graphics prepared for Strapcn. The four blog covers were created for the catalog using OpenAI ImageGen. Some catalog examples link to images hosted elsewhere. The linked image providers’ terms apply to those images.
+The bundled avatars and geometric landscape are original graphics prepared for Strapcn. The four blog covers, also used for attachment previews, were created for the catalog using OpenAI ImageGen. The Scroll Area gallery includes photos by Ornella Binni, Tom Byrom and Vladimir Malyavko under the [Unsplash License](https://unsplash.com/license).
 
 ## Bootstrap
 
