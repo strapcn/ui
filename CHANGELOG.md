@@ -6,6 +6,8 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-30
+
 ### Added
 
 - Explore payments with filtering, paging, selection, column toggles and row actions in the [Data Table guide](https://strapcn.com/components/data-table/#row-selection-and-pagination).
@@ -125,7 +127,8 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 - Light, dark and right-to-left layouts.
 - A full download with every component, block, example and license.
 
-[Unreleased]: https://github.com/strapcn/ui/compare/v0.2.5...HEAD
+[Unreleased]: https://github.com/strapcn/ui/compare/v0.2.6...HEAD
+[0.2.6]: https://github.com/strapcn/ui/releases/tag/v0.2.6
 [0.2.5]: https://github.com/strapcn/ui/releases/tag/v0.2.5
 [0.2.4]: https://github.com/strapcn/ui/releases/tag/v0.2.4
 [0.2.3]: https://github.com/strapcn/ui/releases/tag/v0.2.3

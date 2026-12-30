@@ -1,7 +1,7 @@
 # Strapcn full reference
 
-jsDelivr: https://cdn.jsdelivr.net/npm/strapcn@0.2.5/dist/
-For an optional local install, run npm install --save-exact strapcn@0.2.5
+jsDelivr: https://cdn.jsdelivr.net/npm/strapcn@0.2.6/dist/
+For an optional local install, run npm install --save-exact strapcn@0.2.6
 
 ## Using Strapcn
 
@@ -322,6 +322,9 @@ Use `.card-sm` for a tighter card, `.card-action` for an action beside the heade
 - `spacing`
 - `image`
 - `rtl`
+- `login-rtl`
+- `terms`
+- `compact`
 
 ## Requirements
 
@@ -333,7 +336,7 @@ Use Lite or higher for all examples on this page. Load one matching CSS and Java
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `spacing.js`, `rtl.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `spacing.js`, `image.js`, `rtl.js`, `login-rtl.js`, `terms.js`, `compact.js`.
 
 # Dialog
 
@@ -513,6 +516,7 @@ The spinner is decorative; the surrounding status region carries the message. Sc
 ## Examples
 
 - `basic`
+- `customization`
 - `button`
 - `badge`
 - `input-group`
@@ -529,7 +533,7 @@ Use Lite or higher for all examples on this page. Load one matching CSS and Java
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `empty.js`, `rtl.js`.
 
 # Checkbox
 
@@ -618,6 +622,9 @@ Copy an example from `examples/`, or start with the basic markup:
 - `rtl`
 - `validation-and-errors`
 - `form-submission`
+- `payment`
+- `payment-rtl`
+- `notifications`
 
 ## Requirements
 
@@ -629,7 +636,7 @@ Use Components or higher for all examples on this page. Load one matching CSS an
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `slider.js`, `rtl.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `slider.js`, `responsive-layout.js`, `rtl.js`, `payment.js`, `payment-rtl.js`.
 
 # Form control
 
@@ -687,7 +694,7 @@ Use Lite or higher for all examples on this page. Load one matching CSS and Java
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`, `inline.js`, `button-group.js`, `textarea-button.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`, `field-group.js`, `inline.js`, `button-group.js`, `textarea-button.js`, `form-submission.js`.
 
 # Input group
 
@@ -727,6 +734,7 @@ Use `.input-group-text` for a fixed prefix or suffix and `.input-group-action` f
 - `dropdown`
 - `custom-input`
 - `form-submission`
+- `editor`
 
 ## Requirements
 
@@ -740,7 +748,7 @@ Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and 
 
 Load the matching CSS file after the main stylesheet. Available styles include `button.css`, `textarea.css`.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `button.js`, `textarea.js`, `rtl.js`, `custom-input.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `text.js`, `button.js`, `textarea.js`, `rtl.js`, `block-start.js`, `block-end.js`, `dropdown.js`, `custom-input.js`, `editor.js`.
 
 # Label
 
@@ -770,6 +778,7 @@ Use a native `<label for="...">` tied to the control. Put optional help in `.for
 - `label-in-field`
 - `rtl`
 - `label-help-and-state`
+- `payment`
 
 ## Requirements
 
@@ -781,7 +790,7 @@ Use Lite or higher for all examples on this page. Load one matching CSS and Java
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`, `payment.js`.
 
 # Radio
 
@@ -831,7 +840,7 @@ Use Lite or higher for all examples on this page. Load one matching CSS and Java
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `description.js`, `choice-card.js`, `fieldset.js`, `disabled.js`, `invalid.js`, `rtl.js`, `grid-layout.js`, `form-submission.js`.
 
 # Switch
 
@@ -1013,7 +1022,9 @@ Use Components or higher for all examples on this page. Load one matching CSS an
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `input.js`, `date-of-birth.js`, `natural-language-picker.js`.
+Load the matching CSS file after the main stylesheet. Available styles include `time-picker.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `input.js`, `date-of-birth.js`, `time-picker.js`, `natural-language-picker.js`.
 
 # OTP input
 
@@ -1048,6 +1059,7 @@ Add `data-bs-groups="[3,3]"` and `data-bs-separator="-"` for grouped slots, or `
 
 ## Examples
 
+- `prefilled`
 - `pattern`
 - `separator`
 - `disabled`
@@ -1069,7 +1081,7 @@ Use Components or higher for all examples on this page. Load one matching CSS an
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching CSS file after the main stylesheet. Available styles include `form.css`.
+Load the matching CSS file after the main stylesheet. Available styles include `form.css`, `rtl.css`.
 
 Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `controlled.js`, `form.js`, `rtl.js`.
 
@@ -1267,6 +1279,7 @@ After changing an input programmatically, call `Range.update()` or dispatch `inp
 - `disabled`
 - `rtl`
 - `form-submission`
+- `single-rtl`
 
 ## Requirements
 
@@ -1279,7 +1292,7 @@ Use Components or higher for all examples on this page. Load one matching CSS an
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `controlled.js`, `rtl.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `vertical.js`, `controlled.js`, `rtl.js`, `single-rtl.js`.
 
 # Select
 
@@ -1638,6 +1651,7 @@ Use `data-bs-toggle="drawer"` and `data-bs-target` on the trigger. Close control
 ## Examples
 
 - `basic`
+- `delivery-time`
 - `responsive-dialog`
 - `route`
 - `custom-sizes`
@@ -1647,7 +1661,9 @@ Use `data-bs-toggle="drawer"` and `data-bs-target` on the trigger. Close control
 - `nested`
 - `non-modal`
 - `scrollable-content`
+- `snap-points`
 - `rtl`
+- `rounded`
 
 ## Requirements
 
@@ -1660,9 +1676,9 @@ Use Lite or higher for all examples on this page. Load one matching CSS and Java
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching CSS file after the main stylesheet. Available styles include `basic.css`, `responsive-dialog.css`, `nested.css`, `rtl.css`.
+Load the matching CSS file after the main stylesheet. Available styles include `basic.css`, `responsive-dialog.css`, `nested.css`, `snap-points.css`, `rtl.css`, `rounded.css`.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `responsive-dialog.js`, `nested.js`, `rtl.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `delivery-time.js`, `responsive-dialog.js`, `nested.js`, `non-modal.js`, `snap-points.js`, `rtl.js`.
 
 # Menu
 
@@ -1764,6 +1780,7 @@ Bootstrap's `data-bs-toggle="popover"` API remains available for short, non-inte
 - `basic`
 - `align`
 - `with-form`
+- `compact-form`
 - `rtl`
 - `sides`
 - `in-dialog`
@@ -1782,7 +1799,7 @@ Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and 
 
 Load the matching CSS file after the main stylesheet. Available styles include `with-form.css`.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`, `in-dialog.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `with-form.js`, `compact-form.js`, `rtl.js`, `in-dialog.js`.
 
 # Toasts
 
@@ -2105,6 +2122,7 @@ Listen for `show.bs.hover-card` and `hide.bs.hover-card` on the trigger; the car
 - `sides`
 - `rtl`
 - `in-dialog`
+- `profile`
 
 ## Requirements
 
@@ -2158,6 +2176,7 @@ Right-click or press and hold on touch to open the menu at the pointer. Shift+F1
 - `shortcuts`
 - `sides`
 - `rtl`
+- `simple`
 
 ## Requirements
 
@@ -2203,6 +2222,7 @@ The appointment example submits the date and two local times with seconds. The w
 ## Examples
 
 - `basic`
+- `persian`
 - `range-calendar`
 - `month-and-year-selector`
 - `booked-dates`
@@ -2223,9 +2243,9 @@ Use Components or higher for all examples on this page. Load one matching CSS an
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching CSS file after the main stylesheet. Available styles include `date-and-time-picker.css`, `custom-cell-size.css`, `week-numbers.css`.
+Load the matching CSS file after the main stylesheet. Available styles include `persian.css`, `date-and-time-picker.css`, `custom-cell-size.css`, `week-numbers.css`.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `range-calendar.js`, `month-and-year-selector.js`, `booked-dates.js`, `rtl.js`, `presets.js`, `week-numbers.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `persian.js`, `range-calendar.js`, `month-and-year-selector.js`, `booked-dates.js`, `rtl.js`, `presets.js`, `week-numbers.js`.
 
 # Carousel
 
@@ -2288,6 +2308,7 @@ Keep manual controls available and avoid putting essential content only in a tim
 - `events`
 - `autoplay`
 - `rtl`
+- `numbered`
 
 ## Requirements
 
@@ -2300,9 +2321,9 @@ Use Lite or higher for all examples on this page. Load one matching CSS and Java
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching CSS file after the main stylesheet. Available styles include `multiple.css`, `orientation.css`.
+Load the matching CSS file after the main stylesheet. Available styles include `multiple.css`, `orientation.css`, `numbered.css`.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `multiple.js`, `spacing.js`, `orientation.js`, `events.js`, `autoplay.js`, `rtl.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `multiple.js`, `spacing.js`, `orientation.js`, `events.js`, `autoplay.js`, `rtl.js`, `numbered.js`.
 
 # Data table
 
@@ -2350,7 +2371,9 @@ Each sortable header updates its `aria-sort` state. The filter operates on the r
 ## Examples
 
 - `filter-and-sort`
+- `payments`
 - `rtl`
+- `payments-rtl`
 
 ## Copying the examples
 
@@ -2358,7 +2381,9 @@ Use Components or higher for all examples on this page. Load one matching CSS an
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+Load the matching CSS file after the main stylesheet. Available styles include `payments.css`, `payments-rtl.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `payments.js`, `rtl.js`, `payments-rtl.js`.
 
 # Empty
 
@@ -2448,6 +2473,7 @@ Use `.strapcn-item-media` for an avatar or thumbnail, `.strapcn-item-group` for 
 - `dropdown`
 - `rtl`
 - `media`
+- `people`
 
 ## Requirements
 
@@ -2460,7 +2486,7 @@ Use Components or higher for all examples on this page. Load one matching CSS an
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`, `media.js`, `people.js`.
 
 # Resizable
 
@@ -2489,13 +2515,14 @@ Let people rebalance two panes with a drag or the keyboard.
 </div>
 ```
 
-The first pane keeps a percentage-based flex basis. Drag the handle or focus it and use Arrow keys. Home and End jump to the configured minimum and maximum; Shift moves in larger steps. Double-click resets the split to 50%.
+The first pane keeps a percentage-based flex basis. Drag the handle or focus it and use the arrow keys to move the split by five percentage points. Home and End jump to the configured minimum and maximum. Double-click to reset the split to 50%.
 
 Each change dispatches `resize.bs.resizable` with the current `event.percent`. Add `data-bs-direction="horizontal"` to stack the panes as rows.
 
 ## Examples
 
 - `a-route-manifest-beside-its-preview`
+- `nested`
 - `vertical`
 - `handle`
 - `rtl`
@@ -2542,11 +2569,16 @@ The region needs a name and a visible focus treatment. Tab into it, then use Arr
 
 - `vertical`
 - `horizontal`
+- `tags`
 - `rtl`
 
 ## Requirements
 
 - Components or Full CSS
+
+## Gallery photos
+
+The download includes the three gallery images in `assets/images/scroll-area`. Copy this directory to your public assets when using the examples. Photos by [Ornella Binni](https://images.unsplash.com/photo-1465869185982-5a1a7522cbcb), [Tom Byrom](https://images.unsplash.com/photo-1548516173-3cabfa4607e9), [Vladimir Malyavko](https://images.unsplash.com/photo-1494337480532-3725c85fd2ab). See the [Unsplash License](https://unsplash.com/license).
 
 ## Copying the examples
 
@@ -2554,7 +2586,9 @@ Use Components or higher for all examples on this page. Load one matching CSS an
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `rtl.js`.
+Load the matching CSS file after the main stylesheet. Available styles include `tags.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `vertical.js`, `horizontal.js`, `tags.js`, `rtl.js`.
 
 # Stepper
 
@@ -2720,9 +2754,11 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 
 ## Examples
 
+- `daily-traffic`
 - `a-chart-card-with-a-summary-table`
 - `tooltip` — Compare four tooltip layouts and three indicator styles.
 - `rtl`
+- `quarter`
 
 ## Requirements
 
@@ -2734,7 +2770,9 @@ Use Components or higher for all examples on this page. Load one matching CSS an
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching CSS file after the main stylesheet. Available styles include `tooltip.css`.
+Load the matching CSS file after the main stylesheet. Available styles include `daily-traffic.css`, `tooltip.css`, `quarter.css`.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `daily-traffic.js`, `quarter.js`.
 
 # Button group
 
@@ -2849,7 +2887,7 @@ Use Full for all examples on this page. Load one matching CSS and JavaScript pai
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `streaming.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `streaming.js`, `markdown.js`.
 
 # Collapsible
 
@@ -3446,6 +3484,8 @@ Use Full for all examples on this page. Load one matching CSS and JavaScript pai
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `usage.js`.
+
 # Chat
 
 The thread, with message scrolling that keeps your place.
@@ -3480,6 +3520,8 @@ Replace the `/messages` POST action with your own endpoint. Only the docs previe
 Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `thread.js`, `empty-thread.js`.
 
 Preview responses only run in the guide. Connect forms and application actions before publishing.
 
@@ -3537,6 +3579,7 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - `approval-request`
 - `approved-and-denied`
 - `multiple-requests`
+- `interactive`
 
 ## Requirements
 
@@ -3548,6 +3591,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `approval-request.js`, `multiple-requests.js`, `interactive.js`.
 
 # Context
 
@@ -3614,6 +3659,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`, `selected-file.js`.
 
 # Inline Citation
 
@@ -3685,6 +3732,8 @@ Use Full for all examples on this page. Load one matching CSS and JavaScript pai
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `actions.js`, `markdown.js`.
+
 # Model Selector
 
 Pick the model and how hard it should think.
@@ -3718,6 +3767,8 @@ Replace the `/messages` POST action with your own endpoint. Only the docs previe
 Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `in-a-prompt-input.js`.
 
 Preview responses only run in the guide. Connect forms and application actions before publishing.
 
@@ -3754,6 +3805,8 @@ Use Full for all examples on this page. Load one matching CSS and JavaScript pai
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `usage.js`.
+
 # Prompt Input
 
 A message field with attachments and a send button.
@@ -3789,7 +3842,7 @@ Use Full for all examples on this page. Load one matching CSS and JavaScript pai
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `attachments.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `attachments.js`, `model-and-effort.js`.
 
 Preview responses only run in the guide. Connect forms and application actions before publishing.
 
@@ -3826,6 +3879,8 @@ Use Full for all examples on this page. Load one matching CSS and JavaScript pai
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `usage.js`.
+
 # Reasoning
 
 Show the agent’s thinking as a line that opens while it streams.
@@ -3858,6 +3913,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `usage.js`.
 
 # Sources
 
@@ -3892,6 +3949,8 @@ Use Full for all examples on this page. Load one matching CSS and JavaScript pai
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `basic.js`.
+
 # Stack Trace
 
 Show a failed tool call and its stack frames.
@@ -3923,6 +3982,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `usage.js`.
 
 # Subagent
 
@@ -3956,6 +4017,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `usage.js`.
 
 # Suggestion
 
@@ -4028,6 +4091,8 @@ Use Full for all examples on this page. Load one matching CSS and JavaScript pai
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `usage.js`.
+
 # Terminal
 
 Show a command the agent runs, with its output as it streams.
@@ -4060,6 +4125,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `usage.js`.
 
 # Test Results
 
@@ -4094,6 +4161,8 @@ Use Full for all examples on this page. Load one matching CSS and JavaScript pai
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `usage.js`.
+
 # Tool
 
 Show a tool call the agent makes, from input to output.
@@ -4127,6 +4196,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `usage.js`, `output-in-a-drawer.js`, `approval.js`.
 
 # Attachment
 
@@ -4235,6 +4306,7 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - `variants`
 - `status`
 - `shimmer`
+- `with-icon`
 - `links-and-buttons`
 - `separator`
 - `border`
@@ -4330,6 +4402,7 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 - `animated-items`
 - `card`
 - `dialog`
+- `branches`
 
 ## Requirements
 
@@ -4342,7 +4415,7 @@ Use Full for all examples on this page. Load one matching CSS and JavaScript pai
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
 
-Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `reference.js`, `multiple-selection.js`, `freeform-answer.js`, `explicit-skip.js`, `shortcuts.js`, `custom-validation.js`, `controlled.js`, `resume.js`, `conditional-items.js`, `navigation-state.js`, `custom-progress.js`, `animated-items.js`, `card.js`, `dialog.js`.
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `reference.js`, `multiple-selection.js`, `freeform-answer.js`, `explicit-skip.js`, `shortcuts.js`, `custom-validation.js`, `controlled.js`, `resume.js`, `conditional-items.js`, `navigation-state.js`, `custom-progress.js`, `animated-items.js`, `card.js`, `dialog.js`, `branches.js`.
 
 # Trace
 
@@ -4390,6 +4463,8 @@ Copy an example from `examples/` and keep the native HTML and accessibility attr
 Use Full for all examples on this page. Load one matching CSS and JavaScript pair from the archive’s `dist/` folder. Bootstrap is included.
 
 Copy the HTML from `examples/`. Change repeated IDs and their label, toggle and accessibility references together.
+
+Load the matching JavaScript file after the markup and the bundle. If you defer the bundle, defer the example script too. Available scripts include `reference.js`.
 
 # App Sidebar
 
