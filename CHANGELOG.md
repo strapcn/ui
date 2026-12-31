@@ -6,6 +6,8 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-31
+
 ### Fixed
 
 - Avatar, Aspect Ratio, Attachment and Sidebar examples now show their images offline in the full ZIP, including full-size attachment previews.
@@ -131,7 +133,8 @@ All 0.x versions are beta releases. The date for 0.1.0 marks the first public sn
 - Light, dark and right-to-left layouts.
 - A full download with every component, block, example and license.
 
-[Unreleased]: https://github.com/strapcn/ui/compare/v0.2.6...HEAD
+[Unreleased]: https://github.com/strapcn/ui/compare/v0.2.7...HEAD
+[0.2.7]: https://github.com/strapcn/ui/releases/tag/v0.2.7
 [0.2.6]: https://github.com/strapcn/ui/releases/tag/v0.2.6
 [0.2.5]: https://github.com/strapcn/ui/releases/tag/v0.2.5
 [0.2.4]: https://github.com/strapcn/ui/releases/tag/v0.2.4
